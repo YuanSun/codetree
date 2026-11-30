@@ -310,3 +310,11 @@ body[data-track="study"] .meter { background: #d9f4ec; }
 .ex-table th { color: var(--muted); font-size: 14px; }
 .ex-table tr.ex-right td { background: #f3fcf7; } .ex-table tr.ex-wrong td { background: #fff3f3; } .ex-table tr.ex-blank td { background: #f7f7fb; color: var(--muted); }
 @media (max-width: 560px) { .ex-table.wide th:nth-child(2), .ex-table.wide td:nth-child(2) { display: none; } }
+
+/* homework goal bar ("work out at least N questions") */
+.goalbar { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; align-items: center; background: #fff7e0; border: 3px solid #f2b84b; border-radius: 16px; padding: 10px 16px; margin: 10px 0 14px; }
+.goalbar .meter { height: 12px; background: #fdeab2; border-radius: 8px; overflow: hidden; }
+.goalbar .meter i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3d, #f5b82e); transition: width .5s; }
+.goalbar.reached { background: #e3f7ec; border-color: #2e9b66; }
+.goalbar.reached .meter { background: #bfe9d1; } .goalbar.reached .meter i { background: linear-gradient(90deg, #17b26a, #5fd39a); }
+@media (max-width: 640px) { .goalbar { grid-template-columns: 1fr; } }

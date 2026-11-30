@@ -6,7 +6,8 @@
  *
  * Coordinates are the ones the isometric pictures use: a = toward the viewer's front-left, b = toward the right, z = up.
  * Drag to turn it (it keeps gliding), pinch / ± to zoom, double-tap to reset. Optional tools (cfg): views, xray,
- * explode (pull the cubes apart), count (tap faces to mark them — surface area by hand). Respects reduced motion.
+ * explode (pull the cubes apart), count (tap faces to mark them — surface area by hand), and for your own games
+ * scene.paint(face) -> [r,g,b] (colour a face; face = {vox, dir:'a+'|'a-'|'b+'|'b-'|'top+'|'top-'}) and cfg.onTap(face). Respects reduced motion.
  */
 (function () {
   'use strict';
@@ -89,7 +90,9 @@
           const nb = [a + (d.n[2]), b + d.n[0], z + d.n[1]];
           if (!sepa && has.has(nb.join(','))) continue;
           const area = 1;
-          faces.push(mk([b + 0.5 + d.n[0] * 0.5, z + 0.5 + d.n[1] * 0.5, a + 0.5 + d.n[2] * 0.5], d, 1, 1, area, `v${a},${b},${z},${d.axis}${d.s}`, tinted, shift));
+          const vf = mk([b + 0.5 + d.n[0] * 0.5, z + 0.5 + d.n[1] * 0.5, a + 0.5 + d.n[2] * 0.5], d, 1, 1, area, `v${a},${b},${z},${d.axis}${d.s}`, tinted, shift);
+          vf.vox = v; vf.dir = d.axis + (d.s > 0 ? '+' : '-');           // which cube and which of its six sides (for scene.paint / onTap)
+          faces.push(vf);
         }
       }
       for (const bx of scene.boxes) {                            // a box is one face per side (unit squares when the grid is on)
@@ -169,7 +172,7 @@
       list.sort((p, q) => q.dist - p.dist);
       const lw = Math.max(1, 1.6 * Math.min(1.4, zoom));
       for (const f of list) {
-        const isMarked = marked.has(f.key), base = (isMarked ? MARK : f.tint ? HI : PAL)[f.axis];
+        const isMarked = marked.has(f.key), custom = scene.paint ? scene.paint(f) : null, base = custom || (isMarked ? MARK : f.tint ? HI : PAL)[f.axis];   // scene.paint(face) -> [r,g,b] to colour a face yourself
         const lit = 0.74 + 0.36 * Math.max(0, dot(f.n, LIGHT)) * (f.facing ? 1 : 0.6);
         ctx.beginPath(); f.sp.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
         ctx.globalAlpha = xray ? (f.facing ? 0.55 : 0.25) : 1;
@@ -237,7 +240,7 @@
     const up = (e) => {
       const was = state.pointers.has(e.pointerId); state.pointers.delete(e.pointerId); state.pinch = 0;
       if (!state.pointers.size) { state.dragging = false; state.idleSince = performance.now(); }
-      if (was && e.type === 'pointerup' && state.moved < 6 && cfg.count) tap(e);
+      if (was && e.type === 'pointerup' && state.moved < 6 && (cfg.count || cfg.onTap)) tap(e);
     };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
     canvas.addEventListener('dblclick', () => api.view('corner'));
@@ -255,6 +258,7 @@
       for (let i = (state.drawn || []).length - 1; i >= 0; i--) {          // nearest first
         const f = state.drawn[i];
         if (!f.facing || !inside(f.sp)) continue;
+        if (cfg.onTap) { cfg.onTap(f); dirty = true; return; }          // custom tap handler (e.g. painting a big cube)
         if (marked.has(f.key)) marked.delete(f.key); else marked.add(f.key);
         dirty = true; updateCount(); return;
       }
@@ -288,6 +292,7 @@
         let y1 = v[0]; while (y1 - yaw > Math.PI) y1 -= Math.PI * 2; while (y1 - yaw < -Math.PI) y1 += Math.PI * 2;
         fly = { t: 0, y0: yaw, y1, p0: pitch, p1: v[1], z0: zoom, z1: 1 }; vyaw = vpitch = 0;
       },
+      redraw() { dirty = true; },
       get camera() { return { yaw, pitch, zoom }; },
       get stage() { return stage; },
       faces: () => (state.drawn || []).filter((f) => f.facing && !f.cell).map((f) => ({ x: f.sx, y: f.sy, key: f.key, area: f.area, marked: marked.has(f.key) })),

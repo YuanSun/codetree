@@ -141,7 +141,7 @@ class ServerTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0], 200)
         _, home, _ = self.get("/")
-        order = [home.index(f'/week/{i}/"') for i in ("week11", "week10", "cjmc2024", "week09", "cjmc2021-exam2", "week08", "week07")]
+        order = [home.index(f'/week/{i}/"') for i in ("week12", "week11", "week10", "cjmc2024", "week09", "cjmc2021-exam2", "week08", "week07")]
         self.assertEqual(order, sorted(order))                         # week 10, 9.5 exam, week 9, the 8.5 exam, week 8, week 7
         self.assertIn("Exam 2", home)
         self.assertIn("Exam 3", home)
@@ -163,6 +163,48 @@ class ServerTests(unittest.TestCase):
                 and sorted(int(c) for c in f"{l}{w}{h}{l * w}{l * h}{w * h}") == list(range(1, 10))}
         self.assertEqual(sols, {(3, 6, 9)})
         self.assertEqual(sum(n for n in range(1, 500) if (384 * n) % (128 + 32 * n) == 0), 90)
+
+    def test_week12_pages_and_keys(self):
+        for path in ("/week/week12/", "/week/week12/lesson", "/week/week12/practice", "/week/week12/homework", "/week/week12/figures.js", "/week/week12/labs.js", "/week/week12/lesson.js"):
+            with self.subTest(path=path):
+                self.assertEqual(self.get(path)[0], 200)
+        hw = json.loads((ROOT / "weeks" / "week12" / "homework.json").read_text(encoding="utf-8"))
+        pr = json.loads((ROOT / "weeks" / "week12" / "practice.json").read_text(encoding="utf-8"))
+        self.assertEqual((len(hw["questions"]), hw["goal"]), (9, 6))          # "work out at least 6"
+        key = {q["id"]: q["choices"][q["answer"]] for q in hw["questions"] + pr["questions"]}
+        import itertools
+        faces = ["a+", "a-", "b+", "b-", "t+", "t-"]
+        # hw1: valid paintings (3 red, no corner with 3 red) always give the same count of cubes with both colours
+        n, counts = 4, set()
+        for red in itertools.combinations(faces, 3):
+            both, ok = 0, True
+            for a, b, z in itertools.product(range(n), repeat=3):
+                outer = [f for f, hit in (("a+", a == n - 1), ("a-", a == 0), ("b+", b == n - 1), ("b-", b == 0), ("t+", z == n - 1), ("t-", z == 0)) if hit]
+                cols = {"r" if f in red else "b" for f in outer}
+                ok &= not (len(outer) == 3 and cols == {"r"}); both += cols == {"r", "b"}
+            if ok:
+                counts.add(both)
+        self.assertEqual(counts, {24}); self.assertEqual(key["hw1"], "24")
+        self.assertEqual(key["hw2"], str(5 + 3 - 1))
+        corners = [(x, y, z) for x in ("a+", "a-") for y in ("b+", "b-") for z in ("t+", "t-")]
+        self.assertEqual(max(k for k in range(7) for S in itertools.combinations(faces, k) if not any(all(f in S for f in c) for c in corners)), int(key["hw3"]))
+        self.assertEqual(int(key["hw4"]), bin(100).count("1"))
+        a_ = [a for a in range(1, 50) if a + 2 * a + 4 * a == 21]; b_ = [b for b in range(1, 50) if 3 * b + 6 == 21]
+        self.assertEqual(int(key["hw5"]), a_[0] + b_[0])
+        self.assertEqual(int(key["hw6"]), [m for m in range(20) if 4 * 4 ** m == 128 * 2 ** m][0])
+        self.assertEqual(int(key["hw7"]), min(14, 9)); self.assertEqual(25 ** 7 * 8 ** 3 % 10 ** 9, 0); self.assertNotEqual((25 ** 7 * 8 ** 3) % 10 ** 10, 0)
+        def smallest_prime(m): return next(p for p in range(2, m + 1) if m % p == 0)
+        cand = [m for m in range(2, 4000) if smallest_prime(m) != m and smallest_prime(m) >= 50 and int(m ** 0.5) ** 2 != m]
+        self.assertEqual(int(key["hw8"]), cand[0])
+        self.assertEqual(int(key["hw9"]), len([m for m in range(1001, 2000) if m % 15 == 0 and m % 20 == 0 and m % 25 == 0]))
+        # practice
+        def ways(k): return 1 if k == 0 else sum(ways(k - s) for s in (1, 2, 3) if s <= k)
+        self.assertEqual(int(key["p1"]), ways(6))
+        self.assertEqual(key["p2"], "800 m")
+        self.assertEqual(int(key["p3"]), 24 * 2 // 3)                          # 24 glasses, 1.5 per guest
+        self.assertEqual(int(key["p4"]), next(k for k in range(1, 20) if 2 * (2 / 3) ** (k - 1) < 0.5))
+        self.assertTrue(all(14 * c % 7 == 0 for c in range(1, 30)) and any(14 % m for m in (3, 4, 6, 11)))   # candies: always 14c
+        self.assertEqual(key["p5"], "It is a multiple of 7")
 
     def test_week11_pages_and_key(self):
         for path in ("/week/week11/", "/week/week11/lesson", "/week/week11/practice", "/week/week11/figures.js", "/week/week11/lesson.js"):
