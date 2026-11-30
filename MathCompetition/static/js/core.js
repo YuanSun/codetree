@@ -356,7 +356,9 @@
     const tabs = h('div', { class: 'skilltabs' });
     const qnav = h('div', { class: 'qnav' });
     const card = h('div', { class: 'qcard' });
-    root.append(header, tabs, qnav, card);
+    // "work out at least N questions" homework: a goal bar that fills as questions are solved (data.goal = N)
+    const goalBar = data.goal ? h('div', { class: 'goalbar', role: 'status' }) : null;
+    root.append(header, goalBar, tabs, qnav, card);
 
     const rec = (q) => MC.store.get(week, page, q.id) || {};
     const S = (q) => (sess[q.id] = sess[q.id] || { picked: null, wrong: [], hints: 0, start: Date.now() });
@@ -380,8 +382,20 @@
       }));
     }
 
+    function paintGoal() {
+      if (!goalBar) return;
+      const done = qs.filter((q) => rec(q).done).length, goal = Math.min(data.goal, qs.length), reached = done >= goal;
+      MC.fill(goalBar, h('b', {}, reached ? `🎯 Goal reached — ${done} of ${qs.length} solved!` : `🎯 Homework goal: solve at least ${goal} of ${qs.length}`),
+        h('div', { class: 'meter' }, h('i', { style: { width: Math.min(100, Math.round((done / goal) * 100)) + '%' } })),
+        h('span', { class: 'muted' }, reached ? (done < qs.length ? 'Any more are bonus stars ⭐' : 'Every question solved — amazing!') : `${done} / ${goal} so far — you can skip the ones you like least.`));
+      goalBar.classList.toggle('reached', reached);
+      if (reached && !MC.store.get(week, page, 'meta.goal')) {
+        MC.store.set(week, page, 'meta.goal', { seen: 1 });
+        setTimeout(() => { MC.confetti(120); MC.badge('🎯', 'Homework goal reached!', `You solved ${goal} questions — that is the target. Every extra one is a bonus.`); }, 700);
+      }
+    }
     function show() {
-      paintTabs(); paintNav(); renderCard();
+      paintTabs(); paintNav(); paintGoal(); renderCard();
       const q = inGroup(groups[gi])[qi];
       if (q) history.replaceState(null, '', '#' + q.id);
     }

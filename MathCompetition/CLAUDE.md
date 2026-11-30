@@ -28,6 +28,12 @@ for an **11-year-old**. Goal: the child *understands the concept by interacting*
 - A ready-made single-file HTML (e.g. a `kid-study-playground` page) is dropped in as `study/<id>/page.html` with `"standalone": true` in `week.json`.
 - Progress keys are per unit id, so `sem05` and `week05` would never collide; `week.json` may set `"label"` (e.g. "Sem 5 + 6").
 
+## Homework with a target ("work out at least N")
+
+Some weeks' homework says to solve at least N of the M questions. Put `"goal": N` at the top of `homework.json`: the quiz shows a goal bar
+(`N / goal so far`), celebrates once when it is reached (badge + confetti, stored as `meta.goal`) and keeps counting extra questions as bonus.
+Say so in the `intro`. `week.json` stays plain (the hub still counts all M questions). Week 12 is the example.
+
 ## Past exams: the `exam` page type
 
 For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` with two pages built from ONE `exercises.json`:
@@ -89,6 +95,7 @@ For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` wit
 - Don't use `str.format` on templates that contain JS braces (use token `.replace`). `weekctl new` round-trip test exists for this.
 - Slide contest problems often give no concrete numbers ("original price unknown") — teach the *pick an easy number* trick, then note the answer is the same.
 - Progress is `weeks[unitId][pageSlug][itemId]` (an item is done when `done` is set), always read/written through `MC.store`. Signed out it lives in `localStorage` (`mc.progress.v1`); signed in it is loaded from Postgres by `/api/session.js` (loaded before `core.js` on every page — the server injects the tag, so hand-built lessons need nothing) and saved through a debounced outbox. Never touch `localStorage` for progress directly, and keep item values small JSON objects (≤4 KB) and ids to `[A-Za-z0-9_.-]`, or the server rejects them.
+- `MC.view3d` also takes `scene.paint(face)` (colour a face: `face = {vox, dir}`) and `cfg.onTap(face)`, so a lab can let the child paint a big cube (see `paintcube` in `weeks/week12/figures.js`).
 - Geometry weeks: besides the flat SVG drawings, offer the solid as a turnable 3D object with `MC.view3d` (`static/js/view3d.js`; see `showSolid()` in `weeks/week11/figures.js` — one flat/3D switch per drawing, same `a,b,z` coordinates as the isometric pictures, `count: true` for tap-to-mark surface area, `explode: true` for glued cubes). Test it by dragging the canvas, snapping to the views and reading `canvas.__v3d` (camera, `faces()`, `marked()`), and look at screenshots: a face drawn at the cube centre instead of the face centre once rendered as thin slabs.
 - Geometry weeks: build one small drawing toolkit in `figures.js` (see `weeks/week11/figures.js`: isometric `isoSvg`, `isoBox`, flat `viewSvg`) and share it between the lesson (`<script src="figures.js">` before `lesson.js`) and the quiz; check every drawing against the slide at high resolution, and compute counts (hidden cubes, min/max) independently, brute-forcing small cases.
 - Original PDFs go in `weeks/weekNN/source/` (git-ignored). Credit CEMC / The Learning Lab in `week.json` → `credit`.

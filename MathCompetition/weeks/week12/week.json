@@ -1,0 +1,53 @@
+{
+  "number": 12,
+  "title": "Tower of Hanoi & Zeno's Dichotomy",
+  "tagline": "A golden tower that could end the world, and an arrow that never arrives. Double and double until the numbers explode — then keep taking half and discover how infinitely many steps can still add up.",
+  "level": "G6–G7 · Contest Prep",
+  "emoji": "🗼",
+  "skills": [
+    "Tower of Hanoi",
+    "Powers of 2",
+    "Halving",
+    "Zeno’s paradox"
+  ],
+  "credit": "Based on The Learning Lab · Tower of Hanoi & Zeno’s Dichotomy (G6–G7 contest prep, Instructor: Sam Cai, MSc). Contest questions from Canadian Math Kangaroo (2013–2016), Kangaroo 2020, CJMC (Gray Jay) 2021 and AMC 8 (1991, 1996, 2003, 2008, 2010, 2012) — used here for personal study.",
+  "pages": [
+    {
+      "slug": "lesson",
+      "type": "html",
+      "file": "lesson.html",
+      "title": "The Quest",
+      "emoji": "🗼",
+      "desc": "Play the Tower of Hanoi, climb the doubling ladder, cut a stick in half forever and send Zeno’s arrow on its way — every idea is a lab you can touch, then solve step by step.",
+      "tasks": 15,
+      "scripts": [
+        "figures.js",
+        "labs.js"
+      ]
+    },
+    {
+      "slug": "practice",
+      "type": "quiz",
+      "file": "practice.json",
+      "scripts": [
+        "/static/js/view3d.js",
+        "figures.js"
+      ],
+      "title": "Practice",
+      "emoji": "📝",
+      "desc": "All the contest questions from the slides — doubling and halving — with a hands-on lab after each one."
+    },
+    {
+      "slug": "homework",
+      "type": "quiz",
+      "file": "homework.json",
+      "scripts": [
+        "/static/js/view3d.js",
+        "figures.js"
+      ],
+      "title": "Homework",
+      "emoji": "🏠",
+      "desc": "Nine questions: painted cubes and creepers in 3D, Hanoi and powers of 2, prime factors. Work out at least 6!"
+    }
+  ]
+}
