@@ -115,8 +115,20 @@ export type ChildReport = {
     lemma: string; pos: string; lookups: number; lapses: number; familiarity: number; errors: number; asked: number;
     definition: string | null; gloss: string | null; sentence: string | null; surface: string | null; since: string;
   }[];
-  books: { title: string; chapters_done: number; chapters: number; last_chapter: number; minutes: number;
+  days: { day: string; minutes: number; taps: number; words: number; unknown: number; defi: boolean;
+          books: { id: number; title: string; minutes: number }[] }[];
+  books: { id: number; title: string; chapters_done: number; chapters: number; last_chapter: number; minutes: number;
            finished: boolean; started: string; lookups: number }[];
+};
+
+export type BookReport = {
+  book: { id: number; title: string; lang: Lang; chapters_done: number; chapters: number; last_chapter: number;
+          minutes: number; finished: boolean; started: string };
+  chapters: { seq: number; title: string | null; done: boolean; taps: number; words: number }[];
+  days: { day: string; minutes: number }[];
+  words: { lemma: string; taps: number; unknown: number; chapter: number; familiarity: number | null; status: string | null;
+           definition: string | null; gloss: string | null; sentence: string | null; surface: string | null }[];
+  questions: { questions: number; answered: number; graded: number; score: number; points: number };
 };
 
 export class ApiError extends Error {
@@ -180,6 +192,9 @@ export const api = {
   gradingExport: (childId: number, regrade = false) =>
     call<GradingExport>("GET", `/parent/children/${childId}/grading-export${regrade ? "?regrade=true" : ""}`),
   importGrades: (grades: Grade[]) => call<{ graded: number }>("POST", "/parent/grades", { grades }),
+  /** one book in detail: a parent asks about a child, a child (childId null) about herself */
+  book: (childId: number | null, articleId: number) =>
+    call<BookReport>("GET", childId === null ? `/me/books/${articleId}` : `/parent/children/${childId}/books/${articleId}`),
   childAnswers: (childId: number) => call<ChildAnswer[]>("GET", `/parent/children/${childId}/answers`),
   conjugation: (lemmaId: number) => call<Conjugation>("GET", `/lemmas/${lemmaId}/conjugation`),
   lookups: (events: LookupEvent[], keepalive = false) =>

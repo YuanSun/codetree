@@ -3,16 +3,25 @@ import { api, ChildAnswer, ChildReport } from "../api";
 import { go } from "../App";
 import { ThemePref, usePref } from "../prefs";
 import { LANGS, Lang } from "../i18n";
-import BarChart from "./BarChart";
+import BarChart, { Bar } from "./BarChart";
 import GradingPanel from "./GradingPanel";
+import SuiviBook from "./SuiviBook";
 import ThemeButton from "./ThemeButton";
 
-const short = (iso: string) => {
+/** Which part of the progress page: overview (tiles + charts), the books list, one book, or the hard words. */
+export type SuiviView = { tab: "apercu" } | { tab: "livres" } | { tab: "mots" } | { tab: "livre"; articleId: number };
+
+export const short = (iso: string) => {
   const [, m, d] = iso.split("-");
   return `${d}/${m}`;
 };
+const WEEKDAYS = ["di", "lu", "ma", "me", "je", "ve", "sa"];
+const toDate = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const dayLabel = (s: string) => `${WEEKDAYS[toDate(s).getDay()]} ${toDate(s).getDate()}`;
+const addDays = (s: string, n: number) => { const d = toDate(s); d.setDate(d.getDate() + n); return iso(d); };
 
-function Tile({ value, label, note }: { value: number | string; label: string; note?: string }) {
+export function Tile({ value, label, note }: { value: number | string; label: string; note?: string }) {
   return (
     <div className="card tile">
       <div className="tile-value">{value}</div>
@@ -22,16 +31,20 @@ function Tile({ value, label, note }: { value: number | string; label: string; n
   );
 }
 
-function Highlight({ sentence, surface }: { sentence: string; surface: string | null }) {
+export function Highlight({ sentence, surface }: { sentence: string; surface: string | null }) {
   const i = surface ? sentence.indexOf(surface) : -1;
   if (!surface || i < 0) return <>{sentence}</>;
   return <>{sentence.slice(0, i)}<mark>{surface}</mark>{sentence.slice(i + surface.length)}</>;
 }
 
-/** Parents: any child's progress (child picker). self: the logged-in child's own progress, kid-friendly words. */
-export default function Suivi({ theme, self = false }: { theme: [ThemePref, (t: ThemePref) => void, boolean]; self?: boolean }) {
+/** Parents: any child's progress (child picker). self: the logged-in child's own progress, kid-friendly words.
+ *  Split into tabs so the page stays short: Aperçu (this week + charts), Livres (each book → its own page), Mots. */
+export default function Suivi({ theme, view, self = false }: {
+  theme: [ThemePref, (t: ThemePref) => void, boolean]; view: SuiviView; self?: boolean;
+}) {
+  const base = self ? "/progres" : "/suivi";
   const [kids, setKids] = useState<{ id: number; display_name: string }[] | null>(null);
-  const [kid, setKid] = useState<number | null>(null);
+  const [kid, setKid] = usePref<number | null>("lm.suivi.kid", null);
   const [rep, setRep] = useState<ChildReport | null>(null);
   const [error, setError] = useState("");
   const [lang, setLang] = usePref<Lang>("lm.lang", "fr");
@@ -39,25 +52,28 @@ export default function Suivi({ theme, self = false }: { theme: [ThemePref, (t: 
 
   useEffect(() => {
     if (self) return;
-    api.children().then((k) => { setKids(k); if (k.length) setKid(k[0].id); }, (e) => setError(e.message));
-  }, [self]);
+    api.children().then((k) => {
+      setKids(k);
+      if (k.length && !k.some((c) => c.id === kid)) setKid(k[0].id);
+    }, (e) => setError(e.message));
+  }, [self]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!self && kid === null) return;
+    if (!self && (kid === null || !kids)) return;
     setRep(null);
     (self ? api.myReport(lang, 8) : api.report(kid!, lang, 8)).then(setRep, (e) => setError(e.message));
-  }, [kid, self, lang]);
+  }, [kid, kids, self, lang]);
   const loadAnswers = () => {
     if (self || kid === null) return;
     api.childAnswers(kid).then(setAnswers, (e) => setError(e.message));
   };
   useEffect(() => { setAnswers(null); loadAnswers(); }, [kid, self]); // eslint-disable-line react-hooks/exhaustive-deps
-  const shownAnswers = answers?.filter((a) => a.article.lang === lang) ?? [];
-  const graded = shownAnswers.filter((a) => a.grade);
-  const total = graded.reduce((n, a) => n + a.grade!.score, 0);
-  const outOf = graded.reduce((n, a) => n + a.grade!.points, 0);
 
-  const thisWeek = rep ? rep.weeks[rep.weeks.length - 1] : undefined;
-  const lastDefi = rep ? [...rep.weeks].reverse().find((w) => w.defi && w.defi.answered > 0) : undefined;
+  const tab = view.tab === "livre" ? "livres" : view.tab;
+  const tabs: { id: string; label: string }[] = [
+    { id: "apercu", label: "Aperçu" },
+    { id: "livres", label: self ? "Mes livres" : "Livres" },
+    { id: "mots", label: self ? "Mots à retravailler" : "Mots difficiles" },
+  ];
 
   return (
     <main className="suivi">
@@ -68,121 +84,193 @@ export default function Suivi({ theme, self = false }: { theme: [ThemePref, (t: 
       </header>
       {error && <p className="error">{error}</p>}
       {kids && kids.length === 0 && <p className="muted">Aucun compte enfant pour l’instant.</p>}
-      {kids && kids.length > 1 && (
-        <div className="conj-tabs">
-          {kids.map((k) => (
-            <button key={k.id} className={`chip${k.id === kid ? " on" : ""}`} onClick={() => setKid(k.id)}>{k.display_name}</button>
-          ))}
-        </div>
-      )}
-      <div className="lang-switch" role="tablist" aria-label="Langue">
+      <div className="suivi-pickers">
+        {kids && kids.length > 1 && kids.map((k) => (
+          <button key={k.id} className={`chip${k.id === kid ? " on" : ""}`} onClick={() => setKid(k.id)}>{k.display_name}</button>
+        ))}
+        {kids && kids.length > 1 && <span className="sep" />}
         {LANGS.map((l) => (
-          <button key={l.lang} role="tab" aria-selected={lang === l.lang} className={`chip${lang === l.lang ? " on" : ""}`}
-                  onClick={() => setLang(l.lang)}>{l.label}</button>
+          <button key={l.lang} aria-pressed={lang === l.lang} className={`chip${lang === l.lang ? " on" : ""}`}
+                  onClick={() => { setLang(l.lang); if (view.tab === "livre") go(`${base}/livres`); }}>{l.label}</button>
         ))}
       </div>
+      <nav className="suivi-tabs" role="tablist">
+        {tabs.map((t) => (
+          <button key={t.id} role="tab" aria-selected={tab === t.id} className={`suivi-tab${tab === t.id ? " on" : ""}`}
+                  onClick={() => go(t.id === "apercu" ? base : `${base}/${t.id}`)}>{t.label}</button>
+        ))}
+      </nav>
+
       {!rep && (self || kid !== null) && !error && <p className="muted">…</p>}
-      {rep && thisWeek && (
+      {rep && (
         <>
-          {!self && <h2 className="suivi-name">{rep.child.display_name}</h2>}
-          <div className="tiles">
-            <Tile value={thisWeek.minutes} label="minutes de lecture cette semaine" />
-            <Tile value={thisWeek.active_days} label="jours actifs cette semaine" note="lecture ≥ 1 min, mot cherché ou défi" />
-            <Tile value={lastDefi?.defi ? `${lastDefi.defi.correct}/${lastDefi.defi.questions}` : "—"}
-                  label={lastDefi ? `défi du ${short(lastDefi.week)}` : "pas encore de défi"} note="justes du premier coup" />
-            <Tile value={rep.bag.new + rep.bag.learning + rep.bag.mastered} label={self ? "mots dans ton sac" : "mots dans son sac"}
-                  note={`${rep.bag.mastered} en or · ${rep.bag.due_soon} à revoir cette semaine`} />
-          </div>
-
-          <div className="charts">
-            <BarChart title="Minutes de lecture par semaine" color="c1" unit="min"
-                      bars={rep.weeks.map((w) => ({ label: short(w.week), value: w.minutes,
-                        tip: `${w.minutes} min · ${w.active_days} jour(s) actif(s)` }))} />
-            <BarChart title="Mots cherchés par semaine" color="c1" unit="mots"
-                      bars={rep.weeks.map((w) => ({ label: short(w.week), value: w.taps,
-                        tip: `${w.taps} touchés · ${w.words} mots différents · ${w.unknown} « je ne connais pas »` }))} />
-            <BarChart title="Défi : % juste du premier coup" color="c2" unit="%" max={100}
-                      bars={rep.weeks.map((w) => ({ label: short(w.week),
-                        value: w.defi && w.defi.answered ? Math.round((100 * w.defi.correct) / w.defi.questions) : null,
-                        tip: w.defi ? `${w.defi.correct} / ${w.defi.questions} justes${w.defi.status === "done" ? "" : " (en cours)"}`
-                          : "pas de défi" }))} />
-          </div>
-          <p className="small muted">Les minutes par jour sont enregistrées depuis cette mise à jour ; le temps lu avant
-            ne compte que dans le total par livre.</p>
-
-          <h2 className="bag-title">{self ? "Mots à retravailler 💪" : "Mots difficiles"}</h2>
-          <p className="muted small">{self
-            ? "Ces mots te donnent un peu de mal : relis la phrase, écoute-les, ils reviendront au prochain défi."
-            : "Classés par erreurs au défi, puis oublis, puis nombre de fois cherchés."}</p>
-          {rep.hard_words.length === 0 && <p className="muted">{self ? "Aucun pour l’instant, bravo !" : "Rien à signaler pour l’instant."}</p>}
-          <div className="hard-list">
-            {rep.hard_words.map((h) => (
-              <div key={h.lemma} className="card hard">
-                <div className="hard-head">
-                  <span className="wcard-word">{h.lemma}</span>
-                  {h.gloss && lang === "fr" && <span className="muted small">{h.gloss}</span>}
-                </div>
-                <div className="hard-badges">
-                  {h.errors > 0 && <span className="pill bad">{h.errors} erreur{h.errors > 1 ? "s" : ""} au défi</span>}
-                  {h.lapses > 0 && <span className="pill">oublié {h.lapses} fois</span>}
-                  <span className="pill">cherché {h.lookups} fois</span>
-                  <span className="pill">niveau {h.familiarity}/5</span>
-                </div>
-                {(h.definition ?? (lang === "en" ? h.gloss : null)) && <p className="hard-def">{h.definition ?? h.gloss}</p>}
-                {h.sentence && <p className="wcard-sent">« <Highlight sentence={h.sentence} surface={h.surface} /> »</p>}
-              </div>
-            ))}
-          </div>
-
-          {!self && (
-            <>
-              <h2 className="bag-title">Réponses aux questions de compréhension</h2>
-              <p className="muted small">Dernière version de chaque réponse, la plus récente en premier, avec la réponse
-                modèle pour comparer.{graded.length > 0 && ` ${graded.length} réponse(s) corrigée(s) : ${total.toLocaleString("fr")} / ${outOf} points
-                (${Math.round((100 * total) / Math.max(1, outOf))} %).`}</p>
-              {kid !== null && <GradingPanel kid={kid} name={rep.child.display_name} onImported={loadAnswers} />}
-              {answers && shownAnswers.length === 0 && <p className="muted">Pas encore de réponse.</p>}
-              {shownAnswers.map((a) => (
-                <div key={a.question_id} className="card ans-card">
-                  <div className="hard-badges">
-                    <span className="pill">{a.article.title} · {a.chapter_seq ? `chapitre ${a.chapter_seq}` : "fin"}</span>
-                    {a.skill && <span className="pill">{a.skill}</span>}
-                    {a.points && <span className="pill">{a.points} pt{a.points > 1 ? "s" : ""}</span>}
-                    {a.grade ? <span className="pill good">{a.grade.score} / {a.grade.points}{a.grade.by === "claude" ? " · Claude" : ""}</span>
-                      : <span className="pill">pas encore corrigée</span>}
-                    <span className="small muted">{short(a.submitted_at.slice(0, 10))}{a.versions > 1 ? ` · ${a.versions} versions` : ""}</span>
-                  </div>
-                  <p className="ans-prompt"><b>{a.prompt}</b></p>
-                  <p className="ans-body">{a.body}</p>
-                  {a.model_answer && <p className="ans-model small">Réponse modèle : {a.model_answer}</p>}
-                  {a.must_answer && <p className="small muted">Doit contenir : {a.must_answer}</p>}
-                  {a.evidence?.map((e, i) => (
-                    <p key={i} className="small muted">📍 Chapitre {e.chapter} : « {e.quote} »</p>
-                  ))}
-                  {a.grade?.feedback && <p className="ans-feedback small">💬 {a.grade.feedback}</p>}
-                </div>
-              ))}
-            </>
+          {!self && view.tab === "apercu" && <h2 className="suivi-name">{rep.child.display_name}</h2>}
+          {view.tab === "apercu" && <Overview rep={rep} self={self} />}
+          {view.tab === "mots" && <HardWords rep={rep} self={self} lang={lang} />}
+          {view.tab === "livres" && (
+            <Books rep={rep} self={self} base={base} kid={kid} answers={answers} lang={lang} onImported={loadAnswers} />
           )}
-
-          <h2 className="bag-title">Lectures</h2>
-          {rep.books.length === 0 && <p className="muted">Pas encore de lecture.</p>}
-          {rep.books.map((b) => (
-            <div key={b.title} className="card book-row">
-              <div>
-                <b>{b.title}</b>
-                <div className="small muted">
-                  {b.finished ? "terminé 🎉" : `chapitre ${b.last_chapter}`} · {b.minutes} min · {b.lookups} mots cherchés · depuis le {short(b.started)}
-                </div>
-              </div>
-              <div className="progress small-bar" aria-label={`${b.chapters_done} chapitres sur ${b.chapters}`}>
-                <div className="bar" style={{ width: `${(100 * b.chapters_done) / Math.max(1, b.chapters)}%` }} />
-              </div>
-              <span className="small">{b.chapters_done}/{b.chapters}</span>
-            </div>
-          ))}
+          {view.tab === "livre" && (
+            <SuiviBook key={`${kid}/${view.articleId}`} kid={self ? null : kid} articleId={view.articleId} back={`${base}/livres`}
+                       answers={answers?.filter((a) => a.article.id === view.articleId) ?? null} />
+          )}
         </>
       )}
     </main>
+  );
+}
+
+/** This week in four numbers, then the charts. Each chart shows weeks; tapping a week (or « Jours ») shows its 7 days. */
+function Overview({ rep, self }: { rep: ChildReport; self: boolean }) {
+  const thisWeek = rep.weeks[rep.weeks.length - 1];
+  const lastDefi = [...rep.weeks].reverse().find((w) => w.defi && w.defi.answered > 0);
+  const [week, setWeek] = useState<number | null>(null); // index into rep.weeks when showing days
+  const wi = week ?? rep.weeks.length - 1;
+  const monday = rep.weeks[wi].week;
+  const byDay = new Map(rep.days.map((d) => [d.day, d]));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((d) => ({ d, x: byDay.get(d) }));
+  const today = rep.days.length ? rep.days[rep.days.length - 1].day : "";
+
+  const dayBars = (f: (x: ChildReport["days"][number]) => number, tip: (x: ChildReport["days"][number]) => string): Bar[] =>
+    days.map(({ d, x }) => ({ label: dayLabel(d), value: x ? f(x) : d > today ? null : 0,
+                              tip: x ? tip(x) : d > today ? "pas encore" : "rien" }));
+  const minutesTip = (x: ChildReport["days"][number]) =>
+    `${x.minutes} min${x.books.length ? "\n" + x.books.filter((b) => b.minutes > 0).map((b) => `${b.title} : ${b.minutes} min`).join("\n") : ""}`;
+
+  const switcher = (
+    <span className="seg small">
+      <button className={week === null ? "on" : ""} onClick={() => setWeek(null)}>Semaines</button>
+      <button className={week !== null ? "on" : ""} onClick={() => setWeek(rep.weeks.length - 1)}>Jours</button>
+    </span>
+  );
+
+  return (
+    <>
+      <div className="tiles">
+        <Tile value={thisWeek.minutes} label="minutes de lecture cette semaine" />
+        <Tile value={thisWeek.active_days} label="jours actifs cette semaine" note="lecture ≥ 1 min, mot cherché ou défi" />
+        <Tile value={lastDefi?.defi ? `${lastDefi.defi.correct}/${lastDefi.defi.questions}` : "—"}
+              label={lastDefi ? `défi du ${short(lastDefi.week)}` : "pas encore de défi"} note="justes du premier coup" />
+        <Tile value={rep.bag.new + rep.bag.learning + rep.bag.mastered} label={self ? "mots dans ton sac" : "mots dans son sac"}
+              note={`${rep.bag.mastered} en or · ${rep.bag.due_soon} à revoir cette semaine`} />
+      </div>
+
+      {week !== null && (
+        <div className="week-nav">
+          <button className="btn ghost small" disabled={wi === 0} onClick={() => setWeek(wi - 1)} aria-label="Semaine précédente">‹</button>
+          <b>Semaine du {short(monday)}</b>
+          <button className="btn ghost small" disabled={wi === rep.weeks.length - 1} onClick={() => setWeek(wi + 1)}
+                  aria-label="Semaine suivante">›</button>
+          <span className="small muted">{rep.weeks[wi].minutes} min · {rep.weeks[wi].active_days} jour(s) actif(s)</span>
+        </div>
+      )}
+      <div className="charts">
+        {week === null ? (
+          <>
+            <BarChart key="wm" title="Minutes de lecture par semaine" color="c1" unit="min" action={switcher} onPick={setWeek}
+                      bars={rep.weeks.map((w) => ({ label: short(w.week), value: w.minutes,
+                        tip: `${w.minutes} min · ${w.active_days} jour(s) actif(s)` }))} />
+            <BarChart key="wt" title="Mots cherchés par semaine" color="c1" unit="mots" onPick={setWeek}
+                      bars={rep.weeks.map((w) => ({ label: short(w.week), value: w.taps,
+                        tip: `${w.taps} touchés · ${w.words} mots différents · ${w.unknown} « je ne connais pas »` }))} />
+          </>
+        ) : (
+          <>
+            <BarChart key="dm" title="Minutes de lecture par jour" color="c1" unit="min" action={switcher}
+                      bars={dayBars((x) => x.minutes, minutesTip)} />
+            <BarChart key="dt" title="Mots cherchés par jour" color="c1" unit="mots"
+                      bars={dayBars((x) => x.taps, (x) => `${x.taps} touchés · ${x.words} mots différents · ${x.unknown} « je ne connais pas »${x.defi ? "\ndéfi fait ce jour" : ""}`)} />
+          </>
+        )}
+        <BarChart title="Défi : % juste du premier coup" color="c2" unit="%" max={100} picked={week}
+                  onPick={setWeek}
+                  bars={rep.weeks.map((w) => ({ label: short(w.week),
+                    value: w.defi && w.defi.answered ? Math.round((100 * w.defi.correct) / w.defi.questions) : null,
+                    tip: w.defi ? `${w.defi.correct} / ${w.defi.questions} justes${w.defi.status === "done" ? "" : " (en cours)"}`
+                      : "pas de défi" }))} />
+      </div>
+      <p className="small muted">{week === null
+        ? "Touchez une semaine pour voir ses jours. "
+        : "Touchez un jour pour le détail (livres lus ce jour-là). "}
+        Les minutes par jour sont enregistrées depuis la mise à jour de novembre ; le temps lu avant ne compte que dans le total par livre.</p>
+    </>
+  );
+}
+
+function HardWords({ rep, self, lang }: { rep: ChildReport; self: boolean; lang: Lang }) {
+  return (
+    <>
+      <p className="muted small">{self
+        ? "Ces mots te donnent un peu de mal : relis la phrase, écoute-les, ils reviendront au prochain défi."
+        : "Classés par erreurs au défi, puis oublis, puis nombre de fois cherchés."}</p>
+      {rep.hard_words.length === 0 && <p className="muted">{self ? "Aucun pour l’instant, bravo !" : "Rien à signaler pour l’instant."}</p>}
+      <div className="hard-list">
+        {rep.hard_words.map((h) => (
+          <div key={h.lemma} className="card hard">
+            <div className="hard-head">
+              <span className="wcard-word">{h.lemma}</span>
+              {h.gloss && lang === "fr" && <span className="muted small">{h.gloss}</span>}
+            </div>
+            <div className="hard-badges">
+              {h.errors > 0 && <span className="pill bad">{h.errors} erreur{h.errors > 1 ? "s" : ""} au défi</span>}
+              {h.lapses > 0 && <span className="pill">oublié {h.lapses} fois</span>}
+              <span className="pill">cherché {h.lookups} fois</span>
+              <span className="pill">niveau {h.familiarity}/5</span>
+            </div>
+            {(h.definition ?? (lang === "en" ? h.gloss : null)) && <p className="hard-def">{h.definition ?? h.gloss}</p>}
+            {h.sentence && <p className="wcard-sent">« <Highlight sentence={h.sentence} surface={h.surface} /> »</p>}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** One row per book; each opens the book's own page. Parents also get Claude marking (all books) here. */
+function Books({ rep, self, base, kid, answers, lang, onImported }: {
+  rep: ChildReport; self: boolean; base: string; kid: number | null; answers: ChildAnswer[] | null; lang: Lang;
+  onImported: () => void;
+}) {
+  const mine = answers?.filter((a) => a.article.lang === lang) ?? [];
+  const graded = mine.filter((a) => a.grade);
+  const total = graded.reduce((n, a) => n + a.grade!.score, 0);
+  const outOf = graded.reduce((n, a) => n + a.grade!.points, 0);
+  return (
+    <>
+      {rep.books.length === 0 && <p className="muted">Pas encore de lecture.</p>}
+      {rep.books.map((b) => {
+        const ba = mine.filter((a) => a.article.id === b.id);
+        const toGrade = ba.filter((a) => !a.grade).length;
+        return (
+          <button key={b.id} className="card book-row book-link" onClick={() => go(`${base}/livre/${b.id}`)}>
+            <div>
+              <b>{b.title}</b>
+              <div className="small muted">
+                {b.finished ? "terminé 🎉" : `chapitre ${b.last_chapter}`} · {b.minutes} min · {b.lookups} mots cherchés · depuis le {short(b.started)}
+              </div>
+              {!self && ba.length > 0 && (
+                <div className="hard-badges">
+                  <span className="pill">{ba.length} réponse{ba.length > 1 ? "s" : ""}</span>
+                  {toGrade > 0 ? <span className="pill bad">{toGrade} à corriger</span> : <span className="pill good">tout corrigé</span>}
+                </div>
+              )}
+            </div>
+            <div className="progress small-bar" aria-label={`${b.chapters_done} chapitres sur ${b.chapters}`}>
+              <div className="bar" style={{ width: `${(100 * b.chapters_done) / Math.max(1, b.chapters)}%` }} />
+            </div>
+            <span className="small">{b.chapters_done}/{b.chapters} <span className="chev">›</span></span>
+          </button>
+        );
+      })}
+      {!self && kid !== null && (
+        <>
+          <h2 className="bag-title">Correction des réponses</h2>
+          <p className="muted small">{graded.length > 0
+            ? `${graded.length} réponse(s) corrigée(s) : ${total.toLocaleString("fr")} / ${outOf} points (${Math.round((100 * total) / Math.max(1, outOf))} %). `
+            : ""}Les réponses de chaque livre sont sur sa page.</p>
+          <GradingPanel kid={kid} name={rep.child.display_name} onImported={onImported} />
+        </>
+      )}
+    </>
   );
 }

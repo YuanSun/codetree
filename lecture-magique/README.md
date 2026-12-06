@@ -6,8 +6,11 @@ review). Design: [`docs/DESIGN.md`](docs/DESIGN.md). Engineering rules and phase
 
 **Done:** phase 1 (read, tap, record) and the review half of phase 2: Wiktionary conjugations and English glosses,
 the tense of each verb on the card, FSRS scheduling, the Monday *Défi de la semaine* and *Mon sac à mots*.
-Children get **📊 Mes progrès** (their own data only). Parents get a **📊 Suivi** page (log in with a `parent` account): minutes read and words looked up per week,
-défi scores, the hardest words with the sentence where she met them, and books in progress. The same data is
+Children get **📊 Mes progrès** (their own data only). Parents get a **📊 Suivi** page (log in with a `parent` account), in three tabs. **Aperçu**: this week in four
+numbers, and minutes read, words looked up and défi scores per week; tap a week (or **Jours**) to see its seven days,
+with the books read each day. **Livres**: one row per book, each opening its own page (minutes per day, words looked up
+per chapter, chapters read, the words she looked up in it, and her answers to its questions). **Mots difficiles**: the
+hardest words with the sentence where she met them. The same data is
 available in the terminal: `psql -d postgres -v kid=grace -f tools/progress.sql`.
 **English reading:** English texts next to the French books (bookshelf switch 🇫🇷 / 🇬🇧), English word card from
 English Wiktionary, a separate English weekly challenge and word bag, Suivi / Mes progrès per language. Setup:

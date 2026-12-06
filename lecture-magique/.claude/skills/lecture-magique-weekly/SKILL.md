@@ -169,7 +169,7 @@ question set (skills covered, total points).
 
 ## 7. Marking her answers
 
-Ryan downloads `reponses-<name>-<date>.json` from **Suivi → 📝 Correction par Claude** and gives it to you. The file
+Ryan downloads `reponses-<name>-<date>.json` from **Suivi → Livres → 📝 Correction par Claude** and gives it to you. The file
 contains its own marking instructions, each question's `must_answer`, `avoid`, `model_answer`, `points` and
 `evidence` quotes, and her latest answer.
 

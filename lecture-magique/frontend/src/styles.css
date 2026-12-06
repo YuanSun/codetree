@@ -309,6 +309,7 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
 .chart { margin: 0; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px 14px; }
 .chart figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.chart-action { margin-top: 4px; }
 .chart-title { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
 .chart-wrap { position: relative; }
 .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -320,9 +321,10 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 .chart .bar.c2 { fill: var(--chart-2); }
 .chart .bar { stroke: var(--card); stroke-width: 2px; paint-order: stroke; }
 .chart .bar.on { opacity: 0.85; }
+.chart .bar.picked { stroke: var(--ink); stroke-width: 2px; }
 .chart .hit { fill: transparent; cursor: pointer; }
 .tooltip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); background: var(--ink); color: var(--paper);
-  font-size: 0.8rem; padding: 6px 9px; border-radius: 8px; pointer-events: none; white-space: nowrap; z-index: 2; }
+  font-size: 0.8rem; padding: 6px 9px; border-radius: 8px; pointer-events: none; white-space: pre; z-index: 2; }
 .chart-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 6px; }
 .chart-table th { text-align: left; font-weight: 600; color: var(--muted); padding: 3px 0; }
 .chart-table td { text-align: right; padding: 3px 0; }
@@ -335,6 +337,32 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 .hard-def { margin: 0; font-size: 0.92rem; }
 .book-row { display: grid; grid-template-columns: 1fr 160px auto; gap: 12px; align-items: center; padding: 12px 16px; margin-bottom: 10px; }
 .progress.small-bar { margin: 0; height: 8px; }
+.suivi-pickers { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 4px 0 10px; }
+.suivi-pickers .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.suivi-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 14px; overflow-x: auto; }
+.suivi-tab { background: none; border: 0; padding: 8px 14px; font: inherit; font-weight: 700; color: var(--muted);
+  cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+.suivi-tab.on { color: var(--ink); border-bottom-color: var(--sky); }
+.seg { display: inline-flex; border-radius: 999px; background: var(--sky-l); padding: 2px; }
+.seg button { border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink);
+  padding: 2px 10px; border-radius: 999px; cursor: pointer; }
+.seg button.on { background: var(--sky); color: #fff; }
+.week-nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.week-nav .btn { min-width: 36px; }
+.charts.two { grid-template-columns: repeat(2, 1fr); }
+.chapter-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.book-link { width: 100%; text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; }
+.book-link:hover { outline: 2px solid var(--sky-l); }
+.book-link .hard-badges { margin-top: 6px; }
+.chev { font-size: 1.2rem; color: var(--muted); margin-left: 6px; }
+.back-link { margin: 4px 0 0; }
+.book-words { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+.bw { padding: 10px 14px; }
+.bw summary { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; cursor: pointer; list-style: none; }
+.bw summary::-webkit-details-marker { display: none; }
+.bw summary .pill { margin-left: auto; }
+.bw[open] { display: grid; gap: 6px; }
+.bw p { margin: 0; }
 
 @media (max-width: 900px) {
   .tiles { grid-template-columns: repeat(2, 1fr); }
@@ -343,6 +371,7 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 @media (max-width: 640px) {
   .charts { grid-template-columns: 1fr; }
   .hard-list { grid-template-columns: 1fr; }
+  .book-words, .charts.two { grid-template-columns: 1fr; }
   .book-row { grid-template-columns: 1fr; }
   .quick { grid-template-columns: 1fr; }
   .choices { grid-template-columns: 1fr; }
