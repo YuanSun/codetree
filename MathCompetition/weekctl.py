@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import date
 import re
 import sys
 from pathlib import Path
@@ -183,7 +184,7 @@ def new_week(number: int, title: str, study: bool = False) -> None:
         sys.exit(f"{folder} already exists")
     hw_title = f"Homework {label}"
     meta = {
-        "number": number, "title": title, "tagline": "", "level": "School study" if study else "G6–G7 · Contest Prep", "emoji": "📘", "skills": [], "credit": "",
+        "number": number, "title": title, "released": date.today().isoformat(), "tagline": "", "level": "School study" if study else "G6–G7 · Contest Prep", "emoji": "📘", "skills": [], "credit": "",
         "pages": [
             {"slug": "lesson", "type": "html", "file": "lesson.html", "title": "The Quest", "emoji": "🗺️", "desc": "", "tasks": 1},
             {"slug": "practice", "type": "quiz", "file": "exercises.json", "title": "Exercise Bank", "emoji": "🏋️", "desc": ""},

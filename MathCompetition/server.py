@@ -39,6 +39,7 @@ import mimetypes
 import os
 import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -102,6 +103,55 @@ SERVABLE = {
     ".html", ".js", ".css", ".json", ".png", ".jpg", ".jpeg", ".gif", ".webp",
     ".svg", ".mp3", ".mp4", ".webm", ".woff2", ".pdf",
 }
+
+
+# ------------------------------------------------------------ held-back answers
+# A quiz JSON may say "reveal": "2026-12-13T00:00:00-05:00". Until then the page is sent WITHOUT the key,
+# the traps, the solution and the explorer, and /api/check marks each pick on the server. Parents who are
+# signed in, and MC_REVEAL_ALL=1, see everything.
+HELD_BACK = ("answer", "traps", "solution", "idea", "explorer")
+
+
+def default_reveal(week: dict, page: dict, data: dict) -> dict:
+    """Homework is held back by default: until the first Sunday after the unit's ``"released"`` date (week.json,
+    written by ``weekctl new``). A quiz JSON's own ``"reveal"`` wins; ``"reveal": false`` turns the hold off."""
+    if "reveal" in data or page.get("slug") != "homework" or not week.get("released"):
+        return data
+    try:
+        day = date.fromisoformat(str(week["released"]))
+    except ValueError:
+        return data
+    sunday = day + timedelta(days=7 - day.isoweekday() % 7)      # always a later Sunday (a Sunday release waits a week)
+    try:
+        from zoneinfo import ZoneInfo
+        when = datetime(sunday.year, sunday.month, sunday.day, tzinfo=ZoneInfo(os.environ.get("MC_TZ", "America/Toronto")))
+    except Exception:  # noqa: BLE001  (no tz database: use the server's own clock)
+        when = datetime(sunday.year, sunday.month, sunday.day)
+    return {**data, "reveal": when.isoformat()}
+
+
+def reveal_time(data: dict) -> datetime | None:
+    raw = data.get("reveal")
+    if not raw or raw is True or os.environ.get("MC_REVEAL_ALL"):
+        return None
+    try:
+        when = datetime.fromisoformat(str(raw))
+    except ValueError:
+        return None
+    return when if when.tzinfo else when.astimezone()      # no offset given: the server's own clock
+
+
+def is_held_back(data: dict) -> bool:
+    when = reveal_time(data)
+    return bool(when and datetime.now(timezone.utc) < when)
+
+
+def redact(data: dict) -> dict:
+    when = reveal_time(data)
+    out = {k: v for k, v in data.items() if k != "reveal"}
+    out["locked"] = {"until": when.isoformat(), "label": f"{when:%A} {when.day} {when:%B}"}
+    out["questions"] = [{k: v for k, v in q.items() if k not in HELD_BACK} for q in data.get("questions", [])]
+    return out
 
 
 # --------------------------------------------------------------------------- data
@@ -276,9 +326,12 @@ def hub_page(week: dict) -> str:
     )
 
 
-def quiz_page(week: dict, page: dict) -> str:
+def quiz_page(week: dict, page: dict, see_all: bool = False) -> str:
     t = TRACKS[week["track"]]
     data = json.loads((t["dir"] / week["id"] / page["file"]).read_text(encoding="utf-8"))
+    data = default_reveal(week, page, data)
+    if is_held_back(data) and not see_all:
+        data = redact(data)
     extra = "".join(
         script_tag(t, week, s) for s in page.get("scripts", [])
     )
@@ -458,6 +511,39 @@ class Handler(BaseHTTPRequestHandler):
             body = rebase(with_session(body.decode("utf-8"))).encode("utf-8")
         self._send(200, body, ctype, self.command == "HEAD")
 
+    def _unit_file(self, t: dict, week: dict, rel: str) -> None:
+        """A file of a unit — except the data file of a quiz whose answers are still held back."""
+        base = t["dir"] / week["id"]
+        target = (base / rel).resolve()
+        for page in week["pages"]:
+            if page["type"] == "quiz" and (base / page["file"]).resolve() == target:
+                try:
+                    held = is_held_back(default_reveal(week, page, json.loads(target.read_text(encoding="utf-8"))))
+                except (OSError, ValueError):
+                    held = False
+                user, _ = self._session()
+                if held and not (user and user["role"] == "parent"):
+                    return self._not_found()
+        return self._file(base, rel)
+
+    def _check(self, body: dict) -> None:
+        """POST /api/check {week, page, q, pick} → {ok, trap?}. Works without accounts: it only marks one pick."""
+        try:
+            wid, slug, qid, pick = str(body["week"]), str(body["page"]), str(body["q"]), int(body["pick"])
+        except (KeyError, TypeError, ValueError):
+            return self._json({"error": "week, page, q and pick are needed"}, 400)
+        for track, t in TRACKS.items():
+            week = ID_RE.match(wid) and find_week(wid, track)
+            page = week and next((p for p in week["pages"] if p["slug"] == slug and p["type"] == "quiz"), None)
+            if page:
+                data = json.loads((t["dir"] / wid / page["file"]).read_text(encoding="utf-8"))
+                q = next((x for x in data.get("questions", []) if x.get("id") == qid), None)
+                if q is None or not 0 <= pick < len(q.get("choices", [])):
+                    break
+                ok = pick == q.get("answer")
+                return self._json({"ok": ok} if ok else {"ok": False, "trap": (q.get("traps") or {}).get(str(pick), "")})
+        return self._json({"error": "no such question"}, 404)
+
     def _standalone(self, week: dict, page: dict) -> None:
         """A self-contained page (its own <html>, styles and scripts): serve it as-is, plus a small
         "back to the lab" pill so the child can always get home. Set ``"standalone": true`` in week.json."""
@@ -528,6 +614,9 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlparse(self.path).path)
         if not path.startswith("/api/"):
             return self._not_found()
+        if path == "/api/check":
+            body = self._body()
+            return self._check(body) if body is not None else self._json({"error": "send JSON"}, 400)
         if not accounts.enabled():
             return self._json({"error": "accounts are not set up"}, 404)
         body = self._body()
@@ -620,14 +709,15 @@ class Handler(BaseHTTPRequestHandler):
                 page = next((p for p in week["pages"] if p["slug"] == parts[2]), None)
                 if page is not None:
                     if page["type"] == "quiz":
-                        return self._html(quiz_page(week, page))
+                        user, _ = self._session()
+                        return self._html(quiz_page(week, page, bool(user and user["role"] == "parent")))
                     if page["type"] == "exam":
                         return self._html(exam_page(week, page))
                     if page.get("standalone"):
                         return self._standalone(week, page)
                     return self._file(t["dir"] / week["id"], page["file"])
-                return self._file(t["dir"] / week["id"], parts[2])
-            return self._file(t["dir"] / week["id"], "/".join(parts[2:]))
+                return self._unit_file(t, week, parts[2])
+            return self._unit_file(t, week, "/".join(parts[2:]))
         return self._not_found()
 
     def log_message(self, fmt: str, *args: object) -> None:
