@@ -36,6 +36,8 @@ Say so in the `intro`. `week.json` stays plain (the hub still counts all M quest
 
 ## Holding the answers back ("reveal on Sunday")
 
+**Default for every new week:** `weekctl new` stamps `"released": "YYYY-MM-DD"` in `week.json`, and the server holds the *homework* page's answers back until the first Sunday after that date (00:00, `MC_TZ`, default America/Toronto; a Sunday release waits a week). If you build a week by hand, add `released`. Override with `"reveal"` in `homework.json` (`false` = never hold). Details:
+
 Add `"reveal": "2026-12-13T00:00:00-05:00"` (ISO time with offset) to a quiz JSON. Until then the server sends the page **without** `answer`, `traps`,
 `solution`, `idea` and `explorer`, refuses the raw `.json` file, and `/api/check` marks each pick (right → `ok`, wrong → its trap). The page shows
 "🔒 Solution unlocks Sunday 13 December" and no "show me the solution". After the time passes nothing needs changing. Signed-in parents and

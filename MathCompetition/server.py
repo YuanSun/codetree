@@ -39,7 +39,7 @@ import mimetypes
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -112,9 +112,27 @@ SERVABLE = {
 HELD_BACK = ("answer", "traps", "solution", "idea", "explorer")
 
 
+def default_reveal(week: dict, page: dict, data: dict) -> dict:
+    """Homework is held back by default: until the first Sunday after the unit's ``"released"`` date (week.json,
+    written by ``weekctl new``). A quiz JSON's own ``"reveal"`` wins; ``"reveal": false`` turns the hold off."""
+    if "reveal" in data or page.get("slug") != "homework" or not week.get("released"):
+        return data
+    try:
+        day = date.fromisoformat(str(week["released"]))
+    except ValueError:
+        return data
+    sunday = day + timedelta(days=7 - day.isoweekday() % 7)      # always a later Sunday (a Sunday release waits a week)
+    try:
+        from zoneinfo import ZoneInfo
+        when = datetime(sunday.year, sunday.month, sunday.day, tzinfo=ZoneInfo(os.environ.get("MC_TZ", "America/Toronto")))
+    except Exception:  # noqa: BLE001  (no tz database: use the server's own clock)
+        when = datetime(sunday.year, sunday.month, sunday.day)
+    return {**data, "reveal": when.isoformat()}
+
+
 def reveal_time(data: dict) -> datetime | None:
     raw = data.get("reveal")
-    if not raw or os.environ.get("MC_REVEAL_ALL"):
+    if not raw or raw is True or os.environ.get("MC_REVEAL_ALL"):
         return None
     try:
         when = datetime.fromisoformat(str(raw))
@@ -311,6 +329,7 @@ def hub_page(week: dict) -> str:
 def quiz_page(week: dict, page: dict, see_all: bool = False) -> str:
     t = TRACKS[week["track"]]
     data = json.loads((t["dir"] / week["id"] / page["file"]).read_text(encoding="utf-8"))
+    data = default_reveal(week, page, data)
     if is_held_back(data) and not see_all:
         data = redact(data)
     extra = "".join(
@@ -499,7 +518,7 @@ class Handler(BaseHTTPRequestHandler):
         for page in week["pages"]:
             if page["type"] == "quiz" and (base / page["file"]).resolve() == target:
                 try:
-                    held = is_held_back(json.loads(target.read_text(encoding="utf-8")))
+                    held = is_held_back(default_reveal(week, page, json.loads(target.read_text(encoding="utf-8"))))
                 except (OSError, ValueError):
                     held = False
                 user, _ = self._session()

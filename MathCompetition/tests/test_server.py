@@ -174,7 +174,16 @@ class ServerTests(unittest.TestCase):
 
     def test_week12_homework_answers_are_held_back_until_sunday(self):
         key = json.loads((server.WEEKS_DIR / "week12" / "homework.json").read_text(encoding="utf-8"))
-        self.assertEqual(key["reveal"], "2026-12-13T00:00:00-05:00")
+        self.assertNotIn("reveal", key)            # comes from week.json "released" (default rule)
+        wk = {"released": "2026-12-06"}              # a Sunday -> the NEXT Sunday
+        hw = {"slug": "homework"}
+        self.assertTrue(server.default_reveal(wk, hw, {})["reveal"].startswith("2026-12-13T00:00:00"))
+        self.assertTrue(server.default_reveal({"released": "2026-12-09"}, hw, {})["reveal"].startswith("2026-12-13"))   # Wed
+        self.assertTrue(server.default_reveal({"released": "2026-12-12"}, hw, {})["reveal"].startswith("2026-12-13"))   # Sat
+        self.assertNotIn("reveal", server.default_reveal(wk, {"slug": "practice"}, {}))
+        self.assertNotIn("reveal", server.default_reveal({}, hw, {}))
+        self.assertFalse(server.is_held_back(server.default_reveal(wk, hw, {"reveal": False})))
+        key = server.default_reveal(wk, hw, key)
         self.assertTrue(server.is_held_back({"reveal": "2999-01-01T00:00:00Z"}))
         self.assertFalse(server.is_held_back({"reveal": "2000-01-01T00:00:00Z"}))
         self.assertFalse(server.is_held_back({}))
