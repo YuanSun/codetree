@@ -164,6 +164,56 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(sols, {(3, 6, 9)})
         self.assertEqual(sum(n for n in range(1, 500) if (384 * n) % (128 + 32 * n) == 0), 90)
 
+    def post(self, path, obj):
+        req = urllib.request.Request(self.base + path, json.dumps(obj).encode(), {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def test_week12_homework_answers_are_held_back_until_sunday(self):
+        key = json.loads((server.WEEKS_DIR / "week12" / "homework.json").read_text(encoding="utf-8"))
+        self.assertEqual(key["reveal"], "2026-12-13T00:00:00-05:00")
+        self.assertTrue(server.is_held_back({"reveal": "2999-01-01T00:00:00Z"}))
+        self.assertFalse(server.is_held_back({"reveal": "2000-01-01T00:00:00Z"}))
+        self.assertFalse(server.is_held_back({}))
+        real = server.datetime
+        class Early(real):
+            @classmethod
+            def now(cls, tz=None): return real(2026, 12, 12, 23, 59, tzinfo=server.timezone.utc).astimezone(tz) if tz else real(2026, 12, 12)
+        class Late(Early):
+            @classmethod
+            def now(cls, tz=None): return real(2026, 12, 13, 5, 1, tzinfo=server.timezone.utc)   # 00:01 in Montreal
+        try:
+            server.datetime = Early; self.assertTrue(server.is_held_back(key))
+            server.datetime = Late; self.assertFalse(server.is_held_back(key))
+        finally:
+            server.datetime = real
+        if not server.is_held_back(key):
+            self.skipTest("the reveal date has passed")
+        status, body, _ = self.get("/week/week12/homework")
+        self.assertEqual(status, 200)
+        data = json.loads(body.split('id="quiz-data" type="application/json">')[1].split("</script>")[0].replace("<\\/", "</"))
+        self.assertEqual(data["locked"]["label"], "Sunday 13 December")
+        self.assertEqual(len(data["questions"]), 9)
+        for q in data["questions"]:
+            for k in server.HELD_BACK:
+                self.assertNotIn(k, q)
+        self.assertEqual(self.get("/week/week12/homework.json")[0], 404)
+        self.assertEqual(self.get("/week/week12/./homework.json")[0], 404)
+        # the server marks a pick; the right one is never told, a wrong one gets its trap
+        hw1 = key["questions"][0]
+        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": hw1["answer"]}), (200, {"ok": True}))
+        wrong = next(i for i in range(5) if i != hw1["answer"])
+        st, res = self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": wrong})
+        self.assertEqual((st, res["ok"]), (200, False))
+        self.assertEqual(res["trap"], hw1["traps"].get(str(wrong), ""))
+        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "nope", "pick": 0})[0], 404)
+        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": 9})[0], 404)
+        # practice is not held back
+        self.assertIn('"answer"', self.get("/week/week12/practice")[1])
+
     def test_week12_pages_and_keys(self):
         for path in ("/week/week12/", "/week/week12/lesson", "/week/week12/practice", "/week/week12/homework", "/week/week12/figures.js", "/week/week12/labs.js", "/week/week12/lesson.js"):
             with self.subTest(path=path):

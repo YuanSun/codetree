@@ -434,7 +434,7 @@
       q.choices.forEach((c, i) => {
         const struck = s.wrong.includes(i);
         const b = h('button', {
-          class: 'opt' + (struck ? ' wrong' : '') + (finished && i === q.answer ? ' right' : '') + (s.picked === i ? ' picked' : ''),
+          class: 'opt' + (struck ? ' wrong' : '') + (finished && (data.locked ? i === r.pick : i === q.answer) ? ' right' : '') + (s.picked === i ? ' picked' : ''),
           disabled: finished || struck, html: `<span class="letter">${'ABCDE'[i]}</span><span>${MC.fmt(c)}</span>`,
         });
         b.onclick = () => { s.picked = i; $$('.opt', optBox).forEach((o, j) => o.classList.toggle('picked', j === i)); checkBtn.disabled = false; };
@@ -467,25 +467,34 @@
           MC.store.set(week, page, q.id, { revealed: 1, attempts: s.wrong.length, hints: s.hints });
           show();
         };
-        const reveal = () => { if (s.wrong.length >= 2 && !$('.giveup', row)) { giveUp.classList.add('giveup'); row.append(giveUp); } };
+        const reveal = () => { if (!data.locked && s.wrong.length >= 2 && !$('.giveup', row)) { giveUp.classList.add('giveup'); row.append(giveUp); } };
         reveal();
 
+        const right = (pick) => {
+          const st = stars(q), first = !rec(q).done;
+          MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000), pick });
+          if (first) MC.store.addXP(st * 10);
+          MC.confetti(40 + st * 30);
+          show();
+        };
+        const wrong = (pick, trap) => {
+          s.wrong.push(pick); s.picked = null;
+          renderCard();
+          const v = $('.verdict-slot', card);
+          const msg = trap || 'Not quite. Re-read the question: what exactly is it asking for? Try a hint, or work it again on paper.';
+          v.className = 'verdict bad shake'; v.innerHTML = `<b>${'ABCDE'[pick]} isn’t it.</b> ${MC.fmt(msg)}`;
+        };
         checkBtn.onclick = () => {
           if (s.picked == null) return;
-          if (s.picked === q.answer) {
-            const st = stars(q), first = !rec(q).done;
-            MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000) });
-            if (first) MC.store.addXP(st * 10);
-            MC.confetti(40 + st * 30);
-            show();
-          } else {
-            const wrongPick = s.picked;
-            s.wrong.push(wrongPick); s.picked = null;
-            renderCard();
-            const v = $('.verdict-slot', card);
-            const msg = (q.traps && q.traps[wrongPick]) || 'Not quite. Re-read the question: what exactly is it asking for? Try a hint, or work it again on paper.';
-            v.className = 'verdict bad shake'; v.innerHTML = `<b>${'ABCDE'[wrongPick]} isn’t it.</b> ${MC.fmt(msg)}`;
-          }
+          const pick = s.picked;
+          if (!data.locked) return pick === q.answer ? right(pick) : wrong(pick, q.traps && q.traps[pick]);
+          // answers are held back until the reveal date: the server marks the pick instead of the page knowing the key
+          checkBtn.disabled = true;
+          fetch(`${BASE}/api/check`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+            body: JSON.stringify({ week, page, q: q.id, pick }) })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+            .then((res) => (res.ok ? right(pick) : wrong(pick, res.trap)))
+            .catch(() => { checkBtn.disabled = false; MC.toast('📡 Could not reach the server to check — try again'); });
         };
         verdict.className = 'verdict-slot';
       } else {
@@ -494,6 +503,10 @@
             `Correct! ${r.attempts > 1 ? `You got it on try ${r.attempts}.` : 'First try!'}${r.hints ? ` (${r.hints} hint${r.hints > 1 ? 's' : ''})` : ''}${r.time ? ` · ⏱ ${fmtTime(r.time)}` : ''}`)
           : h('div', { class: 'verdict bad' }, `The answer is ${'ABCDE'[q.answer]}. Read the solution, then press “Try again” later to earn the stars yourself.`);
         card.append(stat);
+        if (data.locked) {
+          card.append(h('div', { class: 'solution locked' }, h('h3', {}, '🔒 Solution unlocks ' + data.locked.label),
+            h('p', { class: 'muted' }, 'Your teacher is keeping the worked solutions back until then — so everyone gets to figure it out themselves first. Come back and read them on ' + data.locked.label + '!')));
+        } else {
         const sol = h('div', { class: 'solution' }, h('h3', {}, 'How to crack it'),
           h('ol', {}, (q.solution || []).map((t) => h('li', { html: MC.fmt(t) }))));
         if (q.idea) sol.append(h('div', { class: 'keyidea', html: '🔑 ' + MC.fmt(q.idea) }));
@@ -503,6 +516,7 @@
           sol.append(ex);
         }
         card.append(sol);
+        }
       }
 
       // footer
