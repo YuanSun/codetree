@@ -228,6 +228,24 @@ class ServerTests(unittest.TestCase):
         # practice is not held back
         self.assertIn('"answer"', self.get("/week/week12/practice")[1])
 
+    def test_aqjm_every_problem_has_an_english_version(self):
+        data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))
+        lex = data["en"]["lex"]
+        for s in data["samples"]:
+            for p in s["problems"]:
+                tag = (s["id"], p["n"])
+                en = p["en"]
+                self.assertTrue(en["title"].strip(), tag)
+                for i, b in enumerate(p["blocks"]):
+                    if "p" in b or "img" in b:
+                        self.assertTrue(en["blocks"].get(str(i), "").strip(), (tag, i))
+                    else:
+                        self.assertNotIn(str(i), en["blocks"], (tag, i))
+                for f in p["fields"]:
+                    for k in ("label", "before", "after", "hint"):
+                        if f.get(k):
+                            self.assertIn(f[k], lex, (tag, k))
+
     def test_aqjm_papers_keep_the_answers_until_submitted(self):
         data = json.loads((server.WEEKS_DIR / "aqjm" / "samples.json").read_text(encoding="utf-8"))
         keys = json.loads((server.WEEKS_DIR / "aqjm" / "answers.json").read_text(encoding="utf-8"))

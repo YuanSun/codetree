@@ -23,6 +23,22 @@
     const pref = () => (MC.store.get(week, page, 'meta.cat') || {}).v;
     let cat = catOf(pref() || (cats.find((c) => c.id === 'P2') || cats[0]).id);     // most children start at P2; the choice is remembered
     let timer = null, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
+
+    /* French is the contest language; the parent can flip the problem text to English (answers are still typed as in the contest). */
+    let lang = (MC.store.get(week, page, 'meta.lang') || {}).v === 'en' ? 'en' : 'fr';
+    let redraw = () => {};
+    const isEn = () => lang === 'en';
+    const ttl = (p) => (isEn() && p.en ? p.en.title : p.title);
+    const lex = (t) => (isEn() && data.en && data.en.lex && data.en.lex[t]) || t;
+    const langLabel = () => (isEn() ? '🇫🇷 Voir en français' : '🇬🇧 Read in English');
+    function langBtn() {
+      return h('button', { class: 'btn ghost small aq-lang', title: 'Switch the problem text between French and English', onclick: () => {
+        lang = isEn() ? 'fr' : 'en';
+        MC.store.set(week, page, 'meta.lang', { v: lang });
+        const y = window.scrollY; redraw(); window.scrollTo(0, y);
+        Array.from(root.querySelectorAll('.aq-lang')).forEach((b) => { b.textContent = langLabel(); });
+      } }, langLabel());
+    }
     const mmss = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const stop = () => { clearInterval(timer); timer = null; clearTimeout(saveTimer); };
 
@@ -43,7 +59,7 @@
 
     /* --------------------------------------------------------------- home */
     function home() {
-      stop(); cur = st = null;
+      stop(); cur = st = null; redraw = home;
       history.replaceState(null, '', location.pathname);
       const tabs = h('div', { class: 'aq-tabs', role: 'tablist' }, cats.map((c) => h('button', {
         class: 'aq-tab' + (c.id === cat.id ? ' on' : ''), role: 'tab',
@@ -51,7 +67,7 @@
       }, h('b', {}, c.id), h('span', {}, `problems 1–${c.upto}`))));
       const list = h('div', { class: 'aq-samples' }, data.samples.map((s) => sampleCard(s)));
       MC.fill(root,
-        h('section', { class: 'hero' }, h('div', { class: 'eyebrow' }, 'AQJM · Quebec Math Games'), h('h1', {}, '🏆 Sample papers'),
+        h('section', { class: 'hero' }, h('div', { class: 'eyebrow' }, 'AQJM · Quebec Math Games'), h('h1', {}, '🏆 Sample papers'), h('div', {}, langBtn()),
           h('p', {}, 'Real papers from the quarter-finals of the Championnat international des jeux mathématiques et logiques. The problems are in French, like the contest.')),
         h('div', { class: 'aq-how card' },
           h('div', {}, h('b', {}, '📝 Practice'), ' — no clock. Stop whenever you like; your answers are saved.'),
@@ -115,7 +131,7 @@
       const card = h('div', { class: 'card aq-problem' });
       const banner = h('div', { class: 'aq-banner' });
       const paintPills = () => MC.fill(pills, probs.map((p, i) => h('button', {
-        class: 'qpill' + (i === cur.qi ? ' on' : '') + (answered(p.n) ? ' solved' : ''), title: p.title, onclick: () => { cur.qi = i; render(); },
+        class: 'qpill' + (i === cur.qi ? ' on' : '') + (answered(p.n) ? ' solved' : ''), title: ttl(p), onclick: () => { cur.qi = i; render(); },
       }, String(p.n))), h('button', { class: 'qpill aq-sheet' + (cur.qi === probs.length ? ' on' : ''), title: 'Answer sheet & submit', onclick: () => { cur.qi = probs.length; render(); } }, '✔'));
 
       function render() {
@@ -129,8 +145,9 @@
       const top = h('div', { class: 'aq-top' },
         h('button', { class: 'btn ghost small', onclick: () => { persist(); home(); } }, '← Papers'),
         h('div', { class: 'aq-title' }, h('b', {}, sample.year), ' · ', h('span', { class: 'tag' }, c.id), ' ', h('span', { class: 'tag ' + (st.mode === 'exam' ? 'hard' : 'easy') }, st.mode === 'exam' ? 'Exam' : 'Practice')),
-        clock);
+        langBtn(), clock);
       MC.fill(root, top, banner, pills, card);
+      redraw = render;
       render();
 
       if (st.mode === 'exam' && !timeUp()) {
@@ -152,11 +169,11 @@
       const input = (f) => {
         let el;
         if (f.kind === 'choice') {
-          el = h('select', { class: 'aq-in', 'aria-label': f.label || f.id }, h('option', { value: '' }, '—'), f.options.map((o) => h('option', { value: o }, o)));
+          el = h('select', { class: 'aq-in', 'aria-label': lex(f.label) || f.id }, h('option', { value: '' }, '—'), f.options.map((o) => h('option', { value: o }, isEn() && lex(o) !== o ? `${o} (${lex(o)})` : o)));
           el.value = get(f.id);
           el.onchange = () => put(f.id, el.value);
         } else {
-          el = h('input', { class: 'aq-in' + (f.kind === 'int' ? ' num' : ''), type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': f.label || f.id, placeholder: f.hint || '', enterkeyhint: 'next' });
+          el = h('input', { class: 'aq-in' + (f.kind === 'int' ? ' num' : ''), type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': lex(f.label) || f.id, placeholder: lex(f.hint || ''), enterkeyhint: 'next' });
           if (f.kind === 'int') el.setAttribute('inputmode', 'decimal');
           el.value = get(f.id);
           el.oninput = () => put(f.id, el.value.trim());
@@ -181,24 +198,25 @@
       }
       const rows = h('div', { class: 'aq-fields' + (p.multi ? ' multi' : '') });
       p.fields.forEach((f) => {
-        rows.append(h('label', { class: 'aq-field' }, f.label ? h('span', { class: 'aq-lab' }, f.label) : null, f.before ? h('span', { class: 'aq-pre' }, f.before) : null, input(f), f.after ? h('span', { class: 'aq-post' }, f.after) : null));
+        rows.append(h('label', { class: 'aq-field' }, f.label ? h('span', { class: 'aq-lab' }, lex(f.label)) : null, f.before ? h('span', { class: 'aq-pre' }, lex(f.before)) : null, input(f), f.after ? h('span', { class: 'aq-post' }, lex(f.after)) : null));
       });
       box.append(rows);
-      if (p.multi) box.append(h('div', { class: 'muted small' }, 'Une seule solution ? Laisse « Solution 2 » vide. · Only one solution? Leave “Solution 2” empty.'));
+      if (p.multi) box.append(h('div', { class: 'muted small' }, isEn() ? 'Only one solution? Leave “Solution 2” empty.' : 'Une seule solution ? Laisse « Solution 2 » vide.'));
     }
     function markPills() { $$('.aq-pills .qpill', root).forEach((b, i) => { const p = probsOf(cur.sample, cur.cat)[i]; if (p) b.classList.toggle('solved', answered(p.n)); }); }
 
     function blocks(p) {
-      return p.blocks.map((b) => {
-        if (b.img) return h('div', { class: 'aq-figure' }, h('img', { src: unitUrl + b.img, alt: b.alt || '', loading: 'lazy' }));
+      const tr = (i, fr) => (isEn() && p.en && p.en.blocks && p.en.blocks[i]) || fr;
+      return p.blocks.map((b, i) => {
+        if (b.img) return h('div', { class: 'aq-figure' }, h('img', { src: unitUrl + b.img, alt: tr(i, b.alt || ''), loading: 'lazy' }));
         if (b.html) return h('div', { class: 'aq-html', html: b.html });
-        return h('p', { class: 'aq-text', html: MC.fmt(b.p).replace(/\n/g, '<br>') });
+        return h('p', { class: 'aq-text', html: MC.fmt(tr(i, b.p)).replace(/\n/g, '<br>') });
       });
     }
 
     function problem(card, p, probs) {
-      MC.fill(card, h('div', { class: 'qhead' }, h('span', { class: 'src' }, `${cur.sample.year} · Problème ${p.n}`), p.n > 8 ? h('span', { class: 'tag medium' }, 'P3') : p.n > 5 ? h('span', { class: 'tag' }, 'P2') : h('span', { class: 'tag easy' }, 'P1')),
-        h('h3', { class: 'qtitle' }, `${p.n} – ${p.title}`), blocks(p));
+      MC.fill(card, h('div', { class: 'qhead' }, h('span', { class: 'src' }, `${cur.sample.year} · ${isEn() ? 'Problem' : 'Problème'} ${p.n}`), p.n > 8 ? h('span', { class: 'tag medium' }, 'P3') : p.n > 5 ? h('span', { class: 'tag' }, 'P2') : h('span', { class: 'tag easy' }, 'P1')),
+        h('h3', { class: 'qtitle' }, `${p.n} – ${ttl(p)}`), blocks(p));
       const box = h('div', { class: 'aq-answer' }, h('div', { class: 'aq-ans-title' }, 'Ta réponse · Your answer'));
       card.append(box); fields(p, box);
       const i = probs.indexOf(p);
@@ -213,7 +231,7 @@
       MC.fill(card, h('h3', {}, '✔ Answer sheet'),
         h('p', { class: 'muted' }, blank.length ? `${probs.length - blank.length} of ${probs.length} answered. Blank: ${blank.map((p) => p.n).join(', ')}.` : 'Every problem has an answer. Read them over once more.'),
         h('div', { class: 'aq-sheet-list' }, probs.map((p, i) => h('button', { class: 'aq-sheet-row' + (answered(p.n) ? '' : ' blank'), onclick: () => { cur.qi = i; paper(); } },
-          h('b', {}, p.n), h('span', {}, p.title), h('em', {}, answered(p.n) ? shortAnswer(p) : 'blank')))),
+          h('b', {}, p.n), h('span', {}, ttl(p)), h('em', {}, answered(p.n) ? shortAnswer(p) : 'blank')))),
         h('div', { class: 'aq-submit' },
           h('p', { class: 'muted' }, 'When you submit, the paper is marked and the answers and solutions appear. You cannot change your answers after that.'),
           h('button', { class: 'btn go', onclick: () => { if (confirm(blank.length ? `Submit with ${blank.length} problem${blank.length > 1 ? 's' : ''} blank?` : 'Submit this paper?')) submit(); } }, '📨 Submit paper')));
@@ -253,13 +271,14 @@
 
     function show(res) {
       const { sample, cat: c } = cur, probs = probsOf(sample, c), by = {};
+      redraw = () => show(res);
       res.results.forEach((r) => { by[r.n] = r; });
       const pct = Math.round((100 * res.score) / res.total);
       const cards = probs.map((p) => {
         const r = by[p.n], a = st.answers[p.n] || {};
-        const mine = p.grid ? (Object.keys(a).length ? `${Object.keys(a).length} cells filled` : '') : p.fields.map((f) => (a[f.id] ? `${f.label || f.before || ''} ${a[f.id]} ${f.after || ''}`.trim() : '')).filter(Boolean).join(' · ');
+        const mine = p.grid ? (Object.keys(a).length ? `${Object.keys(a).length} cells filled` : '') : p.fields.map((f) => (a[f.id] ? `${lex(f.label || f.before || '')} ${a[f.id]} ${lex(f.after || '')}`.trim() : '')).filter(Boolean).join(' · ');
         return h('details', { class: 'card aq-res ' + (r.ok ? 'ok' : 'no'), open: !r.ok },
-          h('summary', {}, h('span', { class: 'aq-mark' }, r.ok ? '✅' : (r.answered ? '❌' : '⬜')), h('b', {}, ` ${p.n} – ${p.title}`)),
+          h('summary', {}, h('span', { class: 'aq-mark' }, r.ok ? '✅' : (r.answered ? '❌' : '⬜')), h('b', {}, ` ${p.n} – ${ttl(p)}`)),
           h('div', { class: 'aq-res-body' }, blocks(p),
             h('div', { class: 'verdict ' + (r.ok ? 'good' : 'bad') }, r.ok ? 'Correct! ' : (r.answered ? 'Not this time. ' : 'Left blank. '), h('span', { class: 'aq-mine' }, mine ? `Your answer: ${mine}` : '')),
             h('div', { class: 'keyidea' }, '✔ ' + r.show),
@@ -267,7 +286,7 @@
       });
       MC.fill(root,
         h('div', { class: 'aq-top' }, h('button', { class: 'btn ghost small', onclick: home }, '← Papers'),
-          h('div', { class: 'aq-title' }, h('b', {}, sample.year), ' · ', h('span', { class: 'tag' }, c.id))),
+          h('div', { class: 'aq-title' }, h('b', {}, sample.year), ' · ', h('span', { class: 'tag' }, c.id)), langBtn()),
         h('section', { class: 'card aq-total' }, h('div', { class: 'aq-big' }, `${res.score} / ${res.total}`),
           h('div', {}, h('b', {}, pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good work!' : 'Keep going!'), h('div', { class: 'muted' }, `${st.mode === 'exam' && st.secs ? `⏱ ${mmss(st.secs)} of ${c.minutes} min · ` : ''}Open each problem to read the solution — the ones you missed are already open.`)),
           h('div', { class: 'meter' }, h('i', { style: { width: pct + '%' } }))),
