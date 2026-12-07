@@ -1,0 +1,1824 @@
+{
+ "title": "AQJM — sample papers",
+ "categories": [
+  {
+   "id": "P1",
+   "upto": 5,
+   "minutes": 35,
+   "label": "P1 · problems 1–5"
+  },
+  {
+   "id": "P2",
+   "upto": 8,
+   "minutes": 56,
+   "label": "P2 · problems 1–8"
+  },
+  {
+   "id": "P3",
+   "upto": 11,
+   "minutes": 77,
+   "label": "P3 · problems 1–11"
+  }
+ ],
+ "samples": [
+  {
+   "id": "y2018",
+   "year": "2018-2019",
+   "edition": "33e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
+   "problems": [
+    {
+     "n": 1,
+     "title": "DU 6 AU 9",
+     "blocks": [
+      {
+       "p": "Stella a une feuille quadrillée devant elle. Elle a placé des cartes carrées dessus en forme de « u ». Elle a déplacé une carte deux fois et son « u » est devenu un « n » comme le montre l’image ci-dessous."
+      },
+      {
+       "img": "img/y2018-q1a.png",
+       "alt": "Un « u » de cartes devient un « n » en déplaçant une carte deux fois vers le haut"
+      },
+      {
+       "p": "**En combien de mouvements, au minimum, pourrait-elle passer d’un 6 à un 9 ?**"
+      },
+      {
+       "img": "img/y2018-q1b.png",
+       "alt": "Un 6 fait de cartes devient un 9"
+      },
+      {
+       "p": "Un mouvement consiste à déplacer une carte d’une case vers la droite, la gauche, le haut ou le bas."
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "mouvements",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "SANS LES CHIFFRES DE L’ANNÉE",
+     "blocks": [
+      {
+       "p": "Marcus écrit une suite de nombres entiers plus grands que zéro : 3, 4, 5, 6, 7, 8, 33, 34, …"
+      },
+      {
+       "p": "L’écriture de ces nombres ne contient pas les chiffres 2, 0, 1 ou 9."
+      },
+      {
+       "p": "**Quel sera le 29e nombre qu’il écrira ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "LE SOLIDE",
+     "blocks": [
+      {
+       "img": "img/y2018-q3.png",
+       "alt": "Un cube et un solide en forme de chaise"
+      },
+      {
+       "p": "Le cube représenté à gauche possède six faces."
+      },
+      {
+       "p": "**Combien le solide de droite possède-t-il de faces ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "faces",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "LES CRAYONS",
+     "blocks": [
+      {
+       "p": "Maurice a deux crayons de moins qu’Alice."
+      },
+      {
+       "p": "Alice a deux fois plus de crayons que Julie."
+      },
+      {
+       "p": "Julie a trois crayons de moins que Maurice."
+      },
+      {
+       "p": "**Combien Maurice a-t-il de crayons ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "crayons",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "LE SAC DE BILLES",
+     "blocks": [
+      {
+       "p": "Un sac de billes se partage en parts égales entre deux, trois ou cinq enfants."
+      },
+      {
+       "p": "**Combien y a-t-il de billes dans le sac, au minimum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "billes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "LE NOMBRE MYSTÉRIEUX",
+     "blocks": [
+      {
+       "p": "Rocky choisit un nombre à deux chiffres. Il additionne le nombre et ses deux chiffres pour obtenir un deuxième nombre. Rocky recommence avec le deuxième nombre : il additionne le deuxième nombre et ses deux chiffres. Il obtient 60."
+      },
+      {
+       "p": "**Quel était le nombre choisi par Rocky ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "DES BALLES DE TOUTES LES COULEURS",
+     "blocks": [
+      {
+       "p": "Dans un sac, il y a des balles : 15 blanches, 15 bleues et 6 rouges."
+      },
+      {
+       "p": "**Combien de balles, au minimum, faut-il sortir sans les regarder pour être certain d’avoir au moins 10 balles de la même couleur ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "balles",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "LA COURSE À PIED",
+     "blocks": [
+      {
+       "p": "Alexe, Billy, Chloé et Dan sont les quatre participants à une course à pied."
+      },
+      {
+       "p": "Six spectateurs observent la fin de la course et disent :"
+      },
+      {
+       "p": "Étienne : « Alexe est arrivée avant Billy ».\nFrancis : « Chloé est arrivée avant Alexe ».\nGilles : « Alexe est arrivée avant Dan ».\nHenri : « Billy est arrivé avant Chloé ».\nIsidore : « Dan est arrivé avant Billy ».\nJacques : « Chloé est arrivée avant Dan »."
+      },
+      {
+       "p": "Un seul s’est trompé, les autres ont tous dit la vérité."
+      },
+      {
+       "p": "**Dans quel ordre, du premier au dernier, sont-ils arrivés ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Ordre du premier au dernier",
+       "hint": "ex. : A B C D (les initiales)"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "LA ROUE MAGIQUE",
+     "blocks": [
+      {
+       "p": "On place les nombres 1, 2, 3, 5, 6, 7 et 8 dans les sept disques de la roue. Les trois alignements de trois nombres donnent tous la même somme."
+      },
+      {
+       "img": "img/y2018-q9.png",
+       "alt": "Une roue de sept disques : un au centre, six autour, avec trois alignements par le centre"
+      },
+      {
+       "p": "**Quel nombre est écrit dans le disque central ?**"
+      },
+      {
+       "p": "*Problèmes 9 à 18 : écrivez le nombre de solutions, puis une solution s’il n’y en a qu’une, ou deux solutions s’il y en a plus d’une.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 10,
+     "title": "LE NOMBRE DE ZUMA",
+     "blocks": [
+      {
+       "p": "Zuma choisit un nombre entier positif à deux chiffres inférieur à 60. Il ajoute ensuite à ce nombre le nombre formé en inversant les deux chiffres. Le résultat obtenu est le carré d’un nombre entier."
+      },
+      {
+       "p": "**Quel est le nombre choisi par Zuma ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 11,
+     "title": "LE POLYGONE",
+     "blocks": [
+      {
+       "p": "Les six côtés d’un polygone sont tous horizontaux ou verticaux. Ils mesurent, classés du plus petit au plus grand : 3, 5, 6, 8, 10 et 16 centimètres."
+      },
+      {
+       "p": "**Quelle est l’aire de ce polygone ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "cm²",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "cm²",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    }
+   ]
+  },
+  {
+   "id": "y2019",
+   "year": "2019-2020",
+   "edition": "34e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
+   "problems": [
+    {
+     "n": 1,
+     "title": "LA BANDE DES SIX",
+     "blocks": [
+      {
+       "p": "Dans les cercles de cette figure, on place les nombres de 1 à 6 (le 1 est déjà placé). On veut que la somme de deux nombres placés dans deux cercles reliés par un trait soit toujours égale à 6, à 7 ou à 8."
+      },
+      {
+       "img": "img/y2019-q1.png",
+       "alt": "Six cercles en anneau ; le 1 est placé, un cercle est gris"
+      },
+      {
+       "p": "**Quel nombre sera placé dans la case grise ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "DES CHIFFRES ET DES FORMES",
+     "blocks": [
+      {
+       "p": "Cette grille de 9 cases est remplie uniquement à l’aide des chiffres 1, 2 et 3, mais écrits dans trois formes différentes :"
+      },
+      {
+       "img": "img/y2019-q2a.png",
+       "alt": "Les chiffres 1, 2, 3 en cercle, en triangle et en carré"
+      },
+      {
+       "img": "img/y2019-q2b.png",
+       "alt": "Grille de 3 × 3 : 1 en cercle, 3 en triangle, 3 en carré, case grise en bas à droite"
+      },
+      {
+       "p": "Dans chaque ligne et chaque colonne se trouvent les trois chiffres et les trois formes."
+      },
+      {
+       "p": "**Que contient la case grise ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Le chiffre"
+      },
+      {
+       "id": "shape",
+       "kind": "choice",
+       "options": [
+        "cercle",
+        "triangle",
+        "carré"
+       ],
+       "label": "La forme",
+       "before": "",
+       "after": ""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "LE TRIANGLE DE CAMILLE",
+     "blocks": [
+      {
+       "img": "img/y2019-q3.png",
+       "alt": "Une bande de dix petits triangles numérotés et un grand triangle fait de quatre petits"
+      },
+      {
+       "p": "Camille place sur la figure ci-dessus un grand triangle formé de quatre petits triangles. Ce grand triangle peut être tourné. De plus, il recouvre parfaitement quatre des petits triangles de la figure. La somme des nombres recouverts est 19."
+      },
+      {
+       "p": "**Quel est le nombre placé au centre du grand triangle ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "LES CAMÉRAS DE SURVEILLANCE",
+     "blocks": [
+      {
+       "img": "img/y2019-q4.png",
+       "alt": "Dix cercles reliés par dix-huit traits, en réseau de triangles"
+      },
+      {
+       "p": "Sur ce dessin, on retrouve dix cercles et dix-huit traits. On veut placer des caméras sur certains cercles. Une caméra qui est placée sur un cercle le surveille. Elle surveille aussi tous les cercles qui lui sont reliés par un seul trait. Chaque cercle doit être surveillé par au moins une caméra."
+      },
+      {
+       "p": "**Quel est le nombre de caméras à placer au minimum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "caméras",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "LE DÉ DE MARIANNE",
+     "blocks": [
+      {
+       "p": "Marianne a construit un dé en carton. Voici trois représentations différentes de ce dé."
+      },
+      {
+       "img": "img/y2019-q5.png",
+       "alt": "Trois vues du même dé"
+      },
+      {
+       "p": "**Quel est le nombre de points inscrits sur la face du dessous de la 3e représentation ?**"
+      },
+      {
+       "p": "*Note : le dé de Marianne ne respecte pas la disposition des points d’un dé ordinaire.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "points",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "UNE ANNÉE HEUREUSE",
+     "blocks": [
+      {
+       "p": "Le nombre 2020 a pour somme de ses chiffres 4 (2 + 0 + 2 + 0 = 4) et est divisible par 4 (2020 ÷ 4 = 505)."
+      },
+      {
+       "p": "**Quel est le premier nombre après 2020 qui a pour somme de ses chiffres 7 et qui est divisible par 7 ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "LES COULEURS",
+     "blocks": [
+      {
+       "p": "Les 10 cercles de la figure doivent être coloriés pour que deux cercles reliés par un trait ne soient jamais de la même couleur."
+      },
+      {
+       "img": "img/y2019-q7.png",
+       "alt": "Dix cercles : un pentagone extérieur, une étoile à cinq branches à l’intérieur, reliés par cinq traits"
+      },
+      {
+       "p": "**De combien de couleurs aura-t-on besoin au minimum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "couleurs",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "ETADATE",
+     "blocks": [
+      {
+       "p": "La montre de Léon Noël affiche la date sous la forme de huit chiffres : deux pour le jour (de 01 à 31), deux pour le mois (de 01 à 12), et quatre pour l’année. Ainsi, le deux février 2020 s’affichera 02022020. On dit que cette écriture est palindrome (elle se lit de la même façon en partant de la gauche et en partant de la droite). La première date palindrome du millénaire actuel a été le dix février 2001 : 10022001."
+      },
+      {
+       "p": "**Lors de la dernière date palindrome de ce millénaire, quels seront les huit chiffres affichés par la montre ?**"
+      },
+      {
+       "p": "*Note : le millénaire actuel va de l’année 2001 à l’année 3000.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Les huit chiffres",
+       "hint": "ex. : 12345678"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "L’ÂGE D’ANTOINE",
+     "blocks": [
+      {
+       "p": "En 2020, Antoine fêtera son anniversaire. Il sait que son âge sera alors égal au nombre formé par les deux derniers chiffres de son année de naissance."
+      },
+      {
+       "p": "**En quelle année est-il né ?**"
+      },
+      {
+       "p": "*Problèmes 9 à 18 : écrivez le nombre de solutions, puis une solution s’il n’y en a qu’une, ou deux solutions s’il y en a plus d’une.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 10,
+     "title": "LE COFFRE",
+     "blocks": [
+      {
+       "p": "La combinaison du coffre de l’AQJM est composée de quatre chiffres."
+      },
+      {
+       "p": "• 3-4-7-6 a trois chiffres communs avec la combinaison, qui sont bien placés.\n• 3-5-6-8 a deux chiffres communs avec la combinaison, un bien placé et un mal placé.\n• 3-5-7-8 a deux chiffres communs avec la combinaison, qui sont bien placés.\n• 9-6-4-3 a trois chiffres communs avec la combinaison, qui sont mal placés."
+      },
+      {
+       "p": "**Quelle est la combinaison du coffre ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 11,
+     "title": "DEUX FOIS OOUUI",
+     "blocks": [
+      {
+       "p": "OUI × OUI = OOUUI + OOUUI"
+      },
+      {
+       "p": "Dans cette opération codée, une même lettre remplace toujours le même chiffre et un même chiffre est toujours remplacé par la même lettre."
+      },
+      {
+       "p": "**Quelle est la valeur de OUI ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    }
+   ]
+  },
+  {
+   "id": "y2020",
+   "year": "2020-2021",
+   "edition": "35e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
+   "problems": [
+    {
+     "n": 1,
+     "title": "LE CARRÉ LATIN",
+     "blocks": [
+      {
+       "p": "Marianne doit remplir ce carré. Chaque ligne et chaque colonne doit contenir tous les nombres de 1 à 5."
+      },
+      {
+       "p": "**Complétez ce carré.**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "0_1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        0,
+        1
+       ]
+      },
+      {
+       "id": "0_2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        0,
+        2
+       ]
+      },
+      {
+       "id": "0_3",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        0,
+        3
+       ]
+      },
+      {
+       "id": "1_0",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        1,
+        0
+       ]
+      },
+      {
+       "id": "1_2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        1,
+        2
+       ]
+      },
+      {
+       "id": "1_4",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        1,
+        4
+       ]
+      },
+      {
+       "id": "2_1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        2,
+        1
+       ]
+      },
+      {
+       "id": "2_2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        2,
+        2
+       ]
+      },
+      {
+       "id": "2_3",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        2,
+        3
+       ]
+      },
+      {
+       "id": "2_4",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        2,
+        4
+       ]
+      },
+      {
+       "id": "3_0",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        3,
+        0
+       ]
+      },
+      {
+       "id": "3_2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        3,
+        2
+       ]
+      },
+      {
+       "id": "3_4",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        3,
+        4
+       ]
+      },
+      {
+       "id": "4_1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        4,
+        1
+       ]
+      },
+      {
+       "id": "4_3",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "",
+       "grid": [
+        4,
+        3
+       ]
+      }
+     ],
+     "grid": {
+      "rows": 5,
+      "cols": 5,
+      "given": {
+       "0,0": "1",
+       "0,4": "5",
+       "1,1": "3",
+       "1,3": "1",
+       "2,0": "4",
+       "3,1": "1",
+       "3,3": "4",
+       "4,0": "3",
+       "4,2": "2",
+       "4,4": "1"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "title": "L’ARAIGNÉE",
+     "blocks": [
+      {
+       "p": "L’araignée Basile a tissé cette toile formée de 17 fils d’araignée et de 12 sommets identifiés par des lettres. La nuit dernière, Basile s’est endormi sur un sommet de sa toile. En se réveillant ce matin, Basile observe qu’il peut rejoindre chaque sommet en utilisant au maximum deux fils d’araignée."
+      },
+      {
+       "img": "img/y2020-q2.png",
+       "alt": "Une toile d’araignée : douze sommets A à L reliés par dix-sept fils"
+      },
+      {
+       "p": "**Sur quel sommet Basile s’est-il endormi ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Le sommet",
+       "hint": "une lettre"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "LES CUBES",
+     "blocks": [
+      {
+       "p": "Mathias a collé ensemble 27 petits cubes identiques pour former un plus grand cube. Il choisit ensuite une position pour regarder le grand cube posé sur une table."
+      },
+      {
+       "p": "**Sans se déplacer, combien de petits cubes différents peut-il voir, au maximum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "petits cubes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "LE LÉZARD",
+     "blocks": [
+      {
+       "p": "Un lézard se déplace sur les arêtes d’un cube en fil de fer. Il commence au sommet A et termine au sommet D. Sur chacun des autres sommets, on a indiqué le nombre d’insectes qui y sont piégés."
+      },
+      {
+       "img": "img/y2020-q4.png",
+       "alt": "Un cube dont les sommets portent les nombres 6, 4, 3, 5, 2, 1 ; A et D sont le départ et l’arrivée"
+      },
+      {
+       "p": "**Si le lézard ne repasse jamais deux fois par un même sommet, combien d’insectes peut-il manger, au maximum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "insectes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "LE PARTAGE ÉQUITABLE",
+     "blocks": [
+      {
+       "p": "Mathieu veut partager son champ rectangulaire en deux parties de même surface. Une clôture, en pointillé sur le dessin, est déjà posée entre les deux poteaux M et N. Mathieu doit poser une seconde clôture entre le poteau N et un des sept points A, B, C, D, E, F ou G."
+      },
+      {
+       "img": "img/y2020-q5.png",
+       "alt": "Un champ quadrillé : poteaux M et N, points A à G sur le côté du bas"
+      },
+      {
+       "p": "**Auquel de ces sept points doit-il relier le poteau N ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Le point",
+       "hint": "une lettre de A à G"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "LE MULTIPLE DE L’ANNÉE",
+     "blocks": [
+      {
+       "p": "Cinq cartes portent les chiffres :"
+      },
+      {
+       "html": "<div class=\"cardrow\"><span>7</span><span>7</span><span>7</span><span>7</span><span>4</span></div>"
+      },
+      {
+       "p": "**En déplaçant ces cinq cartes, formez un multiple de 2021.**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "LE REMONTE-PENTE",
+     "blocks": [
+      {
+       "p": "Les sièges de ce remonte-pente sont régulièrement espacés le long d’un câble formant une boucle fermée. Ils sont numérotés dans l’ordre, à partir de 1 jusqu’au dernier siège. Celui-ci est suivi du siège n° 1. Lorsque le siège n° 28 est en bas du remonte-pente, le siège n° 8, qui monte, croise le siège n° 17, qui descend."
+      },
+      {
+       "img": "img/y2020-q7.png",
+       "alt": "Les sièges 8, 17 et 28 sur le câble"
+      },
+      {
+       "p": "**Combien de sièges y a-t-il dans ce remonte-pente ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "sièges",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "LES CHIFFRES DE L’ANNÉE",
+     "blocks": [
+      {
+       "p": "L’année 2021 s’écrit en utilisant seulement les chiffres 0, 1 et 2, dont l’un est répété."
+      },
+      {
+       "p": "**Combien d’années, de l’an 1000 à l’an 2021 inclus, utilisent seulement ces trois chiffres, l’un de ces chiffres étant répété ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "années",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "LES CHEVAUX DE VALÉRIE",
+     "blocks": [
+      {
+       "p": "Valérie élève des chevaux. À l’aide de fils électriques, elle construit des enclos rectangulaires de 30 mètres de périmètre. La largeur est toujours au moins égale à deux mètres. Les dimensions des enclos sont des nombres entiers. Elle construit tous les enclos possibles. Le nombre d’enclos correspond exactement au nombre de ses chevaux."
+      },
+      {
+       "p": "**Combien Valérie possède-t-elle de chevaux ?**"
+      },
+      {
+       "p": "*Note : La largeur est plus petite ou égale à la longueur.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "chevaux",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "title": "LA SUITE INCERTAINE",
+     "blocks": [
+      {
+       "p": "Un jeu de cartes ordinaire comprend 52 cartes de quatre sortes (cœur, pique, carreau et trèfle) et de 13 valeurs (dans l’ordre : 2, 3, 4, 5, 6, 7, 8, 9, 10, valet, dame, roi et as)."
+      },
+      {
+       "p": "**Combien de cartes peut-on tirer au maximum d’un jeu de 52 cartes sans que l’on obtienne 5 cartes dont les valeurs se suivent (quelles que soient leurs sortes) ?**"
+      },
+      {
+       "p": "*Note : Dans l’échelle des valeurs des cartes, l’as suit le roi, mais il n’est pas suivi par le 2.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "cartes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "title": "LES RECTANGLES",
+     "blocks": [
+      {
+       "img": "img/y2020-q11.png",
+       "alt": "Une grille de points : 5 colonnes, 4 rangées"
+      },
+      {
+       "p": "**Combien de rectangles de toutes tailles et de toutes orientations peut-on dessiner en reliant des points de cette image ?**"
+      },
+      {
+       "p": "Deux rectangles de mêmes dimensions reliant des points différents seront comptés comme deux rectangles différents. *Note : Les carrés sont des rectangles particuliers.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "rectangles",
+       "label": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y2021",
+   "year": "2021-2022",
+   "edition": "36e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
+   "problems": [
+    {
+     "n": 1,
+     "title": "LES JETONS",
+     "blocks": [
+      {
+       "p": "Joël possède 5 jetons rouges et 4 jetons bleus, tous ronds, de la même grosseur et exactement de la taille des disques du dessin. Il place chaque jeton précisément sur un disque blanc de telle sorte que :"
+      },
+      {
+       "img": "img/y2021-q1.png",
+       "alt": "Neuf disques blancs rangés en carré de 3 par 3"
+      },
+      {
+       "p": "▪ aucun jeton bleu ne touche un autre jeton bleu ;\n▪ chaque jeton rouge touche au moins un autre jeton rouge."
+      },
+      {
+       "p": "**Combien de jetons rouges touchent au moins un jeton bleu ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "jetons",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "LE JEU DE CARTES",
+     "blocks": [
+      {
+       "p": "Mélanie joue à un jeu où il faut retirer en même temps les trois cartes qui portent la même lettre, sans soulever d’autres cartes."
+      },
+      {
+       "img": "img/y2021-q2.png",
+       "alt": "Quinze cartes qui se chevauchent, portant les lettres A, B, C, D, E (trois de chaque)"
+      },
+      {
+       "p": "**Dans quel ordre doit-elle retirer les cartes afin de toutes les éliminer ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Les lettres dans l’ordre",
+       "hint": "ex. : A B C D E"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "LA TIRELIRE",
+     "blocks": [
+      {
+       "p": "Dans sa tirelire, Sheila a 10 pièces de 2 dollars et 15 pièces de 1 dollar. Elle décide d’acheter un jeu qui coûte 17 dollars."
+      },
+      {
+       "p": "**De combien de façons différentes peut-elle payer le jeu avec des pièces de sa tirelire ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "façons",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "LA CROIX",
+     "blocks": [
+      {
+       "p": "Dans cette croix de 45 cases, on veut colorier des cases de telle sorte que deux cases coloriées ne se touchent ni par un côté ni par un coin."
+      },
+      {
+       "img": "img/y2021-q4.png",
+       "alt": "Une croix de 45 cases : un carré central de 3×3 et quatre bras de 3×3"
+      },
+      {
+       "p": "**Combien de cases pourra-t-on colorier, au maximum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "cases",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "LE TRIANGLE DE L’ANNÉE",
+     "blocks": [
+      {
+       "p": "On veut placer les nombres 5, 6, 7, 8 et 9 dans les cercles vides. La somme des trois nombres situés sur une même ligne droite doit toujours être égale à 22."
+      },
+      {
+       "img": "img/y2021-q5.png",
+       "alt": "Un triangle avec trois sommets, trois points sur les côtés et une médiane ; 11 et 10 sont déjà placés"
+      },
+      {
+       "p": "**Écrivez les nombres dans les cercles vides.**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "top",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Le cercle du haut"
+      },
+      {
+       "id": "right",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Le cercle de droite (sur le côté)"
+      },
+      {
+       "id": "bl",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "En bas à gauche"
+      },
+      {
+       "id": "bm",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "En bas au milieu"
+      },
+      {
+       "id": "br",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "En bas à droite"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "LES PIERRES DE JOE",
+     "blocks": [
+      {
+       "p": "Joe Allié pèse des précieuses pierres."
+      },
+      {
+       "img": "img/y2021-q6.png",
+       "alt": "Trois balances : 3 carrés + 1 cercle = 27 g ; 2 carrés + 1 triangle + 1 cercle = 24 g ; 2 cercles + 1 triangle = 21 g"
+      },
+      {
+       "p": "Deux pierres ayant la même forme ont la même masse. Les trois balances indiquent respectivement 27 g, 24 g et 21 g."
+      },
+      {
+       "p": "**Quelle est la masse en grammes de chaque sorte de pierre ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "sq",
+       "kind": "int",
+       "before": "",
+       "after": "g",
+       "label": "Carré vert"
+      },
+      {
+       "id": "ci",
+       "kind": "int",
+       "before": "",
+       "after": "g",
+       "label": "Cercle bleu"
+      },
+      {
+       "id": "tr",
+       "kind": "int",
+       "before": "",
+       "after": "g",
+       "label": "Triangle jaune"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "LE CADENAS",
+     "blocks": [
+      {
+       "p": "Alexandre possède un cadenas dont le code de 4 chiffres, noté ABCD, est tel que :"
+      },
+      {
+       "p": "▪ A est le double de B ;\n▪ la somme de B et C est égale à 13 ;\n▪ la somme de A et B est égale à la somme de C et D."
+      },
+      {
+       "p": "**Quel est le code de ce cadenas ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Le code",
+       "hint": "quatre chiffres"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "LES DEUX ADDITIONS ET UN CAFÉ",
+     "blocks": [
+      {
+       "html": "<div class=\"sums\"><pre>   a b        f é\n +   c      +   b\n +   d      +   d\n ———————   ———————\n = é f      = c a</pre></div>"
+      },
+      {
+       "p": "Dans ces deux additions, on n’utilise que les chiffres de 1 à 6 qui sont remplacés par des lettres. Un même chiffre est toujours remplacé par une même lettre et une même lettre remplace toujours un même chiffre."
+      },
+      {
+       "p": "**Si b = 6 et c ≤ 4, quel est le nombre représenté par café ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Le nombre café",
+       "hint": "quatre chiffres"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "LE MOT DE PASSE",
+     "blocks": [
+      {
+       "p": "Norafnaf tape tous les matins son mot de passe sur son clavier qui ne contient que six lettres."
+      },
+      {
+       "img": "img/y2021-q9.png",
+       "alt": "Un clavier de six touches : U R M sur la rangée du haut, E A S décalée sur celle du bas"
+      },
+      {
+       "p": "Il utilise une et une seule fois chaque lettre de son clavier. De plus, deux lettres consécutives du mot de passe ne se touchent pas sur le clavier."
+      },
+      {
+       "p": "**Quel est le mot de passe de Norafnaf ?**"
+      },
+      {
+       "p": "*Problèmes 9 à 18 : écrivez le nombre de solutions, puis une solution s’il n’y en a qu’une, ou deux solutions s’il y en a plus d’une.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 10,
+     "title": "LA LOTERIE",
+     "blocks": [
+      {
+       "p": "Dans une loterie, on utilise les mille numéros de 000 à 999. On tire au sort un numéro : 205, et le numéro 205 gagne le gros lot. Les cinq numéros 025, 052, 250, 502 et 520 gagnent un second prix. Enfin, tous les autres numéros ayant au moins deux chiffres différents en commun avec le numéro 205 obtiennent un prix de consolation."
+      },
+      {
+       "p": "**Combien de numéros auront un prix de consolation ?**"
+      },
+      {
+       "p": "*Note : Dans ce contexte, 001 n’a pas 2 chiffres différents avec 205.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "numéros",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "title": "LE CARRÉ RETOURNÉ",
+     "blocks": [
+      {
+       "p": "Le nombre 2022 possède une propriété remarquable : lorsqu’on élève son « retourné » au carré, on obtient le « retourné » de son carré. En effet : 2202 × 2202 = 4 848 804 et 2022 × 2022 = 4 088 484. Anna a trouvé un nombre à quatre chiffres plus petit que 2022 ayant la même propriété. De plus, la somme des chiffres du nombre d’Anna est égale à 6."
+      },
+      {
+       "p": "**Quel est ce nombre ?**"
+      },
+      {
+       "p": "*Note : Le « retourné » d’un nombre est obtenu en écrivant ses chiffres de droite à gauche. Par exemple, le « retourné » de 1234 est 4321.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    }
+   ]
+  },
+  {
+   "id": "y2022",
+   "year": "2022-2023",
+   "edition": "37e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
+   "problems": [
+    {
+     "n": 1,
+     "title": "LES QUATRE PIÈCES",
+     "blocks": [
+      {
+       "img": "img/y2022-q1.png",
+       "alt": "Cinq pièces en bois A, B, C, D, E"
+      },
+      {
+       "p": "On veut réunir quatre de ces cinq pièces en bois pour former un carré."
+      },
+      {
+       "p": "**Laquelle des pièces A, B, C, D ou E ne servira pas ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "La pièce",
+       "after": "",
+       "label": "La pièce",
+       "hint": "une lettre"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "LES TIMBRES",
+     "blocks": [
+      {
+       "p": "Pour envoyer un colis, il existe deux sortes de timbres : des timbres à 2 sous et des timbres à 5 sous. La valeur exacte des timbres placés sur un colis doit être de 41 sous."
+      },
+      {
+       "p": "**Donnez deux manières de choisir les timbres à placer sur le colis.**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "s1a",
+       "kind": "int",
+       "before": "Solution 1 :",
+       "after": "timbres à 2 sous",
+       "label": ""
+      },
+      {
+       "id": "s1b",
+       "kind": "int",
+       "before": "",
+       "after": "timbres à 5 sous",
+       "label": ""
+      },
+      {
+       "id": "s2a",
+       "kind": "int",
+       "before": "Solution 2 :",
+       "after": "timbres à 2 sous",
+       "label": ""
+      },
+      {
+       "id": "s2b",
+       "kind": "int",
+       "before": "",
+       "after": "timbres à 5 sous",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "LES JETONS",
+     "blocks": [
+      {
+       "p": "Sur ces quatre jetons, on lit les nombres 13, 8, 6 et 18. De l’autre côté, on peut lire les quatre mêmes nombres, mais aucun jeton n’a le même nombre sur ses deux faces."
+      },
+      {
+       "html": "<div class=\"cardrow tokens\"><span><b>A</b>13</span><span><b>B</b>8</span><span><b>C</b>6</span><span><b>D</b>18</span></div>"
+      },
+      {
+       "p": "William : « Le jeton D a-t-il l’un des nombres 6 ou 8 sur son autre face ? »\nKate, qui a vu l’autre face des jetons : « Non. »\nWilliam : « Le jeton B a-t-il le nombre 18 sur son autre face ? »\nKate : « Oui. »"
+      },
+      {
+       "p": "**Quel nombre est écrit sur l’autre face du jeton A ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "LE CADRAN",
+     "blocks": [
+      {
+       "p": "Sur ce cadran, l’affichage vient de passer à 20 h 10."
+      },
+      {
+       "html": "<div class=\"clockbox\">20 : 10</div>"
+      },
+      {
+       "p": "**Dans combien de minutes est-ce que le cadran va afficher un même chiffre répété quatre fois ce soir-là ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "minutes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "LE CARRÉ MAGIQUE",
+     "blocks": [
+      {
+       "p": "On veut placer tous les nombres entiers de 1 à 16 dans les cases de ce carré. La somme des nombres de chaque ligne, chaque colonne et chaque diagonale doit toujours être la même. Il reste quatre nombres à placer."
+      },
+      {
+       "html": "<table class=\"magic\"><tr><td>9</td><td></td><td>5</td><td>4</td></tr><tr><td>7</td><td>2</td><td>11</td><td class=\"g\">a</td></tr><tr><td>12</td><td>13</td><td></td><td>1</td></tr><tr><td class=\"g\">b</td><td>3</td><td>10</td><td>15</td></tr></table>"
+      },
+      {
+       "p": "**Quels nombres doit-on placer dans les cases grises ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "a =",
+       "after": "",
+       "label": ""
+      },
+      {
+       "id": "b",
+       "kind": "int",
+       "before": "b =",
+       "after": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "LES POMMES DE CHARLES",
+     "blocks": [
+      {
+       "img": "img/y2022-q6.png",
+       "alt": "Un panier qui contient 8 pommes et un panier qui en contient 11"
+      },
+      {
+       "p": "Charles a ramassé moins de 100 pommes. Pour ranger ses pommes, il a le choix entre utiliser uniquement des paniers de 8 pommes ou utiliser uniquement des paniers de 11 pommes. Dans les deux cas, après avoir rempli des paniers identiques, il lui restera 2 pommes."
+      },
+      {
+       "p": "**Combien a-t-il ramassé de pommes ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "pommes",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "LES ANNÉES DIVISIBLES",
+     "blocks": [
+      {
+       "p": "Le nombre 2023 a la particularité de se diviser par la somme de ses chiffres (qui est égale à 7 pour 2023)."
+      },
+      {
+       "p": "**Combien d’années entre 2000 et 2023 ont cette même particularité ?**"
+      },
+      {
+       "p": "*Note : Si c’est le cas, on comptera 2000 et 2023.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "années",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "LES TUILES",
+     "blocks": [
+      {
+       "p": "Meghan et Harry jouent au jeu suivant. À tour de rôle, ils placent une tuile rectangulaire sur deux cases libres d’un échiquier carré de 36 cases. Dès que l’un des deux ne peut pas poser de tuile à son tour, il a perdu et la partie est terminée."
+      },
+      {
+       "p": "Lors d’une première partie, ils ont posé le plus grand nombre de tuiles possible, soit 18. Lors d’une deuxième partie, ils ont posé le plus petit nombre de tuiles possible."
+      },
+      {
+       "p": "**Combien en ont-ils posées lors de la deuxième partie ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "tuiles",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "UNE DATE QUI SE RÉPÈTE",
+     "blocks": [
+      {
+       "p": "Georges est né le 20 novembre 2011, qui se note 20.11.2011. On peut donc lire deux fois de suite les chiffres 2, 0, 1, 1 dans cet ordre. Il se demande s’il y aura d’autres dates s’écrivant de la même façon (ab.cd.abcd)."
+      },
+      {
+       "p": "**Combien en existera-t-il après 2011 ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "dates",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "title": "LES SIX CARRÉS POUR UN RECTANGLE",
+     "blocks": [
+      {
+       "p": "Un rectangle est constitué de 6 carrés. Les cinq premiers carrés ont des côtés mesurant 1 cm, 4 cm, 5 cm, 6 cm et 7 cm. Le sixième a une mesure de côté égale à celle d’un des cinq carrés précédents."
+      },
+      {
+       "p": "**Quel est le périmètre de ce rectangle ?**"
+      },
+      {
+       "p": "*Problèmes 9 à 18 : écrivez le nombre de solutions, puis une solution s’il n’y en a qu’une, ou deux solutions s’il y en a plus d’une.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "cm",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "cm",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    },
+    {
+     "n": 11,
+     "title": "LÉA VA À LIMA",
+     "blocks": [
+      {
+       "html": "<div class=\"sums\"><pre>    L E A\n  + A M I\n  + M I L\n  + E I L\n  ———————\n = L I M A</pre></div>"
+      },
+      {
+       "p": "Dans cette opération codée, une même lettre remplace toujours le même chiffre et deux lettres différentes remplacent toujours deux chiffres différents. De plus, le premier chiffre d’un nombre à plusieurs chiffres n’est jamais un 0."
+      },
+      {
+       "p": "**Que vaut LIMA ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true
+    }
+   ]
+  }
+ ]
+}

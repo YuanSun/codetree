@@ -223,6 +223,49 @@ class ServerTests(unittest.TestCase):
         # practice is not held back
         self.assertIn('"answer"', self.get("/week/week12/practice")[1])
 
+    def test_aqjm_papers_keep_the_answers_until_submitted(self):
+        data = json.loads((server.WEEKS_DIR / "aqjm" / "samples.json").read_text(encoding="utf-8"))
+        keys = json.loads((server.WEEKS_DIR / "aqjm" / "answers.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(len(s["problems"]) for s in data["samples"]), 55)
+        status, body, _ = self.get("/week/aqjm/samples")
+        self.assertEqual(status, 200)
+        self.assertIn("static/js/aqjm.js", body)
+        self.assertNotIn('"solution"', body)             # no key, no worked solutions in the page
+        self.assertNotIn("AMUSER", body)
+        self.assertEqual(self.get("/week/aqjm/answers.json")[0], 404)
+        self.assertEqual(self.get("/week/aqjm/./answers.json")[0], 404)
+        self.assertEqual(self.get("/week/aqjm/img/y2022-q1.png")[0], 200)
+        # build the answers a perfect child would give straight from the key
+        def perfect(sid):
+            out = {}
+            for p in next(s for s in data["samples"] if s["id"] == sid)["problems"]:
+                k = keys[sid][str(p["n"])]["key"]
+                if k["t"] == "exact":
+                    out[str(p["n"])] = {f: v[0] for f, v in k["f"].items()}
+                elif k["t"] == "solutions":
+                    v = k["valid"]
+                    out[str(p["n"])] = {"n": str(k["n"]), "s1": v[0], "s2": v[1] if k["n"] > 1 else ""}
+                else:
+                    out[str(p["n"])] = {f: v for g, valid in zip(k["groups"], k["valid"]) for f, v in zip(g, valid)}
+            return out
+        for s in data["samples"]:
+            for cat in data["categories"]:
+                st, res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": s["id"], "category": cat["id"], "answers": perfect(s["id"])})
+                self.assertEqual(st, 200)
+                self.assertEqual((res["score"], res["total"]), (cat["upto"], cat["upto"]), (s["id"], cat["id"]))
+        # wrong, blank, and the contest's own rules for several solutions
+        st, res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": {}})
+        self.assertEqual((res["score"], res["total"]), (0, 11))
+        self.assertTrue(all(r["solution"] and r["show"] and not r["answered"] for r in res["results"]))
+        ans = {"9": {"n": "2", "s1": "5", "s2": "5"}, "10": {"n": "4", "s1": "29", "s2": "47"}, "11": {"n": "2", "s1": "78", "s2": "98"}}
+        res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": ans})[1]
+        self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] >= 9}, {9: False, 10: True, 11: False})   # same solution twice / wrong count
+        # typed text is forgiving about case, accents and spaces
+        res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P2", "answers": {"8": {"a": "chloé alexe  dan Billy"}, "5": {"a": " 30 "}}})[1]
+        self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] in (5, 8)}, {5: True, 8: True})
+        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "nope", "category": "P2", "answers": {}})[0], 404)
+        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "nope", "sample": "y2018", "category": "P2", "answers": {}})[0], 404)
+
     def test_week12_pages_and_keys(self):
         for path in ("/week/week12/", "/week/week12/lesson", "/week/week12/practice", "/week/week12/homework", "/week/week12/figures.js", "/week/week12/labs.js", "/week/week12/lesson.js"):
             with self.subTest(path=path):
