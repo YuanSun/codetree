@@ -18,6 +18,16 @@ function Ring({ done, total }: { done: number; total: number }) {
   );
 }
 
+type ShelfTab = "now" | "todo" | "done" | "all";
+const TABS: { tab: ShelfTab; fr: string; en: string }[] = [
+  { tab: "now", fr: "En cours", en: "Reading" },
+  { tab: "todo", fr: "À lire", en: "To read" },
+  { tab: "done", fr: "Terminés", en: "Finished" },
+  { tab: "all", fr: "Tous", en: "All" },
+];
+const inTab = (a: ArticleCard, t: ShelfTab) =>
+  t === "all" || (t === "now" ? !!a.progress && !a.progress.finished : t === "done" ? !!a.progress?.finished : !a.progress);
+
 function hue(slug: string) {
   let h = 0;
   for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) % 360;
@@ -30,13 +40,31 @@ export default function Shelf({ me, onLogout, theme }: {
   const [items, setItems] = useState<ArticleCard[] | null>(null);
   const [error, setError] = useState("");
   const [lang, setLang] = usePref<Lang>("lm.lang", "fr");
+  const [picked, setPicked] = usePref<ShelfTab | "auto">("lm.shelfTab", "auto");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     api.articles().then(setItems, (e) => setError(e.message));
   }, []);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const shown = items?.filter((a) => (a.lang ?? "fr") === lang);
-  const newest = shown?.[0]?.week_of;
+  const inLang = items?.filter((a) => (a.lang ?? "fr") === lang);
+  const newest = inLang?.[0]?.week_of;
+  const count = (t: ShelfTab) => inLang?.filter((a) => inTab(a, t)).length ?? 0;
+  // first visit (or nothing left in the chosen tab): the books she is reading, else the ones to start, else all
+  const tab: ShelfTab = picked !== "auto" && count(picked) > 0 ? picked
+    : count("now") ? "now" : count("todo") ? "todo" : "all";
+  const shown = inLang?.filter((a) => inTab(a, tab));
+  const pick = (t: ShelfTab) => {
+    setPicked(t);
+    // a new tab starts at the top of the list, not halfway down the previous one
+    const title = document.getElementById("shelf-title");
+    if (title && title.getBoundingClientRect().top < 0) title.scrollIntoView({ block: "start" });
+  };
   const en = lang === "en";
   const sfx = en ? "/en" : "";
   // parents see every book's questions (to preview them); a child sees them once she has started the book
@@ -80,9 +108,22 @@ export default function Shelf({ me, onLogout, theme }: {
           </button>
         )}
       </div>
-      <h2 className="shelf-title">{en ? "My English library" : "Ma bibliothèque"}</h2>
+      <h2 id="shelf-title" className="shelf-title">{en ? "My English library" : "Ma bibliothèque"}</h2>
       {error && <p className="error">{error}</p>}
-      {shown && shown.length === 0 && <p className="muted">{en ? "Nothing to read here yet. Soon!" : "Pas encore de lecture ici. Bientôt !"}</p>}
+      {inLang && inLang.length === 0 && <p className="muted">{en ? "Nothing to read here yet. Soon!" : "Pas encore de lecture ici. Bientôt !"}</p>}
+      {inLang && inLang.length > 0 && (
+        <nav id="shelf-nav" className="shelf-nav" role="tablist" aria-label={en ? "Books" : "Livres"}>
+          {TABS.map(({ tab: t, fr, en: e }) => {
+            const n = count(t);
+            return (
+              <button key={t} role="tab" aria-selected={tab === t} disabled={n === 0 && t !== "all"}
+                      className={`chip big${tab === t ? " on" : ""}`} onClick={() => pick(t)}>
+                {en ? e : fr}<span className="count">{n}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
       <div className="cards">
         {shown?.map((a) => {
           const done = a.progress?.chapters_done.length ?? 0;
@@ -118,6 +159,10 @@ export default function Shelf({ me, onLogout, theme }: {
           );
         })}
       </div>
+      {scrolled && (
+        <button className="to-top" aria-label={en ? "Back to top" : "Revenir en haut"}
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
+      )}
     </main>
   );
 }
