@@ -81,10 +81,10 @@ class ServerTests(unittest.TestCase):
         status, study, _ = self.get("/study/")
         self.assertEqual(status, 200)
         self.assertIn('data-track="study"', study)
-        for unit in ("sem08", "sem07", "sem0506", "sem06", "sem05"):
+        for unit in ("sem10", "sem09", "sem08", "sem07", "sem0506", "sem06", "sem05"):
             self.assertIn(f'href="/study/{unit}/"', study)
         self.assertNotIn("/week/week0", study)
-        self.assertEqual([w["id"] for w in json.loads(self.get("/api/study")[1])], ["sem08", "sem07", "sem0506", "sem06", "sem05"])
+        self.assertEqual([w["id"] for w in json.loads(self.get("/api/study")[1])], ["sem10", "sem09", "sem08", "sem07", "sem0506", "sem06", "sem05"])
 
     def test_study_pages(self):
         for path in ("/study/sem05/", "/study/sem05/lesson", "/study/sem05/practice", "/study/sem06/lesson", "/study/sem06/practice",
@@ -101,7 +101,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.get("/study/sem99/")[0], 404)
 
     def test_sem07_sem08_units(self):
-        for unit, tasks, nq in (("sem07", 12, 28), ("sem08", 11, 43)):
+        for unit, tasks, nq in (("sem07", 12, 28), ("sem08", 11, 43), ("sem09", 11, 25), ("sem10", 14, 47)):
             for path in (f"/study/{unit}/", f"/study/{unit}/lesson", f"/study/{unit}/practice", f"/study/{unit}/lesson.js"):
                 with self.subTest(path=path):
                     self.assertEqual(self.get(path)[0], 200)
@@ -112,9 +112,14 @@ class ServerTests(unittest.TestCase):
             meta = json.loads((ROOT / "study" / unit / "week.json").read_text(encoding="utf-8"))
             self.assertEqual(meta["pages"][0]["tasks"], tasks)
             js = (ROOT / "study" / unit / "lesson.js").read_text(encoding="utf-8")
-            self.assertEqual(len(set(re.findall(rf"'(s{unit[-1]}\.[a-z0-9]+)'", js))), tasks)           # one task id per guided block / game
+            self.assertEqual(len(set(re.findall(rf"'(s{int(unit[3:])}\.[a-z0-9]+)'", js))), tasks)           # one task id per guided block / game
             data = json.loads((ROOT / "study" / unit / "exercises.json").read_text(encoding="utf-8"))
             self.assertEqual(len(data["questions"]), nq)
+        key9 = {q["id"]: q["choices"][q["answer"]] for q in json.loads((ROOT / "study" / "sem09" / "exercises.json").read_text(encoding="utf-8"))["questions"]}
+        self.assertEqual([key9[k] for k in ("s9_1a", "s9_1b", "s9_1c", "s9_2a", "s9_2b", "s9_2c")], ["5", "−33", "−12", "−10", "28", "7"])
+        self.assertEqual([key9[k] for k in ("s9_e1a", "s9_e2c", "s9_rev")], ["12", "53", "83"])
+        key10 = {q["id"]: q["choices"][q["answer"]] for q in json.loads((ROOT / "study" / "sem10" / "exercises.json").read_text(encoding="utf-8"))["questions"]}
+        self.assertEqual([key10[k][:4] for k in ("s10_f01", "s10_f02", "s10_f03", "s10_f04")], ["65° ", "65° ", "120°", "120°"])
         key7 = {q["id"]: q["choices"][q["answer"]] for q in json.loads((ROOT / "study" / "sem07" / "exercises.json").read_text(encoding="utf-8"))["questions"]}
         self.assertEqual([key7[f"s7_{i:02d}"] for i in range(1, 9)], ["60", "112", "210", "4", "24", "6", "210", "14"])     # PPCM / PGCD sheet items
         self.assertEqual([key7[f"s7_{i:02d}"] for i in range(10, 17)], ["10", "72", "48.5", "65 and 66", "52", "4.1 °C", "5 720"])   # means
