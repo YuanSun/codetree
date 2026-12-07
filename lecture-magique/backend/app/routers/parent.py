@@ -193,8 +193,10 @@ def build_book(conn: Connection, kid_id: int, article_id: int) -> dict:
     if not b:
         raise HTTPException(404, "Livre pas encore commencé")
     done = set(b.chapters_done or [])
+    per_ch = _questions_by_chapter(conn, kid_id, article_id)
     chapters = [{
         "seq": c.seq, "title": c.title, "done": c.seq in done, "taps": c.taps, "words": c.words,
+        "questions": per_ch.get(c.seq, _NO_QUESTIONS),
     } for c in conn.execute(text("""
         SELECT c.seq, c.title, count(e.id) AS taps, count(DISTINCT e.lemma_id) AS words
         FROM lecture.chapter c
@@ -248,4 +250,85 @@ def build_book(conn: Connection, kid_id: int, article_id: int) -> dict:
         "words": words,
         "questions": {"questions": len(qs), "answered": sum(r.answer_id is not None for r in qs), "graded": len(graded),
                       "score": sum(float(r.score) for r in graded), "points": sum(points_of(r.rubric) for r in graded)},
+    }
+
+
+_NO_QUESTIONS = {"questions": 0, "answered": 0, "graded": 0, "score": 0.0, "points": 0.0}
+
+
+def _questions_by_chapter(conn: Connection, kid_id: int, article_id: int) -> dict[int, dict]:
+    """Per chapter seq: its questions, how many she answered, and her points on the marked ones."""
+    out: dict[int, dict] = {}
+    for r in conn.execute(text(f"""
+        SELECT c.seq, q.rubric, a.id AS answer_id, g.score
+        FROM lecture.question q JOIN lecture.chapter c ON c.id = q.chapter_id
+        LEFT JOIN LATERAL (SELECT id FROM lecture.answer WHERE question_id = q.id AND user_id = :k LIMIT 1) a ON true
+        LEFT JOIN LATERAL (SELECT score FROM lecture.answer WHERE question_id = q.id AND user_id = :k
+                           AND score IS NOT NULL ORDER BY submitted_at DESC, id DESC LIMIT 1) g ON true
+        WHERE q.article_id = :a AND {NOT_RETIRED}"""), {"k": kid_id, "a": article_id}):
+        d = out.setdefault(r.seq, dict(_NO_QUESTIONS))
+        d["questions"] += 1
+        d["answered"] += r.answer_id is not None
+        if r.score is not None:
+            d["graded"] += 1
+            d["score"] += float(r.score)
+            d["points"] += points_of(r.rubric)
+    return out
+
+
+@router.get("/parent/children/{child_id}/books/{article_id}/chapters/{seq}")
+def child_chapter(child_id: int, article_id: int, seq: int, user: User = Depends(require_parent),
+                  conn: Connection = Depends(get_conn)):
+    if not conn.execute(text("SELECT 1 FROM lecture.app_user WHERE id = :k AND role = 'student'"), {"k": child_id}).first():
+        raise HTTPException(404, "Enfant introuvable")
+    return build_chapter(conn, child_id, article_id, seq)
+
+
+@router.get("/me/books/{article_id}/chapters/{seq}")
+def my_chapter(article_id: int, seq: int, user: User = Depends(current_user), conn: Connection = Depends(get_conn)):
+    return build_chapter(conn, user.id, article_id, seq)
+
+
+def build_chapter(conn: Connection, kid_id: int, article_id: int, seq: int) -> dict:
+    """One chapter of a book she has started: read or not, every word she looked up in it (with the sentence), and her
+    questions score. Parents get the answers themselves from /parent/children/{id}/answers (chapter_seq)."""
+    p = {"k": kid_id, "a": article_id, "s": seq}
+    c = conn.execute(text("""
+        SELECT c.id, c.seq, c.title, a.title AS book, a.lang, rp.chapters_done,
+               (SELECT count(*) FROM lecture.chapter x WHERE x.article_id = a.id) AS chapters,
+               (SELECT count(*) FROM lecture.paragraph pa JOIN lecture.token t ON t.paragraph_id = pa.id
+                 WHERE pa.chapter_id = c.id AND t.is_word) AS words
+        FROM lecture.chapter c JOIN lecture.article a ON a.id = c.article_id
+        JOIN lecture.reading_progress rp ON rp.article_id = a.id AND rp.user_id = :k
+        WHERE c.article_id = :a AND c.seq = :s"""), p).first()
+    if not c:
+        raise HTTPException(404, "Chapitre introuvable (ou livre pas encore commencé)")
+    words = []
+    for w in conn.execute(text("""
+        SELECT l.id, l.lemma, count(*) AS taps, count(*) FILTER (WHERE e.self_rating = 'unknown') AS unknown,
+               (array_agg(e.token_id ORDER BY e.created_at))[1] AS first_token, min(e.created_at) AS first_at,
+               uw.familiarity, uw.status,
+               (SELECT definition_fr FROM lecture.sense s WHERE s.lemma_id = l.id AND s.source = 'petit_robert'
+                  AND s.definition_fr IS NOT NULL ORDER BY s.seq LIMIT 1) AS definition,
+               (SELECT gloss_en FROM lecture.sense s WHERE s.lemma_id = l.id AND s.source = 'wiktionary_en'
+                  ORDER BY s.seq LIMIT 1) AS gloss
+        FROM lecture.lookup_event e
+        JOIN lecture.token t ON t.id = e.token_id JOIN lecture.paragraph pa ON pa.id = t.paragraph_id
+        JOIN lecture.lemma l ON l.id = e.lemma_id
+        LEFT JOIN lecture.user_word uw ON uw.user_id = e.user_id AND uw.lemma_id = l.id
+        WHERE e.user_id = :k AND pa.chapter_id = :c
+        GROUP BY l.id, l.lemma, uw.familiarity, uw.status
+        ORDER BY count(*) DESC, min(e.created_at)"""), {"k": kid_id, "c": c.id}):
+        s = review._sentence(conn, w.first_token)
+        words.append({
+            "lemma": w.lemma, "taps": w.taps, "unknown": w.unknown, "familiarity": w.familiarity, "status": w.status,
+            "definition": w.gloss if c.lang == "en" else w.definition, "gloss": w.gloss,
+            "sentence": s[2] if s else None, "surface": s[1] if s else None,
+            "first_at": w.first_at.isoformat(),
+        })
+    return {
+        "book": {"id": article_id, "title": c.book, "lang": c.lang, "chapters": c.chapters},
+        "chapter": {"seq": c.seq, "title": c.title, "done": c.seq in set(c.chapters_done or []), "words": c.words},
+        "words": words,
+        "questions": _questions_by_chapter(conn, kid_id, article_id).get(seq, _NO_QUESTIONS),
     }

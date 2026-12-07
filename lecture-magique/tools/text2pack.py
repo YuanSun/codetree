@@ -14,7 +14,8 @@ Typography: straight apostrophes become ’. French only: the spaces before ! ? 
 narrow no-break spaces (U+202F), so "!" never wraps alone onto the next line.
 
 The questions file is {"chapters": {"1": {"kind": "open", "prompt": ..., "rubric": {...}}},
-"questions": [...], "focus_words": [...]}. A rubric's "evidence" ([{"chapter": 4, "quote": "..."}]) names the
+"questions": [...], "focus_words": [...]}. A chapter may also have a list of questions ("1": [{...}, {...}]): she
+answers them all at the end of the chapter. A rubric's "evidence" ([{"chapter": 4, "quote": "..."}]) names the
 passages that hold the answer: each quote must be copied exactly from one paragraph of that chapter (spaces,
 apostrophes and case don't matter); a quote that isn't found stops the build.
 Packs made from books stay in content/, which is git-ignored (family use only).
@@ -46,10 +47,15 @@ def norm_quote(s: str) -> str:
     return " ".join(s.split())
 
 
+def chapter_questions(ch: dict) -> list[dict]:
+    """A chapter's end-of-chapter questions: "questions" (a list), or the older single "question"."""
+    return list(ch.get("questions") or ([ch["question"]] if ch.get("question") else []))
+
+
 def check_evidence(pack: dict) -> list[str]:
     """Give the quotes the text's typography; return the ones not found in one paragraph of their chapter."""
     paras = {c["seq"]: [norm_quote(p) for p in c["paragraphs"]] for c in pack["chapters"]}
-    qs = [c["question"] for c in pack["chapters"] if c.get("question")] + pack["questions"]
+    qs = [q for c in pack["chapters"] for q in chapter_questions(c)] + pack["questions"]
     missing = []
     for q in qs:
         for e in (q.get("rubric") or {}).get("evidence") or []:
@@ -110,8 +116,9 @@ def main() -> None:
     meta = doc["meta"]
     q = json.loads(Path(a.questions).read_text(encoding="utf-8")) if a.questions else {}
     for ch in doc["chapters"]:
-        if str(ch["seq"]) in q.get("chapters", {}):
-            ch["question"] = q["chapters"][str(ch["seq"])]
+        cq = q.get("chapters", {}).get(str(ch["seq"]))
+        if cq:
+            ch["questions"] = cq if isinstance(cq, list) else [cq]
     pack = {
         "slug": a.slug or meta.get("slug"),
         "title": meta["title"],
@@ -135,14 +142,16 @@ def main() -> None:
     print(f"{a.out}: {len(pack['chapters'])} chapters, "
           f"{sum(len(c['paragraphs']) for c in pack['chapters'])} paragraphs, ~{words} words, "
           f"{sum(len(c.get('images', [])) for c in pack['chapters'])} pictures")
-    qs = [c["question"] for c in pack["chapters"] if c.get("question")] + pack["questions"]
+    qs = [q for c in pack["chapters"] for q in chapter_questions(c)] + pack["questions"]
     kinds = Counter(q.get("kind", "open") for q in qs)
     with_ev = sum(1 for q in qs if (q.get("rubric") or {}).get("evidence"))
     print(f"  questions: {len(qs)} ({', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))}), "
           f"{with_ev} with evidence")
     for c in pack["chapters"]:
         n = sum(len(p.split()) for p in c["paragraphs"])
-        print(f"  {c['seq']}. {c['title']}: ~{n} words (~{n / 120:.0f} min at 120 words/min)")
+        nq = len(chapter_questions(c))
+        print(f"  {c['seq']}. {c['title']}: ~{n} words (~{n / 120:.0f} min at 120 words/min)"
+              + (f", {nq} question{'s' * (nq > 1)} at its end" if nq else ""))
 
 
 if __name__ == "__main__":

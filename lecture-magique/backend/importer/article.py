@@ -202,6 +202,12 @@ def analyse(text_: str, lex: Lexicon) -> list[tuple[Tok, Match, str, str, str]]:
     return out
 
 
+def chapter_questions(ch: dict) -> list[dict]:
+    """A chapter's end-of-chapter questions: "questions" (a list, answered one after the other at the end of the
+    chapter), or the older single "question"."""
+    return list(ch.get("questions") or ([ch["question"]] if ch.get("question") else []))
+
+
 def import_pack(conn: Connection, pack: dict, lex: Lexicon | None = None, base: Path | None = None) -> dict:
     """base: the pack file's folder, where the paths of its pictures start."""
     lang = pack.get("lang", "fr")
@@ -236,36 +242,12 @@ def import_pack(conn: Connection, pack: dict, lex: Lexicon | None = None, base: 
                                                                  "l": pack.get("level"), "n": pack.get("source_note"),
                                                                  "lang": lang}).scalar()
 
-    words = matched = propn = 0
-    unmatched: Counter = Counter()
-    hows: Counter = Counter()
+    stats = _Stats()
     qseq = 0
     for ch in pack["chapters"]:
-        chapter_id = conn.execute(text("""INSERT INTO lecture.chapter (article_id, seq, title)
-            VALUES (:a, :s, :t) RETURNING id"""), {"a": article_id, "s": ch["seq"], "t": ch.get("title")}).scalar()
-        for pseq, ptext in enumerate(ch["paragraphs"], start=1):
-            pid = conn.execute(text("""INSERT INTO lecture.paragraph (chapter_id, seq, text)
-                VALUES (:c, :s, :t) RETURNING id"""), {"c": chapter_id, "s": pseq, "t": ptext}).scalar()
-            rows = []
-            for i, (t, m, lemma, pos, morph) in enumerate(analyse(ptext, lex), start=1):
-                if t.is_word:
-                    words += 1
-                    if m.lemma_id:
-                        matched += 1
-                        hows[m.how] += 1
-                    else:
-                        unmatched[(t.surface, lemma, pos)] += 1
-                        propn += pos == "PROPN"
-                rows.append({"p": pid, "seq": i, "surface": t.surface, "s": t.start, "e": t.end, "w": t.is_word,
-                             "l": m.lemma_id, "sn": m.sense_id, "r": t.is_word and m.lemma_id is None,
-                             "m": morph or None})
-            if rows:
-                conn.execute(text("""INSERT INTO lecture.token
-                    (paragraph_id, seq, surface, char_start, char_end, is_word, lemma_id, sense_id, needs_review, morph)
-                    VALUES (:p, :seq, :surface, :s, :e, :w, :l, :sn, :r, :m)"""), rows)
-        if ch.get("question"):
+        chapter_id = _insert_chapter(conn, article_id, ch, lex, stats)
+        for q in chapter_questions(ch):
             qseq += 1
-            q = ch["question"]
             conn.execute(text("""INSERT INTO lecture.question (article_id, chapter_id, seq, kind, prompt, model_answer, rubric)
                 VALUES (:a, :c, :s, :k, :p, :m, CAST(:r AS jsonb))"""),
                          {"a": article_id, "c": chapter_id, "s": qseq, "k": q.get("kind", "open"), "p": q["prompt"],
@@ -278,18 +260,93 @@ def import_pack(conn: Connection, pack: dict, lex: Lexicon | None = None, base: 
                       "m": q.get("model_answer"), "r": json.dumps(q.get("rubric"), ensure_ascii=False)})
 
     n_images = images.store(conn, article_id, pack, base)
-    coverage = matched / words if words else 1.0
-    no_propn = matched / (words - propn) if words - propn else 1.0
-    return {
-        "article_id": article_id, "slug": slug, "lang": lang, "status": "draft",
-        "words": words, "matched": matched, "coverage": round(coverage, 4),
-        "coverage_without_proper_nouns": round(no_propn, 4),
-        "images": n_images,
-        "match_kinds": dict(hows),
-        "unmatched": [{"surface": s, "spacy_lemma": l, "upos": p, "count": n}
-                      for (s, l, p), n in unmatched.most_common()],
-        "focus_words_ignored_until_phase_2": pack.get("focus_words", []),
-    }
+    return {"article_id": article_id, "slug": slug, "lang": lang, "status": "draft", **stats.report(),
+            "images": n_images, "focus_words_ignored_until_phase_2": pack.get("focus_words", [])}
+
+
+class _Stats:
+    """Word-matching counts for the import report."""
+    def __init__(self):
+        self.words = self.matched = self.propn = 0
+        self.unmatched: Counter = Counter()
+        self.hows: Counter = Counter()
+
+    def report(self) -> dict:
+        coverage = self.matched / self.words if self.words else 1.0
+        no_propn = self.matched / (self.words - self.propn) if self.words - self.propn else 1.0
+        return {"words": self.words, "matched": self.matched, "coverage": round(coverage, 4),
+                "coverage_without_proper_nouns": round(no_propn, 4), "match_kinds": dict(self.hows),
+                "unmatched": [{"surface": s, "spacy_lemma": l, "upos": p, "count": n}
+                              for (s, l, p), n in self.unmatched.most_common()]}
+
+
+def _insert_chapter(conn: Connection, article_id: int, ch: dict, lex: Lexicon, st: _Stats) -> int:
+    """One chapter: its paragraphs and their tokens, matched to the dictionary. Returns the chapter id."""
+    chapter_id = conn.execute(text("""INSERT INTO lecture.chapter (article_id, seq, title)
+        VALUES (:a, :s, :t) RETURNING id"""), {"a": article_id, "s": ch["seq"], "t": ch.get("title")}).scalar()
+    for pseq, ptext in enumerate(ch["paragraphs"], start=1):
+        pid = conn.execute(text("""INSERT INTO lecture.paragraph (chapter_id, seq, text)
+            VALUES (:c, :s, :t) RETURNING id"""), {"c": chapter_id, "s": pseq, "t": ptext}).scalar()
+        rows = []
+        for i, (t, m, lemma, pos, morph) in enumerate(analyse(ptext, lex), start=1):
+            if t.is_word:
+                st.words += 1
+                if m.lemma_id:
+                    st.matched += 1
+                    st.hows[m.how] += 1
+                else:
+                    st.unmatched[(t.surface, lemma, pos)] += 1
+                    st.propn += pos == "PROPN"
+            rows.append({"p": pid, "seq": i, "surface": t.surface, "s": t.start, "e": t.end, "w": t.is_word,
+                         "l": m.lemma_id, "sn": m.sense_id, "r": t.is_word and m.lemma_id is None,
+                         "m": morph or None})
+        if rows:
+            conn.execute(text("""INSERT INTO lecture.token
+                (paragraph_id, seq, surface, char_start, char_end, is_word, lemma_id, sense_id, needs_review, morph)
+                VALUES (:p, :seq, :surface, :s, :e, :w, :l, :sn, :r, :m)"""), rows)
+    return chapter_id
+
+
+def extend_pack(conn: Connection, pack: dict, lex: Lexicon | None = None, base: Path | None = None) -> dict:
+    """A book that grows (Ryan sends the next chapters later): add the pack's new chapters to an imported article that
+    she may already be reading. Chapters already imported must be unchanged (same paragraphs), so her taps, progress
+    and answers stay attached; their questions and the pictures are refreshed as with `questions` / `images`.
+    The article keeps its status; its title and week (shelf order) follow the pack. A child who had finished the
+    book is no longer marked finished, so the new chapters show as « Reprendre »."""
+    check_questions(pack)
+    lang = pack.get("lang", "fr")
+    art = conn.execute(text("SELECT id, lang FROM lecture.article WHERE slug = :s"), {"s": pack["slug"]}).first()
+    if not art:
+        raise ImportRefused(f"no article with slug {pack['slug']!r}: import it first")
+    if art.lang != lang:
+        raise ImportRefused(f"{pack['slug']}: the pack is {lang!r} but the article is {art.lang!r}")
+    have = {r.seq: r.texts for r in conn.execute(text("""
+        SELECT c.seq, array_agg(p.text ORDER BY p.seq) FILTER (WHERE p.id IS NOT NULL) AS texts
+        FROM lecture.chapter c LEFT JOIN lecture.paragraph p ON p.chapter_id = c.id
+        WHERE c.article_id = :a GROUP BY c.seq"""), {"a": art.id})}
+    by_seq = {ch["seq"]: ch for ch in pack["chapters"]}
+    for seq, texts in have.items():
+        if seq not in by_seq:
+            raise ImportRefused(f"{pack['slug']}: chapter {seq} is imported but missing from the pack; "
+                                f"a book can only grow")
+        if list(texts or []) != by_seq[seq]["paragraphs"]:
+            raise ImportRefused(f"{pack['slug']}: chapter {seq}'s text differs from the imported one; only new "
+                                f"chapters can be added (her taps point at the imported words)")
+    new = [ch for ch in pack["chapters"] if ch["seq"] not in have]
+    if lex is None or lex.lang != lang:
+        lex = Lexicon(conn, lang)
+    stats = _Stats()
+    for ch in new:
+        _insert_chapter(conn, art.id, ch, lex, stats)
+    conn.execute(text("UPDATE lecture.article SET title = :t, week_of = :w, source_note = :n WHERE id = :a"),
+                 {"a": art.id, "t": pack["title"], "w": pack["week_of"], "n": pack.get("source_note")})
+    if new:
+        conn.execute(text("""UPDATE lecture.reading_progress SET finished_at = NULL
+            WHERE article_id = :a AND finished_at IS NOT NULL"""), {"a": art.id})
+    q = replace_questions(conn, pack)
+    n_images = images.store(conn, art.id, pack, base)
+    return {"slug": pack["slug"], "added_chapters": [ch["seq"] for ch in new], **stats.report(),
+            "questions": q, "images": n_images}
 
 
 def rematch(conn: Connection, slug: str, lex: Lexicon | None = None) -> dict:
@@ -375,7 +432,7 @@ def check_evidence(pack: dict, q: dict) -> None:
 
 def check_questions(pack: dict) -> None:
     """Closed questions need their options and the index of the right one; evidence quotes must be in the text."""
-    qs = [ch["question"] for ch in pack["chapters"] if ch.get("question")] + pack.get("questions", [])
+    qs = [q for ch in pack["chapters"] for q in chapter_questions(ch)] + pack.get("questions", [])
     for q in qs:
         check_evidence(pack, q)
         if q.get("kind") != "choice":
@@ -401,10 +458,10 @@ def replace_questions(conn: Connection, pack: dict) -> dict:
     chapters = dict(conn.execute(text("SELECT seq, id FROM lecture.chapter WHERE article_id = :a"), {"a": art}).all())
     wanted = []
     for ch in pack["chapters"]:
-        if ch.get("question"):
+        for q in chapter_questions(ch):
             if ch["seq"] not in chapters:
                 raise ImportRefused(f"{pack['slug']}: chapter {ch['seq']} is not in the imported article")
-            wanted.append((chapters[ch["seq"]], ch["question"], "open"))
+            wanted.append((chapters[ch["seq"]], q, "open"))
     wanted += [(None, q, "writing") for q in pack.get("questions", [])]
     existing = {(r.chapter_id, r.prompt): r for r in conn.execute(text("""
         SELECT q.id, q.chapter_id, q.prompt, EXISTS (SELECT 1 FROM lecture.answer a WHERE a.question_id = q.id) AS answered
@@ -446,6 +503,9 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("import"); p.add_argument("pack")
     p = sub.add_parser("images", help="replace an imported article's pictures with the pack's (text untouched)")
     p.add_argument("pack")
+    p = sub.add_parser("extend", help="add the pack's new chapters to an imported article (earlier chapters must be "
+                                      "unchanged); refreshes its questions and pictures")
+    p.add_argument("pack")
     p = sub.add_parser("questions", help="replace an imported article's questions with the pack's (text untouched)")
     p.add_argument("pack")
     p = sub.add_parser("rematch", help="re-match words of an imported article in place (keeps lookups)")
@@ -470,6 +530,19 @@ def main(argv: list[str] | None = None) -> None:
             for u in rep["unmatched"][:40]:
                 print(f"  {u['count']:>3}  {u['surface']}  (spaCy: {u['spacy_lemma']} {u['upos']})")
             print(f"publish with: python -m importer.article publish {rep['slug']}")
+        elif a.cmd == "extend":
+            pack = json.loads(Path(a.pack).read_text(encoding="utf-8"))
+            try:
+                rep = extend_pack(conn, pack, base=Path(a.pack).parent)
+            except (ImportRefused, images.ImageRefused) as e:
+                sys.exit(str(e))
+            q = rep["questions"]
+            added = rep["added_chapters"]
+            print(f"{rep['slug']}: " + (f"added chapter(s) {', '.join(map(str, added))}, {rep['words']} words, "
+                                        f"coverage {rep['coverage']:.1%}" if added else "no new chapter")
+                  + f"; {q['questions']} questions ({q['added']} new), {rep['images']} pictures")
+            for u in rep["unmatched"][:40]:
+                print(f"  {u['count']:>3}  {u['surface']}  (spaCy: {u['spacy_lemma']} {u['upos']})")
         elif a.cmd == "images":
             pack = json.loads(Path(a.pack).read_text(encoding="utf-8"))
             try:

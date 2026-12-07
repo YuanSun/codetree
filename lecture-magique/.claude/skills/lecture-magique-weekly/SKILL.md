@@ -131,6 +131,32 @@ one in the text; the marking export sends them to Claude.
   writing task, the passages it builds on.
 - Quote the chapter where the words are, which may differ from the chapter the question is about.
 
+### A book chapter by chapter
+
+When Ryan sends a long book a few chapters at a time ("here are the first chapters"), make it **one** book (one
+`<book>.txt`, one slug, chapters numbered from 1) and give each chapter **3–4 open questions** as a list:
+
+```json
+{"chapters": {"1": [{"kind": "open", "prompt": "…", "model_answer": "…",
+                     "rubric": {"skill": "Inférence", "points": 2, "must_answer": "…", "avoid": "…",
+                                "evidence": [ … ]}}, … ],
+              "2": [ … ]},
+ "questions": [], "focus_words": []}
+```
+
+- Mix the skills of section 3 across the questions (inference, vocabulary in context, figurative language,
+  character + proofs, clues linking chapters), with `skill` and `points` (2 or 3) on each. Every question has
+  `model_answer`, `must_answer`, `avoid` and evidence, like the rest.
+- No closed questions and no end-of-book set (`"questions": []`) until the last chapters arrive; then add the
+  end-of-book set as usual.
+- She answers them at the end of the chapter in the reader; the marking export and Suivi treat them like any
+  other question.
+- **Next chapters**: add `## 3 …` to the same `<book>.txt` and `"3": [ … ]` to the same questions file; keep the
+  chapters she has already **exactly** as they were (same paragraphs) and the prompts of answered questions
+  unchanged. `tools/weekly.sh` then adds the new chapters to the book she is reading (`importer.article extend`),
+  keeping her taps, progress and answers. Hand over the full files (all chapters so far) in the zip. Set `@week_of`
+  to the week the new chapters are for (it orders the shelf).
+
 ### Book already started
 
 If Grace has answered some questions, keep the `prompt` of those questions **unchanged** (same chapter, same

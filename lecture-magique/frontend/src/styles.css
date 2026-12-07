@@ -162,6 +162,10 @@ button { font: inherit; color: inherit; }
 .think-title { font-weight: 800; color: var(--ink); margin-bottom: 6px; }
 .think p { margin: 6px 0; font-size: 1.1rem; }
 .cq-chapter { display: grid; gap: 8px; }
+.cq-chapter + .cq-chapter { margin-top: 12px; }
+.cq-count { color: var(--muted); font-weight: 700; }
+.cq-intro { font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.cq-left { color: var(--rose); font-weight: 700; }
 .cq-chapter .cq-prompt { font-family: var(--read); }
 .cq-chapter .cq-answer { width: 100%; }
 .text p.ev-flash { background: var(--sun-l); box-shadow: 0 0 0 6px var(--sun-l); border-radius: 4px; transition: background 0.3s; }
@@ -350,7 +354,17 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 .week-nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .week-nav .btn { min-width: 36px; }
 .charts.two { grid-template-columns: repeat(2, 1fr); }
-.chapter-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.ch-table { display: grid; gap: 8px; margin-bottom: 10px; }
+.ch-row { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px;
+  width: 100%; text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; }
+.ch-row:hover { outline: 2px solid var(--sky-l); }
+.ch-row-num { width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; font-weight: 800;
+  background: var(--sky-l); color: var(--ink); }
+.ch-row.done .ch-row-num { background: var(--mint-l); color: var(--mint); }
+.ch-row-title { display: grid; gap: 2px; }
+.ch-row-q, .ch-row-stats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ch-nav-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ch-nav-top .grow { flex: 1; }
 .book-link { width: 100%; text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; }
 .book-link:hover { outline: 2px solid var(--sky-l); }
 .book-link .hard-badges { margin-top: 6px; }
@@ -372,6 +386,8 @@ main.suivi { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
   .charts { grid-template-columns: 1fr; }
   .hard-list { grid-template-columns: 1fr; }
   .book-words, .charts.two { grid-template-columns: 1fr; }
+  .ch-row { grid-template-columns: 34px 1fr auto; }
+  .ch-row-q { grid-column: 2 / 4; justify-content: flex-start; }
   .book-row { grid-template-columns: 1fr; }
   .quick { grid-template-columns: 1fr; }
   .choices { grid-template-columns: 1fr; }

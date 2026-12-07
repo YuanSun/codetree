@@ -73,7 +73,7 @@ export default function Reader({ articleId, seq, theme }: {
   const [underline, setUnderline] = usePref("lm.underline", true);
   const [done, setDone] = useState<null | { next: number | null; finished: boolean }>(null);
   const [completing, setCompleting] = useState(false);
-  const [cq, setCq] = useState<CQ | null>(null);
+  const [cqs, setCqs] = useState<CQ[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -92,7 +92,7 @@ export default function Reader({ articleId, seq, theme }: {
       tokenIndex.current = new Map(d.paragraphs.flatMap((p) => p.tokens.map((t) => [t[0], t] as const)));
       setWords(d.words);
       setData(d);
-      setCq(d.chapter_question ?? null);
+      setCqs(d.chapter_questions ?? []);
       document.title = `${d.article.title} · ${seq}`;
     }, (e) => setError(e.message));
     window.scrollTo(0, 0);
@@ -269,8 +269,10 @@ export default function Reader({ articleId, seq, theme }: {
   const total = data.chapters.length;
   const alreadyDone = data.progress?.chapters_done.includes(seq);
   const pics = new Map((data.illustrations ?? []).map((i) => [i.after, i]));
-  // a question to answer here: the main action is "save and finish", finishing alone is the quiet option
-  const answerFirst = !!cq && cq.kind !== "choice" && !cq.answer && !alreadyDone;
+  // questions to answer here: the main action is "save and finish", finishing alone is the quiet option
+  const open = cqs.filter((q) => q.kind !== "choice");
+  const left = open.filter((q) => !q.answer).length;
+  const answerFirst = left > 0 && !alreadyDone;
 
   return (
     <div className="reader" ref={rootRef} onClick={onClick} lang={lang}>
@@ -304,10 +306,13 @@ export default function Reader({ articleId, seq, theme }: {
         </div>
 
         <footer className="chapter-end">
-          {cq && cq.kind !== "choice" ? (
-            <ChapterQuestion key={cq.id} q={cq} lang={lang} chapterDone={!!(done || alreadyDone)} finish={complete}
-                             onSaved={setCq} onEvidence={onEvidence} />
-          ) : data.question && (
+          {open.length > 1 && <p className="cq-intro">{t.cqIntro(open.length)}</p>}
+          {open.length > 0 ? open.map((q, i) => (
+            <ChapterQuestion key={q.id} q={q} index={i} count={open.length} lang={lang}
+                             chapterDone={!!(done || alreadyDone)} finish={complete}
+                             onSaved={(nq) => setCqs((all) => all.map((x) => (x.id === nq.id ? nq : x)))}
+                             onEvidence={onEvidence} />
+          )) : data.question && (
             <div className="card think">
               <div className="think-title">{t.think}</div>
               <p>{data.question}</p>
@@ -318,6 +323,8 @@ export default function Reader({ articleId, seq, theme }: {
             <div className="card bravo">
               <div className="bravo-pop">{done.finished ? "🏆" : "⭐"}</div>
               <p>{done.finished ? t.bookDone : t.chapterDone}</p>
+              {left > 0 && <p className="small cq-left">{t.cqLeft(left)}</p>}
+              {open.length > 1 && left === 0 && <p className="muted small">{t.cqLaterMany}</p>}
               {done.next ? (
                 <button className="btn primary" onClick={() => go(`/lire/${articleId}/${done.next}`)}>
                   {t.chapter} {done.next} →

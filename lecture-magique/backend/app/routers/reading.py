@@ -112,8 +112,8 @@ def get_chapter(article_id: int, seq: int, user: User = Depends(current_user), c
                  FROM lecture.user_word WHERE user_id = :u AND lemma_id = ANY(:ids)
                  AND status <> 'ignored'"""),
                                    {"u": user.id, "ids": lemma_ids})}
-    from .questions import chapter_question  # questions.py imports this module
-    cq = chapter_question(conn, user, ch.id)
+    from .questions import chapter_questions  # questions.py imports this module
+    cqs = chapter_questions(conn, user, ch.id)
     pics = conn.execute(text("""SELECT id, after_seq, width, height, caption FROM lecture.illustration
         WHERE chapter_id = :c ORDER BY after_seq"""), {"c": ch.id}).all()
     prog = conn.execute(text("SELECT last_chapter, last_paragraph, chapters_done FROM lecture.reading_progress "
@@ -128,8 +128,8 @@ def get_chapter(article_id: int, seq: int, user: User = Depends(current_user), c
         "lemmas": lemmas,
         "senses": senses,
         "words": words,
-        "question": cq["prompt"] if cq else None,
-        "chapter_question": cq,
+        "question": cqs[0]["prompt"] if cqs else None,
+        "chapter_questions": cqs,
         "progress": {"last_chapter": prog.last_chapter, "last_paragraph": prog.last_paragraph,
                      "chapters_done": sorted(prog.chapters_done)} if prog else None,
     }

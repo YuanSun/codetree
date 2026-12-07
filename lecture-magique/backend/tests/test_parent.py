@@ -100,6 +100,16 @@ def test_report_has_each_day_and_each_book(world):
     assert book["words"][0]["taps"] == 2 and len(book["words"]) == 3 and book["words"][0]["sentence"]
     assert book["questions"]["answered"] == 0
 
+    assert book["chapters"][0]["questions"] == {"questions": 1, "answered": 0, "graded": 0, "score": 0.0, "points": 0.0}
+
+    seq = [c["seq"] for c in book["chapters"] if c["taps"]][0]
+    ch = r.get(f"/api/parent/children/{gid}/books/{aid}/chapters/{seq}").json()
+    assert ch["chapter"]["seq"] == seq and ch["chapter"]["words"] > 0
+    assert sum(w["taps"] for w in ch["words"]) == book["chapters"][seq - 1]["taps"]
+    assert g.get(f"/api/me/books/{aid}/chapters/{seq}").json()["words"] == ch["words"]
+    assert login(world, "leo").get(f"/api/me/books/{aid}/chapters/{seq}").status_code == 404
+    assert r.get(f"/api/parent/children/{gid}/books/{aid}/chapters/99").status_code == 404
+
     # a child sees only her own books; an unread book is a 404
     assert g.get(f"/api/me/books/{aid}").json()["book"]["minutes"] == 4
     assert login(world, "leo").get(f"/api/me/books/{aid}").status_code == 404

@@ -6,8 +6,8 @@
 #   options: --publish (don't ask)  --draft (import only, publish later)
 #
 # A book Grace has not opened yet is imported in full (text, words, pictures, questions).
-# A book she has already read or answered keeps its text: only its questions and pictures are refreshed,
-# so her taps and answers stay attached.
+# A book she has already read or answered keeps its text: its new chapters are added (a book sent a few
+# chapters at a time) and its questions and pictures are refreshed, so her taps and answers stay attached.
 set -euo pipefail
 APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTENT="$APP/content"
@@ -59,10 +59,14 @@ set -e
 echo "$out" | grep -v UV_NATIVE_TLS || true
 if [ $rc -ne 0 ]; then
   if grep -q "already point at this article" <<<"$out"; then
-    say "Grace has already started this book: refreshing only its questions and pictures"
-    uv run --frozen python -m importer.article questions "$PACK" 2>&1 | grep -v UV_NATIVE_TLS
-    uv run --frozen python -m importer.article images "$PACK" 2>&1 | grep -v UV_NATIVE_TLS
-    echo "  (its text was not changed; it stays published)"
+    say "Grace has already started this book: adding its new chapters, refreshing its questions and pictures"
+    set +e
+    ext=$(uv run --frozen python -m importer.article extend "$PACK" 2>&1)
+    rc=$?
+    set -e
+    echo "$ext" | grep -v UV_NATIVE_TLS || true
+    [ $rc -eq 0 ] || die "not added (see above): the chapters she has already been given must stay exactly as they were"
+    echo "  (the chapters she already had are unchanged; the book keeps its published/draft status)"
     exit 0
   fi
   die "import refused (see above)"

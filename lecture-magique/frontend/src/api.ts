@@ -49,7 +49,7 @@ export type ChapterData = {
   words: Record<string, WordState>;
   question: string | null;
   /** the chapter's question, to answer at the end of the chapter (null: none) */
-  chapter_question?: ChapterQuestion | null;
+  chapter_questions?: ChapterQuestion[];
   progress: null | { last_chapter: number; last_paragraph: number; chapters_done: number[] };
 };
 
@@ -121,10 +121,18 @@ export type ChildReport = {
            finished: boolean; started: string; lookups: number }[];
 };
 
+export type QuestionStats = { questions: number; answered: number; graded: number; score: number; points: number };
+export type ChapterReport = {
+  book: { id: number; title: string; lang: Lang; chapters: number };
+  chapter: { seq: number; title: string | null; done: boolean; words: number };
+  words: { lemma: string; taps: number; unknown: number; familiarity: number | null; status: string | null;
+           definition: string | null; gloss: string | null; sentence: string | null; surface: string | null; first_at: string }[];
+  questions: QuestionStats;
+};
 export type BookReport = {
   book: { id: number; title: string; lang: Lang; chapters_done: number; chapters: number; last_chapter: number;
           minutes: number; finished: boolean; started: string };
-  chapters: { seq: number; title: string | null; done: boolean; taps: number; words: number }[];
+  chapters: { seq: number; title: string | null; done: boolean; taps: number; words: number; questions: QuestionStats }[];
   days: { day: string; minutes: number }[];
   words: { lemma: string; taps: number; unknown: number; chapter: number; familiarity: number | null; status: string | null;
            definition: string | null; gloss: string | null; sentence: string | null; surface: string | null }[];
@@ -195,6 +203,9 @@ export const api = {
   /** one book in detail: a parent asks about a child, a child (childId null) about herself */
   book: (childId: number | null, articleId: number) =>
     call<BookReport>("GET", childId === null ? `/me/books/${articleId}` : `/parent/children/${childId}/books/${articleId}`),
+  chapterReport: (childId: number | null, articleId: number, seq: number) =>
+    call<ChapterReport>("GET", childId === null ? `/me/books/${articleId}/chapters/${seq}`
+      : `/parent/children/${childId}/books/${articleId}/chapters/${seq}`),
   childAnswers: (childId: number) => call<ChildAnswer[]>("GET", `/parent/children/${childId}/answers`),
   conjugation: (lemmaId: number) => call<Conjugation>("GET", `/lemmas/${lemmaId}/conjugation`),
   lookups: (events: LookupEvent[], keepalive = false) =>

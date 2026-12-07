@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, AnswerKey, ChapterData, Evidence, Question } from "../api";
 import { go } from "../App";
-import { Lang, strings } from "../i18n";
+import { Lang, frTypo, strings } from "../i18n";
 import { ThemePref } from "../prefs";
 import ThemeButton from "./ThemeButton";
 
@@ -56,7 +56,7 @@ export function KeyBox({ k, lang }: { k: AnswerKey; lang: Lang }) {
   return (
     <div className="cq-key">
       <p className="small muted">{t.qCompare}</p>
-      {k.model_answer && <p className="cq-model">{k.model_answer}</p>}
+      {k.model_answer && <p className="cq-model">{frTypo(k.model_answer, lang)}</p>}
       {k.must_answer && <p className="small"><b>{t.qMust}</b> {k.must_answer}</p>}
       {k.avoid && <p className="small"><b>{t.qAvoid}</b> {k.avoid}</p>}
     </div>
@@ -186,7 +186,7 @@ function ChoiceCard({ q, lang, onSaved }: { q: Question; lang: Lang; onSaved: (q
         <div className={`cq-grade${q.grade.score > 0 ? " good" : " bad"}`}>
           <b>{q.grade.score > 0 ? t.qRight : t.qWrong}</b> <span className="small">({q.grade.score} / {q.grade.points})</span>
           {q.grade.score === 0 && right && <p><b>{t.qRightIs}</b> {right}</p>}
-          {q.key?.model_answer && <p>{q.key.model_answer}</p>}
+          {q.key?.model_answer && <p>{frTypo(q.key.model_answer, lang)}</p>}
         </div>
       )}
     </>
@@ -240,7 +240,7 @@ function QuestionCard({ q, n, lang, onSaved, onText }: {
         {q.kind === "writing" ? <span className="pill">{t.qWriting}</span> : q.skill && <span className="pill">{q.skill}</span>}
         {q.points && <span className="pill">{t.qPoints(q.points)}</span>}
       </div>
-      <p className="cq-prompt">{q.prompt}</p>
+      <p className="cq-prompt">{frTypo(q.prompt, lang)}</p>
       {closed ? (
         <>
           <ChoiceCard q={q} lang={lang} onSaved={onSaved} />
