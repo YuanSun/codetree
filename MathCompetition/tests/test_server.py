@@ -261,10 +261,10 @@ class ServerTests(unittest.TestCase):
         res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": ans})[1]
         self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] >= 9}, {9: False, 10: True, 11: False})   # same solution twice / wrong count
         # typed text is forgiving about case, accents and spaces
-        res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P2", "answers": {"8": {"a": "chloé alexe  dan Billy"}, "5": {"a": " 30 "}}})[1]
+        res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": {"8": {"a": "chloé alexe  dan Billy"}, "5": {"a": " 30 "}}})[1]
         self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] in (5, 8)}, {5: True, 8: True})
-        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "nope", "category": "P2", "answers": {}})[0], 404)
-        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "nope", "sample": "y2018", "category": "P2", "answers": {}})[0], 404)
+        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "nope", "category": "P3", "answers": {}})[0], 404)
+        self.assertEqual(self.post("/api/aqjm/grade", {"week": "aqjm", "page": "nope", "sample": "y2018", "category": "P3", "answers": {}})[0], 404)
 
     def test_week12_pages_and_keys(self):
         for path in ("/week/week12/", "/week/week12/lesson", "/week/week12/practice", "/week/week12/homework", "/week/week12/figures.js", "/week/week12/labs.js", "/week/week12/lesson.js"):

@@ -2,21 +2,9 @@
  "title": "AQJM — sample papers",
  "categories": [
   {
-   "id": "P1",
-   "upto": 5,
-   "minutes": 35,
-   "label": "P1 · problems 1–5"
-  },
-  {
-   "id": "P2",
-   "upto": 8,
-   "minutes": 56,
-   "label": "P2 · problems 1–8"
-  },
-  {
    "id": "P3",
    "upto": 11,
-   "minutes": 77,
+   "minutes": 120,
    "label": "P3 · problems 1–11"
   }
  ],

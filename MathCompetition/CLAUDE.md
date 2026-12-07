@@ -47,7 +47,7 @@ Add `"reveal": "2026-12-13T00:00:00-05:00"` (ISO time with offset) to a quiz JSO
 
 `weeks/aqjm/` (number 99, label "AQJM", pinned first on the home page) holds the tutor's sample papers of the Championnat international des jeux
 mathématiques et logiques (quart de finale du Québec). Free-response papers, not multiple choice, so it has its own engine: `static/js/aqjm.js`, `static/css/aqjm.css`, `aqjm.py` (marking).
-- `samples.json` (public): `categories` (P1 = problems 1–5, P2 = 1–8, P3 = 1–11, with exam `minutes` ≈ 7 per problem) and `samples[].problems[]` = `{n, title, blocks:[{p|img|html}], fields:[{id,kind:int|text|choice,label,before,after}], multi?, grid?}`.
+- `samples.json` (public): `categories` (only P3 = problems 1–11, exam `minutes` 120, because the tutor said Grace sits P3; the official table is P1 1–5, P2 1–8, P3 1–11, S1 1–14, S2 1–16 — add an entry to bring one back and the category tabs reappear) and `samples[].problems[]` = `{n, title, blocks:[{p|img|html}], fields:[{id,kind:int|text|choice,label,before,after}], multi?, grid?}`.
   Problems 9+ whose answer sheet says "___ solution(s)" are `multi` (fields `n`, `s1`, `s2`).
 - `answers.json` (private, page key `"key"`): per problem `key`, `show` and a worked `solution`. The server never serves it (404) and never puts it in the page; `POST /api/aqjm/grade` returns it only for a submitted sample.
   Key types: `exact` (every field matches one accepted value; text ignores case/accents/spaces), `solutions` (the count, then one or two *different* valid values), `any` (value groups such as two ways to pay).
