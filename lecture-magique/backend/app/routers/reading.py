@@ -112,8 +112,8 @@ def get_chapter(article_id: int, seq: int, user: User = Depends(current_user), c
                  FROM lecture.user_word WHERE user_id = :u AND lemma_id = ANY(:ids)
                  AND status <> 'ignored'"""),
                                    {"u": user.id, "ids": lemma_ids})}
-    from .questions import chapter_question  # questions.py imports this module
-    cq = chapter_question(conn, user, ch.id)
+    from .questions import chapter_questions  # questions.py imports this module
+    cqs = chapter_questions(conn, user, ch.id)
     pics = conn.execute(text("""SELECT id, after_seq, width, height, caption FROM lecture.illustration
         WHERE chapter_id = :c ORDER BY after_seq"""), {"c": ch.id}).all()
     prog = conn.execute(text("SELECT last_chapter, last_paragraph, chapters_done FROM lecture.reading_progress "
@@ -128,8 +128,8 @@ def get_chapter(article_id: int, seq: int, user: User = Depends(current_user), c
         "lemmas": lemmas,
         "senses": senses,
         "words": words,
-        "question": cq["prompt"] if cq else None,
-        "chapter_question": cq,
+        "question": cqs[0]["prompt"] if cqs else None,
+        "chapter_questions": cqs,
         "progress": {"last_chapter": prog.last_chapter, "last_paragraph": prog.last_paragraph,
                      "chapters_done": sorted(prog.chapters_done)} if prog else None,
     }
@@ -152,6 +152,9 @@ class ProgressIn(BaseModel):
     chapter: int = Field(ge=1)
     paragraph: int = Field(default=1, ge=1)
     seconds: int = Field(default=0, ge=0, le=3600)
+    # The chapter the seconds were spent in. After "j'ai fini" the bookmark (chapter) is already the next one,
+    # but the time still belongs to the chapter she just finished. Defaults to chapter.
+    read_chapter: int | None = Field(default=None, ge=1)
 
 
 @router.put("/progress/{article_id}")
@@ -170,6 +173,11 @@ def put_progress(article_id: int, body: ProgressIn, user: User = Depends(current
             INSERT INTO lecture.reading_day (user_id, article_id, day, seconds) VALUES (:u, :a, current_date, :s)
             ON CONFLICT (user_id, day, article_id) DO UPDATE SET seconds = lecture.reading_day.seconds + :s"""),
                      {"u": user.id, "a": article_id, "s": seconds})
+        conn.execute(text("""
+            INSERT INTO lecture.reading_chapter_day (user_id, chapter_id, day, seconds)
+            SELECT :u, id, current_date, :s FROM lecture.chapter WHERE article_id = :a AND seq = :c
+            ON CONFLICT (user_id, chapter_id, day) DO UPDATE SET seconds = lecture.reading_chapter_day.seconds + :s"""),
+                     {"u": user.id, "a": article_id, "c": body.read_chapter or body.chapter, "s": seconds})
     return {"ok": True}
 
 

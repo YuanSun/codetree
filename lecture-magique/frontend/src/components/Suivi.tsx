@@ -5,11 +5,12 @@ import { ThemePref, usePref } from "../prefs";
 import { LANGS, Lang } from "../i18n";
 import BarChart, { Bar } from "./BarChart";
 import GradingPanel from "./GradingPanel";
-import SuiviBook from "./SuiviBook";
+import SuiviBook, { SuiviChapter } from "./SuiviBook";
 import ThemeButton from "./ThemeButton";
 
 /** Which part of the progress page: overview (tiles + charts), the books list, one book, or the hard words. */
-export type SuiviView = { tab: "apercu" } | { tab: "livres" } | { tab: "mots" } | { tab: "livre"; articleId: number };
+export type SuiviView = { tab: "apercu" } | { tab: "livres" } | { tab: "mots" } | { tab: "livre"; articleId: number }
+  | { tab: "chapitre"; articleId: number; seq: number };
 
 export const short = (iso: string) => {
   const [, m, d] = iso.split("-");
@@ -68,7 +69,7 @@ export default function Suivi({ theme, view, self = false }: {
   };
   useEffect(() => { setAnswers(null); loadAnswers(); }, [kid, self]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const tab = view.tab === "livre" ? "livres" : view.tab;
+  const tab = view.tab === "livre" || view.tab === "chapitre" ? "livres" : view.tab;
   const tabs: { id: string; label: string }[] = [
     { id: "apercu", label: "Aperçu" },
     { id: "livres", label: self ? "Mes livres" : "Livres" },
@@ -91,7 +92,7 @@ export default function Suivi({ theme, view, self = false }: {
         {kids && kids.length > 1 && <span className="sep" />}
         {LANGS.map((l) => (
           <button key={l.lang} aria-pressed={lang === l.lang} className={`chip${lang === l.lang ? " on" : ""}`}
-                  onClick={() => { setLang(l.lang); if (view.tab === "livre") go(`${base}/livres`); }}>{l.label}</button>
+                  onClick={() => { setLang(l.lang); if (tab === "livres") go(`${base}/livres`); }}>{l.label}</button>
         ))}
       </div>
       <nav className="suivi-tabs" role="tablist">
@@ -111,8 +112,13 @@ export default function Suivi({ theme, view, self = false }: {
             <Books rep={rep} self={self} base={base} kid={kid} answers={answers} lang={lang} onImported={loadAnswers} />
           )}
           {view.tab === "livre" && (
-            <SuiviBook key={`${kid}/${view.articleId}`} kid={self ? null : kid} articleId={view.articleId} back={`${base}/livres`}
+            <SuiviBook key={`${kid}/${view.articleId}`} kid={self ? null : kid} articleId={view.articleId} base={base}
                        answers={answers?.filter((a) => a.article.id === view.articleId) ?? null} />
+          )}
+          {view.tab === "chapitre" && (
+            <SuiviChapter key={`${kid}/${view.articleId}/${view.seq}`} kid={self ? null : kid} articleId={view.articleId}
+                          seq={view.seq} base={base}
+                          answers={answers?.filter((a) => a.article.id === view.articleId && a.chapter_seq === view.seq) ?? null} />
           )}
         </>
       )}

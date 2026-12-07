@@ -16,14 +16,16 @@ import { Lang } from "./i18n";
 //   #/questions/<articleId> comprehension questions of an article
 //   #/defi, #/defi/en       this week's challenge (French / English words)
 //   #/mots, #/mots/en       word bag (French / English words)
-//   #/suivi[/<view>]        parents: children's progress (view: livres, livre/<articleId>, mots; none = overview)
+//   #/suivi[/<view>]        parents: children's progress (view: livres, livre/<articleId>, livre/<articleId>/ch/<n>,
+//                           mots; none = overview)
 //   #/progres[/<view>]      a child's own progress (same views)
 type Route = { name: "shelf" } | { name: "read"; articleId: number; seq: number } | { name: "questions"; articleId: number } | { name: "defi"; lang: Lang }
   | { name: "mots"; lang: Lang }
   | { name: "suivi"; view: SuiviView } | { name: "progres"; view: SuiviView };
 
 function suiviView(rest: string): SuiviView {
-  const b = rest.match(/^\/livre\/(\d+)/);
+  const b = rest.match(/^\/livre\/(\d+)(?:\/ch\/(\d+))?/);
+  if (b && b[2]) return { tab: "chapitre", articleId: +b[1], seq: +b[2] };
   if (b) return { tab: "livre", articleId: +b[1] };
   if (rest.startsWith("/livres")) return { tab: "livres" };
   if (rest.startsWith("/mots")) return { tab: "mots" };

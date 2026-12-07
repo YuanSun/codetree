@@ -268,16 +268,78 @@ def test_chapter_question_in_the_reader(world):
         c.execute(text("DELETE FROM lecture.reading_progress"))
     g = login(world, "grace")
     d = g.get(f"/api/articles/{aid}/chapters/1").json()
-    cq = d["chapter_question"]
+    [cq] = d["chapter_questions"]
     assert cq["kind"] == "open" and cq["prompt"] == d["question"] and cq["answer"] is None and cq["key"] is None
-    assert g.get(f"/api/articles/{aid}/chapters/2").json()["chapter_question"] is None  # no question for chapter 2
+    assert g.get(f"/api/articles/{aid}/chapters/2").json()["chapter_questions"] == []  # no question for chapter 2
 
     assert g.post(f"/api/questions/{cq['id']}/answer", json={"body": "Trop tôt"}).status_code == 403  # not finished
     assert g.post(f"/api/chapters/{d['chapter']['id']}/complete", json={}).status_code == 200
     r = g.post(f"/api/questions/{cq['id']}/answer", json={"body": "On ne sait presque rien de lui."})
     assert r.status_code == 200 and r.json()["key"]["model_answer"] == "On ne sait rien de lui."
 
-    again = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_question"]
+    [again] = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"]
     assert again["answer"]["body"] == "On ne sait presque rien de lui." and again["key"]["model_answer"]
     # another child's answer never shows
-    assert login(world, "lea").get(f"/api/articles/{aid}/chapters/1").json()["chapter_question"]["answer"] is None
+    assert login(world, "lea").get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"][0]["answer"] is None
+
+
+def test_several_questions_at_the_end_of_a_chapter(world):
+    """A book read chapter by chapter has a few open questions per chapter: the reader gets them all, in order, and
+    each is answered (and marked) on its own."""
+    aid = world["aid"]
+    pack = copy.deepcopy(world["pack"])
+    first = pack["chapters"][0].pop("question")
+    pack["chapters"][0]["questions"] = [first, {"kind": "open", "prompt": "Où habite Phileas Fogg ?", "model_answer": "Saville-row.",
+                                                "rubric": {"evidence": [{"chapter": 1, "quote": "le numéro 7 de Saville-row"}]}}]
+    pack["chapters"][1]["questions"] = [{"kind": "open", "prompt": "Que se passe-t-il au chapitre 2 ?"}]
+    with world["db"].begin() as c:
+        set_status(c, PACK["slug"], "published")
+        rep = replace_questions(c, pack)
+    assert rep["added"] == 2 and rep["updated"] == 3
+    g = login(world, "grace")
+    qs = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"]
+    assert [q["prompt"] for q in qs] == [first["prompt"], "Où habite Phileas Fogg ?"]
+    r = g.post(f"/api/questions/{qs[1]['id']}/answer", json={"body": "À Saville-row."})
+    assert r.status_code == 200 and r.json()["key"]["evidence"] == [{"chapter": 1, "quote": "le numéro 7 de Saville-row"}]
+    qs = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"]
+    assert qs[0]["answer"] is None and qs[1]["answer"]["body"] == "À Saville-row."
+    assert len(g.get(f"/api/articles/{aid}/chapters/2").json()["chapter_questions"]) == 1
+    page = g.get(f"/api/articles/{aid}/questions").json()["questions"]
+    assert [(q["chapter"] and q["chapter"]["seq"]) for q in page] == [1, 1, 2, None, None]
+
+
+def test_a_book_grows_chapter_by_chapter(world):
+    """Ryan sends the next chapters later: `extend` adds them to the book she is reading, keeping her taps, progress
+    and answers; changing a chapter she already has is refused."""
+    from importer.article import extend_pack
+    aid = world["aid"]
+    small = copy.deepcopy(world["pack"])
+    with world["db"].begin() as c:
+        # start from a book that has only chapter 1, read and answered
+        c.execute(text("DELETE FROM lecture.chapter WHERE article_id = :a AND seq = 2"), {"a": aid})
+        c.execute(text("UPDATE lecture.reading_progress SET chapters_done = ARRAY[1], finished_at = now()"))
+        set_status(c, PACK["slug"], "published")
+    g = login(world, "grace")
+    q1 = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"][0]
+    assert g.post(f"/api/questions/{q1['id']}/answer", json={"body": "Il ne dit rien."}).status_code == 200
+
+    bigger = copy.deepcopy(small)
+    bigger["chapters"][1]["questions"] = [{"kind": "open", "prompt": "Nouveau chapitre : que se passe-t-il ?"}]
+    with world["db"].begin() as c:
+        rep = extend_pack(c, bigger)
+    assert rep["added_chapters"] == [2] and rep["words"] > 0
+    d = g.get(f"/api/articles/{aid}/chapters/2").json()
+    assert [q["prompt"] for q in d["chapter_questions"]] == ["Nouveau chapitre : que se passe-t-il ?"]
+    art = [a for a in g.get("/api/articles").json() if a["id"] == aid][0]
+    assert art["chapter_count"] == 2 and art["progress"]["finished"] is False  # « Reprendre » again
+    q1 = g.get(f"/api/articles/{aid}/chapters/1").json()["chapter_questions"][0]
+    assert q1["answer"]["body"] == "Il ne dit rien."  # her answer stayed attached
+
+    with world["db"].begin() as c:
+        assert extend_pack(c, bigger)["added_chapters"] == []  # running it again changes nothing
+    changed = copy.deepcopy(bigger)
+    changed["chapters"][0]["paragraphs"][0] += " Ajout."
+    with world["db"].begin() as c, pytest.raises(ImportRefused, match="differs"):
+        extend_pack(c, changed)
+    with world["db"].begin() as c, pytest.raises(ImportRefused, match="only grow"):
+        extend_pack(c, {**bigger, "chapters": bigger["chapters"][1:], "questions": []})

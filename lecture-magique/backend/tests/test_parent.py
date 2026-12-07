@@ -100,6 +100,16 @@ def test_report_has_each_day_and_each_book(world):
     assert book["words"][0]["taps"] == 2 and len(book["words"]) == 3 and book["words"][0]["sentence"]
     assert book["questions"]["answered"] == 0
 
+    assert book["chapters"][0]["questions"] == {"questions": 1, "answered": 0, "graded": 0, "score": 0.0, "points": 0.0}
+
+    seq = [c["seq"] for c in book["chapters"] if c["taps"]][0]
+    ch = r.get(f"/api/parent/children/{gid}/books/{aid}/chapters/{seq}").json()
+    assert ch["chapter"]["seq"] == seq and ch["chapter"]["words"] > 0
+    assert sum(w["taps"] for w in ch["words"]) == book["chapters"][seq - 1]["taps"]
+    assert g.get(f"/api/me/books/{aid}/chapters/{seq}").json()["words"] == ch["words"]
+    assert login(world, "leo").get(f"/api/me/books/{aid}/chapters/{seq}").status_code == 404
+    assert r.get(f"/api/parent/children/{gid}/books/{aid}/chapters/99").status_code == 404
+
     # a child sees only her own books; an unread book is a 404
     assert g.get(f"/api/me/books/{aid}").json()["book"]["minutes"] == 4
     assert login(world, "leo").get(f"/api/me/books/{aid}").status_code == 404
@@ -110,3 +120,29 @@ def tokens_chapter(world, token_id):
     with world["db"].connect() as c:
         return c.execute(text("SELECT p.chapter_id FROM lecture.token t JOIN lecture.paragraph p ON p.id = t.paragraph_id "
                               "WHERE t.id = :t"), {"t": token_id}).scalar()
+
+
+def test_reading_time_per_chapter(world):
+    add_parent(world)
+    g = login(world, "grace")
+    with world["db"].connect() as c:
+        aid = c.execute(text("SELECT id FROM lecture.article")).scalar()
+        gid = c.execute(text("SELECT id FROM lecture.app_user WHERE username='grace'")).scalar()
+    g.put(f"/api/progress/{aid}", json={"chapter": 1, "paragraph": 3, "seconds": 300})
+    g.put(f"/api/progress/{aid}", json={"chapter": 1, "paragraph": 5, "seconds": 120})
+    # after "j'ai fini" the bookmark is chapter 2, but the minute was still spent in chapter 1
+    g.put(f"/api/progress/{aid}", json={"chapter": 2, "paragraph": 1, "seconds": 60, "read_chapter": 1})
+    g.put(f"/api/progress/{aid}", json={"chapter": 2, "paragraph": 2, "seconds": 180})
+    g.put(f"/api/progress/{aid}", json={"chapter": 2, "paragraph": 2, "seconds": 0})
+    g.put(f"/api/progress/{aid}", json={"chapter": 99, "paragraph": 1, "seconds": 30})  # no such chapter: book only
+
+    r = login(world, "ryan")
+    book = r.get(f"/api/parent/children/{gid}/books/{aid}").json()
+    assert book["book"]["minutes"] == 12  # 690 s
+    assert [c["minutes"] for c in book["chapters"]] == [8, 3]
+    ch1 = r.get(f"/api/parent/children/{gid}/books/{aid}/chapters/1").json()
+    assert ch1["chapter"]["minutes"] == 8 and len(ch1["days"]) == 1 and ch1["days"][0]["minutes"] == 8
+    assert g.get(f"/api/me/books/{aid}/chapters/2").json()["chapter"]["minutes"] == 3
+    # Leo's time is his own
+    login(world, "leo").put(f"/api/progress/{aid}", json={"chapter": 1, "paragraph": 1, "seconds": 600})
+    assert r.get(f"/api/parent/children/{gid}/books/{aid}").json()["chapters"][0]["minutes"] == 8

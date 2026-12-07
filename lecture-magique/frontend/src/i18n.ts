@@ -23,6 +23,9 @@ const fr = {
   cqSaveFinish: "Enregistrer et finir le chapitre ✓",
   finishWithout: "Finir sans répondre",
   cqLater: "Tu pourras revoir et améliorer ta réponse dans les questions.",
+  cqLaterMany: "Tu pourras revoir et améliorer tes réponses dans les questions.",
+  cqIntro: (n: number) => `${n} questions sur ce chapitre. Réponds à chacune, puis enregistre-la.`,
+  cqLeft: (n: number) => n > 1 ? `Il te reste ${n} questions à répondre, juste au-dessus.` : "Il te reste une question à répondre, juste au-dessus.",
   qTitle: "❓ Questions de compréhension",
   qIntro: "Réponds avec des phrases complètes. Quand on te demande une preuve, cite le texte !",
   qByChapter: "Chapitre par chapitre",
@@ -125,6 +128,9 @@ const en: Strings = {
   cqSaveFinish: "Save my answer and finish ✓",
   finishWithout: "Finish without answering",
   cqLater: "You can look at your answer again and improve it in the questions.",
+  cqLaterMany: "You can look at your answers again and improve them in the questions.",
+  cqIntro: (n: number) => `${n} questions on this chapter. Answer each one, then save it.`,
+  cqLeft: (n: number) => n > 1 ? `You still have ${n} questions to answer, just above.` : "You still have one question to answer, just above.",
   qTitle: "❓ Comprehension questions",
   qIntro: "Answer in full sentences. When a question asks for evidence, quote the text!",
   qByChapter: "Chapter by chapter",
@@ -211,3 +217,9 @@ const en: Strings = {
 };
 
 export const strings = (lang: string | undefined): Strings => (lang === "en" ? en : fr);
+
+/** French typography for texts written in the questions file (prompts, model answers): a narrow no-break space
+ *  before ! ? ; : » and after «, so a « ? » never wraps alone onto the next line. Display only: the stored prompt is
+ *  what identifies a question. */
+export const frTypo = (s: string, lang: string | undefined = "fr"): string =>
+  lang === "en" ? s : s.replace(/ ([!?;:»])/g, "\u202f$1").replace(/« /g, "«\u202f");
