@@ -39,6 +39,7 @@ export default function SuiviBook({ kid, articleId, base, answers }: {
     }
   }
   const tapsTotal = r.chapters.reduce((n, c) => n + c.taps, 0);
+  const chapterMinutes = r.chapters.reduce((n, c) => n + c.minutes, 0);
   const q = r.questions;
   const shownWords = allWords ? r.words : r.words.slice(0, 12);
 
@@ -63,10 +64,13 @@ export default function SuiviBook({ kid, articleId, base, answers }: {
           <BarChart title={r.days.length && dayBars.length >= DAYS_SHOWN ? "Minutes par jour (4 dernières semaines)" : "Minutes par jour"}
                     color="c1" unit="min" bars={dayBars} />
         ) : <div className="chart muted small">Pas encore de temps de lecture enregistré par jour pour ce livre.</div>}
-        <BarChart title="Mots cherchés par chapitre" color="c2" unit="mots"
-                  bars={r.chapters.map((c) => ({ label: String(c.seq), value: c.taps,
-                    tip: `Chapitre ${c.seq}${c.title ? ` — ${c.title}` : ""}\n${c.taps} touchés · ${c.words} mots différents${c.done ? "" : "\npas encore lu"}` }))} />
+        <BarChart title="Minutes par chapitre" color="c2" unit="min"
+                  bars={r.chapters.map((c) => ({ label: String(c.seq), value: c.minutes,
+                    tip: `Chapitre ${c.seq}${c.title ? ` — ${c.title}` : ""}\n${c.minutes} min · ${c.taps} mots cherchés${c.done ? "" : "\npas encore lu"}` }))} />
       </div>
+      {chapterMinutes < b.minutes - 1 && (
+        <p className="muted small">Le temps par chapitre est compté depuis le 7 décembre 2026 : {b.minutes - chapterMinutes} min lues avant ne sont comptées que pour le livre.</p>
+      )}
 
       <h2 className="bag-title">Chapitre par chapitre</h2>
       <p className="muted small">Touchez un chapitre pour voir les mots cherchés et {kid !== null ? "ses réponses" : "tes réponses"}.</p>
@@ -78,7 +82,7 @@ export default function SuiviBook({ kid, articleId, base, answers }: {
                     onClick={() => go(`${base}/livre/${b.id}/ch/${c.seq}`)}>
               <span className="ch-row-num">{c.done ? "✓" : c.seq}</span>
               <span className="ch-row-title"><b>{c.seq}. {c.title ?? `Chapitre ${c.seq}`}</b>
-                <span className="small muted">{c.done ? "lu" : "pas encore lu"} · {c.taps} mot{c.taps > 1 ? "s" : ""} cherché{c.taps > 1 ? "s" : ""}</span>
+                <span className="small muted">{c.done ? "lu" : "pas encore lu"}{c.minutes > 0 && ` · ${c.minutes} min`} · {c.taps} mot{c.taps > 1 ? "s" : ""} cherché{c.taps > 1 ? "s" : ""}</span>
               </span>
               <span className="ch-row-q">
                 <QStats q={c.questions} />
@@ -164,10 +168,13 @@ export function SuiviChapter({ kid, articleId, seq, base, answers }: {
       </div>
       <h2 className="suivi-name">Chapitre {c.seq}{c.title ? ` — ${c.title}` : ""}</h2>
       <div className="tiles">
-        <Tile value={c.done ? "✓" : "—"} label={c.done ? "chapitre lu" : "pas encore lu"} note={`~${c.words} mots, ~${Math.max(1, Math.round(c.words / 120))} min de lecture`} />
+        <Tile value={c.done ? "✓" : "—"} label={c.done ? "chapitre lu" : "pas encore lu"} note={`~${c.words} mots, ~${Math.max(1, Math.round(c.words / 120))} min attendues`} />
         <Tile value={taps} label="mots cherchés" note={`${r.words.length} mots différents`} />
-        <Tile value={`${q.answered}/${q.questions}`} label="questions répondues" />
-        <Tile value={q.graded ? `${q.score.toLocaleString("fr")}/${q.points}` : "—"} label="points" note={q.graded ? `${q.graded} corrigée(s)` : "pas encore corrigé"} />
+        <Tile value={c.minutes} label="minutes de lecture"
+              note={r.days.length > 1 ? `sur ${r.days.length} jours` : r.days.length === 1 ? `le ${short(r.days[0].day)}` : "compté depuis le 7 déc."} />
+        <Tile value={q.graded ? `${q.score.toLocaleString("fr")}/${q.points}` : `${q.answered}/${q.questions}`}
+              label={q.graded ? "points aux questions" : "questions répondues"}
+              note={q.graded ? `${q.graded} corrigée(s) · ${q.answered}/${q.questions} répondues` : q.questions ? "pas encore corrigé" : undefined} />
       </div>
       <button className="btn ghost small" onClick={() => go(`/lire/${articleId}/${seq}`)}>Lire ce chapitre →</button>
 

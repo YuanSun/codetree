@@ -124,7 +124,8 @@ export type ChildReport = {
 export type QuestionStats = { questions: number; answered: number; graded: number; score: number; points: number };
 export type ChapterReport = {
   book: { id: number; title: string; lang: Lang; chapters: number };
-  chapter: { seq: number; title: string | null; done: boolean; words: number };
+  chapter: { seq: number; title: string | null; done: boolean; words: number; minutes: number };
+  days: { day: string; minutes: number }[];
   words: { lemma: string; taps: number; unknown: number; familiarity: number | null; status: string | null;
            definition: string | null; gloss: string | null; sentence: string | null; surface: string | null; first_at: string }[];
   questions: QuestionStats;
@@ -132,7 +133,8 @@ export type ChapterReport = {
 export type BookReport = {
   book: { id: number; title: string; lang: Lang; chapters_done: number; chapters: number; last_chapter: number;
           minutes: number; finished: boolean; started: string };
-  chapters: { seq: number; title: string | null; done: boolean; taps: number; words: number; questions: QuestionStats }[];
+  chapters: { seq: number; title: string | null; done: boolean; taps: number; words: number; minutes: number;
+    questions: QuestionStats }[];
   days: { day: string; minutes: number }[];
   words: { lemma: string; taps: number; unknown: number; chapter: number; familiarity: number | null; status: string | null;
            definition: string | null; gloss: string | null; sentence: string | null; surface: string | null }[];
@@ -173,8 +175,9 @@ export const api = {
   logout: () => call<{ ok: boolean }>("POST", "/auth/logout"),
   articles: () => call<ArticleCard[]>("GET", "/articles"),
   chapter: (articleId: number, seq: number) => call<ChapterData>("GET", `/articles/${articleId}/chapters/${seq}`),
-  progress: (articleId: number, chapter: number, paragraph: number, seconds: number, keepalive = false) =>
-    call("PUT", `/progress/${articleId}`, { chapter, paragraph, seconds }, keepalive),
+  progress: (articleId: number, chapter: number, paragraph: number, seconds: number, keepalive = false,
+             readChapter?: number) =>
+    call("PUT", `/progress/${articleId}`, { chapter, paragraph, seconds, read_chapter: readChapter }, keepalive),
   complete: (chapterId: number, openedAt: string) =>
     call<{ next_seq: number | null; exposures: number; finished: boolean; chapters_done: number[] }>(
       "POST", `/chapters/${chapterId}/complete`, { opened_at: openedAt }),

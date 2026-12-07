@@ -196,9 +196,11 @@ def build_book(conn: Connection, kid_id: int, article_id: int) -> dict:
     per_ch = _questions_by_chapter(conn, kid_id, article_id)
     chapters = [{
         "seq": c.seq, "title": c.title, "done": c.seq in done, "taps": c.taps, "words": c.words,
-        "questions": per_ch.get(c.seq, _NO_QUESTIONS),
+        "questions": per_ch.get(c.seq, _NO_QUESTIONS), "minutes": round(c.seconds / 60),
     } for c in conn.execute(text("""
-        SELECT c.seq, c.title, count(e.id) AS taps, count(DISTINCT e.lemma_id) AS words
+        SELECT c.seq, c.title, count(e.id) AS taps, count(DISTINCT e.lemma_id) AS words,
+               (SELECT coalesce(sum(seconds), 0) FROM lecture.reading_chapter_day r
+                 WHERE r.chapter_id = c.id AND r.user_id = :k) AS seconds
         FROM lecture.chapter c
         LEFT JOIN lecture.paragraph pa ON pa.chapter_id = c.id
         LEFT JOIN lecture.token t ON t.paragraph_id = pa.id
@@ -303,6 +305,10 @@ def build_chapter(conn: Connection, kid_id: int, article_id: int, seq: int) -> d
         WHERE c.article_id = :a AND c.seq = :s"""), p).first()
     if not c:
         raise HTTPException(404, "Chapitre introuvable (ou livre pas encore commencé)")
+    rows = conn.execute(text(
+        "SELECT day, seconds FROM lecture.reading_chapter_day WHERE user_id = :k AND chapter_id = :c ORDER BY day"),
+        {"k": kid_id, "c": c.id}).all()
+    days = [{"day": r.day.isoformat(), "minutes": round(r.seconds / 60)} for r in rows]
     words = []
     for w in conn.execute(text("""
         SELECT l.id, l.lemma, count(*) AS taps, count(*) FILTER (WHERE e.self_rating = 'unknown') AS unknown,
@@ -328,7 +334,9 @@ def build_chapter(conn: Connection, kid_id: int, article_id: int, seq: int) -> d
         })
     return {
         "book": {"id": article_id, "title": c.book, "lang": c.lang, "chapters": c.chapters},
-        "chapter": {"seq": c.seq, "title": c.title, "done": c.seq in set(c.chapters_done or []), "words": c.words},
+        "chapter": {"seq": c.seq, "title": c.title, "done": c.seq in set(c.chapters_done or []), "words": c.words,
+                    "minutes": round(sum(r.seconds for r in rows) / 60)},
+        "days": days,
         "words": words,
         "questions": _questions_by_chapter(conn, kid_id, article_id).get(seq, _NO_QUESTIONS),
     }

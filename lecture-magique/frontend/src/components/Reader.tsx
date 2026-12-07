@@ -129,7 +129,7 @@ export default function Reader({ articleId, seq, theme }: {
     lastTick.current = now;
     const where = finishedAt.current ?? { chapter: seq };
     const para = finishedAt.current ? 1 : currentPara.current;
-    void api.progress(articleId, where.chapter, para, Math.min(secs, 600), keepalive).catch(() => undefined);
+    void api.progress(articleId, where.chapter, para, Math.min(secs, 600), keepalive, seq).catch(() => undefined);
   }, [articleId, seq]);
 
   useEffect(() => {

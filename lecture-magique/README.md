@@ -8,8 +8,8 @@ review). Design: [`docs/DESIGN.md`](docs/DESIGN.md). Engineering rules and phase
 the tense of each verb on the card, FSRS scheduling, the Monday *Défi de la semaine* and *Mon sac à mots*.
 Children get **📊 Mes progrès** (their own data only). Parents get a **📊 Suivi** page (log in with a `parent` account), in three tabs. **Aperçu**: this week in four
 numbers, and minutes read, words looked up and défi scores per week; tap a week (or **Jours**) to see its seven days,
-with the books read each day. **Livres**: one row per book, each opening its own page (minutes per day, words looked up
-per chapter, chapters read, the words she looked up in it, and her answers to its questions). **Mots difficiles**: the
+with the books read each day. **Livres**: one row per book, each opening its own page (minutes per day, minutes per
+chapter, chapters read, the words she looked up in it, and her answers to its questions). **Mots difficiles**: the
 hardest words with the sentence where she met them. The same data is
 available in the terminal: `psql -d postgres -v kid=grace -f tools/progress.sql`.
 **English reading:** English texts next to the French books (bookshelf switch 🇫🇷 / 🇬🇧), English word card from
@@ -66,7 +66,9 @@ dictionary → create accounts → import and publish the book → bookmark it o
 **A book chapter by chapter.** For a long book sent a few chapters at a time, the questions file gives each chapter a
 list of open questions (`"chapters": {"1": [{…}, {…}, {…}]}`) and usually no end-of-book set until the book is
 complete. She answers them all at the end of the chapter in the reader; the parent's book page lists the chapters,
-and each chapter has its own page (read or not, words looked up, her answers and points). Next chapters: add them to
+and each chapter has its own page (read or not, minutes spent on it, words looked up, her answers and points).
+Reading time per chapter (`lecture.reading_chapter_day`, migration 0006) is counted from 7 December 2026; time
+read before that is only counted per book and per day. Next chapters: add them to
 the same `<book>.txt` (same slug) and questions file, and run `tools/weekly.sh` again.
 
 The formats are in `tools/text2pack.py` (text) and the skill (questions). A closed question is

@@ -152,6 +152,9 @@ class ProgressIn(BaseModel):
     chapter: int = Field(ge=1)
     paragraph: int = Field(default=1, ge=1)
     seconds: int = Field(default=0, ge=0, le=3600)
+    # The chapter the seconds were spent in. After "j'ai fini" the bookmark (chapter) is already the next one,
+    # but the time still belongs to the chapter she just finished. Defaults to chapter.
+    read_chapter: int | None = Field(default=None, ge=1)
 
 
 @router.put("/progress/{article_id}")
@@ -170,6 +173,11 @@ def put_progress(article_id: int, body: ProgressIn, user: User = Depends(current
             INSERT INTO lecture.reading_day (user_id, article_id, day, seconds) VALUES (:u, :a, current_date, :s)
             ON CONFLICT (user_id, day, article_id) DO UPDATE SET seconds = lecture.reading_day.seconds + :s"""),
                      {"u": user.id, "a": article_id, "s": seconds})
+        conn.execute(text("""
+            INSERT INTO lecture.reading_chapter_day (user_id, chapter_id, day, seconds)
+            SELECT :u, id, current_date, :s FROM lecture.chapter WHERE article_id = :a AND seq = :c
+            ON CONFLICT (user_id, chapter_id, day) DO UPDATE SET seconds = lecture.reading_chapter_day.seconds + :s"""),
+                     {"u": user.id, "a": article_id, "c": body.read_chapter or body.chapter, "s": seconds})
     return {"ok": True}
 
 
