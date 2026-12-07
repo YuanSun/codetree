@@ -1,0 +1,980 @@
+{
+ "y2018": {
+  "1": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "4"
+     ]
+    }
+   },
+   "show": "4 mouvements",
+   "solution": [
+    "The 6 and the 9 are the same except for **one card**: the 6 has a card at the lower left (row 4, column 1) that the 9 does not have, and the 9 has a card at the upper right (row 2, column 3) that the 6 does not have.",
+    "That card has to go 2 columns right and 2 rows up, so **at least 2 + 2 = 4 moves** are needed (a move shifts one card by one square).",
+    "Four are enough: (1) lower-left card one square right; (2) the right-hand card in row 3 goes up one; (3) the card below it goes up one; (4) the card from step 1 goes right into the gap. → **4**."
+   ]
+  },
+  "2": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "67"
+     ]
+    }
+   },
+   "show": "67",
+   "solution": [
+    "The allowed digits are 3, 4, 5, 6, 7, 8 — six digits.",
+    "One-digit numbers: 6 of them (3 to 8). Two-digit numbers come next, in groups of six: 33–38, 43–48, 53–58, 63–68.",
+    "The 29th number is the 29 − 6 = 23rd two-digit one. Groups of 6: 6, 12, 18 → the 4th group (63–68) starts at the 19th, so the 23rd is the 5th of that group: 63, 64, 65, 66, **67**."
+   ]
+  },
+  "3": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "12"
+     ]
+    }
+   },
+   "show": "12 faces",
+   "solution": [
+    "The solid on the right is a **prism**: its front face is a polygon, and the back face is an identical copy.",
+    "Count the corners of the front polygon: the tall bar, the arm going right, and the notch underneath give a shape with **10 sides**.",
+    "Each side of the polygon gives one rectangular face. So the solid has 10 + 2 (front and back) = **12** faces."
+   ]
+  },
+  "4": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "8"
+     ]
+    }
+   },
+   "show": "8 crayons",
+   "solution": [
+    "Let Julie have J pencils. Then Maurice has J + 3 and Alice has 2J.",
+    "Maurice has two fewer than Alice: J + 3 = 2J − 2, so **J = 5**.",
+    "Maurice: 5 + 3 = **8** (Alice has 10 — and 10 − 2 = 8 ✓)."
+   ]
+  },
+  "5": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "30"
+     ]
+    }
+   },
+   "show": "30 billes",
+   "solution": [
+    "The number of marbles must be a multiple of 2, of 3 and of 5.",
+    "The smallest such number is 2 × 3 × 5 = **30**."
+   ]
+  },
+  "6": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "42"
+     ]
+    }
+   },
+   "show": "42",
+   "solution": [
+    "Work backwards from 60. The second number x satisfies x + (digit sum of x) = 60. Try x = 51: 51 + 5 + 1 = 57 ✗; x = 48: 48 + 4 + 8 = 60 ✓ (x = 54 gives 63, x = 57 gives 69 — too big).",
+    "Now the first number y: y + (digit sum of y) = 48. Try y = 42: 42 + 4 + 2 = 48 ✓. (Other tries such as 39 give 51 and 36 gives 45.)",
+    "Check forwards: 42 → 48 → 60 ✓. The answer is **42**."
+   ]
+  },
+  "7": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "25"
+     ]
+    }
+   },
+   "show": "25 balles",
+   "solution": [
+    "Think of the **worst luck** possible: you pull 9 white, 9 blue and all 6 red. That is 9 + 9 + 6 = 24 balls and you still have no colour with 10.",
+    "The very next ball must be white or blue and gives 10 of a colour. So you need **25** balls."
+   ]
+  },
+  "8": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "CADB",
+      "ChloeAlexeDanBilly"
+     ]
+    }
+   },
+   "show": "Chloé, Alexe, Dan, Billy (C A D B)",
+   "solution": [
+    "Look at Étienne (Alexe before Billy), Francis (Chloé before Alexe) and Henri (Billy before Chloé). Together they would say Chloé < Alexe < Billy < Chloé — impossible. So the one who is wrong is one of these three.",
+    "If Étienne or Francis were wrong, Henri’s statement would be true and the other statements (Gilles, Isidore, Jacques) would clash with it: for example Billy < Chloé < Dan < Billy is a loop. So the wrong one is **Henri**.",
+    "Believe the other five: Chloé < Alexe, Alexe < Billy, Alexe < Dan, Dan < Billy, Chloé < Dan. The order is **Chloé, Alexe, Dan, Billy**."
+   ]
+  },
+  "9": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "5",
+     "8"
+    ]
+   },
+   "show": "2 solutions : 5 et 8",
+   "solution": [
+    "Each line is (centre) + (a pair of opposite discs). So the three pairs of outer numbers all have the same sum.",
+    "Total of all numbers: 1 + 2 + 3 + 5 + 6 + 7 + 8 = 32. If the centre is c, the six others add to 32 − c and must split into 3 pairs with equal sums, so 32 − c is a multiple of 3: c = 2, 5 or 8.",
+    "c = 5: pairs 1+8, 2+7, 3+6 all make 9 ✓ (line sum 14). c = 8: pairs 1+7, 2+6, 3+5 all make 8 ✓ (line sum 16). c = 2: the others 1, 3, 5, 6, 7, 8 would need pairs of sum 10: 3+7, 5+5 ✗.",
+    "So there are **2 solutions: 5 and 8**."
+   ]
+  },
+  "10": {
+   "key": {
+    "t": "solutions",
+    "n": 4,
+    "valid": [
+     "29",
+     "38",
+     "47",
+     "56"
+    ]
+   },
+   "show": "4 solutions : 29, 38, 47, 56",
+   "solution": [
+    "If the number is ab (tens a, units b), adding its reverse gives 10a + b + 10b + a = **11(a + b)**.",
+    "For 11 × (a + b) to be a perfect square, a + b must be 11 (the sum of two digits is at most 18, and 11 × 11 = 121 = 11²).",
+    "Two-digit numbers below 60 with digit sum 11: **29, 38, 47, 56** (e.g. 29 + 92 = 121 = 11²). So there are 4 solutions."
+   ]
+  },
+  "11": {
+   "key": {
+    "t": "solutions",
+    "n": 3,
+    "valid": [
+     "78",
+     "98",
+     "110"
+    ]
+   },
+   "show": "3 solutions : 78, 98, 110 (cm²)",
+   "solution": [
+    "A polygon with 6 sides that are all horizontal or vertical is an **L-shape**: a big rectangle H × V with a rectangular notch w × h cut from a corner. Its sides are H, V, H − w, w, V − h and h.",
+    "So the horizontal sides are H, w and H − w (the biggest is the sum of the other two) and the same for the vertical ones. Splitting 3, 5, 6, 8, 10, 16 into two such triples: only **3 + 5 = 8** and **6 + 10 = 16** work.",
+    "Take the big rectangle 8 × 16 = 128, and cut a notch w × h with w ∈ {3, 5} and h ∈ {6, 10}: areas 128 − 18 = 110, 128 − 30 = 98, 128 − 30 = 98, 128 − 50 = 78.",
+    "So there are **3 different areas: 78, 98 and 110 cm²**."
+   ]
+  }
+ },
+ "y2019": {
+  "1": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "4"
+     ]
+    }
+   },
+   "show": "4",
+   "solution": [
+    "Next to the 1, a number must make 6, 7 or 8 with it, so its neighbours are 5 or 6 (1 + 5 = 6, 1 + 6 = 7).",
+    "Say the upper-left circle is 5 and the lower one is 6. After 5 comes 2 or 3 (5 + 2 = 7, 5 + 3 = 8). After the 6 comes 2 (6 + 2 = 8; 6 + 1 is used). So the circle next to 6 is 2, the one next to 5 is 3 and the grey circle holds the last number, **4** (3 + 4 = 7 and 4 + 2 = 6 ✓).",
+    "Swap the roles (6 above, 5 below) and you get 2, 3 the other way round and the grey circle is still **4**."
+   ]
+  },
+  "2": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "n": [
+      "2"
+     ],
+     "shape": [
+      "cercle"
+     ]
+    }
+   },
+   "show": "un 2 dans un cercle",
+   "solution": [
+    "Do the **shapes** first. Row 1 has a circle and a triangle, so its middle cell is a square. Column 1 has a circle (top) and a square (bottom), so the middle of column 1 is a triangle. In row 3 the shapes left are circle and triangle; column 3 already has a triangle at the top, so the grey cell is a **circle**.",
+    "Now the **digits**. Row 1 has 1 and 3, so its middle is 2. Row 3 has a 3, so its other two cells are 1 and 2. Column 2 already has the 2 (row 1), so the bottom middle is 1 — and the grey cell is **2**.",
+    "The grey cell is a **2 in a circle**."
+   ]
+  },
+  "3": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "9"
+     ]
+    }
+   },
+   "show": "9",
+   "solution": [
+    "A big triangle is a **centre** triangle plus the three small triangles touching its sides. On the strip there are only four places for it.",
+    "Centre 3 (with 0, 2, 5): sum 10. Centre 7 (with 9, 5, 11): sum 32. Centre 0 (with 2, 1, 3): sum 6. Centre 9 (with 1, 2, 7): 9 + 1 + 2 + 7 = **19** ✓.",
+    "So the centre number is **9**."
+   ]
+  },
+  "4": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "2"
+     ]
+    }
+   },
+   "show": "2 caméras",
+   "solution": [
+    "The circle in the middle of the middle row is linked to 6 others, so one camera there watches 7 circles at most. There are 10 circles, so **one camera is not enough**.",
+    "Put one camera on the left circle of the middle row and one on the right circle of the middle row. The first watches itself and 5 neighbours, the second watches itself and 4 more — together all ten circles are watched. → **2**."
+   ]
+  },
+  "5": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "1"
+     ]
+    }
+   },
+   "show": "1 point",
+   "solution": [
+    "Two faces that are seen together on the same picture are **neighbours**, never opposite. The three pictures show the corners (top, front, right): (1, 6, 4), (5, 4, 2) and (2, 3, 5).",
+    "4 is next to 1, 6, 5 and 2, so it is opposite 3. That leaves two ways to pair the others: 1↔2 with 6↔5, or 1↔5 with 6↔2.",
+    "Only the first one lets all three pictures show the same die: with 1↔5 and 6↔2 the second picture would be the mirror image of the first (the numbers would go round the corner the other way). So **1 is opposite 2**, and the face under the 2 on top of the third picture is **1**."
+   ]
+  },
+  "6": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "2023"
+     ]
+    }
+   },
+   "show": "2023",
+   "solution": [
+    "Go up from 2020 and look at the digit sums: 2021 → 5, 2022 → 6, **2023 → 7**.",
+    "Is 2023 divisible by 7? 7 × 289 = 2023 ✓. It is the first number after 2020 with digit sum 7, and it is divisible by 7: **2023**."
+   ]
+  },
+  "7": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "3"
+     ]
+    }
+   },
+   "show": "3 couleurs",
+   "solution": [
+    "The 5 circles of the outer ring form a loop of **odd** length. With only 2 colours you would have to alternate round the loop, and with 5 circles the last one would clash with the first. So you need **at least 3** colours.",
+    "Three are enough. For example, going round the outer pentagon from the top: 1, 2, 1, 2, 3; and going round the inner five circles (each next to the outer circle it is linked to): 2, 1, 3, 3, 2. No two linked circles share a colour. → **3**."
+   ]
+  },
+  "8": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "29122192"
+     ]
+    }
+   },
+   "show": "29122192 (le 29 décembre 2192)",
+   "solution": [
+    "A date written DDMMYYYY is a palindrome when the year is the **reverse** of DDMM. So if the day is d₁d₂ and the month is m₁m₂, the year is m₂m₁d₂d₁.",
+    "The month is at most 12, so the 2nd digit of the year (m₁) is 0 or 1; and the year is at most 3000. The first digit of the year is the month’s last digit: a year in the 3000s would be 30xx or 31xx — too big (and 3000 itself would need day 00). So the year starts with 2 and the month ends in 2.",
+    "To get the latest year choose month 12 (year 21xy). The year is 21 d₂ d₁, so we want the biggest d₂ d₁ such that the day d₁d₂ is real: d₂ = 9 and d₁ = 2 gives the day **29** (a bigger d₁ would make the day 39 or more).",
+    "The date is 29 December 2192: **29122192** (it reads the same backwards ✓)."
+   ]
+  },
+  "9": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "1960",
+     "2010"
+    ]
+   },
+   "show": "2 solutions : 1960 et 2010",
+   "solution": [
+    "Call the last two digits of the birth year x. If he was born in 19xx, his age in 2020 is 2020 − (1900 + x) = 120 − x, and that must equal x: x = 60 → born in **1960**.",
+    "If he was born in 20xx, his age is 2020 − (2000 + x) = 20 − x = x, so x = 10 → born in **2010** (he turns 10).",
+    "A 18xx birth would need an age of 220 − x = x → x = 110, impossible. So there are **2 solutions**."
+   ]
+  },
+  "10": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "3976"
+    ]
+   },
+   "show": "1 solution : 3976",
+   "solution": [
+    "Clues 1 and 3 both contain 3 (first) and 7 (third). Suppose they are right. Clue 3 then has its two well-placed digits: 3 and 7, so 5 and 8 are not in the code at all (any extra common digit would make three).",
+    "Clue 2 (3-5-6-8) has 2 common digits: the 3 (well placed) and one misplaced — it must be the 6, in the code but not third. Clue 1 (3-4-7-6) needs 3 well placed digits: 3, 7 and a third: the 6 must be **fourth** (the 4 cannot also be in the code, or clue 1 would show 4 common digits).",
+    "So the code is 3 _ 7 6. Clue 4 (9-6-4-3) has three common digits, all misplaced: 6 (fourth in the code, second in the clue ✓), 3 (first in the code, fourth in the clue ✓) and the third one is **9** (it must be the code’s 2nd digit, while it is 1st in the clue ✓).",
+    "The code is **3976**."
+   ]
+  },
+  "11": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "152"
+    ]
+   },
+   "show": "1 solution : 152",
+   "solution": [
+    "Write n = OUI. Then OOUUI = 11 000·O + 110·U + I, so the equation says n² = 2 × OOUUI = 22 000·O + 220·U + 2·I.",
+    "Try O = 1: then n is between 100 and 199 and n² is between 22 000 and 24 000, so n is between 149 and 154. Test each against the form 22 000 + 220·U + 2·I: **152² = 23 104** = 22 000 + 220 × 5 + 2 × 2 ✓ with O = 1, U = 5, I = 2 (check: 2 × 11 552 = 23 104). The others (149, 150, 151, 153, 154) do not fit.",
+    "For O = 2 or more nothing works (checked), so OUI = **152**."
+   ]
+  }
+ },
+ "y2020": {
+  "1": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "0_1": [
+      "2"
+     ],
+     "0_2": [
+      "4"
+     ],
+     "0_3": [
+      "3"
+     ],
+     "1_0": [
+      "2"
+     ],
+     "1_2": [
+      "5"
+     ],
+     "1_4": [
+      "4"
+     ],
+     "2_1": [
+      "5"
+     ],
+     "2_2": [
+      "1"
+     ],
+     "2_3": [
+      "2"
+     ],
+     "2_4": [
+      "3"
+     ],
+     "3_0": [
+      "5"
+     ],
+     "3_2": [
+      "3"
+     ],
+     "3_4": [
+      "2"
+     ],
+     "4_1": [
+      "4"
+     ],
+     "4_3": [
+      "5"
+     ]
+    }
+   },
+   "show": "1 2 4 3 5 / 2 3 5 1 4 / 4 5 1 2 3 / 5 1 3 4 2 / 3 4 2 5 1",
+   "solution": [
+    "Look for numbers that can only go in one place. The 1s of rows 1, 2, 4 and 5 are in columns 1, 4, 2 and 5, so the 1 of row 3 must be in column 3.",
+    "Row 5 (3 _ 2 _ 1) needs 4 and 5. Column 4 already has a 4 (row 4), so row 5 is **3 4 2 5 1**. Keep asking “what is missing in this row and in this column?” for the other rows.",
+    "The completed square is: 1 2 4 3 5 / 2 3 5 1 4 / 4 5 1 2 3 / 5 1 3 4 2 / 3 4 2 5 1."
+   ]
+  },
+  "2": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "G"
+     ]
+    }
+   },
+   "show": "Le sommet G",
+   "solution": [
+    "From G the neighbours are C, D, H, I (1 thread). From them: A (via C), B (via D), E and J and L (via H), F and K (via I). Every other vertex is reached in at most 2 threads. ✓",
+    "The other candidates fail: from H, vertex A is 3 threads away (H–G–C–A); from I, vertex B is far; and so on. The only vertex that works is **G**."
+   ]
+  },
+  "3": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "19"
+     ]
+    }
+   },
+   "show": "19 petits cubes",
+   "solution": [
+    "Standing in front of a corner you can see three faces of the big cube: the top, the front and the right side (the bottom is on the table).",
+    "The cubes you **cannot** see are those that are not on any of these three faces: they form a smaller 2 × 2 × 2 cube at the back, behind and below. That is 8 cubes.",
+    "So you see 27 − 8 = **19** small cubes."
+   ]
+  },
+  "4": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "20"
+     ]
+    }
+   },
+   "show": "20 insectes",
+   "solution": [
+    "All six numbered vertices together hold 6 + 4 + 3 + 5 + 2 + 1 = 21 insects. Can the lizard visit them all? Vertex 1 touches only A, D and 5. If it passes through 1 it must come in from A or 5 and leave to D or 5 …",
+    "The route A → 4 → 5 → 3 → 6 → 2 → D goes along edges only, never repeats a vertex, skips just the 1, and eats 4 + 5 + 3 + 6 + 2 = **20** insects.",
+    "To eat all 21 it would have to pass through 1 too, but then the lizard cannot get round the whole cube without repeating a vertex (we tried every route), so 20 is the maximum."
+   ]
+  },
+  "5": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "B"
+     ]
+    }
+   },
+   "show": "Le point B",
+   "solution": [
+    "Use the squares: the field is 6 squares wide and 4 high, so its area is 24 squares. Each part must be 12 squares.",
+    "Put A at (0, 0), M at (1, 4) and N at (5, 3). Join N to the point (p, 0) on the bottom edge. The left part is the polygon (0,0), (p,0), (5,3), (1,4), (0,4) with area (3p + 21) ÷ 2.",
+    "Set it equal to 12: 3p + 21 = 24, so p = 1. That is the point **B**."
+   ]
+  },
+  "6": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "74777"
+     ]
+    }
+   },
+   "show": "74777 (= 2021 × 37)",
+   "solution": [
+    "Only five numbers can be made with four 7s and one 4: 47777, 74777, 77477, 77747 and 77774.",
+    "Since 2021 = 43 × 47, test them: **74777 = 2021 × 37** ✓. (None of the other four is a multiple of 2021.)"
+   ]
+  },
+  "7": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "31"
+     ]
+    }
+   },
+   "show": "31 sièges",
+   "solution": [
+    "When 8 and 17 pass each other they are at the same height, so they are the same number of chairs away from chair 28 (going round each side of the loop).",
+    "Chair 8 is 28 − 8 = 20 chairs from 28. Going the other way round from 28 to 17 passes the last chair, then chair 1, so it is (N − 28) + 17 chairs. Set 20 = N − 28 + 17 = N − 11.",
+    "So N = **31** chairs."
+   ]
+  },
+  "8": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "17"
+     ]
+    }
+   },
+   "show": "17 années",
+   "solution": [
+    "We want 4-digit years from 1000 to 2021 that use **all three** digits 0, 1 and 2 and nothing else (one of them appears twice).",
+    "**Years 1000–1999:** the thousands digit is 1, so the other three digits (each 0, 1 or 2) must include a 0 and a 2. There are 27 ways to write them with 0, 1, 2; take away the 8 without any 0, the 8 without any 2, and add back the 1 (111) counted twice: 27 − 8 − 8 + 1 = **12**.",
+    "**Years 2000–2021:** 2001, 2010, 2011, 2012 and 2021 → **5** (2000, 2002 and 2020 have no 1).",
+    "In all: 12 + 5 = **17**."
+   ]
+  },
+  "9": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "6"
+     ]
+    }
+   },
+   "show": "6 chevaux",
+   "solution": [
+    "The perimeter is 30, so width + length = 15. The width is between 2 and 7 (at least 2, and no more than the length).",
+    "The enclosures are 2×13, 3×12, 4×11, 5×10, 6×9 and 7×8: that is **6** enclosures, so Valérie has 6 horses."
+   ]
+  },
+  "10": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "44"
+     ]
+    }
+   },
+   "show": "44 cartes",
+   "solution": [
+    "What matters is which **values** you hold, not the suits. To avoid five values in a row, you must be missing at least one value in every block of 5 consecutive values.",
+    "The 13 values form a line. Remove just two values — the 5th (6) and the 10th (valet) — and every block of 5 consecutive values loses at least one. You keep 11 values.",
+    "Each value has 4 suits: 11 × 4 = **44** cards. Removing only one value is not enough (some block of 5 would stay complete)."
+   ]
+  },
+  "11": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "74"
+     ]
+    }
+   },
+   "show": "74 rectangles",
+   "solution": [
+    "**Straight rectangles:** choose 2 of the 5 columns and 2 of the 4 rows: C(5,2) × C(4,2) = 10 × 6 = **60**.",
+    "**Tilted at 45°:** the sides go along diagonals. A tilted square with side (1,1)/(−1,1) fits in a 2×2 box: 3 × 2 = 6 places. Rectangles 1×2 and 2×1 of diagonal steps fit in a 3×3 box: 2 places each → 4. Total 10.",
+    "**Tilted with slope 2 or ½:** the square with sides (1,2) and (−2,1) fits in a 3×3 box: 2 places; its mirror image (2,1)/(−1,2) another 2 → 4.",
+    "In all: 60 + 10 + 4 = **74**."
+   ]
+  }
+ },
+ "y2021": {
+  "1": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "4"
+     ]
+    }
+   },
+   "show": "4 jetons",
+   "solution": [
+    "Discs touch only along rows and columns. Four blue discs that never touch each other must be the **four corners** (any other choice leaves two blues touching).",
+    "The 5 reds are then the four middles of the sides and the centre. Each red on a side touches a corner (blue). The centre red touches only other reds.",
+    "So **4** reds touch a blue (and each red still touches another red ✓)."
+   ]
+  },
+  "2": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "CDAEB"
+     ]
+    }
+   },
+   "show": "C, D, A, E, B",
+   "solution": [
+    "A group of three cards can only be removed when **no other card lies on top of any of them**. So look for letters that are never covered.",
+    "The C cards are on top of everything they touch (the middle C covers an A, a D and an E; the top-left C covers a B and an A) and nothing covers a C: remove **C** first.",
+    "Then the D cards: they covered A, B and E cards and now nothing is above them → **D**. Next A (it still covers E and B), then E (it still covers a B), and finally **B**.",
+    "Order: **C, D, A, E, B**."
+   ]
+  },
+  "3": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "8"
+     ]
+    }
+   },
+   "show": "8 façons",
+   "solution": [
+    "Count the number k of 2-dollar coins used. The rest, 17 − 2k dollars, is paid in 1-dollar coins, and she has only 15 of them: 17 − 2k ≤ 15 → k ≥ 1.",
+    "Also 2k ≤ 17 → k ≤ 8 (and she has at least 8 of the 10 coins). So k = 1, 2, 3, 4, 5, 6, 7, 8: **8** ways."
+   ]
+  },
+  "4": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "15"
+     ]
+    }
+   },
+   "show": "15 cases",
+   "solution": [
+    "Here is a way to colour **15** cells with no two touching (X = coloured):<pre>   X·X\n   ···\n   X·X\nX·······X\n··X·X·X··\nX·······X\n   X·X\n   ···\n   X·X</pre>",
+    "And 15 is the most: cut the cross into 15 groups (the same letter) in which all the cells touch each other:<pre>   IIL\n   IIL\n   MJJ\nEEMOJNNHH\nEGCOONNBB\nGGCCADDBB\n   AAD\n   KKF\n   KFF</pre>",
+    "In a group the cells touch, so at most one cell of each group can be coloured: at most 15 in all. So the maximum is **15**."
+   ]
+  },
+  "5": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "top": [
+      "5"
+     ],
+     "right": [
+      "8"
+     ],
+     "bl": [
+      "6"
+     ],
+     "bm": [
+      "7"
+     ],
+     "br": [
+      "9"
+     ]
+    }
+   },
+   "show": "haut 5 · droite 8 · bas gauche 6 · bas milieu 7 · bas droite 9",
+   "solution": [
+    "Call the top circle T. The left side: T + 11 + (bottom-left) = 22, so T + bottom-left = 11. The middle line: T + 10 + (bottom-middle) = 22, so T + bottom-middle = 12.",
+    "With numbers from 5 to 9: T = 5 gives bottom-left 6 and bottom-middle 7 (T = 6 would need a second 6). Then the numbers left are 8 and 9.",
+    "Right side: 5 + right + bottom-right = 22 → they are 8 and 9. Bottom: 6 + 7 + bottom-right = 22 → bottom-right = 9, so the circle on the right side is 8."
+   ]
+  },
+  "6": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "sq": [
+      "6"
+     ],
+     "ci": [
+      "9"
+     ],
+     "tr": [
+      "3"
+     ]
+    }
+   },
+   "show": "carré 6 g · cercle 9 g · triangle 3 g",
+   "solution": [
+    "Call a green square g, a blue circle c and a yellow triangle t. The balances say 3g + c = 27, 2g + t + c = 24 and 2c + t = 21.",
+    "Take the first from the second: (2g + t + c) − (3g + c) = 24 − 27, so t − g = −3, that is **g = t + 3**.",
+    "Put that in the first: 3(t + 3) + c = 27, so c = 18 − 3t. Then 2c + t = 21 becomes 36 − 6t + t = 21, so t = 3. Then g = 6 and c = 9.",
+    "Check: 18 + 9 = 27 ✓, 12 + 3 + 9 = 24 ✓, 18 + 3 = 21 ✓. Square **6 g**, circle **9 g**, triangle **3 g**."
+   ]
+  },
+  "7": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "8493"
+     ]
+    }
+   },
+   "show": "8493",
+   "solution": [
+    "B + C = 13 with C at most 9 gives B ≥ 4; A = 2B at most 9 gives B ≤ 4. So **B = 4**, A = 8, C = 9.",
+    "A + B = 12 = C + D = 9 + D, so D = 3. The code is **8493**."
+   ]
+  },
+  "8": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "2415"
+     ]
+    }
+   },
+   "show": "2415",
+   "solution": [
+    "With b = 6 the first sum is 10a + 6 + c + d = 10é + f and the second 10f + é + 6 + d = 10c + a.",
+    "Trying c = 1, 2, 3, 4 with the digits 1–6 each used once: only **c = 2, a = 4, f = 1, é = 5, d = 3** works: 46 + 2 + 3 = 51 and 15 + 6 + 3 = 24.",
+    "café = c a f é = **2415**."
+   ]
+  },
+  "9": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "AMUSER"
+    ]
+   },
+   "show": "1 solution : AMUSER",
+   "solution": [
+    "Find which keys touch. U touches R, E, A; R touches U, M, A, S; M touches R, S; E touches A, U; A touches E, S, U, R; S touches A, R, M.",
+    "Keys that do **not** touch: U–M, U–S, R–E, M–E, M–A, E–S. R is only linked to E, and A only to M, so R and A are the two ends of the word, with E next to R and M next to A.",
+    "Chain: R–E–S–U–M–A or A–M–U–S–E–R. Only one reads as a real word: **AMUSER**."
+   ]
+  },
+  "10": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "144"
+     ]
+    }
+   },
+   "show": "144 numéros",
+   "solution": [
+    "“Two different digits in common with 205” means the number contains at least two of the digits 0, 2 and 5.",
+    "Count the numbers that contain the digits 0 and 2 but not 5: using the 9 digits other than 5, there are 9³ = 729 numbers, of which 8³ = 512 have no 0 and 512 have no 2, and 7³ = 343 have neither: 729 − 512 − 512 + 343 = **48**. The same count (48) works for the pair 0 and 5 (no 2) and for the pair 2 and 5 (no 0).",
+    "That gives 3 × 48 = **144** numbers with exactly two of the three digits. The six numbers that contain all of 0, 2 and 5 are the jackpot and the five second prizes, so they are not consolation prizes. Answer: **144**."
+   ]
+  },
+  "11": {
+   "key": {
+    "t": "solutions",
+    "n": 3,
+    "valid": [
+     "1113",
+     "1122",
+     "1212"
+    ]
+   },
+   "show": "3 solutions : 1113, 1122, 1212",
+   "solution": [
+    "Squaring a number and then reversing it gives the same thing as reversing it and then squaring it **when no column of the long multiplication carries**, so numbers made of small digits work. We look for four-digit numbers below 2022 with digit sum 6.",
+    "Checking them all, three numbers have the property. 1113: 1113² = 1 238 769 and 3111² = 9 678 321 (the reverse ✓). 1122: 1122² = 1 258 884 and 2211² = 4 888 521 ✓. 1212: 1212² = 1 468 944 and 2121² = 4 498 641 ✓.",
+    "So there are **3 solutions**: 1113, 1122 and 1212."
+   ]
+  }
+ },
+ "y2022": {
+  "1": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "D"
+     ]
+    }
+   },
+   "show": "La pièce D",
+   "solution": [
+    "Count the squares: A has 3, B has 4, C has 6, D has 5, E has 3 — 21 in all.",
+    "Four pieces make a square, so their total is a square number: 9 or 16. Taking one piece away from 21 leaves 16 only if the piece has 5 squares — that is **D**.",
+    "Check that A, B, C and E really fit into a 4 × 4 square:<pre>A B B B\nA C C B\nA E C C\nE E C C</pre>The unused piece is **D**."
+   ]
+  },
+  "2": {
+   "key": {
+    "t": "any",
+    "groups": [
+     [
+      "s1a",
+      "s1b"
+     ],
+     [
+      "s2a",
+      "s2b"
+     ]
+    ],
+    "valid": [
+     [
+      "18",
+      "1"
+     ],
+     [
+      "13",
+      "3"
+     ],
+     [
+      "8",
+      "5"
+     ],
+     [
+      "3",
+      "7"
+     ]
+    ],
+    "distinct": true
+   },
+   "show": "18 × 2 + 1 × 5 · 13 × 2 + 3 × 5 · 8 × 2 + 5 × 5 · 3 × 2 + 7 × 5",
+   "solution": [
+    "41 is odd, so the number of 5-sou stamps must be **odd** (an even number of 5s gives an even total, and 2s only add evens).",
+    "1 stamp of 5: 36 left = 18 stamps of 2. 3 of 5: 26 left = 13 of 2. 5 of 5: 16 left = 8 of 2. 7 of 5: 6 left = 3 of 2.",
+    "Any two of these four ways are right."
+   ]
+  },
+  "3": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "6"
+     ]
+    }
+   },
+   "show": "6",
+   "solution": [
+    "D shows 18. Its other side is not 6 or 8 and not 18 (no token repeats its number), so it is **13**.",
+    "B shows 8 and its other side is 18. So the back numbers used are 13 (D) and 18 (B); left for A and C: 6 and 8.",
+    "C shows 6, so its back cannot be 6: C’s back is 8. That leaves **6** for A."
+   ]
+  },
+  "4": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "132"
+     ]
+    }
+   },
+   "show": "132 minutes",
+   "solution": [
+    "A display with four identical digits: 00:00, 11:11, 22:22. After 20:10 the next one tonight is **22:22**.",
+    "From 20:10 to 22:10 is 120 minutes, plus 12 more to reach 22:22: **132** minutes."
+   ]
+  },
+  "5": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "14"
+     ],
+     "b": [
+      "6"
+     ]
+    }
+   },
+   "show": "a = 14 et b = 6",
+   "solution": [
+    "The numbers 1 to 16 add to 136, so each of the 4 rows must add to 136 ÷ 4 = **34**.",
+    "Row 2: 7 + 2 + 11 + a = 34, so a = 14. Row 4: b + 3 + 10 + 15 = 34, so b = 6.",
+    "Check: the two other blanks are 16 and 8 (row 1: 9 + 16 + 5 + 4 = 34, row 3: 12 + 13 + 8 + 1 = 34) and all 16 numbers are used once ✓."
+   ]
+  },
+  "6": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "90"
+     ]
+    }
+   },
+   "show": "90 pommes",
+   "solution": [
+    "Take away the 2 leftover apples: the rest fills baskets of 8 and also baskets of 11, so it is a multiple of both 8 and 11, i.e. of 88.",
+    "The multiples of 88 are 88, 176 … With fewer than 100 apples: 88 + 2 = **90**."
+   ]
+  },
+  "7": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "9"
+     ]
+    }
+   },
+   "show": "9 années",
+   "solution": [
+    "Check each year from 2000 to 2023 against its digit sum: 2000 (sum 2 ✓), 2001 (3 ✓), 2004 (6 ✓), 2007 (9 ✓), 2010 (3 ✓), 2016 (9 ✓), 2020 (4 ✓), 2022 (6 ✓), 2023 (7 ✓).",
+    "The others fail (for instance 2002: 2002 ÷ 4 no; 2003 ÷ 5 no). That is **9** years."
+   ]
+  },
+  "8": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "12"
+     ]
+    }
+   },
+   "show": "12 tuiles",
+   "solution": [
+    "The game ends when no two **free squares touch** any more. We want the fewest tiles that block everything.",
+    "Here are 12 tiles (each letter is one tile, “.” is a free square) that do it — no two dots touch:<pre>D.E.F.\nDGEHFI\n.G.H.I\nJ.KAA.\nJLK.BB\n.L.CC.</pre>",
+    "Fewer cannot work: a computer search over all the arrangements shows that 11 tiles always leave two free squares side by side. The answer is **12**."
+   ]
+  },
+  "9": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "126"
+     ]
+    }
+   },
+   "show": "126 dates",
+   "solution": [
+    "The date ab.cd.abcd has day = ab, month = cd and year = abcd. The day is at most 31 and the month at most 12, so the year is between 2012 and 3112.",
+    "Day 20: only month 12 is after 2011 → 1 date (20.12.2012). Days 21 to 28: all 12 months → 8 × 12 = 96. Days 29 and 30: 11 months each (no 29th or 30th of February) → 22. Day 31: months 01, 03, 05, 07, 08, 10, 12 → 7.",
+    "1 + 96 + 22 + 7 = **126**."
+   ]
+  },
+  "10": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "48"
+    ]
+   },
+   "show": "1 solution : 48 cm",
+   "solution": [
+    "The total area is 1 + 16 + 25 + 36 + 49 = 127, plus the sixth square (1, 16, 25, 36 or 49): 128, 143, 152, 163 or 176.",
+    "Trying each one, only a sixth square of **4 cm** works: the area is 143 = 11 × 13 and the squares 7, 6, 5, 4, 4 and 1 fit together into a 13 by 11 rectangle:<pre>aaaabbbbccccc\naaaabbbbccccc\naaaabbbbccccc\naaaabbbbccccc\nddddddd.ccccc\nddddddd ffffff\nddddddd ffffff\nddddddd ffffff\nddddddd ffffff\nddddddd ffffff\nddddddd ffffff</pre>(a, b = 4 cm, c = 5 cm, d = 7 cm, f = 6 cm and the single dot is the 1 cm square).",
+    "The perimeter is 2 × (13 + 11) = **48 cm**."
+   ]
+  },
+  "11": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "1875",
+     "1857"
+    ]
+   },
+   "show": "2 solutions : 1875 et 1857",
+   "solution": [
+    "The four numbers are below 1000 and their sum LIMA is a 4-digit number whose first digit is L. Checking the hundreds column shows L = 1 (L = 2 or 3 fail).",
+    "**Units column:** A + I + L + L ends in A, so I + 2L = I + 2 ends in 0: **I = 8** (and 1 is carried).",
+    "**Tens column:** E + M + I + I + 1 = E + M + 17 ends in M, so E + 17 ends in 0: **E = 3**, and 2 is carried.",
+    "**Hundreds column:** L + A + M + E + 2 = A + M + 6 must give I = 8 and carry 1 to the thousands: A + M + 6 = 18, so A + M = 12 with A, M different from 1, 3, 8: **{5, 7}**.",
+    "So LIMA = 1875 (M = 7, A = 5: 135 + 578 + 781 + 381) or 1857 (M = 5, A = 7: 137 + 758 + 581 + 381). **2 solutions.**"
+   ]
+  }
+ }
+}

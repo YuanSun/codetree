@@ -51,8 +51,8 @@ def check_week(folder: Path) -> list[str]:
         if slug in slugs:
             err(f"duplicate page slug '{slug}'")
         slugs.add(slug)
-        if page.get("type", "html") not in ("html", "quiz", "exam"):
-            err(f"page '{slug}': type must be 'html', 'quiz' or 'exam'")
+        if page.get("type", "html") not in ("html", "quiz", "exam", "aqjm"):
+            err(f"page '{slug}': type must be 'html', 'quiz', 'exam' or 'aqjm'")
         target = folder / page.get("file", "")
         if not target.is_file():
             err(f"page '{slug}': file '{page.get('file')}' not found")
@@ -61,7 +61,9 @@ def check_week(folder: Path) -> list[str]:
             shared = script.startswith("/static/js/") and (ROOT / script.lstrip("/")).is_file()   # shared engine files
             if not shared and not (folder / script).is_file():
                 err(f"page '{slug}': script '{script}' not found")
-        if page.get("type") in ("quiz", "exam"):
+        if page.get("type") == "aqjm":
+            errs.extend(check_aqjm(folder, slug, page))
+        elif page.get("type") in ("quiz", "exam"):
             errs.extend(check_quiz(folder.name, slug, target))
             if page.get("type") == "exam":
                 errs.extend(check_exam(folder.name, slug, target))
@@ -105,6 +107,42 @@ def check_quiz(week: str, slug: str, path: Path) -> list[str]:
             err(qid, "no hints (the hint ladder is the point — aim for 3)")
         if not q.get("solution"):
             err(qid, "empty solution")
+    return errs
+
+
+def check_aqjm(folder: Path, slug: str, page: dict) -> list[str]:
+    """AQJM sample papers: every problem has fields, a key that names real fields, a solution, and real figures."""
+    errs: list[str] = []
+    tag = f"{folder.name}/{slug}"
+    key_file = folder / page.get("key", "")
+    if not key_file.is_file():
+        return [f"{tag}: 'key' file {page.get('key')!r} not found (the answers live there)"]
+    try:
+        data = json.loads((folder / page["file"]).read_text(encoding="utf-8"))
+        keys = json.loads(key_file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{tag}: invalid JSON ({exc})"]
+    for c in data.get("categories", []):
+        if not {"id", "upto", "minutes"} <= set(c):
+            errs.append(f"{tag}: category {c!r} needs id, upto and minutes")
+    for s in data.get("samples", []):
+        for p in s.get("problems", []):
+            where = f"{tag} {s['id']} #{p.get('n')}"
+            ids = {f["id"] for f in p.get("fields", [])}
+            entry = keys.get(s["id"], {}).get(str(p.get("n")))
+            if not entry:
+                errs.append(f"{where}: no answer key"); continue
+            if not entry.get("solution") or not entry.get("show"):
+                errs.append(f"{where}: needs 'show' and a worked 'solution'")
+            k = entry["key"]
+            named = set(k.get("f", {})) if k["t"] == "exact" else {"n", "s1", "s2"} if k["t"] == "solutions" else {x for g in k.get("groups", []) for x in g}
+            if not named <= ids:
+                errs.append(f"{where}: key names unknown fields {sorted(named - ids)}")
+            if k["t"] == "solutions" and k["n"] != 1 and len(k["valid"]) != k["n"]:
+                errs.append(f"{where}: says {k['n']} solutions but lists {len(k['valid'])}")
+            for b in p.get("blocks", []):
+                if b.get("img") and not (folder / b["img"]).is_file():
+                    errs.append(f"{where}: figure {b['img']} not found")
     return errs
 
 

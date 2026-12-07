@@ -43,6 +43,18 @@ Add `"reveal": "2026-12-13T00:00:00-05:00"` (ISO time with offset) to a quiz JSO
 "🔒 Solution unlocks Sunday 13 December" and no "show me the solution". After the time passes nothing needs changing. Signed-in parents and
 `MC_REVEAL_ALL=1` see everything. Works for quiz pages only (not `exam`). Week 12 homework is the example.
 
+## AQJM sample papers: the `aqjm` page type
+
+`weeks/aqjm/` (number 99, label "AQJM", pinned first on the home page) holds the tutor's sample papers of the Championnat international des jeux
+mathématiques et logiques (quart de finale du Québec). Free-response papers, not multiple choice, so it has its own engine: `static/js/aqjm.js`, `static/css/aqjm.css`, `aqjm.py` (marking).
+- `samples.json` (public): `categories` (P1 = problems 1–5, P2 = 1–8, P3 = 1–11, with exam `minutes` ≈ 7 per problem) and `samples[].problems[]` = `{n, title, blocks:[{p|img|html}], fields:[{id,kind:int|text|choice,label,before,after}], multi?, grid?}`.
+  Problems 9+ whose answer sheet says "___ solution(s)" are `multi` (fields `n`, `s1`, `s2`).
+- `answers.json` (private, page key `"key"`): per problem `key`, `show` and a worked `solution`. The server never serves it (404) and never puts it in the page; `POST /api/aqjm/grade` returns it only for a submitted sample.
+  Key types: `exact` (every field matches one accepted value; text ignores case/accents/spaces), `solutions` (the count, then one or two *different* valid values), `any` (value groups such as two ways to pay).
+- One attempt = one sample × one category, saved as progress item `<sample>.<category>`: `{mode, answers, secs}` while open, plus `done, score, total` once submitted. Exam mode saves the seconds used every 5 s (only while the page is visible) and resumes; time up locks the inputs.
+- Figures are crops of the tutor's PDFs (`weeks/aqjm/img/`, made with `pdftoppm -r 220`, trimmed): the diagrams are too varied to redraw. Problems 1–11 only so far; 12–18 (categories S1…HC) can be added the same way.
+- Add a paper: crop the figures, add the problems to `samples.json` and the key to `answers.json`, compute every answer independently (brute force), and run `python3 weekctl.py check aqjm` (it checks every key names real fields and every figure exists).
+
 ## Past exams: the `exam` page type
 
 For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` with two pages built from ONE `exercises.json`:

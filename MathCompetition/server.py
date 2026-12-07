@@ -46,6 +46,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
 import accounts
+import aqjm
 
 ROOT = Path(__file__).resolve().parent
 WEEKS_DIR = ROOT / "weeks"
@@ -192,6 +193,11 @@ def page_total(folder: Path, page: dict) -> int:
     """How many things there are to complete on a page (used for progress rings)."""
     if page["type"] == "exam":
         return 1          # "take the exam once" fills the progress ring
+    if page["type"] == "aqjm":
+        try:
+            return len(json.loads((folder / page["file"]).read_text(encoding="utf-8")).get("samples", []))
+        except (OSError, json.JSONDecodeError):
+            return 0
     if page["type"] == "quiz":
         try:
             data = json.loads((folder / page["file"]).read_text(encoding="utf-8"))
@@ -349,6 +355,28 @@ def quiz_page(week: dict, page: dict, see_all: bool = False) -> str:
             f'<script id="quiz-data" type="application/json">{json_for_script(data)}</script>\n'
             '<script>MC.quiz(document.getElementById("quiz-root"),'
             'JSON.parse(document.getElementById("quiz-data").textContent));</script>'
+        ),
+    )
+
+
+def aqjm_page(week: dict, page: dict) -> str:
+    """AQJM sample papers (static/js/aqjm.js): the problems go to the browser, the key stays here until a sample is submitted."""
+    t = TRACKS[week["track"]]
+    data = json.loads((t["dir"] / week["id"] / page["file"]).read_text(encoding="utf-8"))
+    return render(
+        "layout.html",
+        title=f"{page['title']} · {week['label']}",
+        body_attrs=(
+            f'data-page="aqjm" data-track="{week["track"]}" data-week="{esc(week["id"])}" data-page-slug="{esc(page["slug"])}" '
+            f'data-week-title="{esc(week["label"])}"'
+        ),
+        head='<link rel="stylesheet" href="/static/css/aqjm.css">',
+        body='<div id="aqjm-root"></div>',
+        scripts=(
+            '<script src="/static/js/aqjm.js"></script>\n'
+            f'<script id="aqjm-data" type="application/json">{json_for_script(data)}</script>\n'
+            '<script>MC.aqjm(document.getElementById("aqjm-root"),'
+            'JSON.parse(document.getElementById("aqjm-data").textContent));</script>'
         ),
     )
 
@@ -515,6 +543,8 @@ class Handler(BaseHTTPRequestHandler):
         """A file of a unit — except the data file of a quiz whose answers are still held back."""
         base = t["dir"] / week["id"]
         target = (base / rel).resolve()
+        if any(p.get("key") and (base / p["key"]).resolve() == target for p in week["pages"]):
+            return self._not_found()                      # answer keys are only ever read by the server
         for page in week["pages"]:
             if page["type"] == "quiz" and (base / page["file"]).resolve() == target:
                 try:
@@ -525,6 +555,23 @@ class Handler(BaseHTTPRequestHandler):
                 if held and not (user and user["role"] == "parent"):
                     return self._not_found()
         return self._file(base, rel)
+
+    def _aqjm_grade(self, body: dict) -> None:
+        """POST /api/aqjm/grade {week, page, sample, category, answers} → the mark, the key and the worked solutions.
+        The page calls it only when a sample is submitted: that is the moment the answers are shown."""
+        wid, slug = str(body.get("week", "")), str(body.get("page", ""))
+        answers = body.get("answers")
+        if not isinstance(answers, dict) or not ID_RE.match(wid):
+            return self._json({"error": "week, page, sample, category and answers are needed"}, 400)
+        for track, t in TRACKS.items():
+            week = find_week(wid, track)
+            page = week and next((p for p in week["pages"] if p["slug"] == slug and p["type"] == "aqjm"), None)
+            if page:
+                try:
+                    return self._json(aqjm.grade(t["dir"] / wid, page, str(body.get("sample", "")), str(body.get("category", "")), answers))
+                except KeyError:
+                    return self._json({"error": "no such sample"}, 404)
+        return self._json({"error": "no such page"}, 404)
 
     def _check(self, body: dict) -> None:
         """POST /api/check {week, page, q, pick} → {ok, trap?}. Works without accounts: it only marks one pick."""
@@ -614,9 +661,11 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlparse(self.path).path)
         if not path.startswith("/api/"):
             return self._not_found()
-        if path == "/api/check":
+        if path in ("/api/check", "/api/aqjm/grade"):
             body = self._body()
-            return self._check(body) if body is not None else self._json({"error": "send JSON"}, 400)
+            if body is None:
+                return self._json({"error": "send JSON"}, 400)
+            return self._check(body) if path == "/api/check" else self._aqjm_grade(body)
         if not accounts.enabled():
             return self._json({"error": "accounts are not set up"}, 404)
         body = self._body()
@@ -713,6 +762,8 @@ class Handler(BaseHTTPRequestHandler):
                         return self._html(quiz_page(week, page, bool(user and user["role"] == "parent")))
                     if page["type"] == "exam":
                         return self._html(exam_page(week, page))
+                    if page["type"] == "aqjm":
+                        return self._html(aqjm_page(week, page))
                     if page.get("standalone"):
                         return self._standalone(week, page)
                     return self._file(t["dir"] / week["id"], page["file"])
