@@ -1,0 +1,34 @@
+{
+  "number": 9,
+  "label": "Sem 9",
+  "title": "Missing Numbers, the Lift & Sentence Analysis",
+  "tagline": "What to add or subtract to reach a target, a lift and a timeline with signs, the average change per hour, and the analyse grammaticale (GS, prédicat, Comp. de P).",
+  "level": "School study · Hu Education",
+  "emoji": "🛗",
+  "skills": [
+    "Add / subtract",
+    "Negative stories",
+    "Revision",
+    "Analyse grammaticale"
+  ],
+  "credit": "Based on Hu Education · 190-Grace · Sem-9 class sheet (retyped for personal study).",
+  "pages": [
+    {
+      "slug": "lesson",
+      "type": "html",
+      "file": "lesson.html",
+      "title": "The Quest",
+      "emoji": "🗺️",
+      "desc": "Find the missing number, ride the lift, live before Christ, chart a temperature and take sentences apart — then solve the sheet step by step.",
+      "tasks": 11
+    },
+    {
+      "slug": "practice",
+      "type": "quiz",
+      "file": "exercises.json",
+      "title": "Class Sheet",
+      "emoji": "🏋️",
+      "desc": "25 questions: every exercise of the Sem-9 sheet, with hints, trap-spotting and full solutions."
+    }
+  ]
+}

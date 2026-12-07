@@ -93,6 +93,8 @@ link to each other. Behind the hosting gateway the study track lives at `/math/s
 | `study/sem0506` | **Parcours d'étude** — French study playground for both sheets: fractions, PPCM/PGCD, pronoms relatifs, subordonnées (14 exercises, animated steps, read-aloud). *Standalone page* | same sheets |
 | `study/sem07` | **PPCM, Means, Fractions & Clauses** — factor machine (PPCM/PGCD), level-the-bars means (missing numbers, weighted), fraction-of-a-fraction grid, clause detective + indicatif/subjonctif sorter. Quest (12 tasks) + Class Sheet (28 questions) | Hu Education 190-Grace, Sem-7 sheet |
 | `study/sem08` | **Negative Numbers, Powers & Tout** — number-line walker, sign machine, power parser (brackets), BC timeline, the *tout* machine (déterminant / pronom / adverbe). Quest (11 tasks) + Class Sheet (43 questions) | Hu Education 190-Grace, Sem-8 sheet |
+| `study/sem09` | **Missing Numbers, the Lift & Sentence Analysis** — gap finder (add / subtract to a target), lift, lifelines before Christ, temperature change, PPCM/PGCD revision, sentence labeler + erase-and-move test. Quest (11 tasks) + Class Sheet (25 questions) | Hu Education 190-Grace, Sem-9 sheet |
+| `study/sem10` | **Angles & Parallel Lines** — secant lab (tilt d₂), complementary / supplementary, pair hunts on two secants, find-the-angle-and-explain, more sentence analysis. Quest (14 tasks) + Class Sheet (47 questions) | Hu Education 190-Grace, Sem-10 sheet |
 | `weeks/week09` | **Rates & Word Problems** — share-out machine, swap lab, compare-the-carts, vending detective. Quest + Homework (3 + 1 optional) | The Learning Lab, Homework Week 9 |
 | `weeks/week12` | **Tower of Hanoi & Zeno's Dichotomy** — a playable Hanoi (tap to move, undo, watch the best solution, per-disc tally), the doubling ladder and 2ⁿ − 1, how long 64 discs take, halving a stick, ½ + ¼ + ⅛ … in a square, Zeno's archer and the finite time sum, harmonic series and Koch snowflake. Quest (15 tasks) + Practice (all contest questions from the slides) + Homework (9 problems with a *work out at least 6* goal bar; 3D painted cubes you tap to colour, creepers on a trunk, prime-factor labs) | The Learning Lab, Tower of Hanoi & Zeno's Dichotomy (G6–G7) |
 | `weeks/aqjm` | **AQJM sample papers** — five real papers (2018–2022) of the Quebec quarter-finals of the Championnat international des jeux mathématiques et logiques, problems 1–11 (categories P1, P2, P3). Free-response answer sheets; *practice* (no clock) or *exam* mode (countdown that is saved and resumes); answers, key and worked solutions appear only after a paper is submitted | AQJM / FFJM, shared by the tutor |
@@ -126,7 +128,7 @@ MathCompetition/
 ├── userctl.py           # migrate / list-users (profiles themselves come from Lecture Magique)
 ├── db/                  # init_role.sql (once, admin), 0001_initial.sql (schema `mathlab`), grants.sql
 ├── static/              # shared CSS + JS engine (core.js: store, XP, guided steps, quiz)
-├── study/               # School Study track: study/sem05 … sem08, sem0506 … (same layout as a week)
+├── study/               # School Study track: study/sem05 … sem10, sem0506 … (same layout as a week)
 ├── templates/layout.html
 ├── tests/               # python3 -m unittest discover -s tests
 └── weeks/
