@@ -44,7 +44,17 @@
        "after": "mouvements",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "FROM 6 TO 9",
+      "blocks": {
+       "0": "Stella has a sheet of squared paper in front of her. She has placed square cards on it in the shape of a “u”. She moved one card twice and her “u” became an “n”, as the picture below shows.",
+       "1": "A “u” of cards becomes an “n” by moving one card twice upwards",
+       "2": "**What is the fewest number of moves she would need to change a 6 into a 9?**",
+       "3": "A 6 made of cards becomes a 9",
+       "4": "A move means shifting one card by one square to the right, left, up or down."
+      }
+     }
     },
     {
      "n": 2,
@@ -68,7 +78,15 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "WITHOUT THE DIGITS OF THE YEAR",
+      "blocks": {
+       "0": "Marcus writes a list of whole numbers greater than zero: 3, 4, 5, 6, 7, 8, 33, 34, …",
+       "1": "The numbers he writes never contain the digits 2, 0, 1 or 9.",
+       "2": "**What will the 29th number he writes be?**"
+      }
+     }
     },
     {
      "n": 3,
@@ -93,7 +111,15 @@
        "after": "faces",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE SOLID",
+      "blocks": {
+       "0": "A cube and a chair-shaped solid",
+       "1": "The cube on the left has six faces.",
+       "2": "**How many faces does the solid on the right have?**"
+      }
+     }
     },
     {
      "n": 4,
@@ -120,7 +146,16 @@
        "after": "crayons",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE PENCILS",
+      "blocks": {
+       "0": "Maurice has two fewer pencils than Alice.",
+       "1": "Alice has twice as many pencils as Julie.",
+       "2": "Julie has three fewer pencils than Maurice.",
+       "3": "**How many pencils does Maurice have?**"
+      }
+     }
     },
     {
      "n": 5,
@@ -141,7 +176,14 @@
        "after": "billes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE BAG OF MARBLES",
+      "blocks": {
+       "0": "A bag of marbles can be shared equally between two, three or five children.",
+       "1": "**What is the smallest possible number of marbles in the bag?**"
+      }
+     }
     },
     {
      "n": 6,
@@ -162,7 +204,14 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE MYSTERY NUMBER",
+      "blocks": {
+       "0": "Rocky chooses a two-digit number. He adds the number and its two digits to get a second number. Rocky does it again with the second number: he adds the second number and its two digits. He gets 60.",
+       "1": "**What number did Rocky choose?**"
+      }
+     }
     },
     {
      "n": 7,
@@ -183,7 +232,14 @@
        "after": "balles",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "BALLS OF ALL COLOURS",
+      "blocks": {
+       "0": "A bag holds balls: 15 white, 15 blue and 6 red.",
+       "1": "**What is the smallest number of balls you must take out without looking to be certain of having at least 10 balls of the same colour?**"
+      }
+     }
     },
     {
      "n": 8,
@@ -214,7 +270,17 @@
        "label": "Ordre du premier au dernier",
        "hint": "ex. : A B C D (les initiales)"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE FOOT RACE",
+      "blocks": {
+       "0": "Alexe, Billy, Chloé and Dan are the four runners in a foot race.",
+       "1": "Six spectators watch the finish and say:",
+       "2": "Étienne: “Alexe finished before Billy.”\nFrancis: “Chloé finished before Alexe.”\nGilles: “Alexe finished before Dan.”\nHenri: “Billy finished before Chloé.”\nIsidore: “Dan finished before Billy.”\nJacques: “Chloé finished before Dan.”",
+       "3": "Only one of them was wrong; all the others told the truth.",
+       "4": "**In what order, from first to last, did they finish?**"
+      }
+     }
     },
     {
      "n": 9,
@@ -257,7 +323,16 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "THE MAGIC WHEEL",
+      "blocks": {
+       "0": "The numbers 1, 2, 3, 5, 6, 7 and 8 are placed in the seven discs of the wheel. The three lines of three numbers all give the same sum.",
+       "1": "A wheel of seven discs: one in the centre, six around it, with three lines through the centre",
+       "2": "**What number is written in the centre disc?**",
+       "3": "*Problems 9 to 18: write the number of solutions, then one solution if there is only one, or two solutions if there is more than one.*"
+      }
+     }
     },
     {
      "n": 10,
@@ -293,7 +368,14 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "ZUMA'S NUMBER",
+      "blocks": {
+       "0": "Zuma chooses a positive whole number with two digits, less than 60. He then adds to it the number made by reversing its two digits. The result is the square of a whole number.",
+       "1": "**What number did Zuma choose?**"
+      }
+     }
     },
     {
      "n": 11,
@@ -329,7 +411,14 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "THE POLYGON",
+      "blocks": {
+       "0": "The six sides of a polygon are all horizontal or vertical. From shortest to longest they measure 3, 5, 6, 8, 10 and 16 centimetres.",
+       "1": "**What is the area of this polygon?**"
+      }
+     }
     }
    ]
   },
@@ -361,7 +450,15 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE BAND OF SIX",
+      "blocks": {
+       "0": "The numbers 1 to 6 are placed in the circles of this figure (the 1 is already placed). The sum of the numbers in any two circles joined by a line must always be 6, 7 or 8.",
+       "1": "Six circles in a ring; the 1 is placed, one circle is grey",
+       "2": "**What number goes in the grey circle?**"
+      }
+     }
     },
     {
      "n": 2,
@@ -405,7 +502,17 @@
        "before": "",
        "after": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "DIGITS AND SHAPES",
+      "blocks": {
+       "0": "This grid of 9 squares is filled using only the digits 1, 2 and 3, but written inside three different shapes:",
+       "1": "The digits 1, 2, 3 in a circle, in a triangle and in a square",
+       "2": "3 × 3 grid: 1 in a circle, 3 in a triangle, 3 in a square, grey square at the bottom right",
+       "3": "Every row and every column contains the three digits and the three shapes.",
+       "4": "**What goes in the grey square?**"
+      }
+     }
     },
     {
      "n": 3,
@@ -430,7 +537,15 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "CAMILLE'S TRIANGLE",
+      "blocks": {
+       "0": "A strip of ten numbered small triangles and a large triangle made of four small ones",
+       "1": "Camille places on the figure above a large triangle made of four small triangles. This large triangle can be turned. It covers exactly four of the small triangles of the figure. The sum of the numbers it covers is 19.",
+       "2": "**What is the number at the centre of the large triangle?**"
+      }
+     }
     },
     {
      "n": 4,
@@ -455,7 +570,15 @@
        "after": "caméras",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE SECURITY CAMERAS",
+      "blocks": {
+       "0": "Ten circles joined by eighteen lines, in a network of triangles",
+       "1": "This drawing has ten circles and eighteen lines. Cameras are to be placed on some of the circles. A camera on a circle watches it, and also watches every circle joined to it by a single line. Every circle must be watched by at least one camera.",
+       "2": "**What is the smallest number of cameras needed?**"
+      }
+     }
     },
     {
      "n": 5,
@@ -483,7 +606,16 @@
        "after": "points",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "MARIANNE'S DIE",
+      "blocks": {
+       "0": "Marianne built a cardboard die. Here are three different views of this die.",
+       "1": "Three views of the same die",
+       "2": "**How many dots are on the bottom face in the 3rd view?**",
+       "3": "*Note: Marianne’s die does not follow the usual arrangement of dots on a normal die.*"
+      }
+     }
     },
     {
      "n": 6,
@@ -504,7 +636,14 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "A HAPPY YEAR",
+      "blocks": {
+       "0": "The number 2020 has digit sum 4 (2 + 0 + 2 + 0 = 4) and is divisible by 4 (2020 ÷ 4 = 505).",
+       "1": "**What is the first number after 2020 whose digit sum is 7 and which is divisible by 7?**"
+      }
+     }
     },
     {
      "n": 7,
@@ -529,7 +668,15 @@
        "after": "couleurs",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE COLOURS",
+      "blocks": {
+       "0": "The 10 circles of the figure must be coloured so that two circles joined by a line are never the same colour.",
+       "1": "Ten circles: an outer pentagon, a five-pointed star inside, joined by five lines",
+       "2": "**What is the smallest number of colours needed?**"
+      }
+     }
     },
     {
      "n": 8,
@@ -554,7 +701,15 @@
        "label": "Les huit chiffres",
        "hint": "ex. : 12345678"
       }
-     ]
+     ],
+     "en": {
+      "title": "ETADATE",
+      "blocks": {
+       "0": "Léon Noël’s watch shows the date as eight digits: two for the day (01 to 31), two for the month (01 to 12) and four for the year. So the second of February 2020 shows as 02022020. This writing is called a palindrome (it reads the same from left to right and from right to left). The first palindrome date of the current millennium was the tenth of February 2001: 10022001.",
+       "1": "**On the last palindrome date of this millennium, which eight digits will the watch show?**",
+       "2": "*Note: the current millennium runs from the year 2001 to the year 3000.*"
+      }
+     }
     },
     {
      "n": 9,
@@ -593,7 +748,15 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "ANTOINE'S AGE",
+      "blocks": {
+       "0": "In 2020, Antoine will have his birthday. He knows that his age will then equal the number formed by the last two digits of his birth year.",
+       "1": "**In what year was he born?**",
+       "2": "*Problems 9 to 18: write the number of solutions, then one solution if there is only one, or two solutions if there is more than one.*"
+      }
+     }
     },
     {
      "n": 10,
@@ -632,7 +795,15 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "THE SAFE",
+      "blocks": {
+       "0": "The combination of the AQJM safe is made of four digits.",
+       "1": "• 3-4-7-6 has three digits in common with the combination, all in the right place.\n• 3-5-6-8 has two digits in common with the combination, one in the right place and one in the wrong place.\n• 3-5-7-8 has two digits in common with the combination, both in the right place.\n• 9-6-4-3 has three digits in common with the combination, all in the wrong place.",
+       "2": "**What is the combination of the safe?**"
+      }
+     }
     },
     {
      "n": 11,
@@ -671,7 +842,15 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "TWICE OOUUI",
+      "blocks": {
+       "0": "OUI × OUI = OOUUI + OOUUI",
+       "1": "In this coded calculation, the same letter always stands for the same digit and the same digit is always replaced by the same letter.",
+       "2": "**What is the value of OUI?**"
+      }
+     }
     }
    ]
   },
@@ -873,6 +1052,13 @@
        "4,2": "2",
        "4,4": "1"
       }
+     },
+     "en": {
+      "title": "THE LATIN SQUARE",
+      "blocks": {
+       "0": "Marianne has to fill in this square. Every row and every column must contain all the numbers from 1 to 5.",
+       "1": "**Complete the square.**"
+      }
      }
     },
     {
@@ -899,7 +1085,15 @@
        "label": "Le sommet",
        "hint": "une lettre"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE SPIDER",
+      "blocks": {
+       "0": "Basil the spider has woven this web made of 17 silk threads and 12 corners labelled with letters. Last night Basil fell asleep on one corner of his web. When he woke this morning, he noticed that he can reach every corner using at most two threads.",
+       "1": "A spider web: twelve corners A to L joined by seventeen threads",
+       "2": "**On which corner did Basil fall asleep?**"
+      }
+     }
     },
     {
      "n": 3,
@@ -920,7 +1114,14 @@
        "after": "petits cubes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE CUBES",
+      "blocks": {
+       "0": "Mathias glued together 27 identical small cubes to make a larger cube. He then chooses a position from which to look at the large cube resting on a table.",
+       "1": "**Without moving, how many different small cubes can he see, at most?**"
+      }
+     }
     },
     {
      "n": 4,
@@ -945,7 +1146,15 @@
        "after": "insectes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE LIZARD",
+      "blocks": {
+       "0": "A lizard moves along the edges of a wire cube. It starts at corner A and finishes at corner D. On each of the other corners, the number of insects trapped there is shown.",
+       "1": "A cube whose corners carry the numbers 6, 4, 3, 5, 2, 1; A and D are the start and the finish",
+       "2": "**If the lizard never goes through the same corner twice, how many insects can it eat, at most?**"
+      }
+     }
     },
     {
      "n": 5,
@@ -971,7 +1180,15 @@
        "label": "Le point",
        "hint": "une lettre de A à G"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE FAIR SHARE",
+      "blocks": {
+       "0": "Mathieu wants to split his rectangular field into two parts of equal area. A fence, dotted on the drawing, is already built between posts M and N. Mathieu must build a second fence between post N and one of the seven points A, B, C, D, E, F or G.",
+       "1": "A gridded field: posts M and N, points A to G along the bottom side",
+       "2": "**Which of these seven points should he join post N to?**"
+      }
+     }
     },
     {
      "n": 6,
@@ -995,7 +1212,14 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE MULTIPLE OF THE YEAR",
+      "blocks": {
+       "0": "Five cards show the digits:",
+       "2": "**By rearranging these five cards, make a multiple of 2021.**"
+      }
+     }
     },
     {
      "n": 7,
@@ -1020,7 +1244,15 @@
        "after": "sièges",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE SKI LIFT",
+      "blocks": {
+       "0": "The seats of this ski lift are evenly spaced along a cable forming a closed loop. They are numbered in order from 1 up to the last seat, which is followed by seat no. 1. When seat no. 28 is at the bottom of the lift, seat no. 8, going up, passes seat no. 17, coming down.",
+       "1": "Seats 8, 17 and 28 on the cable",
+       "2": "**How many seats does this ski lift have?**"
+      }
+     }
     },
     {
      "n": 8,
@@ -1041,7 +1273,14 @@
        "after": "années",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE DIGITS OF THE YEAR",
+      "blocks": {
+       "0": "The year 2021 is written using only the digits 0, 1 and 2, one of which is repeated.",
+       "1": "**How many years, from the year 1000 to the year 2021 inclusive, use only these three digits, with one of them repeated?**"
+      }
+     }
     },
     {
      "n": 9,
@@ -1065,7 +1304,15 @@
        "after": "chevaux",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "VALERIE'S HORSES",
+      "blocks": {
+       "0": "Valerie breeds horses. Using electric wire, she builds rectangular enclosures with a perimeter of 30 metres. The width is always at least two metres. The dimensions of the enclosures are whole numbers. She builds every possible enclosure. The number of enclosures is exactly the number of her horses.",
+       "1": "**How many horses does Valerie have?**",
+       "2": "*Note: The width is less than or equal to the length.*"
+      }
+     }
     },
     {
      "n": 10,
@@ -1089,7 +1336,15 @@
        "after": "cartes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE UNCERTAIN SEQUENCE",
+      "blocks": {
+       "0": "An ordinary deck has 52 cards of four suits (hearts, spades, diamonds and clubs) and 13 values (in order: 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king and ace).",
+       "1": "**What is the largest number of cards you can draw from a deck of 52 without getting 5 cards whose values follow one another (whatever their suits)?**",
+       "2": "*Note: In the order of card values, the ace follows the king, but it is not followed by the 2.*"
+      }
+     }
     },
     {
      "n": 11,
@@ -1114,7 +1369,15 @@
        "after": "rectangles",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE RECTANGLES",
+      "blocks": {
+       "0": "A grid of dots: 5 columns, 4 rows",
+       "1": "**How many rectangles of all sizes and all orientations can be drawn by joining points of this picture?**",
+       "2": "Two rectangles of the same size joining different points count as two different rectangles. *Note: Squares are special rectangles.*"
+      }
+     }
     }
    ]
   },
@@ -1149,7 +1412,16 @@
        "after": "jetons",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE TOKENS",
+      "blocks": {
+       "0": "Joël has 5 red tokens and 4 blue tokens, all round, the same size, and exactly the size of the discs in the drawing. He places each token exactly on a white disc so that:",
+       "1": "Nine white discs in a 3 by 3 square",
+       "2": "▪ no blue token touches another blue token;\n▪ every red token touches at least one other red token.",
+       "3": "**How many red tokens touch at least one blue token?**"
+      }
+     }
     },
     {
      "n": 2,
@@ -1175,7 +1447,15 @@
        "label": "Les lettres dans l’ordre",
        "hint": "ex. : A B C D E"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE CARD GAME",
+      "blocks": {
+       "0": "Mélanie is playing a game in which she must remove, all at the same time, the three cards that carry the same letter, without lifting any other cards.",
+       "1": "Fifteen overlapping cards carrying the letters A, B, C, D, E (three of each)",
+       "2": "**In what order must she remove the cards to get rid of all of them?**"
+      }
+     }
     },
     {
      "n": 3,
@@ -1196,7 +1476,14 @@
        "after": "façons",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE PIGGY BANK",
+      "blocks": {
+       "0": "In her piggy bank, Sheila has 10 coins of 2 dollars and 15 coins of 1 dollar. She decides to buy a game that costs 17 dollars.",
+       "1": "**In how many different ways can she pay for the game with coins from her piggy bank?**"
+      }
+     }
     },
     {
      "n": 4,
@@ -1221,7 +1508,15 @@
        "after": "cases",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE CROSS",
+      "blocks": {
+       "0": "In this cross of 45 squares, squares are to be coloured so that no two coloured squares touch, neither along a side nor at a corner.",
+       "1": "A cross of 45 squares: a central 3×3 square and four 3×3 arms",
+       "2": "**What is the largest number of squares that can be coloured?**"
+      }
+     }
     },
     {
      "n": 5,
@@ -1274,7 +1569,15 @@
        "after": "",
        "label": "En bas à droite"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE TRIANGLE OF THE YEAR",
+      "blocks": {
+       "0": "The numbers 5, 6, 7, 8 and 9 are to be placed in the empty circles. The sum of the three numbers on any one straight line must always be 22.",
+       "1": "A triangle with three corners, three points on the sides and a median; 11 and 10 are already placed",
+       "2": "**Write the numbers in the empty circles.**"
+      }
+     }
     },
     {
      "n": 6,
@@ -1316,7 +1619,16 @@
        "after": "g",
        "label": "Triangle jaune"
       }
-     ]
+     ],
+     "en": {
+      "title": "JOE'S STONES",
+      "blocks": {
+       "0": "Joe Allié weighs precious stones.",
+       "1": "Three scales: 3 squares + 1 circle = 27 g; 2 squares + 1 triangle + 1 circle = 24 g; 2 circles + 1 triangle = 21 g",
+       "2": "Two stones of the same shape have the same mass. The three scales show 27 g, 24 g and 21 g respectively.",
+       "3": "**What is the mass in grams of each kind of stone?**"
+      }
+     }
     },
     {
      "n": 7,
@@ -1341,7 +1653,15 @@
        "label": "Le code",
        "hint": "quatre chiffres"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE PADLOCK",
+      "blocks": {
+       "0": "Alexandre has a padlock whose 4-digit code, written ABCD, is such that:",
+       "1": "▪ A is double B;\n▪ the sum of B and C is 13;\n▪ the sum of A and B equals the sum of C and D.",
+       "2": "**What is the code of this padlock?**"
+      }
+     }
     },
     {
      "n": 8,
@@ -1366,7 +1686,14 @@
        "label": "Le nombre café",
        "hint": "quatre chiffres"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE TWO ADDITIONS AND A COFFEE",
+      "blocks": {
+       "1": "In these two additions, only the digits 1 to 6 are used, replaced by letters. The same digit is always replaced by the same letter and the same letter always stands for the same digit.",
+       "2": "**If b = 6 and c ≤ 4, what number is represented by café?**"
+      }
+     }
     },
     {
      "n": 9,
@@ -1412,7 +1739,17 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "THE PASSWORD",
+      "blocks": {
+       "0": "Norafnaf types his password every morning on his keyboard, which has only six letters.",
+       "1": "A keyboard of six keys: U R M on the top row, E A S shifted on the bottom row",
+       "2": "He uses each letter of his keyboard once and only once. Also, two consecutive letters of the password do not touch each other on the keyboard.",
+       "3": "**What is Norafnaf’s password?**",
+       "4": "*Problems 9 to 18: write the number of solutions, then one solution if there is only one, or two solutions if there is more than one.*"
+      }
+     }
     },
     {
      "n": 10,
@@ -1436,7 +1773,15 @@
        "after": "numéros",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE LOTTERY",
+      "blocks": {
+       "0": "In a lottery, the thousand numbers from 000 to 999 are used. One number is drawn: 205, and number 205 wins the jackpot. The five numbers 025, 052, 250, 502 and 520 win a second prize. Finally, every other number that has at least two different digits in common with 205 gets a consolation prize.",
+       "1": "**How many numbers will get a consolation prize?**",
+       "2": "*Note: In this context, 001 does not have 2 different digits in common.*"
+      }
+     }
     },
     {
      "n": 11,
@@ -1475,7 +1820,15 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "THE REVERSED SQUARE",
+      "blocks": {
+       "0": "The number 2022 has a remarkable property: when you square its “reverse”, you get the “reverse” of its square. Indeed: 2202 × 2202 = 4 848 804 and 2022 × 2022 = 4 088 484. Anna found a four-digit number smaller than 2022 with the same property. Also, the sum of the digits of Anna’s number is 6.",
+       "1": "**What is this number?**",
+       "2": "*Note: The “reverse” of a number is obtained by writing its digits from right to left. For example, the “reverse” of 1234 is 4321.*"
+      }
+     }
     }
    ]
   },
@@ -1508,7 +1861,15 @@
        "label": "La pièce",
        "hint": "une lettre"
       }
-     ]
+     ],
+     "en": {
+      "title": "THE FOUR PIECES",
+      "blocks": {
+       "0": "Five wooden pieces A, B, C, D, E",
+       "1": "Four of these five wooden pieces are to be put together to form a square.",
+       "2": "**Which of the pieces A, B, C, D or E will not be used?**"
+      }
+     }
     },
     {
      "n": 2,
@@ -1550,7 +1911,14 @@
        "after": "timbres à 5 sous",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE STAMPS",
+      "blocks": {
+       "0": "To send a parcel, there are two kinds of stamps: 2-sou stamps and 5-sou stamps. The exact value of the stamps on a parcel must be 41 sous.",
+       "1": "**Give two ways of choosing the stamps to put on the parcel.**"
+      }
+     }
     },
     {
      "n": 3,
@@ -1577,7 +1945,15 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE TOKENS",
+      "blocks": {
+       "0": "On these four tokens we can read the numbers 13, 8, 6 and 18. On the other side we can read the same four numbers, but no token has the same number on both sides.",
+       "2": "William: “Does token D have 6 or 8 on its other side?”\nKate, who has seen the other side of the tokens: “No.”\nWilliam: “Does token B have the number 18 on its other side?”\nKate: “Yes.”",
+       "3": "**What number is written on the other side of token A?**"
+      }
+     }
     },
     {
      "n": 4,
@@ -1601,7 +1977,14 @@
        "after": "minutes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE DIAL",
+      "blocks": {
+       "0": "This dial has just changed to 20:10.",
+       "2": "**In how many minutes will the dial next show the same digit four times that evening?**"
+      }
+     }
     },
     {
      "n": 5,
@@ -1632,7 +2015,14 @@
        "after": "",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE MAGIC SQUARE",
+      "blocks": {
+       "0": "All the whole numbers from 1 to 16 are to be placed in the squares of this square. The sum of the numbers in every row, every column and every diagonal must always be the same. Four numbers are still to be placed.",
+       "2": "**Which numbers must go in the grey squares?**"
+      }
+     }
     },
     {
      "n": 6,
@@ -1657,7 +2047,15 @@
        "after": "pommes",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "CHARLES'S APPLES",
+      "blocks": {
+       "0": "A basket that holds 8 apples and a basket that holds 11",
+       "1": "Charles picked fewer than 100 apples. To store his apples, he can use only baskets of 8 apples or only baskets of 11 apples. In both cases, after filling identical baskets, he will have 2 apples left over.",
+       "2": "**How many apples did he pick?**"
+      }
+     }
     },
     {
      "n": 7,
@@ -1681,7 +2079,15 @@
        "after": "années",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE DIVISIBLE YEARS",
+      "blocks": {
+       "0": "The number 2023 has the special property of being divisible by the sum of its digits (which is 7 for 2023).",
+       "1": "**How many years between 2000 and 2023 have this same property?**",
+       "2": "*Note: If it applies, count 2000 and 2023.*"
+      }
+     }
     },
     {
      "n": 8,
@@ -1705,7 +2111,15 @@
        "after": "tuiles",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "THE TILES",
+      "blocks": {
+       "0": "Meghan and Harry play the following game. Taking turns, they place a rectangular tile on two free squares of a square board of 36 squares. As soon as one of them cannot place a tile on their turn, they lose and the game is over.",
+       "1": "In a first game, they placed the largest possible number of tiles, 18. In a second game, they placed the smallest possible number of tiles.",
+       "2": "**How many did they place in the second game?**"
+      }
+     }
     },
     {
      "n": 9,
@@ -1726,7 +2140,14 @@
        "after": "dates",
        "label": ""
       }
-     ]
+     ],
+     "en": {
+      "title": "A DATE THAT REPEATS",
+      "blocks": {
+       "0": "Georges was born on 20 November 2011, written 20.11.2011. So we can read the digits 2, 0, 1, 1 twice in a row, in that order. He wonders whether there will be other dates written in the same way (ab.cd.abcd).",
+       "1": "**How many will there be after 2011?**"
+      }
+     }
     },
     {
      "n": 10,
@@ -1765,7 +2186,15 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "SIX SQUARES FOR A RECTANGLE",
+      "blocks": {
+       "0": "A rectangle is made of 6 squares. The first five squares have sides measuring 1 cm, 4 cm, 5 cm, 6 cm and 7 cm. The sixth has a side equal to the side of one of the first five squares.",
+       "1": "**What is the perimeter of this rectangle?**",
+       "2": "*Problems 9 to 18: write the number of solutions, then one solution if there is only one, or two solutions if there is more than one.*"
+      }
+     }
     },
     {
      "n": 11,
@@ -1804,9 +2233,82 @@
        "label": "Solution 2"
       }
      ],
-     "multi": true
+     "multi": true,
+     "en": {
+      "title": "LÉA GOES TO LIMA",
+      "blocks": {
+       "1": "In this coded calculation, the same letter always stands for the same digit and two different letters always stand for two different digits. Also, the first digit of a number with several digits is never 0.",
+       "2": "**What is the value of LIMA?**"
+      }
+     }
     }
    ]
   }
- ]
+ ],
+ "en": {
+  "lex": {
+   "mouvements": "moves",
+   "faces": "faces",
+   "crayons": "pencils",
+   "billes": "marbles",
+   "balles": "balls",
+   "Ordre du premier au dernier": "Order from first to last",
+   "ex. : A B C D (les initiales)": "e.g. A B C D (the first letters)",
+   "Nombre de solutions": "Number of solutions",
+   "Solution 1": "Solution 1",
+   "Solution 2": "Solution 2",
+   "Solution 1 :": "Solution 1:",
+   "Solution 2 :": "Solution 2:",
+   "cm²": "cm²",
+   "Le chiffre": "The digit",
+   "La forme": "The shape",
+   "caméras": "cameras",
+   "points": "dots",
+   "couleurs": "colours",
+   "Les huit chiffres": "The eight digits",
+   "ex. : 12345678": "e.g. 12345678",
+   "Le sommet": "The corner",
+   "une lettre": "one letter",
+   "petits cubes": "small cubes",
+   "insectes": "insects",
+   "Le point": "The point",
+   "une lettre de A à G": "a letter from A to G",
+   "sièges": "seats",
+   "années": "years",
+   "chevaux": "horses",
+   "cartes": "cards",
+   "rectangles": "rectangles",
+   "jetons": "tokens",
+   "Les lettres dans l’ordre": "The letters in order",
+   "ex. : A B C D E": "e.g. A B C D E",
+   "façons": "ways",
+   "cases": "squares",
+   "Le cercle du haut": "The top circle",
+   "Le cercle de droite (sur le côté)": "The right circle (on the side)",
+   "En bas à gauche": "Bottom left",
+   "En bas au milieu": "Bottom middle",
+   "En bas à droite": "Bottom right",
+   "Carré vert": "Green square",
+   "Cercle bleu": "Blue circle",
+   "Triangle jaune": "Yellow triangle",
+   "g": "g",
+   "Le code": "The code",
+   "quatre chiffres": "four digits",
+   "Le nombre café": "The number café",
+   "numéros": "numbers",
+   "La pièce": "The piece",
+   "timbres à 2 sous": "2-sou stamps",
+   "timbres à 5 sous": "5-sou stamps",
+   "minutes": "minutes",
+   "a =": "a =",
+   "b =": "b =",
+   "pommes": "apples",
+   "tuiles": "tiles",
+   "dates": "dates",
+   "cm": "cm",
+   "cercle": "circle",
+   "triangle": "triangle",
+   "carré": "square"
+  }
+ }
 }
