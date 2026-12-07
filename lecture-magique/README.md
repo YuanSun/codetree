@@ -13,7 +13,9 @@ chapter, chapters read, the words she looked up in it, and her answers to its qu
 hardest words with the sentence where she met them. The same data is
 available in the terminal: `psql -d postgres -v kid=grace -f tools/progress.sql`.
 **Bookshelf tabs:** *En cours · À lire · Terminés · Tous* (with counts) stay at the top while scrolling; the shelf
-remembers the last tab and opens on *En cours* the first time. A ↑ button brings you back to the top.
+remembers the last tab and opens on *En cours* the first time. A ↑ button brings you back to the top. The ☰ menu (top left, always
+visible) lists the page's sections, the language, every book by status (tap a title to open it), the shortcuts,
+day/night mode and Sortir.
 **English reading:** English texts next to the French books (bookshelf switch 🇫🇷 / 🇬🇧), English word card from
 English Wiktionary, a separate English weekly challenge and word bag, Suivi / Mes progrès per language. Setup:
 [SETUP.md → English reading](SETUP.md#english-reading-optional-once).

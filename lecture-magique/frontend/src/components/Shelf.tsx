@@ -3,6 +3,7 @@ import { api, ArticleCard, Me } from "../api";
 import { go } from "../App";
 import { LANGS, Lang, strings } from "../i18n";
 import { ThemePref, usePref } from "../prefs";
+import ShelfMenu from "./ShelfMenu";
 import ThemeButton from "./ThemeButton";
 
 function Ring({ done, total }: { done: number; total: number }) {
@@ -42,12 +43,18 @@ export default function Shelf({ me, onLogout, theme }: {
   const [lang, setLang] = usePref<Lang>("lm.lang", "fr");
   const [picked, setPicked] = usePref<ShelfTab | "auto">("lm.shelfTab", "auto");
   const [scrolled, setScrolled] = useState(false);
+  const [stuck, setStuck] = useState(false); // the tab row is pinned at the top (make room for the ☰ button)
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     api.articles().then(setItems, (e) => setError(e.message));
   }, []);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 600);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 600);
+      const title = document.getElementById("shelf-title");
+      setStuck(!!title && title.getBoundingClientRect().bottom < 0);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -65,6 +72,13 @@ export default function Shelf({ me, onLogout, theme }: {
     const title = document.getElementById("shelf-title");
     if (title && title.getBoundingClientRect().top < 0) title.scrollIntoView({ block: "start" });
   };
+  const openBook = (a: ArticleCard) =>
+    go(`/lire/${a.id}/${a.progress && !a.progress.finished ? a.progress.last_chapter : 1}`);
+  const groups = TABS.filter((t) => t.tab !== "all").map((t) => ({
+    tab: t.tab, label: lang === "en" ? t.en : t.fr, books: inLang?.filter((a) => inTab(a, t.tab)) ?? [],
+  }));
+  const langCounts: Record<string, number> = {};
+  for (const a of items ?? []) langCounts[a.lang ?? "fr"] = (langCounts[a.lang ?? "fr"] ?? 0) + 1;
   const en = lang === "en";
   const sfx = en ? "/en" : "";
   // parents see every book's questions (to preview them); a child sees them once she has started the book
@@ -72,6 +86,10 @@ export default function Shelf({ me, onLogout, theme }: {
 
   return (
     <main className="shelf">
+      <ShelfMenu open={menu} setOpen={setMenu} me={me} lang={lang} setLang={setLang} langCounts={langCounts}
+                 groups={groups} onBook={openBook}
+                 onTab={(t) => { pick(t as ShelfTab); document.getElementById("shelf-title")?.scrollIntoView({ block: "start" }); }}
+                 onLogout={onLogout} theme={theme} />
       <header className="topbar">
         <h1>Bonjour {me.display_name} 👋</h1>
         <div className="topbar-actions">
@@ -112,7 +130,7 @@ export default function Shelf({ me, onLogout, theme }: {
       {error && <p className="error">{error}</p>}
       {inLang && inLang.length === 0 && <p className="muted">{en ? "Nothing to read here yet. Soon!" : "Pas encore de lecture ici. Bientôt !"}</p>}
       {inLang && inLang.length > 0 && (
-        <nav id="shelf-nav" className="shelf-nav" role="tablist" aria-label={en ? "Books" : "Livres"}>
+        <nav id="shelf-nav" className={`shelf-nav${stuck ? " stuck" : ""}`} role="tablist" aria-label={en ? "Books" : "Livres"}>
           {TABS.map(({ tab: t, fr, en: e }) => {
             const n = count(t);
             return (
