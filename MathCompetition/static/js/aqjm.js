@@ -21,7 +21,7 @@
     const probsOf = (s, c) => s.problems.filter((p) => p.n <= c.upto);
     const rec = (s, c) => MC.store.get(week, page, itemId(s, c));
     const pref = () => (MC.store.get(week, page, 'meta.cat') || {}).v;
-    let cat = catOf(pref() || (cats[1] || cats[0]).id);     // most children start at P2; the choice is remembered
+    let cat = catOf(pref() || (cats.find((c) => c.id === 'P2') || cats[0]).id);     // most children start at P2; the choice is remembered
     let timer = null, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
     const mmss = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const stop = () => { clearInterval(timer); timer = null; clearTimeout(saveTimer); };
@@ -57,7 +57,7 @@
           h('div', {}, h('b', {}, '📝 Practice'), ' — no clock. Stop whenever you like; your answers are saved.'),
           h('div', {}, h('b', {}, '⏱ Exam'), ` — the clock runs only while this page is open. It is saved, so you can stop and carry on later.`),
           h('div', {}, h('b', {}, '🔒 Answers'), ' appear only after you submit the whole paper. Leave a problem blank if you are stuck — and write the number of solutions on problems 9 to 11.')),
-        h('h3', { class: 'aq-pick' }, 'Which category?'), tabs, list);
+        cats.length > 1 ? h('h3', { class: 'aq-pick' }, 'Which category?') : '', cats.length > 1 ? tabs : '', list);
     }
 
     function sampleCard(s) {
