@@ -9,6 +9,7 @@ from sqlalchemy import Connection, text
 from .. import review
 from ..auth import User, current_user, require_parent
 from ..db import get_conn
+from .questions import NOT_RETIRED, points_of
 
 router = APIRouter()
 
@@ -82,6 +83,28 @@ def build_report(conn: Connection, kid, weeks: int, lang: str = "fr") -> dict:
                                                   "answered": r.answered, "correct": r.correct},
     } for r in rows]
 
+    # --- per day over the same weeks (the chart's day view): reading time, taps, books read ------
+    day_rows = conn.execute(text(f"""
+        WITH days AS (SELECT generate_series(CAST(:first AS date), current_date, interval '1 day')::date AS d),
+        taps AS (SELECT created_at::date AS d, count(*) AS n, count(DISTINCT lemma_id) AS words,
+                        count(*) FILTER (WHERE self_rating = 'unknown') AS unknown
+                 FROM lecture.lookup_event WHERE user_id = :k AND {lemma_in} GROUP BY 1),
+        reading AS (SELECT rd.day AS d, sum(rd.seconds) AS secs,
+                           json_agg(json_build_object('id', a.id, 'title', a.title, 'minutes', round(rd.seconds / 60.0))
+                                    ORDER BY rd.seconds DESC) AS books
+                    FROM lecture.reading_day rd JOIN lecture.article a ON a.id = rd.article_id
+                    WHERE rd.user_id = :k AND a.lang = :lang GROUP BY 1),
+        defi AS (SELECT DISTINCT i.answered_at::date AS d FROM lecture.quiz_item i JOIN lecture.quiz q ON q.id = i.quiz_id
+                 WHERE q.user_id = :k AND q.lang = :lang AND i.answered_at IS NOT NULL)
+        SELECT x.d, coalesce(t.n, 0) AS taps, coalesce(t.words, 0) AS words, coalesce(t.unknown, 0) AS unknown,
+               round(coalesce(r.secs, 0) / 60.0) AS minutes, r.books, f.d IS NOT NULL AS defi
+        FROM days x LEFT JOIN taps t USING (d) LEFT JOIN reading r USING (d) LEFT JOIN defi f USING (d)
+        ORDER BY x.d"""), {**p, "first": first}).all()
+    day_list = [{
+        "day": r.d.isoformat(), "minutes": int(r.minutes), "taps": r.taps, "words": r.words, "unknown": r.unknown,
+        "defi": r.defi, "books": [{**b, "minutes": int(b["minutes"])} for b in (r.books or [])],
+    } for r in day_rows]
+
     # --- the word bag ---------------------------------------------------------------------------
     bag = conn.execute(text(f"""SELECT
             count(*) FILTER (WHERE status = 'learning' AND familiarity = 0) AS new,
@@ -123,12 +146,12 @@ def build_report(conn: Connection, kid, weeks: int, lang: str = "fr") -> dict:
 
     # --- books -----------------------------------------------------------------------------------
     books = [{
-        "title": b.title, "chapters_done": len(b.chapters_done or []), "chapters": b.chapters,
+        "id": b.id, "title": b.title, "chapters_done": len(b.chapters_done or []), "chapters": b.chapters,
         "last_chapter": b.last_chapter, "minutes": round(b.seconds_read / 60), "finished": b.finished_at is not None,
         "started": b.started_at.date().isoformat(),
         "lookups": b.lookups,
     } for b in conn.execute(text("""
-        SELECT a.title, p.chapters_done, p.last_chapter, p.seconds_read, p.finished_at, p.started_at,
+        SELECT a.id, a.title, p.chapters_done, p.last_chapter, p.seconds_read, p.finished_at, p.started_at,
                (SELECT count(*) FROM lecture.chapter c WHERE c.article_id = a.id) AS chapters,
                (SELECT count(*) FROM lecture.lookup_event e JOIN lecture.token t ON t.id = e.token_id
                   JOIN lecture.paragraph pa ON pa.id = t.paragraph_id JOIN lecture.chapter c ON c.id = pa.chapter_id
@@ -141,6 +164,88 @@ def build_report(conn: Connection, kid, weeks: int, lang: str = "fr") -> dict:
         "lang": lang,
         "bag": dict(bag._mapping),
         "weeks": week_list,
+        "days": day_list,
         "hard_words": hard_words,
         "books": books,
+    }
+
+
+@router.get("/parent/children/{child_id}/books/{article_id}")
+def child_book(child_id: int, article_id: int, user: User = Depends(require_parent), conn: Connection = Depends(get_conn)):
+    if not conn.execute(text("SELECT 1 FROM lecture.app_user WHERE id = :k AND role = 'student'"), {"k": child_id}).first():
+        raise HTTPException(404, "Enfant introuvable")
+    return build_book(conn, child_id, article_id)
+
+
+@router.get("/me/books/{article_id}")
+def my_book(article_id: int, user: User = Depends(current_user), conn: Connection = Depends(get_conn)):
+    return build_book(conn, user.id, article_id)
+
+
+def build_book(conn: Connection, kid_id: int, article_id: int) -> dict:
+    """One book in detail: reading time per day, each chapter (read? words looked up), the words she looked up most in
+    it, and her question score. Answers themselves come from /parent/children/{id}/answers (parents only)."""
+    p = {"k": kid_id, "a": article_id}
+    b = conn.execute(text("""
+        SELECT a.id, a.title, a.lang, p.chapters_done, p.last_chapter, p.seconds_read, p.finished_at, p.started_at
+        FROM lecture.article a JOIN lecture.reading_progress p ON p.article_id = a.id AND p.user_id = :k
+        WHERE a.id = :a"""), p).first()
+    if not b:
+        raise HTTPException(404, "Livre pas encore commencé")
+    done = set(b.chapters_done or [])
+    chapters = [{
+        "seq": c.seq, "title": c.title, "done": c.seq in done, "taps": c.taps, "words": c.words,
+    } for c in conn.execute(text("""
+        SELECT c.seq, c.title, count(e.id) AS taps, count(DISTINCT e.lemma_id) AS words
+        FROM lecture.chapter c
+        LEFT JOIN lecture.paragraph pa ON pa.chapter_id = c.id
+        LEFT JOIN lecture.token t ON t.paragraph_id = pa.id
+        LEFT JOIN lecture.lookup_event e ON e.token_id = t.id AND e.user_id = :k
+        WHERE c.article_id = :a GROUP BY c.id, c.seq, c.title ORDER BY c.seq"""), p)]
+    days = [{"day": r.day.isoformat(), "minutes": round(r.seconds / 60)} for r in conn.execute(text(
+        "SELECT day, seconds FROM lecture.reading_day WHERE user_id = :k AND article_id = :a ORDER BY day"), p)]
+    words = []
+    for w in conn.execute(text("""
+        SELECT l.id, l.lemma, count(*) AS taps, min(c.seq) AS chapter,
+               (array_agg(e.token_id ORDER BY e.created_at))[1] AS first_token,
+               count(*) FILTER (WHERE e.self_rating = 'unknown') AS unknown,
+               uw.familiarity, uw.status,
+               (SELECT definition_fr FROM lecture.sense s WHERE s.lemma_id = l.id AND s.source = 'petit_robert'
+                  AND s.definition_fr IS NOT NULL ORDER BY s.seq LIMIT 1) AS definition,
+               (SELECT gloss_en FROM lecture.sense s WHERE s.lemma_id = l.id AND s.source = 'wiktionary_en'
+                  ORDER BY s.seq LIMIT 1) AS gloss
+        FROM lecture.lookup_event e
+        JOIN lecture.token t ON t.id = e.token_id JOIN lecture.paragraph pa ON pa.id = t.paragraph_id
+        JOIN lecture.chapter c ON c.id = pa.chapter_id JOIN lecture.lemma l ON l.id = e.lemma_id
+        LEFT JOIN lecture.user_word uw ON uw.user_id = e.user_id AND uw.lemma_id = l.id
+        WHERE e.user_id = :k AND c.article_id = :a
+        GROUP BY l.id, l.lemma, uw.familiarity, uw.status
+        ORDER BY count(*) DESC, min(e.created_at) LIMIT 40"""), p):
+        s = review._sentence(conn, w.first_token)
+        words.append({
+            "lemma": w.lemma, "taps": w.taps, "unknown": w.unknown, "chapter": w.chapter,
+            "familiarity": w.familiarity, "status": w.status,
+            "definition": w.gloss if b.lang == "en" else w.definition, "gloss": w.gloss,
+            "sentence": s[2] if s else None, "surface": s[1] if s else None,
+        })
+
+    qs = conn.execute(text(f"""
+        SELECT q.rubric, a.id AS answer_id, g.score
+        FROM lecture.question q
+        LEFT JOIN LATERAL (SELECT id FROM lecture.answer WHERE question_id = q.id AND user_id = :k LIMIT 1) a ON true
+        LEFT JOIN LATERAL (SELECT score FROM lecture.answer WHERE question_id = q.id AND user_id = :k
+                           AND score IS NOT NULL ORDER BY submitted_at DESC, id DESC LIMIT 1) g ON true
+        WHERE q.article_id = :a AND {NOT_RETIRED}"""), p).all()
+    graded = [r for r in qs if r.score is not None]
+    return {
+        "book": {
+            "id": b.id, "title": b.title, "lang": b.lang, "chapters_done": len(done), "chapters": len(chapters),
+            "last_chapter": b.last_chapter, "minutes": round(b.seconds_read / 60), "finished": b.finished_at is not None,
+            "started": b.started_at.date().isoformat(),
+        },
+        "chapters": chapters,
+        "days": days,
+        "words": words,
+        "questions": {"questions": len(qs), "answered": sum(r.answer_id is not None for r in qs), "graded": len(graded),
+                      "score": sum(float(r.score) for r in graded), "points": sum(points_of(r.rubric) for r in graded)},
     }

@@ -68,3 +68,45 @@ def test_child_sees_only_her_own_report(world):
     other = l.get("/api/me/report").json()
     assert other["child"]["display_name"] == "leo" and other["weeks"][-1]["taps"] == 0
     assert l.get("/api/me/report?child_id=1").json()["child"]["display_name"] == "leo"  # extra params ignored
+
+
+def test_report_has_each_day_and_each_book(world):
+    add_parent(world)
+    g = login(world, "grace")
+    t = tokens(world, 3)
+    for tok in t:
+        tap(g, tok.id)
+    tap(g, t[0].id)
+    with world["db"].connect() as c:
+        aid = c.execute(text("SELECT id FROM lecture.article")).scalar()
+        gid = c.execute(text("SELECT id FROM lecture.app_user WHERE username='grace'")).scalar()
+    g.put(f"/api/progress/{aid}", json={"chapter": 1, "paragraph": 1, "seconds": 240})
+    g.post(f"/api/chapters/{tokens_chapter(world, t[0].id)}/complete")
+
+    r = login(world, "ryan")
+    rep = r.get(f"/api/parent/children/{gid}/report?weeks=2").json()
+    assert 8 <= len(rep["days"]) <= 14  # from last week's Monday to today
+    today = rep["days"][-1]
+    assert today["taps"] == 4 and today["words"] == 3 and today["minutes"] == 4
+    assert today["books"] == [{"id": aid, "title": rep["books"][0]["title"], "minutes": 4}]
+    assert all(d["taps"] == 0 and d["minutes"] == 0 and d["books"] == [] for d in rep["days"][:-1])
+    assert rep["books"][0]["id"] == aid
+
+    book = r.get(f"/api/parent/children/{gid}/books/{aid}").json()
+    assert book["book"]["minutes"] == 4 and book["book"]["chapters"] == 2 and book["book"]["chapters_done"] == 1
+    assert [c["done"] for c in book["chapters"]] == [True, False]
+    assert sum(c["taps"] for c in book["chapters"]) == 4
+    assert len(book["days"]) == 1 and book["days"][0]["minutes"] == 4
+    assert book["words"][0]["taps"] == 2 and len(book["words"]) == 3 and book["words"][0]["sentence"]
+    assert book["questions"]["answered"] == 0
+
+    # a child sees only her own books; an unread book is a 404
+    assert g.get(f"/api/me/books/{aid}").json()["book"]["minutes"] == 4
+    assert login(world, "leo").get(f"/api/me/books/{aid}").status_code == 404
+    assert g.get(f"/api/parent/children/{gid}/books/{aid}").status_code == 403
+
+
+def tokens_chapter(world, token_id):
+    with world["db"].connect() as c:
+        return c.execute(text("SELECT p.chapter_id FROM lecture.token t JOIN lecture.paragraph p ON p.id = t.paragraph_id "
+                              "WHERE t.id = :t"), {"t": token_id}).scalar()

@@ -322,7 +322,7 @@ question shows **📍 Où trouver la réponse dans le texte**; a tap opens the t
 highlighted. The marking export sends the quotes too, so Claude checks her answer against the text. `text2pack` stops
 if a quote isn't found (spaces, apostrophes and case don't matter; `[…]` does).
 
-To have her answers marked: open **Suivi** as a parent → **📝 Correction par Claude** → **Télécharger** (or
+To have her answers marked: open **Suivi** as a parent → **Livres** → **📝 Correction par Claude** → **Télécharger** (or
 **Copier**). Give the file to Claude in a conversation, with "mark these" as the only instruction; the file already
 holds the marking rules. Paste Claude's JSON reply into the box and press **Enregistrer les notes**. Only answers not
 marked yet are exported, so you can do this whenever she has written a few.
