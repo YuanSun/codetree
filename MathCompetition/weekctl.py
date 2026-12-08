@@ -86,13 +86,32 @@ def check_quiz(week: str, slug: str, path: Path) -> list[str]:
         if qid in seen:
             err(qid, "duplicate id")
         seen.add(qid)
-        for key in ("id", "text", "choices", "answer", "solution"):
+        typed = "parts" in q          # typed boxes instead of choices (see core.js partsForm / server.py mark_inputs)
+        for key in ("id", "text", "solution") + (("parts",) if typed else ("choices", "answer")):
             if key not in q:
                 err(qid, f"missing '{key}'")
         n = len(q.get("choices", []))
-        if not 2 <= n <= 5:
+        if typed:
+            ids: set[str] = set()
+            for pt in q["parts"]:
+                for inp in pt.get("inputs", []):
+                    iid, kind = inp.get("id"), inp.get("kind", "num")
+                    if not iid or iid in ids:
+                        err(qid, f"box id {iid!r} is missing or repeated")
+                    ids.add(iid)
+                    if kind not in ("num", "text", "choice", "write"):
+                        err(qid, f"box {iid!r}: unknown kind {kind!r}")
+                    if kind != "write" and not inp.get("answer"):
+                        err(qid, f"box {iid!r}: no answer")
+                    ans = inp.get("answer", [])
+                    ans = ans if isinstance(ans, list) else [ans]
+                    if kind == "choice" and not {str(x) for x in ans} <= {str(x) for x in inp.get("options", [])}:
+                        err(qid, f"box {iid!r}: the answer is not one of the options")
+            if not ids:
+                err(qid, "'parts' has no boxes")
+        elif not 2 <= n <= 5:
             err(qid, f"needs 2-5 choices (has {n})")
-        if not isinstance(q.get("answer"), int) or not 0 <= q.get("answer", -1) < n:
+        elif not isinstance(q.get("answer"), int) or not 0 <= q.get("answer", -1) < n:
             err(qid, f"'answer' must be a 0-based index into choices (got {q.get('answer')!r})")
         if q.get("difficulty") not in DIFFICULTIES:
             err(qid, f"difficulty must be one of {sorted(DIFFICULTIES)} (got {q.get('difficulty')!r})")

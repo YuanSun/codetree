@@ -147,12 +147,68 @@ def is_held_back(data: dict) -> bool:
     return bool(when and datetime.now(timezone.utc) < when)
 
 
+def _redact_parts(q: dict) -> dict:
+    """A question with typed boxes ("parts"): keep the boxes, drop each box's answer, tolerance and trap."""
+    if "parts" not in q:
+        return q
+    parts = [{**pt, "inputs": [{k: v for k, v in inp.items() if k not in ("answer", "trap", "rel", "abs")} for inp in pt.get("inputs", [])]}
+             for pt in q["parts"]]
+    return {**q, "parts": parts}
+
+
 def redact(data: dict) -> dict:
     when = reveal_time(data)
     out = {k: v for k, v in data.items() if k != "reveal"}
     out["locked"] = {"until": when.isoformat(), "label": f"{when:%A} {when.day} {when:%B}"}
-    out["questions"] = [{k: v for k, v in q.items() if k not in HELD_BACK} for q in data.get("questions", [])]
+    out["questions"] = [_redact_parts({k: v for k, v in q.items() if k not in HELD_BACK}) for q in data.get("questions", [])]
     return out
+
+
+def _number(value: object) -> float | None:
+    """Same reading of a typed number as core.js: 1,000,000 · 0,5 · 1/128 · 9.5e-7."""
+    t = re.sub(r"\s", "", str(value if value is not None else ""))
+    if not t:
+        return None
+    t = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", t).replace(",", ".")
+    num = r"(?:\d+\.?\d*|\.\d+)"
+    m = re.fullmatch(rf"([-+]?{num}(?:[eE][-+]?\d+)?)/({num})", t)
+    if m:
+        return float(m.group(1)) / float(m.group(2)) if float(m.group(2)) else None
+    return float(t) if re.fullmatch(rf"[-+]?{num}(?:[eE][-+]?\d+)?", t) else None
+
+
+def _words(value: object) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(value if value is not None else ""))
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn").lower())
+
+
+def mark_inputs(q: dict, values: dict) -> dict:
+    """Mark the typed boxes of one question: {"ok": all right, "parts": {box id: {"ok", "trap"?}}}. Mirrors markLocal in core.js."""
+    out, all_ok = {}, True
+    for part in q.get("parts", []):
+        for inp in part.get("inputs", []):
+            val, kind = values.get(inp["id"]), inp.get("kind", "num")
+            accepted = inp.get("answer", [])
+            accepted = accepted if isinstance(accepted, list) else [accepted]
+            if kind == "write":
+                good = len(str(val or "").strip()) >= 10
+            elif kind == "choice":
+                good = str(val) in [str(a) for a in accepted]
+            elif kind == "text":
+                good = bool(_words(val)) and any(_words(a) == _words(val) for a in accepted)
+            else:
+                x = _number(val)
+                good = False
+                if x is not None:
+                    for a in accepted:
+                        y = _number(a)
+                        if y is not None and abs(x - y) <= max(inp.get("abs", 1e-12), inp.get("rel", 1e-9) * abs(y)):
+                            good = True
+                            break
+            out[inp["id"]] = {"ok": True} if good else {"ok": False, "trap": inp.get("trap", "")}
+            all_ok = all_ok and good
+    return {"ok": all_ok, "parts": out}
 
 
 # --------------------------------------------------------------------------- data
@@ -574,17 +630,22 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({"error": "no such page"}, 404)
 
     def _check(self, body: dict) -> None:
-        """POST /api/check {week, page, q, pick} → {ok, trap?}. Works without accounts: it only marks one pick."""
+        """POST /api/check {week, page, q, pick} → {ok, trap?}, or {week, page, q, values:{box id: text}} → {ok, parts}.
+        Works without accounts: it only marks one pick (or one question's typed boxes)."""
+        values = body.get("values")
         try:
-            wid, slug, qid, pick = str(body["week"]), str(body["page"]), str(body["q"]), int(body["pick"])
+            wid, slug, qid = str(body["week"]), str(body["page"]), str(body["q"])
+            pick = -1 if isinstance(values, dict) else int(body["pick"])
         except (KeyError, TypeError, ValueError):
-            return self._json({"error": "week, page, q and pick are needed"}, 400)
+            return self._json({"error": "week, page, q and pick (or values) are needed"}, 400)
         for track, t in TRACKS.items():
             week = ID_RE.match(wid) and find_week(wid, track)
             page = week and next((p for p in week["pages"] if p["slug"] == slug and p["type"] == "quiz"), None)
             if page:
                 data = json.loads((t["dir"] / wid / page["file"]).read_text(encoding="utf-8"))
                 q = next((x for x in data.get("questions", []) if x.get("id") == qid), None)
+                if q is not None and "parts" in q and isinstance(values, dict):
+                    return self._json(mark_inputs(q, {str(k): str(v)[:500] for k, v in values.items()}))
                 if q is None or not 0 <= pick < len(q.get("choices", [])):
                     break
                 ok = pick == q.get("answer")
