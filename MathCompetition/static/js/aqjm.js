@@ -41,6 +41,7 @@
         lang = isEn() ? 'fr' : 'en';
         MC.store.set(week, page, 'meta.lang', { v: lang });
         const y = window.scrollY; redraw(); window.scrollTo(0, y);
+        MC.toast(isEn() ? '🇬🇧 Problems are now shown in English' : '🇫🇷 Problèmes affichés en français');
         Array.from(root.querySelectorAll('.aq-lang')).forEach((b) => { b.textContent = langLabel(); });
       } }, langLabel());
     }
@@ -72,7 +73,7 @@
       }, h('b', {}, c.id), h('span', {}, `problems 1–${c.upto}`))));
       const list = h('div', { class: 'aq-samples' }, data.samples.map((s) => sampleCard(s)));
       MC.fill(root,
-        h('section', { class: 'hero' }, h('div', { class: 'eyebrow' }, 'AQJM · Quebec Math Games'), h('h1', {}, '🏆 Sample papers'), h('div', {}, langBtn()),
+        h('section', { class: 'hero' }, h('div', { class: 'eyebrow' }, 'AQJM · Quebec Math Games'), h('h1', {}, '🏆 Sample papers'), h('div', { class: 'aq-langrow' }, langBtn(), h('span', { class: 'muted' }, isEn() ? ' The problems will open in English.' : ' Les problèmes s’ouvrent en français (the contest language).')),
           h('p', {}, 'Real papers from the quarter-finals of the Championnat international des jeux mathématiques et logiques. The problems are in French, like the contest.')),
         h('div', { class: 'aq-how card' },
           h('div', {}, h('b', {}, '📝 Practice'), ' — no clock. Stop whenever you like; your answers are saved.'),
