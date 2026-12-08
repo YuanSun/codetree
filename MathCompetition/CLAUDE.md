@@ -43,6 +43,10 @@ Add `"reveal": "2026-12-13T00:00:00-05:00"` (ISO time with offset) to a quiz JSO
 "🔒 Solution unlocks Sunday 13 December" and no "show me the solution". After the time passes nothing needs changing. Signed-in parents and
 `MC_REVEAL_ALL=1` see everything. Works for quiz pages only (not `exam`). Week 12 homework is the example.
 
+## Typed answers in a quiz: `parts`
+
+A quiz question may have `"parts"` instead of `choices`/`answer` (week 13 homework is the example): `parts: [{id, text, cols?, inputs:[{id, kind, ...}]}]`. Box kinds: `num` (`answer` list of accepted values; read like the page reads them: `1,000,000`, `0,5`, `1/128`, `9.5e-7`; optional `rel`/`abs` tolerance), `text` (accents/case/punctuation ignored), `choice` (`options`, `answer`), `write` (a short note, any 10+ characters counts; give a sample answer in `solution`). Optional `before`/`after`/`label`/`placeholder`/`trap` (shown if that box is wrong). Box ids are unique within the question. The question counts as done when every box is right; wrong boxes are marked ❌ without showing the answer. When the answers are held back, `POST /api/check {week,page,q,values:{box id:text}}` marks them on the server (`server.py mark_inputs`, mirrored by `markLocal` in `core.js` — keep both in step) and the page never contains `answer`, `trap`, `rel` or `abs`. `weekctl check` validates the boxes.
+
 ## AQJM sample papers: the `aqjm` page type
 
 `weeks/aqjm/` (number 99, label "AQJM", pinned first on the home page) holds the tutor's sample papers of the Championnat international des jeux

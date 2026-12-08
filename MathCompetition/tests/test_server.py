@@ -228,6 +228,35 @@ class ServerTests(unittest.TestCase):
         # practice is not held back
         self.assertIn('"answer"', self.get("/week/week12/practice")[1])
 
+    def test_week13_typed_answers_are_held_back_and_marked_by_the_server(self):
+        wk = server.find_week("week13", "week")
+        self.assertTrue(wk and wk["released"] == "2026-12-08")
+        status, body, _ = self.get("/week/week13/homework")
+        self.assertEqual(status, 200)
+        # the key is not in the page while held back (answers, tolerances, traps, solutions)
+        for secret in ("1,048,576", "17 minutes 3 seconds", "How to crack", "Square n has 2<sup>n − 1</sup> grains (square 1"):
+            self.assertNotIn(secret, body)
+        self.assertEqual(self.get("/week/week13/homework.json")[0], 404)
+        server_data = json.loads((server.WEEKS_DIR / "week13" / "homework.json").read_text(encoding="utf-8"))
+        q = next(x for x in server_data["questions"] if x["id"] == "hw2")
+        red = server.redact(server.default_reveal(wk, {"slug": "homework"}, server_data))["questions"][1]
+        self.assertTrue(all("answer" not in i and "trap" not in i for pt in red["parts"] for i in pt["inputs"]))
+        good = {"a1": "511", "b1": "4,095", "c1": "17", "c2": "3", "d1": "32", "d2": "1"}
+        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw2", "values": good})
+        self.assertEqual((st, res["ok"]), (200, True))
+        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw2", "values": {**good, "a1": "512", "c2": ""}})
+        self.assertFalse(res["ok"])
+        self.assertEqual({k for k, v in res["parts"].items() if not v["ok"]}, {"a1", "c2"})
+        self.assertIn("2", res["parts"]["a1"]["trap"])                       # the box's own hint comes back
+        # numbers read like the page does: fractions, decimals, thousands, a written note needs a few words
+        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw5", "values": {"a1": "1/128", "b1": "0,9921875", "c1": "10"}})
+        self.assertTrue(res["ok"])
+        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw1", "values": {"a1": "16", "a2": "512", "b1": "255", "c1": "1023", "d1": "Square 64 alone", "d2": "1", "e1": "short", "f1": "21"}})
+        self.assertEqual({k for k, v in res["parts"].items() if not v["ok"]}, {"e1"})
+        # plain multiple choice still works
+        self.assertEqual(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 1})[1], {"ok": True})
+        self.assertFalse(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 0})[1]["ok"])
+
     def test_aqjm_every_problem_has_an_english_version(self):
         data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))
         lex = data["en"]["lex"]

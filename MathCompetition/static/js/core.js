@@ -360,6 +360,63 @@
     const goalBar = data.goal ? h('div', { class: 'goalbar', role: 'status' }) : null;
     root.append(header, goalBar, tabs, qnav, card);
 
+    /* ---- typed answers ("parts"): a question can hold several boxes (numbers, short text, a menu, or a written note).
+       Marking is the same on the server (server.py mark_inputs) when the answers are held back. */
+    const numOf = (v) => {
+      let t = String(v == null ? '' : v).trim().replace(/\s/g, '');
+      if (!t) return null;
+      t = t.replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1').replace(',', '.');
+      let m = t.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\/((?:\d+\.?\d*|\.\d+))$/i);
+      if (m) return Number(m[2]) ? Number(m[1]) / Number(m[2]) : null;
+      m = t.match(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i);
+      return m ? Number(t) : null;
+    };
+    const txtOf = (v) => String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const markInput = (inp, val) => {
+      const accepted = [].concat(inp.answer == null ? [] : inp.answer);
+      if (inp.kind === 'write') return String(val || '').trim().length >= 10;
+      if (inp.kind === 'choice') return accepted.map(String).includes(String(val));
+      if (inp.kind === 'text') return txtOf(val) !== '' && accepted.some((a) => txtOf(a) === txtOf(val));
+      const x = numOf(val);
+      if (x == null) return false;
+      return accepted.some((a) => { const y = numOf(a); return y != null && Math.abs(x - y) <= Math.max(inp.abs || 1e-12, (inp.rel || 1e-9) * Math.abs(y)); });
+    };
+    const markLocal = (q, vals) => {
+      const out = {}; let ok = true;
+      (q.parts || []).forEach((pt) => (pt.inputs || []).forEach((inp) => {
+        const good = markInput(inp, vals[inp.id]);
+        out[inp.id] = good ? { ok: true } : { ok: false, trap: inp.trap || '' };
+        if (!good) ok = false;
+      }));
+      return { ok, parts: out };
+    };
+    const partsForm = (q, st, r, finished) => {
+      const shown = (finished && r.vals) || st.vals || {};
+      const fields = {};
+      const root = h('div', { class: 'fillform' });
+      (q.parts || []).forEach((pt) => {
+        const box = h('div', { class: 'fillpart' }, h('div', { class: 'fillhead' }, pt.id ? h('span', { class: 'fillletter' }, pt.id) : null, h('span', { html: MC.fmt(pt.text || '') })));
+        const grid = h('div', { class: 'fillgrid' + (pt.cols ? ' cols' : '') });
+        if (pt.cols) grid.style.setProperty('--cols', pt.cols);
+        (pt.inputs || []).forEach((inp) => {
+          let el;
+          if (inp.kind === 'write') el = h('textarea', { class: 'ans write', rows: 3, maxlength: 500, placeholder: inp.placeholder || 'write your idea here…' });
+          else if (inp.kind === 'choice') el = h('select', { class: 'ans' }, h('option', { value: '' }, '—'), (inp.options || []).map((o) => h('option', { value: o }, o)));
+          else el = h('input', { type: 'text', class: 'ans', inputmode: inp.kind === 'num' ? 'decimal' : 'text', autocomplete: 'off', placeholder: inp.placeholder || '' });
+          el.value = shown[inp.id] || '';
+          if (finished) el.disabled = true;
+          const fb = st.fb && st.fb[inp.id];
+          const mark = h('span', { class: 'fillmark' }, finished ? (r.done ? '✅' : '') : fb ? (fb.ok ? '✅' : '❌') : '');
+          if (finished && !r.done && !data.locked && inp.kind !== 'write') mark.append(h('span', { class: 'fillkey' }, ' ' + [].concat(inp.answer)[0]));
+          fields[inp.id] = el;
+          grid.append(h('label', { class: 'fillrow' + (fb && !finished ? (fb.ok ? ' ok' : ' bad') : '') + (inp.kind === 'write' ? ' wide' : '') },
+            inp.label ? h('span', { class: 'filllab' }, inp.label) : null, inp.before ? h('span', {}, inp.before) : null, el, inp.after ? h('span', {}, inp.after) : null, mark));
+        });
+        box.append(grid); root.append(box);
+      });
+      return { el: root, values: () => { const o = {}; Object.keys(fields).forEach((k) => { o[k] = String(fields[k].value || '').trim(); }); return o; } };
+    };
+
     const rec = (q) => MC.store.get(week, page, q.id) || {};
     const S = (q) => (sess[q.id] = sess[q.id] || { picked: null, wrong: [], hints: 0, start: Date.now() });
 
@@ -428,10 +485,11 @@
         card.append(f);
       }
 
-      // choices
+      // choices (or, for a question with typed boxes, the form)
       const optBox = h('div', { class: 'choices' });
-      const checkBtn = h('button', { class: 'btn go', disabled: true }, 'Check my answer');
-      q.choices.forEach((c, i) => {
+      const fillForm = q.parts ? partsForm(q, s, r, finished) : null;
+      const checkBtn = h('button', { class: 'btn go', disabled: true }, fillForm ? 'Check my answers' : 'Check my answer');
+      (fillForm ? [] : q.choices).forEach((c, i) => {
         const struck = s.wrong.includes(i);
         const b = h('button', {
           class: 'opt' + (struck ? ' wrong' : '') + (finished && (data.locked ? i === r.pick : i === q.answer) ? ' right' : '') + (s.picked === i ? ' picked' : ''),
@@ -440,8 +498,8 @@
         b.onclick = () => { s.picked = i; $$('.opt', optBox).forEach((o, j) => o.classList.toggle('picked', j === i)); checkBtn.disabled = false; };
         optBox.append(b);
       });
-      card.append(optBox);
-      if (!finished) checkBtn.disabled = s.picked == null;
+      card.append(fillForm ? fillForm.el : optBox);
+      if (!finished) checkBtn.disabled = fillForm ? false : s.picked == null;
 
       // hints
       const hintBox = h('div', { class: 'hints' });
@@ -457,7 +515,7 @@
 
       const verdict = h('div');
       if (!finished) {
-        card.append(h('div', { class: 'tip' }, '✏️ Do it on paper first — then pick your answer.'));
+        card.append(h('div', { class: 'tip' }, fillForm ? '✏️ Do it on paper first — then type your answers.' : '✏️ Do it on paper first — then pick your answer.'));
         const row = h('div', { class: 'row' }, checkBtn, hints.length ? hintBtn : null);
         card.append(row, hintBox, verdict);
         const tick = () => { timerEl.textContent = '⏱ ' + fmtTime(Math.floor((Date.now() - s.start) / 1000)); };
@@ -472,7 +530,7 @@
 
         const right = (pick) => {
           const st = stars(q), first = !rec(q).done;
-          MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000), pick });
+          MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000), pick, ...(fillForm ? { vals: s.vals } : {}) });
           if (first) MC.store.addXP(st * 10);
           MC.confetti(40 + st * 30);
           show();
@@ -484,7 +542,29 @@
           const msg = trap || 'Not quite. Re-read the question: what exactly is it asking for? Try a hint, or work it again on paper.';
           v.className = 'verdict bad shake'; v.innerHTML = `<b>${'ABCDE'[pick]} isn’t it.</b> ${MC.fmt(msg)}`;
         };
+        const checkParts = () => {
+          const vals = fillForm.values();
+          s.vals = vals;
+          const after = (res) => {
+            s.fb = res.parts;
+            if (res.ok) return right(null);
+            s.wrong.push('x'); renderCard();
+            const bad = Object.keys(res.parts).filter((k) => !res.parts[k].ok), total = Object.keys(res.parts).length;
+            const hints = bad.map((k) => res.parts[k].trap).filter(Boolean);
+            const v = $('.verdict-slot', card);
+            v.className = 'verdict bad shake';
+            v.innerHTML = `<b>${total - bad.length} of ${total} boxes are right.</b> Check the ones marked ❌ and try again.` + hints.map((t) => `<div>${MC.fmt(t)}</div>`).join('');
+          };
+          if (!data.locked) return after(markLocal(q, vals));
+          checkBtn.disabled = true;
+          fetch(`${BASE}/api/check`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+            body: JSON.stringify({ week, page, q: q.id, values: vals }) })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+            .then(after)
+            .catch(() => { checkBtn.disabled = false; MC.toast('📡 Could not reach the server to check — try again'); });
+        };
         checkBtn.onclick = () => {
+          if (fillForm) return checkParts();
           if (s.picked == null) return;
           const pick = s.picked;
           if (!data.locked) return pick === q.answer ? right(pick) : wrong(pick, q.traps && q.traps[pick]);
@@ -501,7 +581,7 @@
         const stat = r.done
           ? h('div', { class: 'verdict good' }, h('div', { class: 'stars' }, '⭐'.repeat(r.stars || 1) + '☆'.repeat(3 - (r.stars || 1))),
             `Correct! ${r.attempts > 1 ? `You got it on try ${r.attempts}.` : 'First try!'}${r.hints ? ` (${r.hints} hint${r.hints > 1 ? 's' : ''})` : ''}${r.time ? ` · ⏱ ${fmtTime(r.time)}` : ''}`)
-          : h('div', { class: 'verdict bad' }, `The answer is ${'ABCDE'[q.answer]}. Read the solution, then press “Try again” later to earn the stars yourself.`);
+          : h('div', { class: 'verdict bad' }, `${fillForm ? 'The answers are shown in the boxes above' : `The answer is ${'ABCDE'[q.answer]}`}. Read the solution, then press “Try again” later to earn the stars yourself.`);
         card.append(stat);
         if (data.locked) {
           card.append(h('div', { class: 'solution locked' }, h('h3', {}, '🔒 Solution unlocks ' + data.locked.label),

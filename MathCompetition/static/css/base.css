@@ -318,3 +318,21 @@ body[data-track="study"] .meter { background: #d9f4ec; }
 .goalbar.reached { background: #e3f7ec; border-color: #2e9b66; }
 .goalbar.reached .meter { background: #bfe9d1; } .goalbar.reached .meter i { background: linear-gradient(90deg, #17b26a, #5fd39a); }
 @media (max-width: 640px) { .goalbar { grid-template-columns: 1fr; } }
+
+/* typed answers (a question with "parts") */
+.fillform { display: grid; gap: 14px; margin: 14px 0; }
+.fillpart { background: #fffaf2; border: 3px solid #f1e3cc; border-radius: 18px; padding: 12px 16px; }
+.fillhead { display: flex; gap: 10px; align-items: flex-start; font-weight: 800; margin-bottom: 8px; }
+.fillletter { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--head); font-weight: 600; }
+.fillgrid { display: grid; gap: 8px; }
+.fillgrid.cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.fillrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fillrow.wide { align-items: stretch; flex-direction: column; }
+.fillrow .ans { width: 150px; max-width: 100%; }
+.fillrow .ans.write { width: 100%; font-weight: 600; resize: vertical; }
+.fillrow.ok .ans { border-color: var(--green); background: #effaf3; }
+.fillrow.bad .ans { border-color: var(--red); background: #fff1f1; }
+.filllab { font-weight: 800; color: var(--muted); font-size: 14px; flex-basis: 100%; }
+.fillkey { color: #0c7a47; font-weight: 800; }
+@media (max-width: 600px) { .fillgrid.cols { grid-template-columns: 1fr; } }
+.fillrow select.ans { width: auto; min-width: 230px; }
