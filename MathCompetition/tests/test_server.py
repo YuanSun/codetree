@@ -249,7 +249,7 @@ class ServerTests(unittest.TestCase):
     def test_aqjm_papers_keep_the_answers_until_submitted(self):
         data = json.loads((server.WEEKS_DIR / "aqjm" / "samples.json").read_text(encoding="utf-8"))
         keys = json.loads((server.WEEKS_DIR / "aqjm" / "answers.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(len(s["problems"]) for s in data["samples"]), 55)
+        self.assertEqual(sum(len(s["problems"]) for s in data["samples"]), 90)
         status, body, _ = self.get("/week/aqjm/samples")
         self.assertEqual(status, 200)
         self.assertIn("static/js/aqjm.js", body)
@@ -278,11 +278,11 @@ class ServerTests(unittest.TestCase):
                 self.assertEqual((res["score"], res["total"]), (cat["upto"], cat["upto"]), (s["id"], cat["id"]))
         # wrong, blank, and the contest's own rules for several solutions
         st, res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": {}})
-        self.assertEqual((res["score"], res["total"]), (0, 11))
+        self.assertEqual((res["score"], res["total"]), (0, 18))
         self.assertTrue(all(r["solution"] and r["show"] and not r["answered"] for r in res["results"]))
         ans = {"9": {"n": "2", "s1": "5", "s2": "5"}, "10": {"n": "4", "s1": "29", "s2": "47"}, "11": {"n": "2", "s1": "78", "s2": "98"}}
         res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": ans})[1]
-        self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] >= 9}, {9: False, 10: True, 11: False})   # same solution twice / wrong count
+        self.assertEqual({r["n"]: r["ok"] for r in res["results"] if 9 <= r["n"] <= 11}, {9: False, 10: True, 11: False})   # same solution twice / wrong count
         # typed text is forgiving about case, accents and spaces
         res = self.post("/api/aqjm/grade", {"week": "aqjm", "page": "samples", "sample": "y2018", "category": "P3", "answers": {"8": {"a": "chloé alexe  dan Billy"}, "5": {"a": " 30 "}}})[1]
         self.assertEqual({r["n"]: r["ok"] for r in res["results"] if r["n"] in (5, 8)}, {5: True, 8: True})

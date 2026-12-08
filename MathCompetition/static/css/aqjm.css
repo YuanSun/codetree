@@ -70,3 +70,5 @@ details.aq-res.no { border-left: 8px solid var(--red); }
 .aq-res-body { margin-top: 10px; }
 .aq-mine { font-weight: 700; }
 @media (max-width: 600px) { .aq-in { width: 100%; } .aq-in.num { width: 7em; } .aq-lab { min-width: 0; width: 100%; } table.aq-grid td { width: 46px; height: 46px; } }
+.aq-grade { padding: 10px 14px; border-radius: 14px; background: #eef0ff; border: 2px solid #cfd4ff; }
+.tag.hard { background: #ffe1e1; color: #a02828; }
