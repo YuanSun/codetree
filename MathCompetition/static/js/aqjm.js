@@ -31,6 +31,11 @@
     const ttl = (p) => (isEn() && p.en ? p.en.title : p.title);
     const lex = (t) => (isEn() && data.en && data.en.lex && data.en.lex[t]) || t;
     const langLabel = () => (isEn() ? '🇫🇷 Voir en français' : '🇬🇧 Read in English');
+    const core = () => (cats[0] && cats[0].core) || 0;
+    const coreNote = () => (core() && cats[0].upto > core()
+      ? h('div', { class: 'aq-grade' }, h('b', {}, '🎓 Grade 6–7 (category P3): problems 1 to ' + core() + '.'),
+        ` The exam time is ${cats[0].minutes / 60} hours. Problems ${core() + 1}–${cats[0].upto} are harder (secondary school level): optional bonus.`) : null);
+    const tagOf = (n) => (n > 16 ? ['hard', 'Bonus · hardest'] : n > 14 ? ['hard', 'Bonus · S2'] : n > 11 ? ['medium', 'Bonus · S1'] : n > 8 ? ['medium', 'P3'] : n > 5 ? ['', 'P2'] : ['easy', 'P1']);
     function langBtn() {
       return h('button', { class: 'btn ghost small aq-lang', title: 'Switch the problem text between French and English', onclick: () => {
         lang = isEn() ? 'fr' : 'en';
@@ -72,7 +77,8 @@
         h('div', { class: 'aq-how card' },
           h('div', {}, h('b', {}, '📝 Practice'), ' — no clock. Stop whenever you like; your answers are saved.'),
           h('div', {}, h('b', {}, '⏱ Exam'), ` — the clock runs only while this page is open. It is saved, so you can stop and carry on later.`),
-          h('div', {}, h('b', {}, '🔒 Answers'), ' appear only after you submit the whole paper. Leave a problem blank if you are stuck — and write the number of solutions on problems 9 to 11.')),
+          coreNote(),
+          h('div', {}, h('b', {}, '🔒 Answers'), ' appear only after you submit the whole paper. Leave a problem blank if you are stuck — and write the number of solutions on problems 9 and up.')),
         cats.length > 1 ? h('h3', { class: 'aq-pick' }, 'Which category?') : '', cats.length > 1 ? tabs : '', list);
     }
 
@@ -93,7 +99,7 @@
           h('div', { class: 'meter' }, h('i', { style: { width: Math.round((100 * got) / n) + '%' } })),
           h('div', { class: 'aq-actions' }, h('button', { class: 'btn go small', onclick: () => open(s, cat) }, '▶ Continue'))];
       } else {
-        body = [h('div', { class: 'muted' }, `${n} problems · exam clock ${cat.minutes} min`),
+        body = [h('div', { class: 'muted' }, `${n} problems${core() && n > core() ? ` (1–${core()} for Grade 6–7)` : ''} · exam clock ${cat.minutes} min`),
           h('div', { class: 'aq-actions' }, h('button', { class: 'btn small', onclick: () => start(s, 'practice') }, '📝 Practice'),
             h('button', { class: 'btn warm small', onclick: () => start(s, 'exam') }, `⏱ Exam · ${cat.minutes} min`))];
       }
@@ -215,7 +221,7 @@
     }
 
     function problem(card, p, probs) {
-      MC.fill(card, h('div', { class: 'qhead' }, h('span', { class: 'src' }, `${cur.sample.year} · ${isEn() ? 'Problem' : 'Problème'} ${p.n}`), p.n > 8 ? h('span', { class: 'tag medium' }, 'P3') : p.n > 5 ? h('span', { class: 'tag' }, 'P2') : h('span', { class: 'tag easy' }, 'P1')),
+      MC.fill(card, h('div', { class: 'qhead' }, h('span', { class: 'src' }, `${cur.sample.year} · ${isEn() ? 'Problem' : 'Problème'} ${p.n}`), h('span', { class: 'tag ' + tagOf(p.n)[0] }, tagOf(p.n)[1])),
         h('h3', { class: 'qtitle' }, `${p.n} – ${ttl(p)}`), blocks(p));
       const box = h('div', { class: 'aq-answer' }, h('div', { class: 'aq-ans-title' }, 'Ta réponse · Your answer'));
       card.append(box); fields(p, box);
@@ -228,13 +234,14 @@
 
     function sheet(card, probs) {
       const blank = probs.filter((p) => !answered(p.n));
-      MC.fill(card, h('h3', {}, '✔ Answer sheet'),
+      const blankCore = blank.filter((p) => !core() || p.n <= core());
+      MC.fill(card, h('h3', {}, '✔ Answer sheet'), coreNote(),
         h('p', { class: 'muted' }, blank.length ? `${probs.length - blank.length} of ${probs.length} answered. Blank: ${blank.map((p) => p.n).join(', ')}.` : 'Every problem has an answer. Read them over once more.'),
         h('div', { class: 'aq-sheet-list' }, probs.map((p, i) => h('button', { class: 'aq-sheet-row' + (answered(p.n) ? '' : ' blank'), onclick: () => { cur.qi = i; paper(); } },
           h('b', {}, p.n), h('span', {}, ttl(p)), h('em', {}, answered(p.n) ? shortAnswer(p) : 'blank')))),
         h('div', { class: 'aq-submit' },
           h('p', { class: 'muted' }, 'When you submit, the paper is marked and the answers and solutions appear. You cannot change your answers after that.'),
-          h('button', { class: 'btn go', onclick: () => { if (confirm(blank.length ? `Submit with ${blank.length} problem${blank.length > 1 ? 's' : ''} blank?` : 'Submit this paper?')) submit(); } }, '📨 Submit paper')));
+          h('button', { class: 'btn go', onclick: () => { if (confirm(blankCore.length ? `Submit with ${blankCore.length} problem${blankCore.length > 1 ? 's' : ''} blank?` : 'Submit this paper?')) submit(); } }, '📨 Submit paper')));
     }
 
     const shortAnswer = (p) => {
@@ -274,6 +281,7 @@
       redraw = () => show(res);
       res.results.forEach((r) => { by[r.n] = r; });
       const pct = Math.round((100 * res.score) / res.total);
+      const coreOk = res.results.filter((r) => r.ok && (!core() || r.n <= core())).length, coreN = core() ? Math.min(core(), res.total) : res.total;
       const cards = probs.map((p) => {
         const r = by[p.n], a = st.answers[p.n] || {};
         const mine = p.grid ? (Object.keys(a).length ? `${Object.keys(a).length} cells filled` : '') : p.fields.map((f) => (a[f.id] ? `${lex(f.label || f.before || '')} ${a[f.id]} ${lex(f.after || '')}`.trim() : '')).filter(Boolean).join(' · ');
@@ -287,8 +295,8 @@
       MC.fill(root,
         h('div', { class: 'aq-top' }, h('button', { class: 'btn ghost small', onclick: home }, '← Papers'),
           h('div', { class: 'aq-title' }, h('b', {}, sample.year), ' · ', h('span', { class: 'tag' }, c.id)), langBtn()),
-        h('section', { class: 'card aq-total' }, h('div', { class: 'aq-big' }, `${res.score} / ${res.total}`),
-          h('div', {}, h('b', {}, pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good work!' : 'Keep going!'), h('div', { class: 'muted' }, `${st.mode === 'exam' && st.secs ? `⏱ ${mmss(st.secs)} of ${c.minutes} min · ` : ''}Open each problem to read the solution — the ones you missed are already open.`)),
+        h('section', { class: 'card aq-total' }, h('div', { class: 'aq-big' }, core() && res.total > core() ? `${coreOk} / ${coreN}` : `${res.score} / ${res.total}`),
+          h('div', {}, h('b', {}, pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good work!' : 'Keep going!'), core() && res.total > core() ? h('div', { class: 'muted' }, `Problems 1–${core()} (Grade 6–7). Bonus problems: ${res.score - coreOk} / ${res.total - coreN} right.`) : null, h('div', { class: 'muted' }, `${st.mode === 'exam' && st.secs ? `⏱ ${mmss(st.secs)} of ${c.minutes} min · ` : ''}Open each problem to read the solution — the ones you missed are already open.`)),
           h('div', { class: 'meter' }, h('i', { style: { width: pct + '%' } }))),
         cards);
       window.scrollTo({ top: 0 });

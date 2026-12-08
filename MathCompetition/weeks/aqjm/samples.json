@@ -3,9 +3,10 @@
  "categories": [
   {
    "id": "P3",
-   "upto": 11,
+   "upto": 18,
+   "core": 11,
    "minutes": 120,
-   "label": "P3 · problems 1–11"
+   "label": "Problems 1–18"
   }
  ],
  "samples": [
@@ -417,6 +418,266 @@
       "blocks": {
        "0": "The six sides of a polygon are all horizontal or vertical. From shortest to longest they measure 3, 5, 6, 8, 10 and 16 centimetres.",
        "1": "**What is the area of this polygon?**"
+      }
+     }
+    },
+    {
+     "n": 12,
+     "title": "LA DISSECTION D’UN RECTANGLE",
+     "blocks": [
+      {
+       "p": "Un rectangle dont la base mesure 9 cm a été partagé en quatre rectangles plus petits par deux droites perpendiculaires. Le plus petit de ces rectangles a une aire mesurant au moins 7 cm², le deuxième a une aire mesurant au moins 9 cm², le troisième a une aire mesurant au moins 12 cm² et le quatrième a une aire mesurant au moins 15 cm²."
+      },
+      {
+       "p": "**Quelle est, au minimum, l’aire du rectangle partagé ?**"
+      },
+      {
+       "p": "*On donnera la réponse en cm² arrondie au dixième le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "cm²",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "DISSECTING A RECTANGLE",
+      "blocks": {
+       "0": "A rectangle whose base measures 9 cm has been split into four smaller rectangles by two perpendicular lines. The smallest of these rectangles has an area of at least 7 cm², the second has an area of at least 9 cm², the third at least 12 cm² and the fourth at least 15 cm².",
+       "1": "**What is the smallest possible area of the rectangle that was split?**",
+       "2": "*Give the answer in cm², rounded to the nearest tenth.*"
+      }
+     }
+    },
+    {
+     "n": 13,
+     "title": "UN CARRÉ QUI TOURNE ROND",
+     "blocks": [
+      {
+       "p": "**Quel nombre faut-il écrire dans la case grise pour que le système fonctionne ?**"
+      },
+      {
+       "img": "img/y2018-q13.png",
+       "alt": "Huit cases disposées en carré, reliées par des flèches et des opérations : ÷5, +6, ÷7, −8, ×9, +114, ×3, −4 ; la case grise (?) est le départ et l’arrivée"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "A SQUARE THAT GOES ROUND AND ROUND",
+      "blocks": {
+       "0": "**What number must be written in the grey box so that the system works?**",
+       "1": "Eight boxes in a square joined by arrows and operations: ÷5, +6, ÷7, −8, ×9, +114, ×3, −4. The grey box (?) is both the start and the finish"
+      }
+     }
+    },
+    {
+     "n": 14,
+     "title": "LA CONCATÉNATION",
+     "blocks": [
+      {
+       "p": "Le nombre 2019 est le produit de deux nombres premiers : 3 et 673. On regroupe ces deux facteurs pour former un nombre. Il y a deux possibilités : 3673 et 6733. On remarque que ces deux nombres sont premiers."
+      },
+      {
+       "p": "**Quel est le plus petit nombre égal au produit de trois facteurs premiers (distincts ou non) et tel que les nombres obtenus, en regroupant ces trois facteurs, sont des nombres premiers ?**"
+      },
+      {
+       "p": "*Note : Un nombre premier est un nombre qui a exactement deux diviseurs.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "CONCATENATION",
+      "blocks": {
+       "0": "The number 2019 is the product of two prime numbers: 3 and 673. Put these two factors side by side to make a number. There are two ways: 3673 and 6733. Notice that both numbers are prime.",
+       "1": "**What is the smallest number that is the product of three prime factors (equal or not) such that every number made by putting these three factors side by side is prime?**",
+       "2": "*Note: A prime number is a number with exactly two divisors.*"
+      }
+     }
+    },
+    {
+     "n": 15,
+     "title": "LES DISQUES",
+     "blocks": [
+      {
+       "p": "Dans une feuille de papier carrée, Madame Lamaire a découpé un certain nombre de disques tous identiques."
+      },
+      {
+       "p": "La somme des périmètres des disques est plus grande que le périmètre de la feuille carrée."
+      },
+      {
+       "p": "**Combien Madame Lamaire a-t-elle découpé de disques, au minimum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "disques",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE DISCS",
+      "blocks": {
+       "0": "Madame Lamaire cut a certain number of identical discs out of a square sheet of paper.",
+       "1": "The sum of the perimeters of the discs is greater than the perimeter of the square sheet.",
+       "2": "**What is the smallest number of discs Madame Lamaire could have cut?**"
+      }
+     }
+    },
+    {
+     "n": 16,
+     "title": "AIDEZ DÉDÉ",
+     "blocks": [
+      {
+       "p": "André, dit Dédé, possède six dés identiques. Chacun d’eux porte le nombre 1 sur une face, le nombre 2 sur deux faces et le nombre 3 sur trois faces."
+      },
+      {
+       "p": "Dédé lance ses six dés."
+      },
+      {
+       "p": "**Quelle est la probabilité que la somme des points sur les faces supérieures des six dés soit égale à 12 ?**"
+      },
+      {
+       "p": "*On donnera la réponse sous la forme d’une fraction irréductible.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "",
+       "hint": "ex. : 3/8"
+      }
+     ],
+     "en": {
+      "title": "HELP DÉDÉ",
+      "blocks": {
+       "0": "André, known as Dédé, has six identical dice. Each of them has the number 1 on one face, the number 2 on two faces and the number 3 on three faces.",
+       "1": "Dédé rolls his six dice.",
+       "2": "**What is the probability that the sum of the numbers on the top faces of the six dice is 12?**",
+       "3": "*Give the answer as a fraction in lowest terms.*"
+      }
+     }
+    },
+    {
+     "n": 17,
+     "title": "LE RECTANGLE DE CARRÉS",
+     "blocks": [
+      {
+       "p": "On veut partager entièrement la surface d’un rectangle de 72 cm sur 37 cm en un nombre minimal de carrés, de dimensions différentes ou non."
+      },
+      {
+       "p": "**Combien de carrés obtiendra-t-on, au minimum ?**"
+      },
+      {
+       "p": "*Les carrés ne peuvent pas déborder des frontières du rectangle ni se superposer.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "carrés",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE RECTANGLE OF SQUARES",
+      "blocks": {
+       "0": "The whole area of a 72 cm by 37 cm rectangle is to be divided into the smallest possible number of squares, which may or may not be the same size.",
+       "1": "**What is the smallest number of squares?**",
+       "2": "*The squares may not stick out of the rectangle or overlap.*"
+      }
+     }
+    },
+    {
+     "n": 18,
+     "title": "LA SUITE DE GALLINETTA",
+     "blocks": [
+      {
+       "p": "On écrit une première suite constituée uniquement de 1 et de 2 dans laquelle un même chiffre n’est jamais écrit plus de deux fois consécutivement, par exemple, 12112212211211… À partir de là, on peut écrire une seconde suite indiquant le nombre de chiffres identiques successifs de la première suite. Dans l’exemple, on écrirait 112212212…"
+      },
+      {
+       "p": "On peut réappliquer le même procédé à cette seconde suite pour obtenir une troisième suite. Dans l’exemple, on écrirait 22121…"
+      },
+      {
+       "p": "En appliquant ce procédé, Gallinetta a trouvé une suite commençant par un 1, telle que\n• la seconde suite écrite est différente de la première ;\n• la troisième suite écrite est identique à la première."
+      },
+      {
+       "p": "**Quels sont les 19ᵉ, 20ᵉ, 21ᵉ et 22ᵉ chiffres de la suite de Gallinetta ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "GALLINETTA’S SEQUENCE",
+      "blocks": {
+       "0": "A first sequence is written using only 1s and 2s, in which the same digit is never written more than twice in a row, for example 12112212211211… From it we can write a second sequence giving the lengths of the runs of identical digits in the first one. In the example we would write 112212212…",
+       "1": "The same process can be applied to this second sequence to get a third sequence. In the example we would write 22121…",
+       "2": "Using this process, Gallinetta found a sequence starting with a 1 such that\n• the second sequence written is different from the first;\n• the third sequence written is identical to the first.",
+       "3": "**What are the 19th, 20th, 21st and 22nd digits of Gallinetta’s sequence?**"
       }
      }
     }
@@ -849,6 +1110,278 @@
        "0": "OUI × OUI = OOUUI + OOUUI",
        "1": "In this coded calculation, the same letter always stands for the same digit and the same digit is always replaced by the same letter.",
        "2": "**What is the value of OUI?**"
+      }
+     }
+    },
+    {
+     "n": 12,
+     "title": "LE CERCLE DES SIX",
+     "blocks": [
+      {
+       "p": "Six nombres différents sont écrits sur la circonférence d’un cercle. Chaque nombre est égal au produit de ses deux voisins. Trois nombres sont des entiers naturels tandis que les trois autres sont des fractions dont le numérateur est égal à 1."
+      },
+      {
+       "p": "**Quelle est la somme des six nombres, sachant qu’elle est entière ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "THE CIRCLE OF SIX",
+      "blocks": {
+       "0": "Six different numbers are written around a circle. Each number equals the product of its two neighbours. Three of the numbers are whole numbers and the other three are fractions with numerator 1.",
+       "1": "**What is the sum of the six numbers, given that it is a whole number?**"
+      }
+     }
+    },
+    {
+     "n": 13,
+     "title": "LES CUBES TRICOLORES",
+     "blocks": [
+      {
+       "p": "Sur une table, il y a six cubes : deux bleus, deux verts et deux rouges. Pour chaque couleur, il y a un cube foncé et un pâle. Chaque cube bleu vaut 1 point, chaque cube vert 2 points, et chaque cube rouge 3 points. On choisit deux cubes qu’on place l’un sur l’autre."
+      },
+      {
+       "p": "**De combien de façons différentes peut-on choisir et placer 2 cubes afin d’obtenir une somme d’au moins 4 points ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "façons",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE THREE-COLOUR CUBES",
+      "blocks": {
+       "0": "On a table there are six cubes: two blue, two green and two red. For each colour there is one dark cube and one pale cube. Each blue cube is worth 1 point, each green cube 2 points and each red cube 3 points. Two cubes are chosen and placed one on top of the other.",
+       "1": "**In how many different ways can 2 cubes be chosen and placed so that the sum is at least 4 points?**"
+      }
+     }
+    },
+    {
+     "n": 14,
+     "title": "LA ROUE",
+     "blocks": [
+      {
+       "p": "Une roue de vélo est arrêtée contre une marche d’escalier de 12,5 cm de haut. La distance entre le point de contact de la roue avec le sol et le bord de la marche est 25 cm."
+      },
+      {
+       "img": "img/y2019-q14.png",
+       "alt": "Une roue posée sur le sol, appuyée contre une marche de 12,5 cm ; le segment pointillé de 25 cm joint le point de contact au bord de la marche"
+      },
+      {
+       "p": "**Quel est le rayon de la roue en centimètres ?**"
+      },
+      {
+       "p": "*Si besoin est, on prendra 1,732 pour √3 et on arrondira la réponse à l’entier le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "cm",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE WHEEL",
+      "blocks": {
+       "0": "A bicycle wheel is stopped against a stair step that is 12.5 cm high. The distance between the point where the wheel touches the ground and the edge of the step is 25 cm.",
+       "1": "A wheel on the ground leaning against a 12.5 cm step; the dotted 25 cm segment joins the contact point to the edge of the step",
+       "2": "**What is the radius of the wheel in centimetres?**",
+       "3": "*If needed, use 1.732 for √3 and round the answer to the nearest whole number.*"
+      }
+     }
+    },
+    {
+     "n": 15,
+     "title": "LES AIRES ET PÉRIMÈTRES",
+     "blocks": [
+      {
+       "img": "img/y2019-q15.png",
+       "alt": "Un rectangle divisé en neuf : périmètres 14 cm (haut), 28 cm (gauche), 26 cm (droite), 18 cm (bas) ; les quatre coins sont gris"
+      },
+      {
+       "p": "Un rectangle a un périmètre égal à 65 cm. On partage ce rectangle en neuf rectangles plus petits en traçant des lignes parallèles aux bords. Le périmètre de certains de ces petits rectangles est indiqué sur la figure. La somme des aires des quatre rectangles gris est égale à 120 cm²."
+      },
+      {
+       "p": "**Quelle est l’aire du rectangle central en cm² ?**"
+      },
+      {
+       "p": "*Note : le dessin ne respecte pas les proportions.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "cm²",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "cm²",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "AREAS AND PERIMETERS",
+      "blocks": {
+       "0": "A rectangle cut into nine: perimeters 14 cm (top), 28 cm (left), 26 cm (right), 18 cm (bottom); the four corners are grey",
+       "1": "A rectangle has a perimeter of 65 cm. It is divided into nine smaller rectangles by drawing lines parallel to its sides. The perimeters of some of the small rectangles are shown on the figure. The sum of the areas of the four grey rectangles is 120 cm².",
+       "2": "**What is the area of the central rectangle, in cm²?**",
+       "3": "*Note: the drawing is not to scale.*"
+      }
+     }
+    },
+    {
+     "n": 16,
+     "title": "LA DERNIÈRE CARTE",
+     "blocks": [
+      {
+       "p": "On prend un paquet de 2020 cartes numérotées de 1 (sur le dessus du paquet) jusqu’à 2020 (en dessous du paquet). On fait passer la carte supérieure du paquet vers le dessous du paquet, puis on jette la suivante sur la table en disant qu’elle est éliminée. Ensuite, on recommence. La nouvelle carte du dessus passe sous le paquet, puis la suivante est éliminée comme la première carte jetée. On continue ainsi jusqu’à ce qu’il ne reste plus qu’une seule carte en main, toutes les autres étant éliminées sur la table."
+      },
+      {
+       "p": "**Quel est le numéro de la carte restante ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE LAST CARD",
+      "blocks": {
+       "0": "Take a pack of 2020 cards numbered from 1 (on top of the pack) to 2020 (at the bottom). The top card is moved to the bottom of the pack, then the next card is thrown on the table and called eliminated. Then repeat: the new top card goes under the pack, then the next one is eliminated like the first one thrown. Carry on until only one card is left in hand, all the others being eliminated on the table.",
+       "1": "**What is the number of the card that remains?**"
+      }
+     }
+    },
+    {
+     "n": 17,
+     "title": "UN GRAND VERGER",
+     "blocks": [
+      {
+       "p": "Augustine désire aménager un verger de pommiers sur un terrain rectangulaire. Elle a reçu 2020 arbres qu’elle doit planter. Un système d’arrosage automatique impose que les arbres soient plantés sur les sommets d’un réseau régulier dont les mailles sont des triangles équilatéraux de côté égal à 5 mètres. De plus, aucun arbre ne doit être à moins de 10 mètres du bord du verger."
+      },
+      {
+       "p": "**Quelle est la surface minimale du terrain en m² ?**"
+      },
+      {
+       "p": "*Si besoin est, on prendra 1,732 pour √3 et on arrondira la réponse à l’entier le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "m²",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "A BIG ORCHARD",
+      "blocks": {
+       "0": "Augustine wants to set up an apple orchard on a rectangular piece of land. She has received 2020 trees that she must plant. An automatic watering system requires the trees to be planted at the vertices of a regular network whose cells are equilateral triangles with sides of 5 metres. Also, no tree may be closer than 10 metres to the edge of the orchard.",
+       "1": "**What is the smallest possible area of the land, in m²?**",
+       "2": "*If needed, use 1.732 for √3 and round the answer to the nearest whole number.*"
+      }
+     }
+    },
+    {
+     "n": 18,
+     "title": "LES QUATRE PRODUITS SERRÉS",
+     "blocks": [
+      {
+       "p": "Les nombres de 1 à 16 doivent être écrits dans le tableau 4 × 4 (les nombres 1 et 2 sont déjà placés). Les produits des quatre nombres sur chaque ligne doivent être différents deux à deux, et rangés dans l’ordre croissant de bas en haut (voir la flèche). Le plus grand doit valoir exactement 1,04 fois le plus petit."
+      },
+      {
+       "img": "img/y2019-q18.png",
+       "alt": "Un tableau 4 × 4 avec un 1 en haut à droite du centre et un 2 en bas ; quatre cases grises ; une flèche vers le haut et une flèche vers la droite"
+      },
+      {
+       "p": "Chacun des quatre produits doit également être le produit des quatre nombres dans une colonne, dans l’ordre croissant de gauche à droite (voir la flèche)."
+      },
+      {
+       "p": "**Quel sera le produit des quatre nombres écrits dans les cases grises ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "THE FOUR CLOSE PRODUCTS",
+      "blocks": {
+       "0": "The numbers from 1 to 16 must be written in the 4 × 4 table (the numbers 1 and 2 are already placed). The products of the four numbers in each row must all be different, and arranged in increasing order from bottom to top (see the arrow). The largest must be exactly 1.04 times the smallest.",
+       "1": "A 4 × 4 table with a 1 in the top row and a 2 in the bottom row; four grey squares; one arrow pointing up and one arrow pointing right",
+       "2": "Each of the four products must also be the product of the four numbers in a column, in increasing order from left to right (see the arrow).",
+       "3": "**What is the product of the four numbers written in the grey squares?**"
       }
      }
     }
@@ -1378,6 +1911,287 @@
        "2": "Two rectangles of the same size joining different points count as two different rectangles. *Note: Squares are special rectangles.*"
       }
      }
+    },
+    {
+     "n": 12,
+     "title": "LES FRACTIONS",
+     "blocks": [
+      {
+       "p": "On écrit les 2020 fractions suivantes : [[1/2021]], [[2/2021]], [[3/2021]], … , [[2020/2021]]."
+      },
+      {
+       "p": "**Combien d’entre elles peuvent être réduites ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "fractions",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE FRACTIONS",
+      "blocks": {
+       "0": "The following 2020 fractions are written: [[1/2021]], [[2/2021]], [[3/2021]], … , [[2020/2021]].",
+       "1": "**How many of them can be reduced?**"
+      }
+     }
+    },
+    {
+     "n": 13,
+     "title": "LES PIÈCES DE PICSOU",
+     "blocks": [
+      {
+       "p": "Picsou possède 2021 pièces d’or. Il les répartit en piles contenant des nombres de pièces consécutifs."
+      },
+      {
+       "p": "**S’il a plus de deux piles, combien la pile la plus haute contient-elle de pièces ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "pièces",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "pièces",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "SCROOGE’S COINS",
+      "blocks": {
+       "0": "Scrooge has 2021 gold coins. He splits them into piles containing consecutive numbers of coins.",
+       "1": "**If he has more than two piles, how many coins are in the tallest pile?**"
+      }
+     }
+    },
+    {
+     "n": 14,
+     "title": "LE CHAMP DE BRUNO",
+     "blocks": [
+      {
+       "img": "img/y2020-q14.png",
+       "alt": "Un triangle rectangle ; la hauteur h issue de l’angle droit partage l’hypoténuse en deux segments a (à gauche) et c (à droite) ; b est le côté de l’angle droit à droite"
+      },
+      {
+       "p": "Bruno possède un champ ayant la forme d’un triangle rectangle. La hauteur h issue du sommet de l’angle droit partage l’hypoténuse en deux segments de longueurs a et c telles que a = b + c."
+      },
+      {
+       "p": "**Si c = 10 m, quelle est la longueur a ?**"
+      },
+      {
+       "p": "*On arrondira la réponse au mètre le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "m",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "m",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "BRUNO’S FIELD",
+      "blocks": {
+       "0": "A right triangle; the altitude h from the right angle splits the hypotenuse into two segments, a (left) and c (right); b is the leg on the right",
+       "1": "Bruno owns a field in the shape of a right triangle. The altitude h from the vertex of the right angle splits the hypotenuse into two segments of lengths a and c such that a = b + c.",
+       "2": "**If c = 10 m, what is the length a?**",
+       "3": "*Round the answer to the nearest metre.*"
+      }
+     }
+    },
+    {
+     "n": 15,
+     "title": "LE RECTANGLE À RECONSTITUER",
+     "blocks": [
+      {
+       "p": "Paul a trouvé un vieux casse-tête. Celui-ci est constitué de neuf carrés de côtés respectifs : 18, 15, 14, 10, 9, 8, 7, 4 et 1."
+      },
+      {
+       "p": "Une seule indication est donnée : « En utilisant ces neuf carrés, reconstituez un rectangle ». Paul a réussi ce casse-tête. Cinq carrés sont en contact avec le carré de côté 10."
+      },
+      {
+       "p": "**Quelles sont les longueurs des côtés de ces cinq carrés ?**"
+      },
+      {
+       "p": "*On donnera ces cinq longueurs dans l’ordre croissant.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "text",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "THE RECTANGLE TO REBUILD",
+      "blocks": {
+       "0": "Paul found an old puzzle. It is made of nine squares with sides 18, 15, 14, 10, 9, 8, 7, 4 and 1.",
+       "1": "Only one instruction is given: “Using these nine squares, rebuild a rectangle.” Paul solved the puzzle. Five squares touch the square of side 10.",
+       "2": "**What are the side lengths of these five squares?**",
+       "3": "*Give these five lengths in increasing order.*"
+      }
+     }
+    },
+    {
+     "n": 16,
+     "title": "LA SOMME DE L’ANNÉE",
+     "blocks": [
+      {
+       "p": "On calcule la partie entière de chacun des produits n × [[47/43]], pour n de 1 à 43, puis on additionne toutes ces parties entières."
+      },
+      {
+       "p": "**Quel résultat obtiendra-t-on ?**"
+      },
+      {
+       "p": "*Note : La partie entière d’un nombre est le plus grand nombre entier inférieur ou égal à ce nombre.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE SUM OF THE YEAR",
+      "blocks": {
+       "0": "The integer part of each of the products n × [[47/43]] is calculated for n from 1 to 43, and then all these integer parts are added.",
+       "1": "**What result will we get?**",
+       "2": "*Note: The integer part of a number is the largest whole number less than or equal to that number.*"
+      }
+     }
+    },
+    {
+     "n": 17,
+     "title": "LES CINQ POINTS ET LES PLANS",
+     "blocks": [
+      {
+       "p": "On choisit cinq points dans l’espace tels que trois quelconques d’entre eux ne soient jamais alignés et que quatre quelconques d’entre eux ne soient jamais dans un même plan."
+      },
+      {
+       "p": "**Si l’on considère tous les plans contenant chacun trois de ces cinq points et ensuite si on considère toutes les droites obtenues par les intersections de ces plans pris deux à deux, combien de droites obtiendra-t-on, au maximum ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "droites",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "FIVE POINTS AND PLANES",
+      "blocks": {
+       "0": "Five points are chosen in space so that no three of them are ever in a line and no four of them are ever in the same plane.",
+       "1": "**If we consider all the planes that each contain three of these five points, and then all the lines obtained as the intersections of these planes taken two at a time, how many lines will we get, at most?**"
+      }
+     }
+    },
+    {
+     "n": 18,
+     "title": "LES CÈDRES DE L’ARBORETUM",
+     "blocks": [
+      {
+       "p": "Dans un arboretum, trois cèdres centenaires sont situés aux sommets d’un triangle rectangle isocèle dont les côtés de l’angle droit mesurent 51 mètres. Frédéric se trouve à une distance non nulle inférieure à 30 mètres du cèdre le plus proche. De plus, les trois distances entre ces cèdres et Frédéric sont toutes des nombres entiers de mètres."
+      },
+      {
+       "p": "**Quelle est la somme de ces trois distances ?**"
+      },
+      {
+       "p": "*Note : On ne tient pas compte du diamètre des arbres qui sont traités comme des points d’un plan.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "THE CEDARS OF THE ARBORETUM",
+      "blocks": {
+       "0": "In an arboretum, three hundred-year-old cedars stand at the vertices of an isosceles right triangle whose legs are 51 metres long. Frédéric is at a non-zero distance of less than 30 metres from the nearest cedar. Also, the three distances between Frédéric and the cedars are all whole numbers of metres.",
+       "1": "**What is the sum of these three distances?**",
+       "2": "*Note: The width of the trees is ignored; they are treated as points of a plane.*"
+      }
+     }
     }
    ]
   },
@@ -1829,6 +2643,332 @@
        "2": "*Note: The “reverse” of a number is obtained by writing its digits from right to left. For example, the “reverse” of 1234 is 4321.*"
       }
      }
+    },
+    {
+     "n": 12,
+     "title": "QUE D’ÉLASTIQUES !",
+     "blocks": [
+      {
+       "p": "Une boîte contient 3 formats différents d’élastiques de forme circulaire. Les périmètres de chaque format sont 12 cm, 20 cm et 25 cm. Les poids des élastiques sont proportionnels à leurs périmètres. Dans la boîte, le poids total des élastiques de chaque format est de 27 g. Chaque élastique pèse moins de 1 g, mais plus de 0,3 g."
+      },
+      {
+       "p": "**Combien y a-t-il d’élastiques de 12 cm dans cette boîte sachant qu’il y a plus de 100 élastiques au total ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "élastiques",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "élastiques",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "SO MANY RUBBER BANDS!",
+      "blocks": {
+       "0": "A box holds 3 different sizes of circular rubber bands. The perimeters of the sizes are 12 cm, 20 cm and 25 cm. The weights of the bands are proportional to their perimeters. In the box, the total weight of the bands of each size is 27 g. Each band weighs less than 1 g but more than 0.3 g.",
+       "1": "**How many 12 cm bands are in the box, given that there are more than 100 bands in total?**"
+      }
+     }
+    },
+    {
+     "n": 13,
+     "title": "LES TUYAUX",
+     "blocks": [
+      {
+       "p": "Ce conduit cylindrique contient quatre tuyaux tangents entre eux et tangents au conduit, deux gros et deux petits, comme le montre la figure. Le diamètre de chacun des deux gros tuyaux est égal à 24 centimètres."
+      },
+      {
+       "img": "img/y2021-q13.png",
+       "alt": "Un grand cercle contenant deux gros cercles côte à côte au milieu, un petit cercle au-dessus et un petit cercle en dessous, tous tangents"
+      },
+      {
+       "p": "**Quel est le diamètre de chacun des deux petits tuyaux ?**"
+      },
+      {
+       "p": "*Si nécessaire, on prendra 3,14 pour π et on donnera la réponse en centimètre, arrondie au cm le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "cm",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE PIPES",
+      "blocks": {
+       "0": "This cylindrical duct contains four pipes that touch each other and touch the duct, two large and two small, as the figure shows. The diameter of each of the two large pipes is 24 centimetres.",
+       "1": "A large circle holding two large circles side by side in the middle, one small circle above and one small circle below, all touching",
+       "2": "**What is the diameter of each of the two small pipes?**",
+       "3": "*If needed, use 3.14 for π and give the answer in centimetres, rounded to the nearest cm.*"
+      }
+     }
+    },
+    {
+     "n": 14,
+     "title": "LES QUATORZE NOMBRES EFFACÉS",
+     "blocks": [
+      {
+       "p": "Sophie a écrit les nombres de 1 à 22 dans les vingt-deux disques de la figure, mais Justin en a effacé quatorze. On sait que :\n▪ chaque nombre écrit au centre d’un hexagone représente la somme des nombres placés aux sommets de cet hexagone ;\n▪ deux disques directement reliés par un segment ne contiennent jamais deux entiers consécutifs."
+      },
+      {
+       "img": "img/y2021-q14.png",
+       "alt": "Vingt-deux disques disposés en six hexagones ; les sommes 69, 72, 93, 56, 73 et 66 sont au centre des hexagones ; les disques a, b, c, d, e sont gris ; 10, 20, 16, 13, 4, 9, 7 et 12 sont déjà écrits"
+      },
+      {
+       "p": "**Quelle est la valeur des nombres a, b, c, d et e ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "a =",
+       "after": "",
+       "label": ""
+      },
+      {
+       "id": "b",
+       "kind": "int",
+       "before": "b =",
+       "after": "",
+       "label": ""
+      },
+      {
+       "id": "c",
+       "kind": "int",
+       "before": "c =",
+       "after": "",
+       "label": ""
+      },
+      {
+       "id": "d",
+       "kind": "int",
+       "before": "d =",
+       "after": "",
+       "label": ""
+      },
+      {
+       "id": "e",
+       "kind": "int",
+       "before": "e =",
+       "after": "",
+       "label": ""
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "THE FOURTEEN ERASED NUMBERS",
+      "blocks": {
+       "0": "Sophie wrote the numbers from 1 to 22 in the twenty-two discs of the figure, but Justin erased fourteen of them. We know that:\n▪ each number written at the centre of a hexagon is the sum of the numbers at the vertices of that hexagon;\n▪ two discs directly joined by a segment never contain two consecutive whole numbers.",
+       "1": "Twenty-two discs arranged in six hexagons; the sums 69, 72, 93, 56, 73 and 66 are at the centres of the hexagons; the discs a, b, c, d, e are grey; 10, 20, 16, 13, 4, 9, 7 and 12 are already written",
+       "2": "**What are the values of the numbers a, b, c, d and e?**"
+      }
+     }
+    },
+    {
+     "n": 15,
+     "title": "L’ÂGE DE DOMINIQUE",
+     "blocks": [
+      {
+       "p": "L’âge de Dominique est un nombre premier impair plus petit que 100. Si on lit cet âge de droite à gauche, on a encore un nombre premier (qui peut être le même). Si on additionne tous les nombres premiers strictement inférieurs à l’âge de Dominique, on obtient un nombre divisible par cet âge."
+      },
+      {
+       "p": "**Quel est l’âge de Dominique ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "ans",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "ans",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "DOMINIQUE’S AGE",
+      "blocks": {
+       "0": "Dominique’s age is an odd prime number smaller than 100. If this age is read from right to left, the result is again a prime number (which may be the same). If we add up all the prime numbers strictly smaller than Dominique’s age, we get a number divisible by that age.",
+       "1": "**How old is Dominique?**"
+      }
+     }
+    },
+    {
+     "n": 16,
+     "title": "IL EST GÉNÉREUX, LAUX !",
+     "blocks": [
+      {
+       "p": "Le Père Laux possède un terrain en forme de triangle équilatéral avec un étang central en forme de triangle curviligne, tel que sur la figure. Chaque côté curviligne de l’étang joint deux milieux de côtés du triangle équilatéral et est constitué d’un sixième de cercle ayant pour centre le milieu du troisième côté du triangle."
+      },
+      {
+       "img": "img/y2021-q16.png",
+       "alt": "Un triangle équilatéral avec, au centre, un étang bleu formé de trois arcs de cercle joignant les milieux des côtés"
+      },
+      {
+       "p": "Le Père Laux décide de donner à chacun de ses trois enfants une « pointe du terrain » (en blanc sur le dessin) et de garder seulement l’étang pour lui, car il adore la pêche. Le côté du grand triangle équilatéral mesure 100 mètres."
+      },
+      {
+       "p": "**Quelle surface de terrain chaque enfant recevra-t-il ?**"
+      },
+      {
+       "p": "*Si nécessaire, on prendra 1,732 pour √3 et 3,1416 pour π, et on donnera la réponse arrondie au m² le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "m²",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "LAUX IS GENEROUS!",
+      "blocks": {
+       "0": "Father Laux owns a plot of land in the shape of an equilateral triangle with a central pond shaped like a curved triangle, as in the figure. Each curved side of the pond joins two midpoints of the sides of the equilateral triangle and is made of one sixth of a circle whose centre is the midpoint of the third side of the triangle.",
+       "1": "An equilateral triangle with a blue pond in the middle made of three circular arcs joining the midpoints of the sides",
+       "2": "Father Laux decides to give each of his three children one “corner of the land” (in white on the drawing) and to keep only the pond for himself, because he loves fishing. The side of the big equilateral triangle is 100 metres.",
+       "3": "**How much land will each child receive?**",
+       "4": "*If needed, use 1.732 for √3 and 3.1416 for π, and give the answer rounded to the nearest m².*"
+      }
+     }
+    },
+    {
+     "n": 17,
+     "title": "PERDU DANS LA FORÊT",
+     "blocks": [
+      {
+       "p": "Michel, situé au point M, est perdu quelque part dans une forêt carrée ABCD (la figure ne reflète pas sa position exacte). Ses amis Alice, Bertrand et Eléonore sont respectivement situés en A, B et E, le point E étant le milieu du côté DC."
+      },
+      {
+       "img": "img/y2021-q17.png",
+       "alt": "Un carré ABCD (A en bas à gauche, B en bas à droite, C en haut à droite, D en haut à gauche) ; E au milieu de DC ; M à l’intérieur, relié à A, B et E"
+      },
+      {
+       "p": "**Si le côté de la forêt mesure 2 km, que vaut, au minimum, la somme des distances entre Michel et ses trois amis ?**"
+      },
+      {
+       "p": "*Si nécessaire, on prendra 1,414 pour √2 ; 1,732 pour √3 et 2,236 pour √5, et on donnera la réponse en kilomètre, arrondie au mètre le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "km",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "LOST IN THE FOREST",
+      "blocks": {
+       "0": "Michel, at point M, is lost somewhere in a square forest ABCD (the figure does not show his exact position). His friends Alice, Bertrand and Eléonore are at A, B and E respectively, where E is the midpoint of side DC.",
+       "1": "A square ABCD (A bottom left, B bottom right, C top right, D top left); E in the middle of DC; M inside, joined to A, B and E",
+       "2": "**If the side of the forest is 2 km, what is the smallest possible sum of the distances between Michel and his three friends?**",
+       "3": "*If needed, use 1.414 for √2, 1.732 for √3 and 2.236 for √5, and give the answer in kilometres, rounded to the nearest metre.*"
+      }
+     }
+    },
+    {
+     "n": 18,
+     "title": "LA ROSACE DE LOUIS",
+     "blocks": [
+      {
+       "p": "Louis aide sa petite-fille à construire une rosace. Ils ont découpé sept petits disques identiques de rayon r et un disque plus grand de rayon R. Ils ont ensuite collé les sept petits disques tangentiellement au grand, chaque petit disque étant tangent à ses deux voisins."
+      },
+      {
+       "img": "img/y2021-q18.png",
+       "alt": "Un grand disque entouré de sept petits disques identiques, chacun tangent au grand et à ses deux voisins"
+      },
+      {
+       "p": "Le rayon r est un nombre entier de millimètres et le rayon R est très proche d’un nombre entier de millimètres, la différence en valeur absolue étant inférieure à un millième de millimètre."
+      },
+      {
+       "p": "**Sachant que r et R sont tous deux compris entre 100 et 200 mm, quelle est la valeur de R ?**"
+      },
+      {
+       "p": "*Si nécessaire, on prendra 0,433884 pour sin([[π/7]]) et on donnera la réponse en millimètre, arrondie au mm le plus proche.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "mm",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "mm",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "LOUIS’S ROSETTE",
+      "blocks": {
+       "0": "Louis is helping his granddaughter make a rosette. They cut out seven identical small discs of radius r and one larger disc of radius R. They then glued the seven small discs around the large one, each small disc touching the large one and its two neighbours.",
+       "1": "A large disc surrounded by seven identical small discs, each touching the large disc and its two neighbours",
+       "2": "The radius r is a whole number of millimetres, and the radius R is very close to a whole number of millimetres, the difference (in absolute value) being less than one thousandth of a millimetre.",
+       "3": "**Given that r and R are both between 100 and 200 mm, what is the value of R?**",
+       "4": "*If needed, use 0.433884 for sin([[π/7]]) and give the answer in millimetres, rounded to the nearest mm.*"
+      }
+     }
     }
    ]
   },
@@ -2241,6 +3381,285 @@
        "2": "**What is the value of LIMA?**"
       }
      }
+    },
+    {
+     "n": 12,
+     "title": "LE CUBE DE LOUISE",
+     "blocks": [
+      {
+       "p": "Louise possède un joli cube dont elle a calculé le volume, en millimètres cubes, et qu’elle a ensuite noté sur une feuille. Son frère a fait trois taches sur sa feuille qui cachent chacune un chiffre et ne laissent que trois chiffres visibles du résultat de Louise :"
+      },
+      {
+       "img": "img/y2022-q12.png",
+       "alt": "Trois taches d’encre, chacune suivie d’un 7 : tache 7 tache 7 tache 7"
+      },
+      {
+       "p": "La longueur de l’arête du cube est un nombre entier de millimètres."
+      },
+      {
+       "p": "**Quelle est cette longueur ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "mm",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "mm",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "LOUISE’S CUBE",
+      "blocks": {
+       "0": "Louise has a nice cube whose volume, in cubic millimetres, she calculated and then wrote on a sheet of paper. Her brother made three ink blots on her sheet, each hiding one digit and leaving only three digits of Louise’s result visible:",
+       "1": "Three ink blots, each followed by a 7: blot 7 blot 7 blot 7",
+       "2": "The length of the edge of the cube is a whole number of millimetres.",
+       "3": "**What is this length?**"
+      }
+     }
+    },
+    {
+     "n": 13,
+     "title": "L’ÉCLIPSE",
+     "blocks": [
+      {
+       "p": "L’image représente une photographie prise lors d’une éclipse de l’étoile Diana par la planète Krypton. Sur cette photo, le cercle correspondant à l’étoile a un diamètre de 140 mm et passe par le centre du disque correspondant à la planète. Le disque de Krypton a un diamètre égal à 140√2 mm."
+      },
+      {
+       "img": "img/y2022-q13.png",
+       "alt": "Un grand disque gris foncé (la planète) devant un cercle blanc plus petit (l’étoile) dont le cercle pointillé passe par le centre de la planète"
+      },
+      {
+       "p": "**Quelle est l’aire de la partie de l’étoile qui reste visible ?**"
+      },
+      {
+       "p": "*On donnera la réponse en mm², arrondie au mm² le plus proche. Si nécessaire, on prendra 3,1416 pour π et 1,414 pour √2.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "mm²",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE ECLIPSE",
+      "blocks": {
+       "0": "The picture shows a photograph taken during an eclipse of the star Diana by the planet Krypton. In this photo, the circle for the star has a diameter of 140 mm and passes through the centre of the disc for the planet. The disc of Krypton has a diameter of 140√2 mm.",
+       "1": "A large dark grey disc (the planet) in front of a smaller white circle (the star) whose dotted circle passes through the centre of the planet",
+       "2": "**What is the area of the part of the star that remains visible?**",
+       "3": "*Give the answer in mm², rounded to the nearest mm². If needed, use 3.1416 for π and 1.414 for √2.*"
+      }
+     }
+    },
+    {
+     "n": 14,
+     "title": "LES PRISMES",
+     "blocks": [
+      {
+       "p": "La décomposition de 2023 en produit de facteurs premiers est égale à 7 · 17 · 17 et la somme des trois facteurs est égale à 41. On construit un prisme à base carrée dont les dimensions en centimètres sont ces trois facteurs premiers : 7, 17 et 17."
+      },
+      {
+       "p": "**Combien de prismes à base carrée différents peut-on construire dont les dimensions sont trois nombres premiers dont la somme est 41 ?**"
+      },
+      {
+       "p": "*Note : On compte le prisme dont les dimensions sont 7 cm, 17 cm et 17 cm.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "prismes",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE PRISMS",
+      "blocks": {
+       "0": "The prime factorisation of 2023 is 7 · 17 · 17 and the sum of the three factors is 41. A prism with a square base is built whose dimensions in centimetres are these three prime factors: 7, 17 and 17.",
+       "1": "**How many different prisms with a square base can be built whose dimensions are three prime numbers with sum 41?**",
+       "2": "*Note: The prism with dimensions 7 cm, 17 cm and 17 cm is counted.*"
+      }
+     }
+    },
+    {
+     "n": 15,
+     "title": "LE COLLIER",
+     "blocks": [
+      {
+       "p": "Ce collier est formé d’heptagones emboîtés qui font alterner les rangs de perles blanches et les rangs de perles noires. Le rang extérieur est complet et composé de perles blanches. Au total, on compte exactement 2023 perles blanches."
+      },
+      {
+       "img": "img/y2022-q15.png",
+       "alt": "Des heptagones emboîtés de perles noires et blanches en alternance ; le rang extérieur (blanc) est indiqué en pointillés"
+      },
+      {
+       "p": "**Combien le collier compte-t-il de perles noires ?**"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "perles noires",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE NECKLACE",
+      "blocks": {
+       "0": "This necklace is made of nested heptagons that alternate rows of white pearls and rows of black pearls. The outer row is complete and made of white pearls. In total there are exactly 2023 white pearls.",
+       "1": "Nested heptagons of alternating black and white pearls; the outer (white) row is shown dotted",
+       "2": "**How many black pearls does the necklace have?**"
+      }
+     }
+    },
+    {
+     "n": 16,
+     "title": "LES PÉPITES D’OR",
+     "blocks": [
+      {
+       "p": "Anne possède 100 pépites d’or. Elle sait qu’une pépite, et une seule, est fausse, mais elle ne sait pas laquelle. Lorsque Anne présente une ou plusieurs pépites à un joaillier, ce dernier lui indique si la pépite fausse fait partie des pépites présentées. Si elle fait partie des pépites présentées, Anne paye 600 dollars. Sinon, elle paye 400 dollars."
+      },
+      {
+       "p": "**Si Anne applique la meilleure stratégie possible, quel sera le montant total maximal qu’elle payera afin d’identifier la pépite fausse ?**"
+      },
+      {
+       "p": "*Note : Il n’est pas nécessaire de présenter la pépite fausse pour l’identifier si on peut la déduire.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "dollars",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE GOLD NUGGETS",
+      "blocks": {
+       "0": "Anne has 100 gold nuggets. She knows that exactly one nugget is fake, but she does not know which. When Anne shows one or more nuggets to a jeweller, the jeweller tells her whether the fake nugget is among the nuggets shown. If it is among them, Anne pays 600 dollars. Otherwise she pays 400 dollars.",
+       "1": "**If Anne uses the best possible strategy, what is the largest total amount she may have to pay to identify the fake nugget?**",
+       "2": "*Note: It is not necessary to show the fake nugget in order to identify it, if it can be deduced.*"
+      }
+     }
+    },
+    {
+     "n": 17,
+     "title": "LE KALÉIDOSCOPE",
+     "blocks": [
+      {
+       "p": "Dans ce kaléidoscope, chaque cercle est tangent intérieurement à un carré, et chaque carré, à l’exception du plus grand, a ses quatre sommets sur un cercle. On suppose qu’on a ainsi construit une infinité de cercles et de carrés de plus en plus petits."
+      },
+      {
+       "img": "img/y2022-q17.png",
+       "alt": "Un grand carré, un cercle noir inscrit, un carré clair inscrit dans le cercle, un cercle noir inscrit dans ce carré, et ainsi de suite vers le centre"
+      },
+      {
+       "p": "**Dans ce kaléidoscope, l’aire totale des zones noires représente quel pourcentage de l’aire totale ?**"
+      },
+      {
+       "p": "*On donnera la réponse en %, arrondie à l’unité. Si nécessaire, on prendra 3,1416 pour π et 1,414 pour √2.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "a",
+       "kind": "int",
+       "before": "",
+       "after": "%",
+       "label": ""
+      }
+     ],
+     "en": {
+      "title": "THE KALEIDOSCOPE",
+      "blocks": {
+       "0": "In this kaleidoscope, each circle touches a square from the inside, and each square, except the largest, has its four vertices on a circle. Assume that infinitely many smaller and smaller circles and squares have been built this way.",
+       "1": "A big square, a black circle inscribed in it, a light square inscribed in the circle, a black circle inscribed in that square, and so on towards the centre",
+       "2": "**In this kaleidoscope, the total area of the black zones is what percentage of the total area?**",
+       "3": "*Give the answer as a percentage, rounded to the nearest whole number. If needed, use 3.1416 for π and 1.414 for √2.*"
+      }
+     }
+    },
+    {
+     "n": 18,
+     "title": "LE POTAGER DU PÈRE SIL",
+     "blocks": [
+      {
+       "p": "Le potager du Père Sil est un triangle ABC dont l’angle au sommet B est légèrement obtus et dont le côté BC mesure 13 mètres. Le potager est partagé en quatre parties par deux allées BF et CD qui mesurent respectivement 10 et 15 mètres."
+      },
+      {
+       "img": "img/y2022-q18.png",
+       "alt": "Un triangle ABC avec D sur AB, F sur AC ; les allées BF (10 m) et CD (15 m) se coupent en E ; BC = 13 m"
+      },
+      {
+       "p": "Les mesures des côtés AD, AF, BD, BE, CE et CF sont tous des nombres entiers de mètres."
+      },
+      {
+       "p": "**Quelle est l’aire du potager ?**"
+      },
+      {
+       "p": "*On donnera la réponse en m², arrondie au m² le plus proche. Si nécessaire, on prendra 1,732 pour √3.*"
+      }
+     ],
+     "fields": [
+      {
+       "id": "n",
+       "kind": "int",
+       "before": "",
+       "after": "",
+       "label": "Nombre de solutions"
+      },
+      {
+       "id": "s1",
+       "kind": "int",
+       "before": "",
+       "after": "m²",
+       "label": "Solution 1"
+      },
+      {
+       "id": "s2",
+       "kind": "int",
+       "before": "",
+       "after": "m²",
+       "label": "Solution 2"
+      }
+     ],
+     "multi": true,
+     "en": {
+      "title": "FATHER SIL’S VEGETABLE GARDEN",
+      "blocks": {
+       "0": "Father Sil’s vegetable garden is a triangle ABC whose angle at vertex B is slightly obtuse and whose side BC is 13 metres long. The garden is divided into four parts by two paths BF and CD, which measure 10 and 15 metres respectively.",
+       "1": "A triangle ABC with D on AB and F on AC; the paths BF (10 m) and CD (15 m) cross at E; BC = 13 m",
+       "2": "The lengths of the sides AD, AF, BD, BE, CE and CF are all whole numbers of metres.",
+       "3": "**What is the area of the garden?**",
+       "4": "*Give the answer in m², rounded to the nearest m². If needed, use 1.732 for √3.*"
+      }
+     }
     }
    ]
   }
@@ -2308,7 +3727,27 @@
    "cm": "cm",
    "cercle": "circle",
    "triangle": "triangle",
-   "carré": "square"
+   "carré": "square",
+   "disques": "discs",
+   "ex. : 3/8": "e.g. 3/8",
+   "carrés": "squares",
+   "m²": "m²",
+   "fractions": "fractions",
+   "pièces": "coins",
+   "m": "m",
+   "droites": "lines",
+   "élastiques": "rubber bands",
+   "c =": "c =",
+   "d =": "d =",
+   "e =": "e =",
+   "ans": "years",
+   "km": "km",
+   "mm": "mm",
+   "mm²": "mm²",
+   "prismes": "prisms",
+   "perles noires": "black pearls",
+   "dollars": "dollars",
+   "%": "%"
   }
  }
 }

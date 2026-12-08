@@ -179,6 +179,124 @@
     "Take the big rectangle 8 × 16 = 128, and cut a notch w × h with w ∈ {3, 5} and h ∈ {6, 10}: areas 128 − 18 = 110, 128 − 30 = 98, 128 − 30 = 98, 128 − 50 = 78.",
     "So there are **3 different areas: 78, 98 and 110 cm²**."
    ]
+  },
+  "12": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "43.2"
+     ]
+    }
+   },
+   "show": "43,2 cm²",
+   "solution": [
+    "Two perpendicular cuts make a 2 × 2 block of rectangles. Call their areas A B / C D. Each area is (width × height), so **A × D = B × C**: the products across the two diagonals are equal (both equal w₁ w₂ h₁ h₂).",
+    "The four minimum areas are 7, 9, 12 and 15. To waste as little as possible, try to give the pieces exactly those areas. Pair them up on the diagonals in the three possible ways: 7×15 = 105 and 9×12 = 108; 7×12 = 84 and 9×15 = 135; 7×9 = 63 and 12×15 = 180.",
+    "The first pairing is almost balanced: 105 vs 108. Make the products equal by growing the 7 to 108 ÷ 15 = **7.2** (allowed, since it must be *at least* 7). Total = 7.2 + 9 + 12 + 15 = **43.2 cm²**.",
+    "The other pairings need much more: the second would need an area of at least 47.25 and the third at least 56, so 43.2 is the smallest. It really exists: the rectangle is 9 wide and 4.8 tall (9 × 4.8 = 43.2), cut into columns 5.625 and 3.375 wide and rows 8⁄3 and 32⁄15 tall."
+   ]
+  },
+  "13": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "635"
+    ]
+   },
+   "show": "1 solution : 635",
+   "solution": [
+    "Call the number in the grey box x and follow the arrows clockwise: ÷5, +6, ÷7, −8, ×9, +114, ×3, −4. After the last step we must get back to x.",
+    "Simplify step by step: x ÷ 5 + 6 = (x + 30) ÷ 5; then ÷ 7 gives (x + 30) ÷ 35; −8 gives (x − 250) ÷ 35; ×9 gives 9(x − 250) ÷ 35; +114 gives (9x + 1740) ÷ 35; ×3 gives (27x + 5220) ÷ 35; −4 gives (27x + 5080) ÷ 35.",
+    "This must equal x: 27x + 5080 = 35x, so 8x = 5080 and **x = 635**.",
+    "Check around the loop: 635 → 127 → 133 → 19 → 11 → 99 → 213 → 639 → 635 ✓."
+   ]
+  },
+  "14": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "63"
+     ]
+    }
+   },
+   "show": "63",
+   "solution": [
+    "A factor of 2 or 5 is impossible: some way of gluing the factors would end in 2 or 5, and such a number is even or a multiple of 5 (so not prime). So every factor is an odd prime other than 5: 3, 7, 11, 13, …",
+    "Try the smallest products in order. 3 × 3 × 3 = 27: gluing gives 333 = 3 × 111, not prime ✗.",
+    "The next product is 3 × 3 × 7 = **63**. Gluing 3, 3 and 7 in every order gives only three numbers: 337, 373 and 733, and all three are prime ✓.",
+    "Any other product of three of these primes is bigger than 63, so the answer is **63**."
+   ]
+  },
+  "15": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "3"
+     ]
+    }
+   },
+   "show": "3 disques",
+   "solution": [
+    "Take a sheet of side 1: its perimeter is 4. A disc of diameter d has perimeter π × d. We want the smallest number of identical discs that can fit and whose perimeters add to more than 4.",
+    "**1 disc:** d is at most 1, so the perimeter is at most π ≈ 3.14 < 4 ✗.",
+    "**2 discs:** the biggest two identical discs that fit have their centres on a diagonal, each touching two sides and each other. Then d = 1 ÷ (1 + 1 ÷ √2) ≈ 0.586, so the total perimeter is 2 × π × 0.586 ≈ 3.68 < 4 ✗.",
+    "**3 discs:** take d = 1⁄2. Three discs of diameter 1⁄2 easily fit (they fit even in the four quarters of the sheet). The total perimeter is 3 × π × 1⁄2 ≈ 4.71 > 4 ✓. So the smallest number is **3**."
+   ]
+  },
+  "16": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "1321/11664"
+     ]
+    }
+   },
+   "show": "1321/11664",
+   "solution": [
+    "Each die shows 1 with probability 1⁄6, 2 with 2⁄6 and 3 with 3⁄6. Six dice give 6⁶ = 46 656 equally likely ways (counting each face separately).",
+    "Say a dice show 1, b show 2 and c show 3: a + b + c = 6 and a + 2b + 3c = 12, so b + 2c = 6. The possibilities: (c, b, a) = (0, 6, 0), (1, 4, 1), (2, 2, 2), (3, 0, 3).",
+    "Count the ways, with multiplicities (1 way for a 1, 2 for a 2, 3 for a 3): c = 0: 2⁶ = 64. c = 1: 30 arrangements × 2⁴ × 3 = 1440. c = 2: 90 arrangements × 2² × 3² = 3240. c = 3: 20 arrangements × 3³ = 540.",
+    "Total 64 + 1440 + 3240 + 540 = 5284 ways, so the probability is 5284 ÷ 46 656 = **1321⁄11 664** (divide top and bottom by 4)."
+   ]
+  },
+  "17": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "10"
+     ]
+    }
+   },
+   "show": "10 carrés",
+   "solution": [
+    "Start greedy: the biggest square that fits in the 37-wide strip is 37 × 37. That leaves a 37 × 35 rectangle.",
+    "Cut a 19 × 19 and an 18 × 18 side by side across the 37 width. They leave a 1 cm step, filled with a 1 × 1 square, and a 17-tall slot next to it.",
+    "The rest of the strip is covered by one 17 × 17, one 16 × 16 and four 4 × 4 squares in a column. The sizes are 37, 19, 18, 17, 16, 4, 4, 4, 4, 1: that is **10 squares**, and 37² + 19² + 18² + 17² + 16² + 4·4² + 1² = 2664 = 72 × 37 ✓.",
+    "Fewer is impossible: a systematic computer search over every way to fill the rectangle from the bottom-left finds nothing with 9 squares or fewer. So the answer is **10**."
+   ]
+  },
+  "18": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "2112"
+    ]
+   },
+   "show": "1 solution : 2 1 1 2",
+   "solution": [
+    "Call the first sequence X and the second Y. The rule says: the run lengths of X are the digits of Y, and the run lengths of Y are the digits of X. (That also means no digit is ever repeated three times in Y.)",
+    "X starts with 1, so the first run of Y has length 1. Y's first digit is either 1 or 2. If it is 1, building both sequences forces X = Y (the famous Kolakoski sequence 1 2 2 1 1 2 1 2 2 …), which is not allowed. So **Y starts with 2**.",
+    "Now build both sequences together, each one telling you how long the runs of the other are: X = 1 1 2 1 1 2 2 1 2 2 1 2 1 1 2 2 1 2 2 1 1 2 2 1 …  and  Y = 2 1 2 2 1 2 1 1 2 2 1 2 2 1 …",
+    "Check: the runs of X are 11, 2, 11, 22, 1, 22, 1, 2, 11, 22, 1, 22 … with lengths 2, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2 … which is exactly Y; and the runs of Y give back X.",
+    "Count along X: digits 19 to 22 are **2, 1, 1, 2**."
+   ]
   }
  },
  "y2019": {
@@ -356,6 +474,120 @@
     "Write n = OUI. Then OOUUI = 11 000·O + 110·U + I, so the equation says n² = 2 × OOUUI = 22 000·O + 220·U + 2·I.",
     "Try O = 1: then n is between 100 and 199 and n² is between 22 000 and 24 000, so n is between 149 and 154. Test each against the form 22 000 + 220·U + 2·I: **152² = 23 104** = 22 000 + 220 × 5 + 2 × 2 ✓ with O = 1, U = 5, I = 2 (check: 2 × 11 552 = 23 104). The others (149, 150, 151, 153, 154) do not fit.",
     "For O = 2 or more nothing works (checked), so OUI = **152**."
+   ]
+  },
+  "12": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "12"
+    ]
+   },
+   "show": "1 solution : 12",
+   "solution": [
+    "Write the numbers round the circle as x₁, x₂, x₃, …. Each number is the product of its neighbours, so x₂ = x₁ × x₃, which means x₃ = x₂ ÷ x₁. So if two neighbours are p and q, the next one is q ÷ p. Going round: p, q, q÷p, 1÷p, 1÷q, p÷q, and then back to p. So **opposite numbers are reciprocals** (p and 1÷p, q and 1÷q, q÷p and p÷q).",
+    "So the three whole numbers are one from each opposite pair, and each one is the product of the other two: they are a, b and a × b (with a < b, both at least 2). The other three are 1⁄a, 1⁄b, 1⁄(ab).",
+    "The sum is a + b + ab + 1⁄a + 1⁄b + 1⁄(ab) = (a + 1)(b + 1) − 1 + (a + b + 1) ÷ (ab). For this to be whole, ab must divide a + b + 1, so ab ≤ a + b + 1, i.e. (a − 1)(b − 1) ≤ 2. With 2 ≤ a < b the only choice is a = 2, b = 3 (then ab = 6 divides 6 ✓).",
+    "The numbers are 2, 6, 3, 1⁄2, 1⁄6, 1⁄3 (in this order round the circle) and the sum is 11 + 1 = **12**. There is only 1 solution."
+   ]
+  },
+  "13": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "20"
+     ]
+    }
+   },
+   "show": "20 façons",
+   "solution": [
+    "The cubes are worth 1, 1, 2, 2, 3, 3 points. There are 15 pairs of cubes. Count the pairs whose sum is at least 4.",
+    "Red + red: 1 pair. Red + green: 2 × 2 = 4 pairs. Red + blue: 2 × 2 = 4 pairs. Green + green: 1 pair. That is 10 pairs. (Green + blue = 3, blue + blue = 2 and are too small.)",
+    "Placing a pair one on top of the other can be done in **2 ways** (which cube is on top), so 10 × 2 = **20** ways."
+   ]
+  },
+  "14": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "25"
+     ]
+    }
+   },
+   "show": "25 cm",
+   "solution": [
+    "Look at the dotted segment PQ from the contact point P to the corner Q of the step. It is 25 cm long, and Q is 12.5 cm above the ground: exactly half. A right triangle whose hypotenuse is twice one leg has angles 30°, 60°, 90°, so **PQ makes 30° with the ground**.",
+    "Let O be the centre of the wheel. OP is a radius and is vertical (the wheel touches the ground at P), so the angle between OP and PQ is 90° − 30° = 60°.",
+    "OP and OQ are both radii, so triangle OPQ has OP = OQ and a 60° angle: it is **equilateral**. Therefore the radius equals PQ: **25 cm**."
+   ]
+  },
+  "15": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "17",
+     "22.5"
+    ]
+   },
+   "show": "2 solutions : 17 et 22,5 (cm²)",
+   "solution": [
+    "Let the widths of the three columns be w₁, w₂, w₃ and the heights of the three rows h₁, h₂, h₃. Half-perimeters: top middle w₂ + h₁ = 7; bottom middle w₂ + h₃ = 9; left middle w₁ + h₂ = 14; right middle w₃ + h₂ = 13. The whole rectangle: w₁ + w₂ + w₃ + h₁ + h₂ + h₃ = 32.5.",
+    "Add the four half-perimeters: 7 + 9 + 14 + 13 = 43. That is the whole half-perimeter 32.5 plus an extra h₂ + w₂, so **h₂ + w₂ = 10.5**.",
+    "The four grey rectangles together have area (w₁ + w₃)(h₁ + h₃) = 120. Now w₁ + w₃ = 27 − 2h₂ and h₁ + h₃ = 16 − 2w₂ = 2h₂ − 5. With t = 2h₂: (27 − t)(t − 5) = 120, i.e. t² − 32t + 255 = 0, i.e. (t − 15)(t − 17) = 0.",
+    "t = 15 gives h₂ = 7.5, w₂ = 3: area 22.5. t = 17 gives h₂ = 8.5, w₂ = 2: area 17. Both work (all the pieces have positive sides: e.g. widths 6.5, 3, 5.5 and heights 4, 7.5, 6). So there are **2 solutions: 17 and 22.5**."
+   ]
+  },
+  "16": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "1993"
+     ]
+    }
+   },
+   "show": "1993",
+   "solution": [
+    "Try a pack whose size is a power of 2. With 2, 4, 8, 16… cards, one trip through the pack throws away every second card (2, 4, 6, …) and leaves half the cards with card 1 back on top. The same thing happens again and again, so **card 1 is the survivor**.",
+    "Now 2020 = 1024 + 996. Do the first 996 throws: cards 2, 4, 6, …, 1992 are thrown (and 1, 3, 5, …, 1991 go to the bottom). That leaves exactly 1024 cards (a power of 2) and the card on top is **1993**.",
+    "From a power-of-2 pack, the card on top survives, so the answer is **1993**. (In general, with n = 2ᵐ + L cards the survivor is 2L + 1.)"
+   ]
+  },
+  "17": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "50959"
+     ]
+    }
+   },
+   "show": "50 959 m²",
+   "solution": [
+    "In the triangular network the trees lie in rows 5 m apart; neighbouring rows are 5√3 ÷ 2 ≈ 4.33 m apart and shifted by 2.5 m. A rectangle that is 5 × (k − 1) + 2.5 m wide holds exactly k trees in every row (both the straight and the shifted rows).",
+    "With r rows of k trees we need r × k ≥ 2020. The tree area is then (5(k − 1) + 2.5) wide by (r − 1) × 5 × 1.732 ÷ 2 tall, and the land must be 10 m bigger on every side, i.e. 20 m more in each direction.",
+    "Trying all the sensible values of r and k, the best is **r = 47 rows of k = 43 trees** (2021 trees ≥ 2020): width 212.5 m, height 46 × 4.33 = 199.18 m. The land is (212.5 + 20) × (199.18 + 20) = 232.5 × 219.18 ≈ 50 959.35 m². Close rivals are worse: 43 rows × 47 trees gives 50 969.65, and 46 × 44 gives 51 026.9.",
+    "So the smallest land has an area of about **50 959 m²**."
+   ]
+  },
+  "18": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "3240"
+    ]
+   },
+   "show": "1 solution : 3240",
+   "solution": [
+    "All sixteen numbers are used, so the four row products multiply to 16! = 20 922 789 888 000. If they were all equal each would be about 2139, so the four products are all close to 2100–2200.",
+    "The largest is 1.04 × the smallest, so the smallest is 25k and the largest 26k. Note that 11 and 13 are primes: the product of the row holding 11 is a multiple of 11 and so is the column holding 11, and the same for 13. Testing which sets of four numbers have a product in range, the only four products with ratio exactly 1.04 and total product 16! are **2100, 2112, 2160, 2184** (2184 = 1.04 × 2100).",
+    "Rows from the bottom up: 10·2·15·7 = 2100, 3·11·16·4 = 2112, 5·8·9·6 = 2160, 14·12·1·13 = 2184. The columns from the left give 14·5·3·10 = 2100, 12·8·11·2 = 2112, 1·9·16·15 = 2160, 13·6·4·7 = 2184 ✓. The table is 14 12 1 13 / 5 8 9 6 / 3 11 16 4 / 10 2 15 7 (top to bottom).",
+    "The grey squares hold 12, 6, 3 and 15, and 12 × 6 × 3 × 15 = **3240**."
    ]
   }
  },
@@ -576,6 +808,121 @@
     "**Tilted with slope 2 or ½:** the square with sides (1,2) and (−2,1) fits in a 3×3 box: 2 places; its mirror image (2,1)/(−1,2) another 2 → 4.",
     "In all: 60 + 10 + 4 = **74**."
    ]
+  },
+  "12": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "88"
+     ]
+    }
+   },
+   "show": "88 fractions",
+   "solution": [
+    "The fraction k⁄2021 can be reduced exactly when k and 2021 share a factor. Now 2021 = 43 × 47 (both prime), so k must be a multiple of 43 or of 47.",
+    "Multiples of 43 up to 2020: 43 × 1, …, 43 × 46 = 1978, so there are 46. Multiples of 47: 47 × 1, …, 47 × 42 = 1974, so there are 42. A number that is a multiple of both would be a multiple of 2021, which is too big, so nothing is counted twice.",
+    "46 + 42 = **88**."
+   ]
+  },
+  "13": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "66",
+     "68"
+    ]
+   },
+   "show": "2 solutions : 66 et 68",
+   "solution": [
+    "Suppose there are k piles holding a, a + 1, …, a + k − 1 coins. Their total is k × (2a + k − 1) ÷ 2 = 2021, so k × (2a + k − 1) = 4042 = 2 × 43 × 47.",
+    "k and 2a + k − 1 have opposite parity and the second is larger. With k ≥ 3 the candidates are k = 43 (then 2a + 42 = 94, so a = 26: piles 26, 27, …, 68) and k = 47 (then 2a + 46 = 86, so a = 20: piles 20, 21, …, 66). Bigger k (86, 94, …) would need a negative a.",
+    "The tallest pile has **68** coins in the first case and **66** coins in the second. There are 2 solutions."
+   ]
+  },
+  "14": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "30"
+    ]
+   },
+   "show": "1 solution : 30 m",
+   "solution": [
+    "The altitude cuts the right triangle into two triangles similar to it. For the leg b (next to the segment c): b ÷ (a + c) = c ÷ b, so **b² = c × (a + c)**.",
+    "We are told a = b + c, so b = a − c. Then (a − c)² = c(a + c), i.e. a² − 2ac + c² = ac + c², i.e. a² = 3ac, so **a = 3c = 30 m**.",
+    "Check: b = a − c = 20 and b² = 400 = 10 × 40 = c(a + c) ✓. There is only 1 solution."
+   ]
+  },
+  "15": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "1 4 7 9 14"
+    ]
+   },
+   "show": "1 solution : 1, 4, 7, 9, 14",
+   "solution": [
+    "The areas add up to 18² + 15² + 14² + 10² + 9² + 8² + 7² + 4² + 1² = 324 + 225 + 196 + 100 + 81 + 64 + 49 + 16 + 1 = 1056 = 32 × 33. So the rectangle is 32 by 33 (this is the famous smallest “perfect rectangle”, found by Moroń in 1925).",
+    "Place the biggest square, 18, in a corner. The only way to finish is: 18 and 15 side by side along the 33 side (18 + 15 = 33); under the 15 go 7 and 8 and then a 9 (15 + 8 + 9 = 32 high); under the 18 goes the 14 (18 + 14 = 32); then the 4, the 10 and the small 1 fill the middle.",
+    "In the finished rectangle the 10 touches the **14** (on its left), the **4** and the **7** (below it) and the **1** and the **9** (on its right).",
+    "So the five side lengths in increasing order are **1, 4, 7, 9, 14**."
+   ]
+  },
+  "16": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "1013"
+     ]
+    }
+   },
+   "show": "1013",
+   "solution": [
+    "Write n × 47⁄43 = n + 4n⁄43. So the integer part is n + (the integer part of 4n⁄43).",
+    "The sum of the n for n = 1 to 43 is 43 × 44 ÷ 2 = 946.",
+    "For n = 1 to 42, pair n with 43 − n: since 4n⁄43 and 4(43 − n)⁄43 add to exactly 4 but are never whole numbers, their integer parts add to 3. There are 21 such pairs: 21 × 3 = 63. For n = 43, 4n⁄43 = 4.",
+    "Total = 946 + 63 + 4 = **1013**."
+   ]
+  },
+  "17": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "25"
+     ]
+    }
+   },
+   "show": "25 droites",
+   "solution": [
+    "Three points make a plane, so there are C(5,3) = 10 planes. Two of them meet in a line, so there are C(10,2) = 45 pairs of planes. Many pairs give the same line, so we count the different lines.",
+    "**Planes that share two of the points** (two triples with two points in common): they meet along the line joining those two points. There are C(5,2) = 10 such lines (one for each pair of the five points), and each of them is counted several times.",
+    "**Planes that share only one point**, e.g. the planes ABC and ADE share only A. They meet in a new line through A. For each of the 5 points, the other four can be split into two pairs in 3 ways, so there are 5 × 3 = 15 such pairs of planes, each giving a different line.",
+    "Two different triples of five points always share at least one point, so these are all the cases. At most 10 + 15 = **25 lines**."
+   ]
+  },
+  "18": {
+   "key": {
+    "t": "solutions",
+    "n": 3,
+    "valid": [
+     "122",
+     "130",
+     "170"
+    ]
+   },
+   "show": "3 solutions : 122, 130, 170",
+   "solution": [
+    "Put the cedar at the right angle at A = (0, 0) and the others at B = (51, 0) and C = (0, 51). Frédéric is at P = (x, y) with PA = a, PB = b, PC = c all whole numbers. Then b² = a² − 102x + 2601 and c² = a² − 102y + 2601, and x² + y² = a².",
+    "Substituting x and y into x² + y² = a² gives one equation in a, b, c. Try every whole distance below 30 for the cedar nearest to Frédéric (and allow each of the three cedars to be the nearest). Only three positions work (each also exists as a mirror image across the diagonal).",
+    "They are (a, b, c) = (20, 37, 65), (52, 25, 53) and (68, 17, 85). Check the second: x = (52² − 25² + 2601) ÷ 102 = 45.88…, y = (52² − 53² + 2601) ÷ 102 = 24.47… and x² + y² = 2704 = 52² ✓.",
+    "The sums are 20 + 37 + 65 = **122**, 52 + 25 + 53 = **130** and 68 + 17 + 85 = **170**. There are 3 solutions; any two of them is a correct answer."
+   ]
   }
  },
  "y2021": {
@@ -771,6 +1118,137 @@
     "Squaring a number and then reversing it gives the same thing as reversing it and then squaring it **when no column of the long multiplication carries**, so numbers made of small digits work. We look for four-digit numbers below 2022 with digit sum 6.",
     "Checking them all, three numbers have the property. 1113: 1113² = 1 238 769 and 3111² = 9 678 321 (the reverse ✓). 1122: 1122² = 1 258 884 and 2211² = 4 888 521 ✓. 1212: 1212² = 1 468 944 and 2121² = 4 498 641 ✓.",
     "So there are **3 solutions**: 1113, 1122 and 1212."
+   ]
+  },
+  "12": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "75"
+    ]
+   },
+   "show": "1 solution : 75",
+   "solution": [
+    "If a 12 cm band weighs 12w grams, a 20 cm band weighs 20w and a 25 cm band 25w. The numbers of bands are 27 ÷ 12w, 27 ÷ 20w and 27 ÷ 25w, in the ratio 1⁄12 : 1⁄20 : 1⁄25 = 25 : 15 : 12 (multiply by 300).",
+    "So there are 25t, 15t and 12t bands for some whole number t (25t and 12t both whole forces t whole). The total is 52t > 100, so t ≥ 2.",
+    "The heaviest band (25 cm) weighs 27 ÷ (12t) < 1, so t > 2.25, i.e. t ≥ 3. The lightest band (12 cm) weighs 27 ÷ (25t) > 0.3, so t < 3.6, i.e. t ≤ 3. Hence **t = 3**.",
+    "There are 25 × 3 = **75** twelve-centimetre bands (and 45 of 20 cm and 36 of 25 cm: 156 in all). Only 1 solution."
+   ]
+  },
+  "13": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "16"
+     ]
+    }
+   },
+   "show": "16 cm",
+   "solution": [
+    "The two big pipes have radius 12 and touch each other and the duct, so they lie along a diameter of the duct: the duct has radius 12 + 12 = **24 cm**.",
+    "Let a small pipe have radius r. Its centre is on the vertical line through the middle, a distance 24 − r above the centre of the duct (it touches the duct from inside). The centre of a big pipe is 12 cm to the side of the middle, at the same height as the middle.",
+    "The small pipe touches the big one, so the distance between their centres is 12 + r. By Pythagoras: 12² + (24 − r)² = (12 + r)², so 144 + 576 − 48r + r² = 144 + 24r + r², so 576 = 72r and **r = 8**.",
+    "The diameter of each small pipe is 2 × 8 = **16 cm**."
+   ]
+  },
+  "14": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "n": [
+      "1"
+     ],
+     "a": [
+      "1"
+     ],
+     "b": [
+      "15"
+     ],
+     "c": [
+      "19"
+     ],
+     "d": [
+      "17"
+     ],
+     "e": [
+      "18"
+     ]
+    }
+   },
+   "show": "1 solution : a = 1, b = 15, c = 19, d = 17, e = 18",
+   "solution": [
+    "The numbers still to place are the 14 numbers not shown: 1, 2, 3, 5, 6, 8, 11, 14, 15, 17, 18, 19, 21, 22. Each hexagon sum tells you the total of its six corners, so work on the hexagons with the fewest unknowns and use the “no consecutive numbers” rule to throw out most trial values.",
+    "For example, the top hexagon (69) has corners a, 10, 20 and three more; the sum of the 14 free numbers is 253 − (4 + 7 + 9 + 10 + 12 + 13 + 16 + 20) = 162, and the six hexagon sums add up (counting corners shared by several hexagons several times) to 429, which links the unknowns together. Carefully trying the possibilities (and a computer check to be sure) shows there is **only one** way that works.",
+    "The filled-in figure: top hexagon (69): a = 1, 10, 11, 22, 20, 5 (1 + 10 + 11 + 22 + 20 + 5 = 69). Left (72): 22, 16, 5, 6, 19 (= c), 4: sum 72. Right (93): 20, 5, 15 (= b), 19, 13, 21: sum 93. Bottom row: 56 = 6 + 8 + 4 + 17 (= d) + 14 + 7; 73 = 19 + 4 + 21 + 14 + 3 + 12; 66 = 13 + 21 + 2 + 3 + 9 + 18 (= e) ✓.",
+    "Answer: **a = 1, b = 15, c = 19, d = 17, e = 18.**"
+   ]
+  },
+  "15": {
+   "key": {
+    "t": "solutions",
+    "n": 2,
+    "valid": [
+     "5",
+     "71"
+    ]
+   },
+   "show": "2 solutions : 5 et 71",
+   "solution": [
+    "Odd primes below 100 whose reversal is also prime: 3, 5, 7, 11, 13, 17, 31, 37, 71, 73, 79, 97 (for example 13 reversed is 31, 17 reversed is 71).",
+    "Test each: the sum of the primes below it must be divisible by it. 3: 2 ✗. **5: 2 + 3 = 5 ✓.** 7: 10 ✗. 11: 17 ✗. 13: 28 ✗. 17: 41 ✗. 31: 129 ✗ (129 = 4 × 31 + 5). 37: 160 ✗. **71: the primes below 71 add up to 568 = 8 × 71 ✓.** 73: 639 ✗. 79: 712 ✗. 97: 963 ✗.",
+    "So there are 2 solutions: Dominique is **5** or **71**."
+   ]
+  },
+  "16": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "856"
+     ]
+    }
+   },
+   "show": "856 m²",
+   "solution": [
+    "The whole triangle has area √3⁄4 × 100² = 1.732 ÷ 4 × 10 000 = **4330 m²**.",
+    "Join the three midpoints: they form a small equilateral triangle of side 50, of area 1.732 ÷ 4 × 2500 = 1082.5 m². Each curved side of the pond is an arc of 60° (a sixth of a circle) of radius 50 (the distance from the third midpoint to the other two), bulging outward.",
+    "Each arc cuts off a circular segment of area (sector − triangle) = π × 50² ÷ 6 − 1082.5 = 1309 − 1082.5 = 226.5. The pond = small triangle + 3 segments = 1082.5 + 3 × 226.5 ≈ **1762 m²**.",
+    "The three corners share 4330 − 1762 = 2568 m², so each child gets 2568 ÷ 3 = **856 m²**."
+   ]
+  },
+  "17": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "3.732"
+     ]
+    }
+   },
+   "show": "3,732 km",
+   "solution": [
+    "We want the point M closest in total to A, B and E: the “Fermat point” of triangle ABE. For a triangle whose angles are all below 120° (true here), the best point sees every pair of corners at **120°**.",
+    "The triangle ABE is symmetric (AE = BE), so M is on the vertical axis through the middle. Put A = (0, 0), B = (2, 0), E = (1, 2) and M = (1, y). Angle AMB = 120° means tan 60° = 1 ÷ y, so y = 1 ÷ √3 ≈ 0.577.",
+    "Then MA = MB = 1 ÷ sin 60° = 2 ÷ √3 and ME = 2 − 1 ÷ √3. The sum is 4 ÷ √3 + 2 − 1 ÷ √3 = 2 + 3 ÷ √3 = **2 + √3 ≈ 3.732 km**.",
+    "Using the given value 1.732 for √3, the answer is 3.732 km (3732 m)."
+   ]
+  },
+  "18": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "137"
+    ]
+   },
+   "show": "1 solution : 137 mm",
+   "solution": [
+    "The centres of the seven small discs form a regular heptagon. Its circumradius is R + r (each small centre is R + r from the middle) and its side is 2r (neighbouring discs touch).",
+    "In a regular heptagon, side = 2 × circumradius × sin(π ÷ 7), so 2r = 2(R + r) × 0.433884, i.e. r = 0.433884 (R + r). Solving, **R = r × (1 ÷ 0.433884 − 1) ≈ 1.30476 × r**.",
+    "R must be between 100 and 200, so r is between 77 and 153; r is also at least 100. Try r = 100, 101, … and look for 1.30476 × r very close to a whole number (within 0.001): r = 105 gives R = 137.0002 ✓. The next candidate, r = 128, gives 167.0097 which is 0.0097 from a whole number, too far.",
+    "So R = **137 mm** (and r = 105 mm). Only 1 solution."
    ]
   }
  },
@@ -974,6 +1452,120 @@
     "**Tens column:** E + M + I + I + 1 = E + M + 17 ends in M, so E + 17 ends in 0: **E = 3**, and 2 is carried.",
     "**Hundreds column:** L + A + M + E + 2 = A + M + 6 must give I = 8 and carry 1 to the thousands: A + M + 6 = 18, so A + M = 12 with A, M different from 1, 3, 8: **{5, 7}**.",
     "So LIMA = 1875 (M = 7, A = 5: 135 + 578 + 781 + 381) or 1857 (M = 5, A = 7: 137 + 758 + 581 + 381). **2 solutions.**"
+   ]
+  },
+  "12": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "83"
+    ]
+   },
+   "show": "1 solution : 83 mm",
+   "solution": [
+    "The volume has six digits in the pattern ■7■7■7, so it is between 100 000 and 999 999. The edge a is then between 47 (47³ = 103 823) and 99.",
+    "The volume ends in 7, so the edge ends in 3 (only 3 × 3 × 3 = 27 ends in 7). The candidates are 53, 63, 73, 83 and 93.",
+    "Cubes: 53³ = 148 877, 63³ = 250 047, 73³ = 389 017, **83³ = 571 787**, 93³ = 804 357. Only 571 787 has the pattern ■7■7■7 (5 **7** 1 **7** 8 **7**). The edge is **83 mm**."
+   ]
+  },
+  "13": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "4900"
+     ]
+    }
+   },
+   "show": "4900 mm²",
+   "solution": [
+    "Let O be the centre of the planet (radius 70√2) and S the centre of the star (radius 70). The star’s circle passes through O, so OS = 70. The two circles cross at points P and Q with OP = OQ = 70√2 and SP = SQ = 70.",
+    "In triangle OSP the sides are 70, 70 and 70√2, so it has a **right angle at S** (70² + 70² = (70√2)²). The same holds for Q. So PQ is a diameter of the star, perpendicular to OS.",
+    "The hidden part of the star is: (half of the star, on O’s side of the diameter PQ) = π × 70² ÷ 2, plus (the cap of the planet beyond PQ). That cap is a 90° segment of the big circle: (70√2)² ÷ 2 × (π ÷ 2 − 1) = 4900 × (π ÷ 2 − 1).",
+    "Hidden = 2450π + 2450π − 4900 = 4900π − 4900. The star’s whole area is 4900π, so the visible part is 4900π − (4900π − 4900) = **4900 mm²** exactly (the π cancels, like Hippocrates’ moon)."
+   ]
+  },
+  "14": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "5"
+     ]
+    }
+   },
+   "show": "5 prismes",
+   "solution": [
+    "A square-based prism has dimensions a, a and b (the base is a × a, the height b). We need a and b prime with 2a + b = 41.",
+    "Try each prime a: a = 2 → b = 37 ✓; a = 3 → 35 ✗; a = 5 → 31 ✓; a = 7 → 27 ✗; a = 11 → 19 ✓; a = 13 → 15 ✗; a = 17 → 7 ✓; a = 19 → 3 ✓. (a ≥ 23 makes b negative; a = 23 would give b = −5.)",
+    "The working prisms are 2×2×37, 5×5×31, 11×11×19, 17×17×7 and 19×19×3. That is **5** prisms."
+   ]
+  },
+  "15": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "1904"
+     ]
+    }
+   },
+   "show": "1904 perles noires",
+   "solution": [
+    "A heptagon with s pearls on each side has 7 × (s − 1) pearls in all (the corner pearls are shared by two sides). In the picture the rows go 2, 3, 4, 5, … pearls per side from the inside out, and the colours alternate. The smallest, innermost row is a white heptagon of 2 pearls per side (7 pearls).",
+    "So the white rows have s = 2, 4, 6, …, and their pearls are 7 × (1 + 3 + 5 + …). 2023 = 7 × 289, so the odd numbers 1 + 3 + 5 + … must add up to 289 = 17². Since the sum of the first 17 odd numbers is 17² = 289, there are 17 white rows: s − 1 = 1, 3, 5, …, 33, i.e. s = 2, 4, …, 34.",
+    "The black rows lie between them: s = 3, 5, …, 33, i.e. s − 1 = 2, 4, 6, …, 32. That is 2 + 4 + … + 32 = 2 × (1 + 2 + … + 16) = 2 × 136 = 272 gaps, so 7 × 272 = **1904** black pearls."
+   ]
+  },
+  "16": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "3600"
+     ]
+    }
+   },
+   "show": "3600 dollars",
+   "solution": [
+    "Let f(n) be the most Anne must pay, with the best strategy, when n nuggets are left (one of them fake). With one nugget left she knows it is fake: f(1) = 0.",
+    "With n nuggets she shows k of them. If the fake is among them she pays 600 and is left with k nuggets; otherwise she pays 400 and is left with n − k. Taking the worst case, f(n) = min over k of max(600 + f(k), 400 + f(n − k)).",
+    "It is easier to turn this around: with a budget of C dollars, N(C) nuggets can be handled where N(C) = N(C − 600) + N(C − 400). This gives N = 2, 3, 4, 5, 7, 9, 12, 16, 21, 28, 37, 49, 65, 86, 100+ for budgets 600, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3000, 3200, 3400, 3600.",
+    "3400 dollars handles only 86 nuggets (not enough), but 3600 handles at least 100 (e.g. first show about 35–40 nuggets). So the most she may have to pay is **3600 dollars**."
+   ]
+  },
+  "17": {
+   "key": {
+    "t": "exact",
+    "f": {
+     "a": [
+      "57"
+     ]
+    }
+   },
+   "show": "57 %",
+   "solution": [
+    "Take the biggest square to have side 1 and area 1 (this is the total area). The circle inscribed in it has area π ÷ 4 ≈ 0.7854.",
+    "The next square has its four corners on that circle, so its diagonal is the circle’s diameter 1 and its area is half of the first square: 1⁄2. The black part of the biggest circle is the circle minus this square: π ÷ 4 − 1⁄2 ≈ 0.2854.",
+    "The next level is the same picture scaled so that every area is halved: the black areas are 0.2854 × (1 + 1⁄2 + 1⁄4 + …) = 0.2854 × 2.",
+    "Black total = 2 × (π ÷ 4 − 1⁄2) = π ÷ 2 − 1 ≈ 0.5708, i.e. about **57 %** of the total area."
+   ]
+  },
+  "18": {
+   "key": {
+    "t": "solutions",
+    "n": 1,
+    "valid": [
+     "104"
+    ]
+   },
+   "show": "1 solution : 104 m²",
+   "solution": [
+    "BE and CE are whole numbers, and BE < BF = 10, CE < CD = 15. In triangle BEC the sides are BE, CE and 13, so BE + CE > 13 (triangle inequality). That leaves only a short list of pairs to try.",
+    "For each pair, put B and C on a line 13 apart, find E, then F on line BE with BF = 10 and D on line CE with CD = 15, then find A where BD and CF extended meet, and ask whether BD, CF, AD, AF are whole numbers. Only **BE = 7, CE = 8** works: BD = 7, AD = 9, CF = 7, AF = 14.",
+    "So AB = 7 + 9 = 16 and AC = 7 + 14 = 21, with BC = 13. (The angle at B is cos B = (13² + 16² − 21²) ÷ (2 × 13 × 16) = −16 ÷ 416, slightly obtuse ✓.)",
+    "Heron: s = (13 + 16 + 21) ÷ 2 = 25, area = √(25 × 12 × 9 × 4) = √10 800 = 60√3 ≈ 60 × 1.732 = 103.9, i.e. about **104 m²**."
    ]
   }
  }
