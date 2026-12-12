@@ -629,6 +629,41 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"error": "no such sample"}, 404)
         return self._json({"error": "no such page"}, 404)
 
+    def _quiz_page(self, body: dict) -> tuple[dict, dict, dict] | None:
+        """(week, page, quiz data) of the quiz page a request names, or None."""
+        wid, slug = str(body.get("week", "")), str(body.get("page", ""))
+        for track, t in TRACKS.items():
+            week = ID_RE.match(wid) and find_week(wid, track)
+            page = week and next((p for p in week["pages"] if p["slug"] == slug and p["type"] == "quiz"), None)
+            if page:
+                try:
+                    return week, page, json.loads((t["dir"] / wid / page["file"]).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    return None
+        return None
+
+    def _homework_grade(self, body: dict) -> None:
+        """POST /api/homework/grade {week, page, answers:{question id: {pick} | {values:{box id: text}}}}.
+        The one moment a held-back homework is marked: the child has pressed Submit. Returns {score, total, results:
+        {question id: {ok, parts?}}} - which ones are right, never the key or a hint (those wait for the reveal)."""
+        found = self._quiz_page(body)
+        answers = body.get("answers")
+        if not found or not isinstance(answers, dict):
+            return self._json({"error": "week, page and answers are needed"}, 404 if not found else 400)
+        _, _, data = found
+        results = {}
+        for q in data.get("questions", []):
+            given = answers.get(q["id"])
+            given = given if isinstance(given, dict) else {}
+            if "parts" in q:
+                vals = given.get("values") if isinstance(given.get("values"), dict) else {}
+                res = mark_inputs(q, {str(k): str(v)[:500] for k, v in vals.items()})
+                results[q["id"]] = {"ok": res["ok"], "parts": {k: {"ok": v["ok"]} for k, v in res["parts"].items()}}   # no hints: they spell out the working
+            else:
+                pick = given.get("pick")
+                results[q["id"]] = {"ok": isinstance(pick, int) and not isinstance(pick, bool) and pick == q.get("answer")}
+        return self._json({"score": sum(r["ok"] for r in results.values()), "total": len(results), "results": results})
+
     def _check(self, body: dict) -> None:
         """POST /api/check {week, page, q, pick} → {ok, trap?}, or {week, page, q, values:{box id: text}} → {ok, parts}.
         Works without accounts: it only marks one pick (or one question's typed boxes)."""
@@ -643,6 +678,8 @@ class Handler(BaseHTTPRequestHandler):
             page = week and next((p for p in week["pages"] if p["slug"] == slug and p["type"] == "quiz"), None)
             if page:
                 data = json.loads((t["dir"] / wid / page["file"]).read_text(encoding="utf-8"))
+                if is_held_back(default_reveal(week, page, data)):
+                    return self._json({"error": "this homework is marked when it is submitted"}, 403)   # no try-until-green
                 q = next((x for x in data.get("questions", []) if x.get("id") == qid), None)
                 if q is not None and "parts" in q and isinstance(values, dict):
                     return self._json(mark_inputs(q, {str(k): str(v)[:500] for k, v in values.items()}))
@@ -722,11 +759,11 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlparse(self.path).path)
         if not path.startswith("/api/"):
             return self._not_found()
-        if path in ("/api/check", "/api/aqjm/grade"):
+        if path in ("/api/check", "/api/aqjm/grade", "/api/homework/grade"):
             body = self._body()
             if body is None:
                 return self._json({"error": "send JSON"}, 400)
-            return self._check(body) if path == "/api/check" else self._aqjm_grade(body)
+            return {"/api/check": self._check, "/api/aqjm/grade": self._aqjm_grade, "/api/homework/grade": self._homework_grade}[path](body)
         if not accounts.enabled():
             return self._json({"error": "accounts are not set up"}, 404)
         body = self._body()
