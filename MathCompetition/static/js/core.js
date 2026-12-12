@@ -359,7 +359,7 @@
     // "work out at least N questions" homework: a goal bar that fills as questions are solved (data.goal = N)
     const goalBar = data.goal ? h('div', { class: 'goalbar', role: 'status' }) : null;
     const subBar = data.locked ? h('div', { class: 'subbar', role: 'status' }) : null;
-    root.append(header, goalBar, subBar, tabs, qnav, card);
+    root.append(...[header, goalBar, subBar, tabs, qnav, card].filter(Boolean));   // append(null) would write the text "null"
 
     /* ---- typed answers ("parts"): a question can hold several boxes (numbers, short text, a menu, or a written note).
        Marking is the same on the server (server.py mark_inputs) when the answers are held back. */
