@@ -216,15 +216,17 @@ class ServerTests(unittest.TestCase):
                 self.assertNotIn(k, q)
         self.assertEqual(self.get("/week/week12/homework.json")[0], 404)
         self.assertEqual(self.get("/week/week12/./homework.json")[0], 404)
-        # the server marks a pick; the right one is never told, a wrong one gets its trap
+        # the server marks the submitted sheet: right or wrong, never the key and never a hint
         hw1 = key["questions"][0]
-        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": hw1["answer"]}), (200, {"ok": True}))
         wrong = next(i for i in range(5) if i != hw1["answer"])
-        st, res = self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": wrong})
-        self.assertEqual((st, res["ok"]), (200, False))
-        self.assertEqual(res["trap"], hw1["traps"].get(str(wrong), ""))
-        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "nope", "pick": 0})[0], 404)
-        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": 9})[0], 404)
+        grade = lambda pick: self.post("/api/homework/grade", {"week": "week12", "page": "homework", "answers": {"hw1": {"pick": pick}}})  # noqa: E731
+        st, res = grade(hw1["answer"])
+        self.assertEqual((st, res["results"]["hw1"]), (200, {"ok": True}))
+        st, res = grade(wrong)
+        self.assertFalse(res["results"]["hw1"]["ok"])
+        self.assertEqual(res["results"]["hw1"], {"ok": False})
+        self.assertEqual(res["score"], 0)
+        self.assertEqual(self.post("/api/check", {"week": "week12", "page": "homework", "q": "hw1", "pick": wrong})[0], 403)
         # practice is not held back
         self.assertIn('"answer"', self.get("/week/week12/practice")[1])
 
@@ -241,21 +243,33 @@ class ServerTests(unittest.TestCase):
         q = next(x for x in server_data["questions"] if x["id"] == "hw2")
         red = server.redact(server.default_reveal(wk, {"slug": "homework"}, server_data))["questions"][1]
         self.assertTrue(all("answer" not in i and "trap" not in i for pt in red["parts"] for i in pt["inputs"]))
+        def grade(**answers):
+            st, res = self.post("/api/homework/grade", {"week": "week13", "page": "homework", "answers": answers})
+            self.assertEqual(st, 200)
+            return res["results"], res
         good = {"a1": "511", "b1": "4,095", "c1": "17", "c2": "3", "d1": "32", "d2": "1"}
-        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw2", "values": good})
-        self.assertEqual((st, res["ok"]), (200, True))
-        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw2", "values": {**good, "a1": "512", "c2": ""}})
-        self.assertFalse(res["ok"])
-        self.assertEqual({k for k, v in res["parts"].items() if not v["ok"]}, {"a1", "c2"})
-        self.assertIn("2", res["parts"]["a1"]["trap"])                       # the box's own hint comes back
+        res, _ = grade(hw2={"values": good})
+        self.assertTrue(res["hw2"]["ok"])
+        res, _ = grade(hw2={"values": {**good, "a1": "512", "c2": ""}})
+        self.assertFalse(res["hw2"]["ok"])
+        self.assertEqual({k for k, v in res["hw2"]["parts"].items() if not v["ok"]}, {"a1", "c2"})
+        self.assertNotIn("trap", json.dumps(res))                              # a hint would spell out the working: only after the reveal
         # numbers read like the page does: fractions, decimals, thousands, a written note needs a few words
-        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw5", "values": {"a1": "1/128", "b1": "0,9921875", "c1": "10"}})
-        self.assertTrue(res["ok"])
-        st, res = self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw1", "values": {"a1": "16", "a2": "512", "b1": "255", "c1": "1023", "d1": "Square 64 alone", "d2": "1", "e1": "short", "f1": "21"}})
-        self.assertEqual({k for k, v in res["parts"].items() if not v["ok"]}, {"e1"})
-        # plain multiple choice still works
-        self.assertEqual(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 1})[1], {"ok": True})
-        self.assertFalse(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 0})[1]["ok"])
+        res, _ = grade(hw5={"values": {"a1": "1/128", "b1": "0,9921875", "c1": "10"}})
+        self.assertTrue(res["hw5"]["ok"])
+        res, _ = grade(hw1={"values": {"a1": "16", "a2": "512", "b1": "255", "c1": "1023", "d1": "Square 64 alone", "d2": "1", "e1": "short", "f1": "21"}})
+        self.assertEqual({k for k, v in res["hw1"]["parts"].items() if not v["ok"]}, {"e1"})
+        # plain multiple choice, a blank, and the whole sheet at once: one mark per question, never the key itself
+        res, whole = grade(hw3={"pick": 1}, hw4={"pick": 0}, hw8={})
+        self.assertTrue(res["hw3"]["ok"])
+        self.assertFalse(res["hw8"]["ok"])
+        self.assertEqual(whole["total"], len(server_data["questions"]))
+        self.assertEqual(whole["score"], sum(r["ok"] for r in res.values()))
+        self.assertNotIn("answer", json.dumps(res))
+        self.assertEqual(self.post("/api/homework/grade", {"week": "week13", "page": "nope", "answers": {}})[0], 404)
+        # while the answers are held back there is no per-question check to try until it turns green
+        if server.is_held_back(server.default_reveal(wk, {"slug": "homework"}, server_data)):
+            self.assertEqual(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 1})[0], 403)
 
     def test_aqjm_every_problem_has_an_english_version(self):
         data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))

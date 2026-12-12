@@ -40,7 +40,7 @@ Say so in the `intro`. `week.json` stays plain (the hub still counts all M quest
 
 Add `"reveal": "2026-12-13T00:00:00-05:00"` (ISO time with offset) to a quiz JSON. Until then the server sends the page **without** `answer`, `traps`,
 `solution`, `idea` and `explorer`, refuses the raw `.json` file, and `/api/check` marks each pick (right → `ok`, wrong → its trap). The page shows
-"🔒 Solution unlocks Sunday 13 December" and no "show me the solution". After the time passes nothing needs changing. Signed-in parents and
+"🔒 Solution unlocks Sunday 13 December" and no "show me the solution". **While held back the homework is submit-to-mark** (like the AQJM papers): the page only *records* each pick/box as a draft (`{draft:{pick|vals}}`, saved through `MC.store` so it survives reloads and devices), shows "N of M answered" and a **Submit homework** button; `/api/check` answers 403 for a held-back page (no try-until-green). Submit calls `POST /api/homework/grade {week,page,answers:{qid:{pick}|{values}}}` → `{score,total,results:{qid:{ok,parts?}}}` (right/wrong only — no key, no trap text, since traps spell out the working), stores each question (`sub:1`, `done` or `revealed`, `vals/pick`, `fb`) plus `meta.submitted`, locks the answers and shows ✓/✗ per question; solutions unlock on the reveal day. After the reveal the normal instant-check quiz applies again. After the time passes nothing needs changing. Signed-in parents and
 `MC_REVEAL_ALL=1` see everything. Works for quiz pages only (not `exam`). Week 12 homework is the example.
 
 ## Typed answers in a quiz: `parts`

@@ -215,6 +215,10 @@ input[type=range] { width: 100%; accent-color: var(--orange); height: 28px; }
 .qpill.on { background: var(--navy); color: #fff; }
 .qpill.solved { background: #d8f2e4; border-color: #8fd8b2; color: #0c7a47; }
 .qpill.solved.on { background: var(--green); color: #fff; }
+.qpill.answered { background: #e3edff; border-color: #9db8f2; }
+.qpill.answered.on { background: var(--navy); border-color: var(--navy); }
+.qpill.missed { background: #fde3e3; border-color: #f0a3a3; color: #b3261e; }
+.qpill.missed.on { background: #e5484d; border-color: #e5484d; color: #fff; }
 .qpill.peeked { background: #fff0c9; border-color: #f2cf73; }
 .qpill::after { content: ""; position: absolute; right: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--d, #bbb); }
 .qpill.d-easy { --d: #17b26a; } .qpill.d-medium { --d: #f5b82e; } .qpill.d-hard { --d: #e5484d; }
@@ -336,3 +340,8 @@ body[data-track="study"] .meter { background: #d9f4ec; }
 .fillkey { color: #0c7a47; font-weight: 800; }
 @media (max-width: 600px) { .fillgrid.cols { grid-template-columns: 1fr; } }
 .fillrow select.ans { width: auto; min-width: 230px; }
+
+/* held-back homework: a bar that says how many are answered, then the mark after Submit */
+.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; background: #eef3ff; border: 3px solid #9db8f2; border-radius: 16px; padding: 10px 16px; margin: 10px 0 14px; }
+.subbar.done { background: #e3f6ec; border-color: #8fd8b2; justify-content: flex-start; }
+.tip.saved { margin-top: 10px; }

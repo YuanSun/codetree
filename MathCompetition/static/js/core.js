@@ -358,7 +358,8 @@
     const card = h('div', { class: 'qcard' });
     // "work out at least N questions" homework: a goal bar that fills as questions are solved (data.goal = N)
     const goalBar = data.goal ? h('div', { class: 'goalbar', role: 'status' }) : null;
-    root.append(header, goalBar, tabs, qnav, card);
+    const subBar = data.locked ? h('div', { class: 'subbar', role: 'status' }) : null;
+    root.append(header, goalBar, subBar, tabs, qnav, card);
 
     /* ---- typed answers ("parts"): a question can hold several boxes (numbers, short text, a menu, or a written note).
        Marking is the same on the server (server.py mark_inputs) when the answers are held back. */
@@ -405,11 +406,11 @@
           else el = h('input', { type: 'text', class: 'ans', inputmode: inp.kind === 'num' ? 'decimal' : 'text', autocomplete: 'off', placeholder: inp.placeholder || '' });
           el.value = shown[inp.id] || '';
           if (finished) el.disabled = true;
-          const fb = st.fb && st.fb[inp.id];
-          const mark = h('span', { class: 'fillmark' }, finished ? (r.done ? '✅' : '') : fb ? (fb.ok ? '✅' : '❌') : '');
+          const fb = finished && r.sub && r.fb ? { ok: !!r.fb[inp.id] } : st.fb && st.fb[inp.id];
+          const mark = h('span', { class: 'fillmark' }, finished ? (r.sub && r.fb ? (r.fb[inp.id] ? '✅' : '❌') : r.done ? '✅' : '') : fb ? (fb.ok ? '✅' : '❌') : '');
           if (finished && !r.done && !data.locked && inp.kind !== 'write') mark.append(h('span', { class: 'fillkey' }, ' ' + [].concat(inp.answer)[0]));
           fields[inp.id] = el;
-          grid.append(h('label', { class: 'fillrow' + (fb && !finished ? (fb.ok ? ' ok' : ' bad') : '') + (inp.kind === 'write' ? ' wide' : '') },
+          grid.append(h('label', { class: 'fillrow' + (fb && (!finished || r.sub) ? (fb.ok ? ' ok' : ' bad') : '') + (inp.kind === 'write' ? ' wide' : '') },
             inp.label ? h('span', { class: 'filllab' }, inp.label) : null, inp.before ? h('span', {}, inp.before) : null, el, inp.after ? h('span', {}, inp.after) : null, mark));
         });
         box.append(grid); root.append(box);
@@ -418,6 +419,13 @@
     };
 
     const rec = (q) => MC.store.get(week, page, q.id) || {};
+    /* ---- held-back homework ("data.locked"): picks are only RECORDED while the child works; one Submit marks them all on
+       the server (/api/homework/grade) and shows which are right. The key and the solutions wait for the reveal day. */
+    const subm = () => (data.locked ? MC.store.get(week, page, 'meta.submitted') : null);
+    const isDraft = () => !!data.locked && !subm();
+    const draftOf = (q) => rec(q).draft || {};
+    const answered = (q) => { const d = draftOf(q); return q.parts ? Object.values(d.vals || {}).some((v) => String(v).trim()) : d.pick != null; };
+    const saveDraft = (q, d) => { MC.store.set(week, page, q.id, { draft: d }); paintNav(); paintSub(); paintGoal(); };
     const S = (q) => (sess[q.id] = sess[q.id] || { picked: null, wrong: [], hints: 0, start: Date.now() });
 
     function paintTabs() {
@@ -435,13 +443,21 @@
       const list = inGroup(groups[gi]);
       qnav.replaceChildren(...list.map((q, i) => {
         const r = rec(q);
-        return h('button', { class: `qpill d-${diffClass(q.difficulty)}` + (i === qi ? ' on' : '') + (r.done ? ' solved' : r.revealed ? ' peeked' : ''), title: `${q.source || ''} — ${DIFF[q.difficulty] || ''}`, onclick: () => { qi = i; show(); } }, r.done ? '✓' : String(i + 1));
+        return h('button', { class: `qpill d-${diffClass(q.difficulty)}` + (i === qi ? ' on' : '') + (r.done ? ' solved' : r.sub ? ' missed' : r.revealed ? ' peeked' : isDraft() && answered(q) ? ' answered' : ''), title: `${q.source || ''} — ${DIFF[q.difficulty] || ''}`, onclick: () => { qi = i; show(); } }, r.done ? '✓' : r.sub ? '✗' : String(i + 1));
       }));
     }
 
     function paintGoal() {
       if (!goalBar) return;
-      const done = qs.filter((q) => rec(q).done).length, goal = Math.min(data.goal, qs.length), reached = done >= goal;
+      const draft = isDraft();
+      const done = draft ? qs.filter(answered).length : qs.filter((q) => rec(q).done).length, goal = Math.min(data.goal, qs.length), reached = done >= goal;
+      if (draft) {
+        MC.fill(goalBar, h('b', {}, reached ? `🎯 ${done} answered — that is the goal!` : `🎯 Homework goal: answer at least ${goal} of ${qs.length}`),
+          h('div', { class: 'meter' }, h('i', { style: { width: Math.min(100, Math.round((done / goal) * 100)) + '%' } })),
+          h('span', { class: 'muted' }, `${done} / ${goal} answered — press “Submit homework” when you are done.`));
+        goalBar.classList.toggle('reached', reached);
+        return;
+      }
       MC.fill(goalBar, h('b', {}, reached ? `🎯 Goal reached — ${done} of ${qs.length} solved!` : `🎯 Homework goal: solve at least ${goal} of ${qs.length}`),
         h('div', { class: 'meter' }, h('i', { style: { width: Math.min(100, Math.round((done / goal) * 100)) + '%' } })),
         h('span', { class: 'muted' }, reached ? (done < qs.length ? 'Any more are bonus stars ⭐' : 'Every question solved — amazing!') : `${done} / ${goal} so far — you can skip the ones you like least.`));
@@ -451,8 +467,49 @@
         setTimeout(() => { MC.confetti(120); MC.badge('🎯', 'Homework goal reached!', `You solved ${goal} questions — that is the target. Every extra one is a bonus.`); }, 700);
       }
     }
+    function paintSub() {
+      if (!subBar) return;
+      const sb = subm();
+      if (sb) {
+        MC.fill(subBar, h('b', {}, `📬 Submitted — ${sb.score} of ${sb.total} right`),
+          h('span', { class: 'muted' }, `Tap any question to see what was marked. The right answers and the worked solutions unlock ${data.locked.label}.`));
+        subBar.className = 'subbar done'; return;
+      }
+      const n = qs.filter(answered).length;
+      const btn = h('button', { class: 'btn go', onclick: submit }, '📮 Submit homework');
+      MC.fill(subBar, h('span', {}, h('b', {}, `${n} of ${qs.length} answered`), h('span', { class: 'muted' }, ' · saved as you go — nothing is marked until you submit.')), btn);
+      subBar.className = 'subbar';
+    }
+    function submit() {
+      const blanks = qs.filter((q) => !q.optional && !answered(q)).length;
+      if (blanks && !confirm(`${blanks} question${blanks > 1 ? 's have' : ' has'} no answer yet. Submit anyway? You can’t change your answers after this.`)) return;
+      if (!blanks && !confirm('Submit your homework? You can’t change your answers after this.')) return;
+      const answers = {};
+      qs.forEach((q) => { const d = draftOf(q); answers[q.id] = q.parts ? { values: d.vals || {} } : d.pick != null ? { pick: d.pick } : {}; });
+      fetch(`${BASE}/api/homework/grade`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ week, page, answers }) })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((res) => {
+          qs.forEach((q) => {
+            const d = draftOf(q), r = res.results[q.id] || { ok: false };
+            const item = { sub: 1, ...(q.parts ? { vals: d.vals || {} } : { pick: d.pick == null ? null : d.pick }) };
+            if (q.parts) {
+              item.fb = {}; Object.keys(r.parts || {}).forEach((k) => { item.fb[k] = !!r.parts[k].ok; });
+              const t = Object.values(r.parts || {}).map((x) => x.trap).filter(Boolean).join(' ');
+              if (!r.ok && t) item.trap = t;
+            } else if (!r.ok && r.trap) item.trap = r.trap;
+            if (!answered(q)) item.blank = 1;
+            MC.store.set(week, page, q.id, r.ok ? { ...item, done: 1 } : { ...item, revealed: 1 });
+          });
+          MC.store.set(week, page, 'meta.submitted', { score: res.score, total: res.total, at: Date.now() });
+          MC.store.addXP(res.score * 10);
+          MC.confetti(60 + res.score * 12);
+          MC.badge('📬', 'Homework submitted!', `${res.score} of ${res.total} right. Look at the questions marked ✗ — the answers and solutions open on ${data.locked.label}.`);
+          qi = 0; show();
+        })
+        .catch(() => MC.toast('📡 Could not reach the server — your answers are saved, try Submit again'));
+    }
     function show() {
-      paintTabs(); paintNav(); paintGoal(); renderCard();
+      paintTabs(); paintNav(); paintGoal(); paintSub(); renderCard();
       const q = inGroup(groups[gi])[qi];
       if (q) history.replaceState(null, '', '#' + q.id);
     }
@@ -469,6 +526,8 @@
       if (!q) { card.append(h('p', {}, 'Nothing here yet.')); return; }
       const g = groups[gi], r = rec(q), s = S(q);
       const finished = !!(r.done || r.revealed);
+      const hold = isDraft() && !finished;
+      if (hold && !s.restored) { s.restored = 1; const d = draftOf(q); if (d.pick != null) s.picked = d.pick; if (d.vals) s.vals = d.vals; }
       card.style.borderTop = `6px solid ${g.color || 'var(--navy)'}`;
 
       // head
@@ -492,13 +551,15 @@
       (fillForm ? [] : q.choices).forEach((c, i) => {
         const struck = s.wrong.includes(i);
         const b = h('button', {
-          class: 'opt' + (struck ? ' wrong' : '') + (finished && (data.locked ? i === r.pick : i === q.answer) ? ' right' : '') + (s.picked === i ? ' picked' : ''),
+          class: 'opt' + (struck || (finished && r.sub && !r.done && i === r.pick) ? ' wrong' : '') + (finished && (data.locked ? r.done && i === r.pick : i === q.answer) ? ' right' : '') + (s.picked === i ? ' picked' : '') + (finished && r.sub && i === r.pick ? ' picked' : ''),
           disabled: finished || struck, html: `<span class="letter">${'ABCDE'[i]}</span><span>${MC.fmt(c)}</span>`,
         });
-        b.onclick = () => { s.picked = i; $$('.opt', optBox).forEach((o, j) => o.classList.toggle('picked', j === i)); checkBtn.disabled = false; };
+        b.onclick = () => { s.picked = i; $$('.opt', optBox).forEach((o, j) => o.classList.toggle('picked', j === i)); checkBtn.disabled = false; if (hold) saveDraft(q, { pick: i }); };
+        if (hold && s.picked === i) b.classList.add('picked');
         optBox.append(b);
       });
       card.append(fillForm ? fillForm.el : optBox);
+      if (hold && fillForm) { const keep = () => saveDraft(q, { vals: fillForm.values() }); fillForm.el.addEventListener('input', keep); fillForm.el.addEventListener('change', keep); }
       if (!finished) checkBtn.disabled = fillForm ? false : s.picked == null;
 
       // hints
@@ -516,8 +577,9 @@
       const verdict = h('div');
       if (!finished) {
         card.append(h('div', { class: 'tip' }, fillForm ? '✏️ Do it on paper first — then type your answers.' : '✏️ Do it on paper first — then pick your answer.'));
-        const row = h('div', { class: 'row' }, checkBtn, hints.length ? hintBtn : null);
+        const row = h('div', { class: 'row' }, hold ? null : checkBtn, hints.length ? hintBtn : null);
         card.append(row, hintBox, verdict);
+        if (hold) card.append(h('div', { class: 'tip saved' }, '💾 Your answer is saved as you go. You will see what is right when you press “Submit homework”.'));
         const tick = () => { timerEl.textContent = '⏱ ' + fmtTime(Math.floor((Date.now() - s.start) / 1000)); };
         tick(); timer = setInterval(tick, 1000);
         const giveUp = h('button', { class: 'btn ghost small' }, '👀 Show me the solution');
@@ -578,7 +640,11 @@
         };
         verdict.className = 'verdict-slot';
       } else {
-        const stat = r.done
+        const stat = r.sub ? (r.done
+          ? h('div', { class: 'verdict good' }, '✅ Correct!')
+          : h('div', { class: 'verdict bad' }, r.blank ? 'No answer was given for this one.' : fillForm ? 'Some boxes are not right yet (marked ❌).' : `${'ABCDE'[r.pick]} is not the answer.`, r.trap ? h('div', { html: MC.fmt(r.trap) }) : null,
+            data.locked ? h('div', { class: 'muted' }, `The right answer and the solution unlock ${data.locked.label}.`) : null))
+          : r.done
           ? h('div', { class: 'verdict good' }, h('div', { class: 'stars' }, '⭐'.repeat(r.stars || 1) + '☆'.repeat(3 - (r.stars || 1))),
             `Correct! ${r.attempts > 1 ? `You got it on try ${r.attempts}.` : 'First try!'}${r.hints ? ` (${r.hints} hint${r.hints > 1 ? 's' : ''})` : ''}${r.time ? ` · ⏱ ${fmtTime(r.time)}` : ''}`)
           : h('div', { class: 'verdict bad' }, `${fillForm ? 'The answers are shown in the boxes above' : `The answer is ${'ABCDE'[q.answer]}`}. Read the solution, then press “Try again” later to earn the stars yourself.`);
@@ -602,7 +668,14 @@
       // footer
       const list = inGroup(groups[gi]);
       const foot = h('div', { class: 'qfoot' });
-      if (finished) {
+      if (hold || (finished && data.locked && r.sub)) {
+        const more = qi < list.length - 1;
+        if (qi > 0) foot.append(h('button', { class: 'btn ghost', onclick: () => { qi--; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, '← Back'));
+        if (more) foot.append(h('button', { class: 'btn go', onclick: () => { qi++; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, 'Next question →'));
+        else if (hold) foot.append(h('button', { class: 'btn go', onclick: submit }, '📮 Submit homework'));
+        const ng = groups.findIndex((x, i) => i > gi);
+        if (!more && ng >= 0) foot.append(h('button', { class: 'btn go', onclick: () => { gi = ng; qi = 0; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, `On to ${groups[ng].label} →`));
+      } else if (finished) {
         foot.append(h('button', { class: 'btn ghost', onclick: () => { MC.store.del(week, page, q.id); delete sess[q.id]; show(); } }, '↺ Try again'));
         const nextI = list.findIndex((x, i) => i > qi && !rec(x).done);
         const nextG = groups.findIndex((x, i) => i > gi && inGroup(x).some((y) => !rec(y).done));
