@@ -1,5 +1,6 @@
 """Server + content tests. Run:  python3 -m unittest discover -s tests   (from MathCompetition/)"""
 
+import functools
 import json
 import re
 import sys
@@ -14,6 +15,27 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import server  # noqa: E402
+
+
+def at(year, month, day):
+    """Run a test with the server's clock pinned to noon UTC on that day (reveal dates are time-dependent)."""
+    def deco(fn):
+        @functools.wraps(fn)
+        def inner(self, *a, **k):
+            real = server.datetime
+
+            class Fake(real):
+                @classmethod
+                def now(cls, tz=None):
+                    t = real(year, month, day, 12, 0, tzinfo=server.timezone.utc)
+                    return t.astimezone(tz) if tz else t.replace(tzinfo=None)
+            server.datetime = Fake
+            try:
+                return fn(self, *a, **k)
+            finally:
+                server.datetime = real
+        return inner
+    return deco
 import weekctl  # noqa: E402
 
 
@@ -230,6 +252,7 @@ class ServerTests(unittest.TestCase):
         # practice is not held back
         self.assertIn('"answer"', self.get("/week/week12/practice")[1])
 
+    @at(2026, 12, 12)
     def test_week13_typed_answers_are_held_back_and_marked_by_the_server(self):
         wk = server.find_week("week13", "week")
         self.assertTrue(wk and wk["released"] == "2026-12-08")
@@ -270,6 +293,42 @@ class ServerTests(unittest.TestCase):
         # while the answers are held back there is no per-question check to try until it turns green
         if server.is_held_back(server.default_reveal(wk, {"slug": "homework"}, server_data)):
             self.assertEqual(self.post("/api/check", {"week": "week13", "page": "homework", "q": "hw3", "pick": 1})[0], 403)
+
+    @at(2026, 12, 16)
+    def test_week14_homework_is_held_back_until_sunday_20_december_and_marked_on_submit(self):
+        wk = server.find_week("week14", "week")
+        self.assertTrue(wk and wk["released"] == "2026-12-15")
+        status, body, _ = self.get("/week/week14/homework")
+        self.assertEqual(status, 200)
+        data = json.loads(body.split('id="quiz-data" type="application/json">')[1].split("</script>")[0].replace("<\\/", "</"))
+        self.assertEqual(data["locked"]["label"], "Sunday 20 December")
+        self.assertEqual(len(data["questions"]), 10)
+        blob = json.dumps(data)
+        for secret in ('"answer"', '"trap"', '"solution"', "1830", "338", "How to crack"):
+            self.assertNotIn(secret, blob)
+        self.assertEqual(self.get("/week/week14/homework.json")[0], 404)
+        key = json.loads((server.WEEKS_DIR / "week14" / "homework.json").read_text(encoding="utf-8"))
+        qs = {q["id"]: q for q in key["questions"]}
+        right = {"hw1": {"values": {"a1": "76", "b1": "23", "c1": "151", "d1": "91"}}, "hw5": {"pick": qs["hw5"]["answer"]}}
+        wrong = {"hw1": {"values": {"a1": "75", "b1": "23", "c1": "151", "d1": "91"}}, "hw5": {"pick": (qs["hw5"]["answer"] + 1) % 5}}
+        st, res = self.post("/api/homework/grade", {"week": "week14", "page": "homework", "answers": right})
+        self.assertEqual((st, res["results"]["hw1"]["ok"], res["results"]["hw5"]["ok"]), (200, True, True))
+        st, res = self.post("/api/homework/grade", {"week": "week14", "page": "homework", "answers": wrong})
+        self.assertEqual({k: v["ok"] for k, v in res["results"]["hw1"]["parts"].items()}, {"a1": False, "b1": True, "c1": True, "d1": True})
+        self.assertNotIn("trap", json.dumps(res))
+        self.assertEqual(self.post("/api/check", {"week": "week14", "page": "homework", "q": "hw5", "pick": 0})[0], 403)
+        # after Sunday 20 December 00:00 (Montreal) the answers are in the page
+        real = server.datetime
+
+        class Late(real):
+            @classmethod
+            def now(cls, tz=None):
+                return real(2026, 12, 20, 5, 1, tzinfo=server.timezone.utc)
+        server.datetime = Late
+        try:
+            self.assertIn('"answer"', self.get("/week/week14/homework")[1])
+        finally:
+            server.datetime = real
 
     def test_aqjm_every_problem_has_an_english_version(self):
         data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))
