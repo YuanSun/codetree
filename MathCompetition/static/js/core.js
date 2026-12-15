@@ -359,7 +359,9 @@
     // "work out at least N questions" homework: a goal bar that fills as questions are solved (data.goal = N)
     const goalBar = data.goal ? h('div', { class: 'goalbar', role: 'status' }) : null;
     const subBar = data.locked ? h('div', { class: 'subbar', role: 'status' }) : null;
-    root.append(...[header, goalBar, subBar, tabs, qnav, card].filter(Boolean));   // append(null) would write the text "null"
+    const reportEl = data.locked ? h('section', { class: 'report' }) : null;      // the final report shown after Submit
+    root.append(...[header, goalBar, subBar, reportEl, tabs, qnav, card].filter(Boolean));
+    let view = 'q';   // append(null) would write the text "null"
 
     /* ---- typed answers ("parts"): a question can hold several boxes (numbers, short text, a menu, or a written note).
        Marking is the same on the server (server.py mark_inputs) when the answers are held back. */
@@ -472,7 +474,8 @@
       const sb = subm();
       if (sb) {
         MC.fill(subBar, h('b', {}, `📬 Submitted — ${sb.score} of ${sb.total} right`),
-          h('span', { class: 'muted' }, `Tap any question to see what was marked. The right answers and the worked solutions unlock ${data.locked.label}.`));
+          h('span', { class: 'muted' }, `The right answers and the worked solutions unlock ${data.locked.label}.`),
+          view === 'q' ? h('button', { class: 'btn ghost small', onclick: () => { view = 'report'; show(); window.scrollTo({ top: 0 }); } }, '📋 Final report') : null);
         subBar.className = 'subbar done'; return;
       }
       const n = qs.filter(answered).length;
@@ -504,12 +507,54 @@
           MC.store.addXP(res.score * 10);
           MC.confetti(60 + res.score * 12);
           MC.badge('📬', 'Homework submitted!', `${res.score} of ${res.total} right. Look at the questions marked ✗ — the answers and solutions open on ${data.locked.label}.`);
-          qi = 0; show();
+          qi = 0; view = 'report'; show(); window.scrollTo({ top: 0 });
         })
         .catch(() => MC.toast('📡 Could not reach the server — your answers are saved, try Submit again'));
     }
+    /* ---- the final report: every question on one page, right ones ticked, wrong entries crossed out, no key */
+    function paintReport() {
+      const sb = subm(), esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      const plain = (t) => esc(String(t).replace(/<[^>]*>/g, ''));
+      const given = (q, r) => {
+        if (q.parts) {
+          const out = [];
+          (q.parts || []).forEach((pt) => (pt.inputs || []).forEach((inp) => {
+            const v = ((r.vals || {})[inp.id] || '').trim();
+            const ok = r.fb ? !!r.fb[inp.id] : !!r.done;
+            const lab = [pt.id && pt.id.length === 1 ? pt.id + ')' : '', inp.label || inp.before || ''].filter(Boolean).join(' ');
+            const shown = !v ? '<em>(blank)</em>' : inp.kind === 'write' ? '<em>(written note)</em>' : `<b>${esc(v)}</b>`;
+            out.push(`<span class="rp-box ${ok ? 'ok' : 'bad'}">${lab ? `<small>${plain(lab)}</small> ` : ''}${shown} ${ok ? '✅' : '❌'}</span>`);
+          }));
+          return out.join('');
+        }
+        if (r.pick == null) return '<span class="rp-box bad"><em>(blank)</em> ❌</span>';
+        return `<span class="rp-box ${r.done ? 'ok' : 'bad'}"><small>${'ABCDE'[r.pick]})</small> <b>${plain(q.choices[r.pick])}</b> ${r.done ? '✅' : '❌'}</span>`;
+      };
+      const need = Math.min(data.goal || qs.length, qs.length), solved = qs.filter((q) => rec(q).done && !q.optional).length;
+      const kids = [h('h2', {}, '📋 Final report'),
+        h('div', { class: 'rp-score' }, h('b', {}, `${sb.score} / ${sb.total}`), h('span', {}, ' questions right'),
+          data.goal ? h('span', { class: 'muted' }, ` · goal ${need} questions`) : null),
+        h('p', { class: 'muted' }, `Right answers are ticked ✅; a wrong answer is crossed out ❌. The correct answers and the worked solutions unlock ${data.locked.label} — until then, have another look at the ❌ ones.`)];
+      groups.forEach((g) => {
+        const list = inGroup(g); if (!list.length) return;
+        const rows = list.map((q) => {
+          const r = rec(q), ok = !!r.done, n = qs.indexOf(q) + 1;
+          return h('button', { class: 'rp-row ' + (ok ? 'ok' : 'bad'), type: 'button', onclick: () => { view = 'q'; gi = groups.indexOf(g); qi = list.indexOf(q); show(); window.scrollTo({ top: 0 }); } },
+            h('span', { class: 'rp-n' }, ok ? '✓' : '✗'),
+            h('span', { class: 'rp-main' }, h('b', {}, `${n}. ${q.title || q.skillLabel || q.id}${q.optional ? ' (optional)' : ''}`), h('span', { class: 'rp-given', html: given(q, r) })));
+        });
+        kids.push(h('h3', { class: 'rp-group', style: { '--c': g.color || 'var(--navy)' } }, `${g.emoji || ''} ${g.label}`), h('div', { class: 'rp-list' }, rows));
+      });
+      MC.fill(reportEl, kids);
+    }
     function show() {
-      paintTabs(); paintNav(); paintGoal(); paintSub(); renderCard();
+      const rep = !!subm() && view === 'report';
+      if (!subm()) view = 'q';
+      paintTabs(); paintNav(); paintGoal(); paintSub();
+      if (reportEl) reportEl.style.display = rep ? '' : 'none';
+      if (rep) { tabs.style.display = 'none'; qnav.style.display = 'none'; card.style.display = 'none'; clearInterval(timer); paintReport(); history.replaceState(null, '', location.pathname); return; }
+      qnav.style.display = ''; card.style.display = '';
+      renderCard();
       const q = inGroup(groups[gi])[qi];
       if (q) history.replaceState(null, '', '#' + q.id);
     }
@@ -686,6 +731,7 @@
       card.append(foot);
     }
 
+    if (subm() && !hit) view = 'report';     // coming back after Submit: the report first (a #question link still opens that question)
     show();
   };
 
