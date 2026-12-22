@@ -2,7 +2,7 @@
 
 A home French reading site for Grace. She reads an article chapter by chapter, taps any word to see its Petit Robert
 definition, and every tap is logged quietly so we can later see which words she struggles with (phase 2: spaced
-review). Design: [`docs/DESIGN.md`](docs/DESIGN.md). Engineering rules and phase scope: [`CLAUDE.md`](CLAUDE.md).
+review). Design: [`docs/DESIGN.md`](docs/DESIGN.md). Engineering rules for Claude Code: [`CLAUDE.md`](CLAUDE.md).
 
 **Done:** phase 1 (read, tap, record) and the review half of phase 2: Wiktionary conjugations and English glosses,
 the tense of each verb on the card, FSRS scheduling, the Monday *Défi de la semaine* and *Mon sac à mots*.
