@@ -1,0 +1,25 @@
+{
+  "number": 13,
+  "title": "Hanoi, Powers of 2 & Zeno — Homework",
+  "released": "2026-12-08",
+  "tagline": "Week 13 reuses the Week 12 lesson (Tower of Hanoi, powers of 2, then Zeno’s dichotomy). This is the homework: a king and a chessboard, Hanoi moves, a stick cut in half forever, an arrow that does arrive, and four contest questions.",
+  "level": "G6–G7 · Contest Prep",
+  "emoji": "🏹",
+  "skills": [
+    "Powers of 2",
+    "Tower of Hanoi",
+    "Halving",
+    "Zeno’s paradox"
+  ],
+  "credit": "Based on The Learning Lab · Homework Week 13 (G6/G7 contest prep, Instructor: Sam Cai, MSc). Contest questions from Canadian Math Kangaroo (2015, 2017, 2020) and CJMC 2022 — used here for personal study. The lesson is the Week 12 lesson.",
+  "pages": [
+    {
+      "slug": "homework",
+      "type": "quiz",
+      "file": "homework.json",
+      "title": "Homework",
+      "emoji": "🏠",
+      "desc": "Nine problems (do 1 to 8): the king’s chessboard, Hanoi moves, halving a stick, Zeno’s archer and four contest questions. Answers open on Sunday 13 December."
+    }
+  ]
+}

@@ -1,0 +1,755 @@
+{
+  "eyebrow": "Sem 9 · Nombres relatifs, chronologie & analyse",
+  "title": "Class Sheet — Sem 9",
+  "intro": "Every exercise of the Sem-9 sheet: **what to add or subtract**, the **lift** and **dates before Christ** stories, the **average change per hour**, the **PPCM / PGCD** revision, and the **analyse grammaticale** of four sentences.",
+  "groups": [
+    {
+      "id": "gaps",
+      "label": "Ajouter / soustraire",
+      "emoji": "🎯",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "stories",
+      "label": "Problèmes & révision",
+      "emoji": "🛗",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "gram9",
+      "label": "Analyse grammaticale",
+      "emoji": "🧩",
+      "color": "#10b981"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s9_1a",
+      "skill": "gaps",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 1a)",
+      "text": "**1a)**  Quel nombre entier faut-il **ajouter à 10** pour obtenir **15** ?",
+      "choices": [
+        "−5",
+        "5",
+        "25",
+        "15"
+      ],
+      "answer": 1,
+      "hints": [
+        "“Add to 10 to get …” means 10 + ? = target.",
+        "The jump is: target − 10. On the number line, how far is it from 10 to the target, and in which direction?",
+        "Target 15 − 10."
+      ],
+      "traps": {
+        "0": "Check by adding: 10 + −5 = 5, not 15. You have the right size but the wrong direction.",
+        "2": "15 + 10 is the wrong way round. Check: 10 + 25 = 35, not 15.",
+        "3": "Check by adding: 10 + 15 = 25, not 15. The target is where you end, not the jump."
+      },
+      "solution": [
+        "We want 10 + ? = 15.",
+        "? = 15 − 10 = **5**.",
+        "Check: 10 + (5) = 15 ✓."
+      ],
+      "idea": "Add → jump = target − start."
+    },
+    {
+      "id": "s9_1b",
+      "skill": "gaps",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 1b)",
+      "text": "**1b)**  Quel nombre entier faut-il **ajouter à 10** pour obtenir **−23** ?",
+      "choices": [
+        "−23",
+        "−33",
+        "−13",
+        "33"
+      ],
+      "answer": 1,
+      "hints": [
+        "“Add to 10 to get …” means 10 + ? = target.",
+        "The jump is: target − 10. On the number line, how far is it from 10 to the target, and in which direction?",
+        "Target −23 − 10."
+      ],
+      "traps": {
+        "0": "Check by adding: 10 + −23 = −13, not −23. The target is where you end, not the jump.",
+        "2": "−23 + 10 is the wrong way round. Check: 10 + −13 = −3, not −23.",
+        "3": "Check by adding: 10 + 33 = 43, not −23. You have the right size but the wrong direction."
+      },
+      "solution": [
+        "We want 10 + ? = −23.",
+        "? = −23 − 10 = **−33**.",
+        "Check: 10 + (−33) = −23 ✓."
+      ],
+      "idea": "Add → jump = target − start."
+    },
+    {
+      "id": "s9_1c",
+      "skill": "gaps",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 1c)",
+      "text": "**1c)**  Quel nombre entier faut-il **ajouter à 10** pour obtenir **−2** ?",
+      "choices": [
+        "−12",
+        "−2",
+        "8",
+        "12"
+      ],
+      "answer": 0,
+      "hints": [
+        "“Add to 10 to get …” means 10 + ? = target.",
+        "The jump is: target − 10. On the number line, how far is it from 10 to the target, and in which direction?",
+        "Target −2 − 10."
+      ],
+      "traps": {
+        "1": "Check by adding: 10 + −2 = 8, not −2. The target is where you end, not the jump.",
+        "2": "−2 + 10 is the wrong way round. Check: 10 + 8 = 18, not −2.",
+        "3": "Check by adding: 10 + 12 = 22, not −2. You have the right size but the wrong direction."
+      },
+      "solution": [
+        "We want 10 + ? = −2.",
+        "? = −2 − 10 = **−12**.",
+        "Check: 10 + (−12) = −2 ✓."
+      ],
+      "idea": "Add → jump = target − start."
+    },
+    {
+      "id": "s9_2a",
+      "skill": "gaps",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 2a)",
+      "text": "**2a)**  Quel nombre entier faut-il **soustraire de 5** pour obtenir **15** ?",
+      "choices": [
+        "10",
+        "−10",
+        "15",
+        "20"
+      ],
+      "answer": 1,
+      "hints": [
+        "“Subtract from 5 to get …” means 5 − ? = target.",
+        "Think: 5 − ? = target, so ? = 5 − target (what is left to take away).",
+        "5 − (15)."
+      ],
+      "traps": {
+        "0": "Check: 5 − (10) = −5, not 15. You have the right size but the wrong direction: subtracting a negative adds.",
+        "2": "Check: 5 − (15) = −10, not 15. The target is where you end, not what you subtract.",
+        "3": "That is 5 + (15). The question asks 5 − ? = 15, so ? = 5 − (15)."
+      },
+      "solution": [
+        "We want 5 − ? = 15.",
+        "? = 5 − (15) = **−10**.",
+        "Check: 5 − (−10) = 15 ✓."
+      ],
+      "idea": "Subtract → the number = start − target."
+    },
+    {
+      "id": "s9_2b",
+      "skill": "gaps",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 2b)",
+      "text": "**2b)**  Quel nombre entier faut-il **soustraire de 5** pour obtenir **−23** ?",
+      "choices": [
+        "28",
+        "−28",
+        "−23",
+        "−18"
+      ],
+      "answer": 0,
+      "hints": [
+        "“Subtract from 5 to get …” means 5 − ? = target.",
+        "Think: 5 − ? = target, so ? = 5 − target (what is left to take away).",
+        "5 − (−23)."
+      ],
+      "traps": {
+        "1": "Check: 5 − (−28) = 33, not −23. You have the right size but the wrong direction: subtracting a negative adds.",
+        "2": "Check: 5 − (−23) = 28, not −23. The target is where you end, not what you subtract.",
+        "3": "That is 5 + (−23). The question asks 5 − ? = −23, so ? = 5 − (−23)."
+      },
+      "solution": [
+        "We want 5 − ? = −23.",
+        "? = 5 − (−23) = **28**.",
+        "Check: 5 − (28) = −23 ✓."
+      ],
+      "idea": "Subtract → the number = start − target."
+    },
+    {
+      "id": "s9_2c",
+      "skill": "gaps",
+      "difficulty": "medium-hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 1 · 2c)",
+      "text": "**2c)**  Quel nombre entier faut-il **soustraire de 5** pour obtenir **−2** ?",
+      "choices": [
+        "7",
+        "−7",
+        "−2",
+        "3"
+      ],
+      "answer": 0,
+      "hints": [
+        "“Subtract from 5 to get …” means 5 − ? = target.",
+        "Think: 5 − ? = target, so ? = 5 − target (what is left to take away).",
+        "5 − (−2)."
+      ],
+      "traps": {
+        "1": "Check: 5 − (−7) = 12, not −2. You have the right size but the wrong direction: subtracting a negative adds.",
+        "2": "Check: 5 − (−2) = 7, not −2. The target is where you end, not what you subtract.",
+        "3": "That is 5 + (−2). The question asks 5 − ? = −2, so ? = 5 − (−2)."
+      },
+      "solution": [
+        "We want 5 − ? = −2.",
+        "? = 5 − (−2) = **7**.",
+        "Check: 5 − (7) = −2 ✓."
+      ],
+      "idea": "Subtract → the number = start − target."
+    },
+    {
+      "id": "s9_e1a",
+      "skill": "stories",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 1)",
+      "text": "**2·1)**  The lift of an office building makes these trips (each number = floors crossed, **+** up, **−** down): **15, −10, −6, 10, −3, 12, −6**.  What is the **total** of all the trips?",
+      "choices": [
+        "62",
+        "37",
+        "12",
+        "−12"
+      ],
+      "answer": 2,
+      "hints": [
+        "Add the numbers with their signs, left to right.",
+        "15 − 10 = 5, then 5 − 6 = −1, …",
+        "Up: 15 + 10 + 12 = 37. Down: 10 + 6 + 3 + 6 = 25."
+      ],
+      "traps": {
+        "0": "That adds the sizes and forgets that the − trips go down. Up trips add, down trips subtract.",
+        "1": "That only adds the trips going up. The down trips (−10, −6, −3, −6) must be taken away.",
+        "3": "The sign is reversed: the up trips (15 + 10 + 12 = 37) are bigger than the down trips (25), so the total goes up."
+      },
+      "solution": [
+        "15 − 10 = 5 · 5 − 6 = −1 · −1 + 10 = 9 · 9 − 3 = 6 · 6 + 12 = 18 · 18 − 6 = **12**.",
+        "Shortcut: up 37, down 25 → 37 − 25 = 12."
+      ],
+      "idea": "Trips are numbers with signs: add them."
+    },
+    {
+      "id": "s9_e1b",
+      "skill": "stories",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 1)",
+      "text": "**2·1)**  The ground floor is floor 0. After the trips **15, −10, −6, 10, −3, 12, −6** the lift is at floor **8**.  Which floor was it at **before** the trips?",
+      "choices": [
+        "−4  (4 floors under the ground)",
+        "4",
+        "20",
+        "12"
+      ],
+      "answer": 0,
+      "hints": [
+        "start + (total of the trips) = 8.",
+        "The trips add up to 12.",
+        "start = 8 − 12."
+      ],
+      "traps": {
+        "1": "Check: start at 4 and add the total 12 → floor 16, not 8. The sign slipped: 8 − 12 is negative.",
+        "2": "You started from 8 and went on with the trips. But the trips already happened: you must undo them, 8 − 12.",
+        "3": "That is the total of the trips, not the starting floor."
+      },
+      "solution": [
+        "The trips add up to +12.",
+        "start + 12 = 8, so start = 8 − 12 = **−4**: the lift started 4 floors below the ground.",
+        "Check: −4 + 12 = 8 ✓."
+      ],
+      "idea": "To go back in time, subtract what happened."
+    },
+    {
+      "id": "s9_e2a",
+      "skill": "stories",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 2)",
+      "text": "**2·2)**  Romeus was born in the year **−1369** and died aged **68**. In which year did he die?",
+      "choices": [
+        "−1437",
+        "1301",
+        "−1311",
+        "−1301"
+      ],
+      "answer": 3,
+      "hints": [
+        "Dying = born + age (moving forward in time).",
+        "−1369 + 68: 1369 − 68 = 1301, with the minus.",
+        "Count 68 years forward from −1369."
+      ],
+      "traps": {
+        "0": "That moves backwards in time (−1369 − 68). Living 68 years moves you forward on the line: −1369 + 68.",
+        "1": "The year is still before Christ, so it is negative: −1301.",
+        "2": "Slip in the subtraction: 1369 − 68 = 1301, not 1311."
+      },
+      "solution": [
+        "born + age = −1369 + 68 = **−1301**."
+      ],
+      "idea": "Born + age = death year."
+    },
+    {
+      "id": "s9_e2b",
+      "skill": "stories",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 2)",
+      "text": "**2·2)**  Florina died in the year **−1288** aged **66**. In which year was she born?",
+      "choices": [
+        "−1354",
+        "−1344",
+        "1354",
+        "−1222"
+      ],
+      "answer": 0,
+      "hints": [
+        "Born = death − age.",
+        "1288 + 66, with the minus.",
+        "Count 66 years back from −1288."
+      ],
+      "traps": {
+        "1": "Slip in the subtraction: 1288 + 66 = 1354, not 1344.",
+        "2": "The year is before Christ, so it is negative: −1354.",
+        "3": "That adds the age to the death year (−1288 + 66). To find the birth you go back in time: −1288 − 66."
+      },
+      "solution": [
+        "death − age = −1288 − 66 = **−1354**."
+      ],
+      "idea": "Born = death − age."
+    },
+    {
+      "id": "s9_e2c",
+      "skill": "stories",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 2)",
+      "text": "**2·2)**  Romeus lived from −1369 to −1301. Florina lived from −1354 to −1288. For how many years were **both** alive?",
+      "choices": [
+        "53",
+        "15",
+        "81",
+        "66",
+        "68"
+      ],
+      "answer": 0,
+      "hints": [
+        "They are both alive between the LATER birth and the EARLIER death.",
+        "Later birth: −1354 (Florina). Earlier death: −1301 (Romeus).",
+        "−1301 − (−1354)."
+      ],
+      "traps": {
+        "1": "That is the gap between the two births (−1369 and −1354): only Romeus was alive then.",
+        "2": "That is the whole time from Romeus’s birth (−1369) to Florina’s death (−1288). They were not both alive at the beginning and at the end.",
+        "3": "That is Florina’s whole life. Part of it was after Romeus died.",
+        "4": "That is Romeus’s whole life. Part of it was before Florina was born."
+      },
+      "solution": [
+        "Both alive from −1354 (Florina is born) to −1301 (Romeus dies).",
+        "−1301 − (−1354) = −1301 + 1354 = **53 years**."
+      ],
+      "idea": "Overlap = earlier end − later start."
+    },
+    {
+      "id": "s9_e3",
+      "skill": "stories",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Exercice 2 · 3)",
+      "text": "**2·3)**  The temperature went from **12 °C to −18 °C** in **15 hours**. What was the **average change per hour**?",
+      "choices": [
+        "−6 °C per hour",
+        "−2 °C per hour",
+        "−0.5 °C per hour",
+        "2 °C per hour",
+        "−30 °C per hour"
+      ],
+      "answer": 1,
+      "hints": [
+        "Average change = total change ÷ time.",
+        "Total change = end − start = −18 − 12.",
+        "−30 ÷ 15."
+      ],
+      "traps": {
+        "0": "You did −18 + 12 = −6. The change is END − START = −18 − 12.",
+        "2": "You divided the wrong way round (15 ÷ 30). Average change = total change ÷ hours.",
+        "3": "The temperature went down, so the change is negative: −2.",
+        "4": "That is the total change (−18 − 12 = −30). Divide it by the 15 hours."
+      },
+      "solution": [
+        "Total change: −18 − 12 = −30 °C.",
+        "Per hour: −30 ÷ 15 = **−2 °C**: a drop of 2 degrees every hour."
+      ],
+      "idea": "Average change = (end − start) ÷ time."
+    },
+    {
+      "id": "s9_rev",
+      "skill": "stories",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Révision",
+      "text": "**Révision.**  Calculate  **3 × PPCM (12, 18) − 5³ ÷ PGCD (15, 25)**.",
+      "choices": [
+        "105",
+        "83",
+        "−7",
+        "−3,4"
+      ],
+      "answer": 1,
+      "hints": [
+        "Do the three little jobs first: PPCM (12, 18), 5³, PGCD (15, 25).",
+        "PPCM (12, 18) = 36 · 5³ = 125 · PGCD (15, 25) = 5.",
+        "3 × 36 − 125 ÷ 5: multiply and divide first."
+      ],
+      "traps": {
+        "0": "You read 5³ as 5 × 3 = 15. 5³ = 5 × 5 × 5 = 125.",
+        "2": "You used the PGCD (6) of 12 and 18 instead of the PPCM (36): 3 × 6 − 125 ÷ 5.",
+        "3": "That does the subtraction first: (108 − 125) ÷ 5. × and ÷ come before −."
+      },
+      "solution": [
+        "PPCM (12, 18) = 2² × 3² = 36 · PGCD (15, 25) = 5 · 5³ = 125.",
+        "3 × 36 = 108 and 125 ÷ 5 = 25.",
+        "108 − 25 = **83**."
+      ],
+      "idea": "PPCM → biggest powers · PGCD → shared bricks · then × ÷ before − ."
+    },
+    {
+      "id": "g01_gs",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 1)",
+      "text": "**1)**  «&nbsp;Le mari de la sœur de Jeanne arrivera demain.&nbsp;»<br>What is the **GS** (the subject group)?",
+      "choices": [
+        "Jeanne",
+        "Le mari",
+        "Le mari de la sœur",
+        "Le mari de la sœur de Jeanne"
+      ],
+      "answer": 3,
+      "hints": [
+        "Ask « Qui est-ce qui arrivera ? ».",
+        "The answer is a whole group ending just before the verb.",
+        "Everything before *arrivera*."
+      ],
+      "traps": {
+        "0": "Jeanne only appears inside the complement of the noun. Who is arriving? The husband.",
+        "1": "The GS is the whole group that is the subject, with its complements: *de la sœur de Jeanne* tells which husband. Ask « Qui est-ce qui arrivera ? ».",
+        "2": "One more step: the husband of the sister *of Jeanne*. The group goes up to the verb."
+      },
+      "solution": [
+        "« Qui est-ce qui arrivera ? » → **Le mari de la sœur de Jeanne** (noun *mari* + its complement du nom *de la sœur de Jeanne*).",
+        "Inside it: *la sœur de Jeanne* is a GN with its own complement du nom, *de Jeanne*."
+      ],
+      "idea": "GS = the group that answers « Qui est-ce qui … ? »."
+    },
+    {
+      "id": "g01_cp",
+      "skill": "gram9",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 1)",
+      "text": "**1)**  «&nbsp;Le mari de la sœur de Jeanne arrivera demain.&nbsp;»<br>What is **demain** in the sentence?",
+      "choices": [
+        "the attribut du sujet",
+        "part of the GS",
+        "a Comp. de P (complément de phrase)",
+        "a CD"
+      ],
+      "answer": 2,
+      "hints": [
+        "Can you erase it and still have a good sentence?",
+        "« Le mari de la sœur de Jeanne arrivera. » — still fine.",
+        "It tells WHEN. Optional + movable = ?"
+      ],
+      "traps": {
+        "0": "An attribut follows a verb like *être* or *sembler*. *Arrivera* is an ordinary verb.",
+        "1": "It comes after the verb and tells *when*: it is not part of the subject group.",
+        "3": "A CD answers « quoi ? » after the verb and cannot be removed. *Arriver* has no CD here."
+      },
+      "solution": [
+        "Erase it: « Le mari de la sœur de Jeanne arrivera. » ✓ · Move it: « Demain, le mari … arrivera. » ✓.",
+        "So it is a **Comp. de P** (a GAdv, time)."
+      ],
+      "idea": "Comp. de P = optional, movable (time, place, reason…)."
+    },
+    {
+      "id": "g02_cd",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 2)",
+      "text": "**2)**  «&nbsp;Ces deux voitures dépassaient la limite de vitesse par 50 km/h.&nbsp;»<br>What is **la limite de vitesse**?",
+      "choices": [
+        "a Comp. de P",
+        "the CI",
+        "the CD of « dépassaient »",
+        "the GS"
+      ],
+      "answer": 2,
+      "hints": [
+        "Ask the question after the verb: « Elles dépassaient **quoi** ? ».",
+        "Can you erase it? « Ces deux voitures dépassaient … » is not finished.",
+        "No preposition before it → direct."
+      ],
+      "traps": {
+        "0": "Try to erase it: « Ces deux voitures dépassaient par 50 km/h. » — the sentence is broken. A CP can be erased; this one cannot.",
+        "1": "There is no *à* or *de* between the verb and the group: « dépasser **quoi** ? » → la limite. That is a CD.",
+        "3": "The subject is *Ces deux voitures* (who passes?)."
+      },
+      "solution": [
+        "« Elles dépassaient **quoi** ? » → **la limite de vitesse**: the CD.",
+        "Inside the GN: noun *limite* + complément du nom *de vitesse*."
+      ],
+      "idea": "CD answers « quoi ? / qui ? » right after the verb."
+    },
+    {
+      "id": "g02_cp",
+      "skill": "gram9",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 2)",
+      "text": "**2)**  «&nbsp;Ces deux voitures dépassaient la limite de vitesse par 50 km/h.&nbsp;»<br>Which group can you **erase** and still have a correct sentence?",
+      "choices": [
+        "la limite de vitesse",
+        "par 50 km/h",
+        "dépassaient",
+        "Ces deux voitures"
+      ],
+      "answer": 1,
+      "hints": [
+        "The erase test: take a group away and read what is left.",
+        "« Ces deux voitures dépassaient la limite de vitesse. » is a complete sentence.",
+        "Look at the end."
+      ],
+      "traps": {
+        "0": "« Ces deux voitures dépassaient par 50 km/h. » is not a good sentence: the verb needs its CD.",
+        "2": "The verb is the heart of the predicate: it cannot go.",
+        "3": "Without the subject there is no sentence."
+      },
+      "solution": [
+        "« Ces deux voitures dépassaient la limite de vitesse. » is complete, so **par 50 km/h** is optional → the Comp. de P."
+      ],
+      "idea": "If you can erase it, it is a Comp. de P."
+    },
+    {
+      "id": "g03_gs",
+      "skill": "gram9",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 3)",
+      "text": "**3)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is the **GS**?",
+      "choices": [
+        "Marie",
+        "Les quatre étudiantes du cours de grammaire",
+        "Les quatre étudiantes",
+        "Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie"
+      ],
+      "answer": 3,
+      "hints": [
+        "Find the main verb first: *sont*.",
+        "Who are happy? « Qui est-ce qui sont heureuses ? ».",
+        "Everything before *sont*."
+      ],
+      "traps": {
+        "0": "Marie is the subject of the little clause *qu’a rencontrées Marie* only. The main verb is *sont*: who are happy? The students.",
+        "1": "One complement is missing: the relative clause *qu’a rencontrées Marie* also belongs to the GS.",
+        "2": "The subject group goes up to the verb *sont*. *du cours de grammaire* and *qu’a rencontrées Marie* are complements of the noun *étudiantes*."
+      },
+      "solution": [
+        "Main verb: *sont*. « Qui est-ce qui sont heureuses ? » → the students.",
+        "GS = noyau *étudiantes* + complément du nom *du cours de grammaire* + complément du nom (subordonnée relative) *qu’a rencontrées Marie*."
+      ],
+      "idea": "Find the main verb first, then ask « Qui est-ce qui … ? »."
+    },
+    {
+      "id": "g03_rel",
+      "skill": "gram9",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 3)",
+      "text": "**3)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is **qu’a rencontrées Marie** inside the GS?",
+      "choices": [
+        "a complément du nom (subordonnée relative) for « étudiantes »",
+        "a Comp. de P",
+        "the attribut du sujet",
+        "the CD of « sont »"
+      ],
+      "answer": 0,
+      "hints": [
+        "It starts with *qu’* = *que*, a relative pronoun.",
+        "It replaces *étudiantes* and describes it.",
+        "A group that describes a noun…"
+      ],
+      "traps": {
+        "1": "It cannot move or be erased freely: it says WHICH students. It sits inside the GS.",
+        "2": "The attribut is *heureuses*.",
+        "3": "*Sont* is the verb être: it takes an attribut, not a CD."
+      },
+      "solution": [
+        "*Que* replaces *étudiantes*: the clause describes the noun → **complément du nom** (a subordonnée relative)."
+      ],
+      "idea": "A relative clause that describes a noun is a complément du nom."
+    },
+    {
+      "id": "g03_attr",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 3)",
+      "text": "**3)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is **heureuses** in « sont heureuses » ?",
+      "choices": [
+        "a CD",
+        "a Comp. de P",
+        "the attribut du sujet",
+        "a CI"
+      ],
+      "answer": 2,
+      "hints": [
+        "What is the verb? *être* (*sont*).",
+        "*Heureuses* tells how the students are.",
+        "It describes the subject after a verb of state."
+      ],
+      "traps": {
+        "0": "After *être* the group describes the subject (*étudiantes* = heureuses): an attribut, not a CD.",
+        "1": "It cannot be erased: « Les quatre étudiantes … sont. » is not finished.",
+        "3": "No preposition links it to the verb."
+      },
+      "solution": [
+        "*Sont* is a verb of state. *Heureuses* describes the subject → **attribut du sujet** (GAdj)."
+      ],
+      "idea": "Être / sembler / paraître … + adjective = attribut du sujet."
+    },
+    {
+      "id": "g03_acc",
+      "skill": "gram9",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 3 (bonus))",
+      "text": "**3 (bonus))**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>Why is *rencontrées* written with **-ées** ?",
+      "choices": [
+        "Because *sont* is plural",
+        "Because the subject *Marie* is feminine",
+        "It is only a spelling habit",
+        "The CD « que » (= les étudiantes) comes before the verb, so the participle agrees with it"
+      ],
+      "answer": 3,
+      "hints": [
+        "Who did Marie meet? The students.",
+        "*Que* stands for *les étudiantes*, a CD placed before *a rencontrées*.",
+        "Agreement rule of the participle with avoir."
+      ],
+      "traps": {
+        "0": "*Sont* is the other verb. *Rencontrées* belongs to *a rencontrées*.",
+        "1": "With the auxiliary *avoir* the participle does not agree with the subject.",
+        "2": "There is a rule: the CD placed **before** an *avoir* participle makes it agree."
+      },
+      "solution": [
+        "Marie a rencontré **quoi ?** → *les étudiantes*, replaced by *que* and placed before the verb.",
+        "A CD placed before the participle with *avoir* → it agrees: feminine plural, **rencontrées**."
+      ],
+      "idea": "CD before avoir → the participle agrees with it."
+    },
+    {
+      "id": "g04_gs",
+      "skill": "gram9",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 4)",
+      "text": "**4)**  «&nbsp;Nous avons appris la mauvaise nouvelle à Marie ce jour-là.&nbsp;»<br>What is the **GS** (and what kind of group is it)?",
+      "choices": [
+        "ce jour-là — a GN",
+        "Marie — a GN",
+        "la mauvaise nouvelle — a GN",
+        "Nous — a pronoun group (GPron)"
+      ],
+      "answer": 3,
+      "hints": [
+        "Ask « Qui est-ce qui a appris ? ».",
+        "The subject is one short word before the verb.",
+        "A pronoun."
+      ],
+      "traps": {
+        "0": "It tells when (a Comp. de P).",
+        "1": "Marie receives the news (a CI). The subject is the one who learned: « Qui est-ce qui avons appris ? ».",
+        "2": "That is what we learned (a CD), not who learned it."
+      },
+      "solution": [
+        "« Qui est-ce qui avons appris ? » → **Nous**. It is a pronoun, so the group is a GPron."
+      ],
+      "idea": "The subject can be a pronoun group."
+    },
+    {
+      "id": "g04_cd",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 4)",
+      "text": "**4)**  «&nbsp;Nous avons appris la mauvaise nouvelle à Marie ce jour-là.&nbsp;»<br>What is **la mauvaise nouvelle**?",
+      "choices": [
+        "the attribut du sujet",
+        "the CD",
+        "the CI",
+        "a Comp. de P"
+      ],
+      "answer": 1,
+      "hints": [
+        "« Nous avons appris **quoi** ? ».",
+        "No preposition before it.",
+        "la mauvaise nouvelle"
+      ],
+      "traps": {
+        "0": "*Avons appris* is an action verb; the attribut follows être or sembler.",
+        "2": "A CI is linked to the verb by *à* or *de*: that is *à Marie*.",
+        "3": "It cannot be erased: « Nous avons appris à Marie ce jour-là. » is missing what was learned."
+      },
+      "solution": [
+        "« Nous avons appris **quoi** ? » → *la mauvaise nouvelle* → **CD** (GN: dét. *la*, adj. *mauvaise* + noyau *nouvelle*)."
+      ],
+      "idea": "CD = quoi ? / qui ?, no preposition."
+    },
+    {
+      "id": "g04_ci",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 4)",
+      "text": "**4)**  «&nbsp;Nous avons appris la mauvaise nouvelle à Marie ce jour-là.&nbsp;»<br>What is **à Marie**?",
+      "choices": [
+        "a Comp. de P",
+        "the CD",
+        "part of the GS",
+        "the CI"
+      ],
+      "answer": 3,
+      "hints": [
+        "« Nous avons appris la nouvelle **à qui** ? ».",
+        "There is the preposition *à*.",
+        "A complement joined to the verb by a preposition."
+      ],
+      "traps": {
+        "0": "Try to move or erase it: *apprendre quelque chose à quelqu’un* needs its receiver. It is tied to the verb.",
+        "1": "A CD has no preposition. *à Marie* answers « à qui ? ».",
+        "2": "It comes after the verb. The GS is *Nous*."
+      },
+      "solution": [
+        "« À qui ? » → **à Marie** → **CI** (complément indirect), joined to the verb by *à*."
+      ],
+      "idea": "CI = à qui ? / à quoi ? / de quoi ? …"
+    },
+    {
+      "id": "g04_cp",
+      "skill": "gram9",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-9 · Analyse grammaticale · 4)",
+      "text": "**4)**  «&nbsp;Nous avons appris la mauvaise nouvelle à Marie ce jour-là.&nbsp;»<br>What is **ce jour-là**?",
+      "choices": [
+        "a Comp. de P",
+        "the CI",
+        "the CD",
+        "part of the GV"
+      ],
+      "answer": 0,
+      "hints": [
+        "Erase it. Move it to the front.",
+        "« Ce jour-là, nous avons appris la mauvaise nouvelle à Marie. » ✓",
+        "It tells WHEN."
+      ],
+      "traps": {
+        "1": "No preposition links it to the verb.",
+        "2": "Erase it: « Nous avons appris la mauvaise nouvelle à Marie. » is still complete. A CD cannot be erased.",
+        "3": "It is a Comp. de P: optional and movable (« Ce jour-là, nous avons appris … »)."
+      },
+      "solution": [
+        "Erase test ✓, move test ✓ → **Comp. de P** (a GN, time)."
+      ],
+      "idea": "Comp. de P = optional, movable."
+    }
+  ]
+}

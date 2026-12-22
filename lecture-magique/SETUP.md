@@ -238,6 +238,96 @@ cd backend && uv run python -m importer.wiktionary && uv run python -m importer.
 The site is also on the family gateway at `http://<mac>:12999/lecture/` once the hosting gateway is restarted
 (`hosting/run.sh`; check the config first with `caddy validate --config hosting/Caddyfile`).
 
+## English reading (optional, once)
+
+English texts sit next to the French books: a **🇫🇷 Français / 🇬🇧 English** switch on the bookshelf, an English
+word card (definition, examples, forms such as *strew · strewed · strewn*), a separate English *Weekly challenge*,
+an English word bag, and the same switch in Suivi / Mes progrès. The dictionary is English Wiktionary
+(kaikki.org, CC BY-SA), about 550,000 words.
+
+1. After `git pull`, run `deploy/deploy.sh`: it installs the English spaCy model and applies migration 0004
+   (a `lang` column; existing French data is untouched).
+2. Import the English dictionary. It downloads ~530 MB and takes about 3 to 5 minutes; it adds ~350 MB to Postgres:
+
+   ```bash
+   cd backend && uv run python -m importer.wiktionary_en
+   ```
+
+   It ends with a line like `{"entries": 1499161, "lemmas": 552948, ...}`. Running it again later updates in place.
+   If the download is slow, download
+   `https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz` once and pass the file path instead.
+3. Import and publish an English text exactly like a French one. The text file has an `@lang en` line:
+
+   ```bash
+   python3 tools/text2pack.py content/maene-vinoly.txt content/maene-vinoly.questions.json -o content/maene-vinoly.pack.json
+   ```
+
+   ```bash
+   cd backend && uv run python -m importer.article import ../content/maene-vinoly.pack.json
+   ```
+
+   ```bash
+   uv run python -m importer.article publish 2026-w47-maene-vinoly-piano
+   ```
+
+   Expect coverage around 94% (99% without proper nouns): only names (Schubert, Liszt, …) stay unmatched.
+
+## Pictures in the books
+
+Pictures sit in the git-ignored `content/images/<book>/` folder (JPEG or PNG, at most 1.5 MB each) and are placed
+with `@image` lines in the book's `.txt` (see `tools/text2pack.py`):
+
+```
+@image images/piege-glace/ch1-plage.jpg | optional caption
+```
+
+A picture goes after the paragraphs above its line (on top of the chapter if it comes right after `## …`).
+Rebuild the pack with `text2pack`, then import as usual: the import stores the pictures in the database with the text.
+
+A book Grace has already started (taps recorded) can't be re-imported, so swap only its pictures:
+
+```bash
+uv run python -m importer.article images ../content/mega-trouille.pack.json
+```
+
+It refuses if the text in the pack no longer matches the imported text (picture positions would be wrong).
+
+## Comprehension questions
+
+Each book's questions are in the git-ignored `content/<book>.questions.json` (chapter questions + the end-of-reading
+set). After changing them, rebuild the pack and refresh only the questions. This works on a book Grace has already
+read or answered:
+
+```bash
+python3 tools/text2pack.py content/pepite.txt content/pepite.questions.json -o content/pepite.pack.json
+cd backend && uv run python -m importer.article questions ../content/pepite.pack.json
+```
+
+(`tools/weekly.sh <book>` does the same in one command.) A question whose chapter and wording are unchanged keeps its
+answers. Old questions nobody answered are removed.
+Answered ones are hidden from the questions page, but her answers stay in Suivi.
+
+At the end of each chapter, the reader shows that chapter's question with an answer box (or several questions, each
+with its own box and save button, for a book read chapter by chapter): **Save my answer and
+finish** saves it and marks the chapter as read, then shows the model answer and the 📍 passages (a tap highlights
+the passage in the chapter). **Finish without answering** is still there. Her answer is the same one as on the
+questions page, so she can improve it there later, and it goes to Suivi and the Claude marking as usual.
+
+On the questions page, Grace sees a chapter's question once she has finished that chapter, and the end-of-reading questions once she has
+finished every chapter (the page says what is still locked), so a long book read over several weeks doesn't give
+its ending away. A question she has already answered always stays visible. Parents see everything.
+
+Each question can name the passages that hold its answer, in its `rubric`:
+`"evidence": [{"chapter": 4, "quote": "exact words from one paragraph of chapter 4"}]`. After Grace answers, the
+question shows **📍 Où trouver la réponse dans le texte**; a tap opens the text beside the questions with the passage
+highlighted. The marking export sends the quotes too, so Claude checks her answer against the text. `text2pack` stops
+if a quote isn't found (spaces, apostrophes and case don't matter; `[…]` does).
+
+To have her answers marked: open **Suivi** as a parent → **Livres** → **📝 Correction par Claude** → **Télécharger** (or
+**Copier**). Give the file to Claude in a conversation, with "mark these" as the only instruction; the file already
+holds the marking rules. Paste Claude's JSON reply into the box and press **Enregistrer les notes**. Only answers not
+marked yet are exported, so you can do this whenever she has written a few.
+
 ## Serve it from the family gateway (optional)
 
 The family gateway (`hosting/`, Caddy on port 12999) can run Lecture Magique together with the other family sites.
@@ -264,7 +354,7 @@ After a `git pull`, `deploy/deploy.sh` keeps working the same way. To go back to
 | Stop / start | `launchctl bootout gui/$(id -u)/com.lecture-magique` / `deploy/deploy.sh --no-build` |
 | Logs | `tail -f ~/Library/Logs/lecture-magique.log` |
 | New password for Grace | `cd backend && uv run python -m app.cli set-password grace` |
-| Weekly article | see "Every week" in [README.md](README.md) |
+| Weekly article | `tools/weekly.sh ~/Downloads/<book>-week.zip` (see "Every week" in [README.md](README.md)) |
 | See Grace's progress | log in as your parent account → **📊 Suivi**, or `psql -d postgres -v kid=grace -f tools/progress.sql` |
 
 ## If something goes wrong

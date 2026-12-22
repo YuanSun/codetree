@@ -5,6 +5,8 @@
 #     /math/   MathCompetition (contest lab; /math/study/ = school study)        /notes/  family notes (password)
 #     /budget/ family budget dashboard (Streamlit + Postgres, password)
 #     /lecture/ Lecture Magique French reading site (its own login)
+#     /kb/     CFA knowledge base (password; /cfa/ redirects here)
+#     /writing/ Grace's French writing progress (password)
 # TLS is NOT handled here: Cloudflare Tunnel / Tailscale terminate it, so Caddy speaks plain HTTP.
 {
 	auto_https off
@@ -42,14 +44,30 @@ http://:{$GATEWAY_PORT:12999} {
 		file_server
 	}
 
-	# CFA Level I tracker (built by cfa-academy/build.py into sites/cfa; behind the same login)
-	redir /cfa /cfa/
-	handle_path /cfa/* {
+	# Grace's writing progress (built by writing-tracker/build.py into sites/writing; private, same login)
+	redir /writing /writing/
+	handle_path /writing/* {
 		basic_auth {
 			{$NOTES_USER} {$NOTES_HASH}
 		}
-		root * {$HOSTING_DIR}/sites/cfa
+		root * {$HOSTING_DIR}/sites/writing
 		file_server
+	}
+
+	# Old CFA study tracker (retired): send bookmarks to the knowledge base
+	redir /cfa /kb/
+	redir /cfa/* /kb/
+
+	# CFA knowledge base (built by cfa-knowledge/build.py into sites/cfa-kb; behind the same login)
+	redir /kb /kb/
+	handle_path /kb/* {
+		basic_auth {
+			{$NOTES_USER} {$NOTES_HASH}
+		}
+		root * {$HOSTING_DIR}/sites/cfa-kb
+		file_server {
+			hide artifact.html
+		}
 	}
 
 	# MathCompetition: the prefix is stripped here; the app is started with --base-path /math
@@ -97,7 +115,7 @@ http://:{$GATEWAY_PORT:12999} {
 	# /notes/some/page), the click arrives here with the notes page as Referer. Send it back under /notes/.
 	@notes_stray {
 		header_regexp Referer ^https?://[^/]+/notes/
-		not path / /fund/* /math/* /budget/* /notes/* /lecture/*
+		not path / /fund/* /math/* /budget/* /notes/* /lecture/* /kb/* /exam/* /writing/*
 	}
 	handle @notes_stray {
 		redir /notes{uri} 302

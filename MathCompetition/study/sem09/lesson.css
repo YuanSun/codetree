@@ -1,0 +1,34 @@
+/* Sem 9 lesson */
+.chips2 { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
+.chips2 button { font: inherit; font-family: var(--head); font-weight: 600; border: 3px solid var(--line); background: #fff; border-radius: 14px; padding: 6px 12px; cursor: pointer; color: var(--navy); }
+.chips2 button.on { border-color: var(--navy-2); background: #e6e9ff; }
+.chart svg { width: 100%; display: block; background: #fff; border: 3px solid var(--line); border-radius: 14px; }
+.chart svg text { font-family: var(--head); font-weight: 600; }
+.mission .ask small { font-weight: 700; color: var(--muted); }
+.glab { margin: 6px 0; }
+.gsent { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.gtile { font: inherit; border: 3px solid var(--c, #c4c8e6); background: #fff; border-radius: 14px; padding: 8px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--navy); text-align: center; max-width: 100%; }
+.gtile .w { font-family: var(--head); font-size: 18px; }
+.gtile .r { font-size: 12px; font-weight: 800; color: var(--c, #8a90b8); }
+.gtile.set { background: #fbfaff; }
+.gtile.sel { box-shadow: 0 0 0 4px rgba(255, 200, 61, .55); transform: translateY(-2px); }
+.gtile.bad { border-color: var(--red); background: #fff1f1; }
+.groles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 8px 0; }
+.groles button { font: inherit; font-family: var(--head); font-weight: 600; font-size: 16px; color: #fff; background: var(--c); border: 0; border-radius: 14px; padding: 8px 6px 6px; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2); }
+.groles button small { display: block; font-size: 11px; font-weight: 700; opacity: .92; }
+.groles button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.gcheck { margin: 8px 0; }
+.gmsg { min-height: 24px; font-weight: 800; margin-top: 6px; line-height: 1.5; }
+.gmsg.bad { color: var(--red); } .gmsg.ok { color: #0c7a47; }
+.gboxes { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.gbox { border: 3px solid var(--navy-2); border-radius: 14px; padding: 6px 10px 10px; background: #fff; }
+.gbox.GS { border-color: #3b82f6; } .gbox.GV { border-color: #8b5cf6; } .gbox.CP { border-color: #64748b; border-style: dashed; }
+.gbox > b { display: block; font-size: 12px; color: var(--navy-2); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.gin { display: flex; gap: 6px; flex-wrap: wrap; }
+.gchip { border: 3px solid var(--c); border-radius: 10px; padding: 4px 8px; font-family: var(--head); display: flex; flex-direction: column; align-items: center; background: #fff; }
+.gchip small { font-size: 11px; font-weight: 800; color: var(--c); }
+.gdet { padding-left: 18px; line-height: 1.6; font-weight: 700; margin: 6px 0; }
+.gres { border-radius: 14px; padding: 10px 14px; font-weight: 700; margin-top: 10px; line-height: 1.5; }
+.gres.ok { background: #d8f2e4; color: #0c5a37; } .gres.bad { background: #fde8e8; color: #8a1f24; }
+.angfig { max-width: 560px; width: 100%; display: block; background: #fff; border: 3px solid var(--line); border-radius: 14px; }
+.angfig .al { cursor: pointer; user-select: none; }

@@ -68,8 +68,8 @@ engine with hint ladders, "trap" explanations for wrong answers, stars, XP and s
 `weeks/` and is auto-discovered by the server, so adding next week's material is just adding a folder.
 
 - **Location**: `MathCompetition/`
-- **Status**: Weeks 7–9 and 15 plus four timed past exams (CJMC 2021, Gauss 2025 Gr. 7, AMC 8 2022 and 2025). Week 8 (Rates, Ratio, Percent & Mean) — 4 concept explorers + 14 labs, 14 exercise-bank + 3 boss questions, 6 homework + 1 optional; tested in headless Chromium
-- **Tech Stack**: Python 3 standard library (no dependencies), vanilla HTML/CSS/JS
+- **Status**: Weeks 7–15, AQJM sample papers and timed past exams (CJMC 2021/2024/2026, Gauss 2025 Gr. 7, AMC 8 2022/2025). Week 8 (Rates, Ratio, Percent & Mean) — 4 concept explorers + 14 labs, 14 exercise-bank + 3 boss questions, 6 homework + 1 optional; tested in headless Chromium
+- **Tech Stack**: Python 3 standard library (optional `psycopg` + `argon2-cffi` for child/parent profiles, shared with Lecture Magique, in Postgres), vanilla HTML/CSS/JS
 
 See [MathCompetition/README.md](MathCompetition/README.md) for how to run it and add a week, and
 [MathCompetition/CLAUDE.md](MathCompetition/CLAUDE.md) for the authoring playbook used to convert each week's PDFs.

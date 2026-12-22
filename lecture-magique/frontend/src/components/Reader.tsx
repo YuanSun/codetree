@@ -1,18 +1,34 @@
-import { CSSProperties, memo, MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, ChapterData, TokenTuple, WordState } from "../api";
+import { CSSProperties, Fragment, memo, MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { api, ChapterData, ChapterQuestion as CQ, Evidence, Illustration, TokenTuple, WordState } from "../api";
 import { go } from "../App";
 import { usePref, ThemePref } from "../prefs";
 import { lookupQueue, uuid4 } from "../queue";
 import { speak } from "../speech";
+import { strings } from "../i18n";
+import ChapterQuestion from "./ChapterQuestion";
+import { findQuote } from "./Questions";
 import ThemeButton from "./ThemeButton";
 import WordCard, { CardInfo, Rating } from "./WordCard";
 
 const IDLE_MS = 120_000; // reading time stops counting after 2 minutes without any interaction
 const REPORT_MS = 30_000;
+const EV_KEY = "lm.evidence"; // a passage to highlight when the reader opens another chapter (sessionStorage)
+
+/** Highlight the paragraph that holds the quote and bring it to the middle of the screen. */
+function showEvidence(root: HTMLElement | null, quote: string): boolean {
+  const paras = Array.from(root?.querySelectorAll<HTMLElement>("p[data-seq]") ?? []);
+  const hit = paras.find((p) => findQuote(p.textContent ?? "", quote));
+  paras.forEach((p) => p.classList.remove("ev-flash"));
+  if (!hit) return false;
+  hit.classList.add("ev-flash");
+  hit.scrollIntoView({ block: "center", behavior: "smooth" });
+  return true;
+}
 
 /** One paragraph: the original text with each word wrapped in <span data-t>. Gaps are copied verbatim. */
-const Paragraph = memo(function Paragraph({ text, tokens, seen, active, underline }: {
-  text: string; tokens: TokenTuple[]; seen: Record<string, WordState>; active: number | null; underline: boolean;
+const Paragraph = memo(function Paragraph({ seq, text, tokens, seen, active, underline }: {
+  seq: number; text: string; tokens: TokenTuple[]; seen: Record<string, WordState>; active: number | null;
+  underline: boolean;
 }) {
   const out: (string | JSX.Element)[] = [];
   let pos = 0;
@@ -25,8 +41,24 @@ const Paragraph = memo(function Paragraph({ text, tokens, seen, active, underlin
     pos = e;
   }
   if (pos < text.length) out.push(text.slice(pos));
-  return <p className={text.startsWith("–") ? "dialogue" : undefined}>{out}</p>;
+  return <p data-seq={seq} className={text.startsWith("–") ? "dialogue" : undefined}>{out}</p>;
 });
+
+/** A picture between paragraphs: width/height reserve its place before it loads; small web pictures are not
+ * blown up past 1.5×; a tap shows it full screen. */
+function Figure({ pic, onOpen }: { pic: Illustration; onOpen: (p: Illustration) => void }) {
+  return (
+    <figure className="pic">
+      <button className="pic-btn" onClick={() => onOpen(pic)} aria-label={pic.caption ?? "Image"}>
+        <img src={`api/illustrations/${pic.id}`} width={pic.width} height={pic.height} alt={pic.caption ?? ""}
+             loading="lazy" decoding="async" style={{ maxWidth: Math.round(pic.width * 1.5) }} />
+      </button>
+      {pic.caption && <figcaption>{pic.caption}</figcaption>}
+    </figure>
+  );
+}
+
+const paragraphsOf = (el: HTMLElement | null) => el?.querySelectorAll<HTMLElement>("p[data-seq]");
 
 type Open = CardInfo & { openedAt: number; style: CSSProperties; sheet: boolean };
 
@@ -37,9 +69,11 @@ export default function Reader({ articleId, seq, theme }: {
   const [error, setError] = useState("");
   const [words, setWords] = useState<Record<string, WordState>>({});
   const [card, setCard] = useState<Open | null>(null);
+  const [bigPic, setBigPic] = useState<Illustration | null>(null);
   const [underline, setUnderline] = usePref("lm.underline", true);
   const [done, setDone] = useState<null | { next: number | null; finished: boolean }>(null);
   const [completing, setCompleting] = useState(false);
+  const [cqs, setCqs] = useState<CQ[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -58,16 +92,33 @@ export default function Reader({ articleId, seq, theme }: {
       tokenIndex.current = new Map(d.paragraphs.flatMap((p) => p.tokens.map((t) => [t[0], t] as const)));
       setWords(d.words);
       setData(d);
+      setCqs(d.chapter_questions ?? []);
       document.title = `${d.article.title} · ${seq}`;
     }, (e) => setError(e.message));
     window.scrollTo(0, 0);
   }, [articleId, seq]);
 
+  // A passage asked for from another chapter's question (see onEvidence).
+  useEffect(() => {
+    if (!data) return;
+    let want: { a: number; seq: number; quote: string } | null = null;
+    try { want = JSON.parse(window.sessionStorage.getItem(EV_KEY) ?? "null"); window.sessionStorage.removeItem(EV_KEY); }
+    catch { want = null; }
+    if (want && want.a === articleId && want.seq === seq) window.setTimeout(() => showEvidence(textRef.current, want!.quote), 120);
+  }, [data, articleId, seq]);
+
+  const onEvidence = (e: Evidence) => {
+    if (e.chapter === seq) { showEvidence(textRef.current, e.quote); return; }
+    try { window.sessionStorage.setItem(EV_KEY, JSON.stringify({ a: articleId, seq: e.chapter, quote: e.quote })); }
+    catch { /* no storage: just open the chapter */ }
+    go(`/lire/${articleId}/${e.chapter}`);
+  };
+
   // Resume where she stopped in this chapter.
   useLayoutEffect(() => {
     if (!data?.progress || data.progress.last_chapter !== seq) return;
     const want = data.progress.last_paragraph;
-    if (want > 1) textRef.current?.children[want - 1]?.scrollIntoView({ block: "start" });
+    if (want > 1) paragraphsOf(textRef.current)?.[want - 1]?.scrollIntoView({ block: "start" });
   }, [data, seq]);
 
   // ---- reading time + position -------------------------------------------------------------
@@ -78,17 +129,17 @@ export default function Reader({ articleId, seq, theme }: {
     lastTick.current = now;
     const where = finishedAt.current ?? { chapter: seq };
     const para = finishedAt.current ? 1 : currentPara.current;
-    void api.progress(articleId, where.chapter, para, Math.min(secs, 600), keepalive).catch(() => undefined);
+    void api.progress(articleId, where.chapter, para, Math.min(secs, 600), keepalive, seq).catch(() => undefined);
   }, [articleId, seq]);
 
   useEffect(() => {
     const bump = () => { lastActive.current = Date.now(); };
     const onScroll = () => {
       bump();
-      const ps = textRef.current?.children;
+      const ps = paragraphsOf(textRef.current);
       if (!ps) return;
       for (let i = 0; i < ps.length; i++) {
-        if ((ps[i] as HTMLElement).getBoundingClientRect().bottom > 90) { currentPara.current = i + 1; break; }
+        if (ps[i].getBoundingClientRect().bottom > 90) { currentPara.current = i + 1; break; }
       }
     };
     const onVis = () => {
@@ -178,8 +229,11 @@ export default function Reader({ articleId, seq, theme }: {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
-      if (e.key === "Escape") closeCard("unknown");
-      else if (e.key === " " && cardState.current) { e.preventDefault(); speak(cardState.current.surface); }
+      if (e.key === "Escape") { closeCard("unknown"); setBigPic(null); }
+      else if (e.key === " " && cardState.current) {
+        e.preventDefault();
+        speak(cardState.current.surface, 0.85, data?.article.lang);
+      }
       else if (!cardState.current && data) {
         if (e.key === "ArrowRight" && seq < data.chapters.length) go(`/lire/${articleId}/${seq + 1}`);
         if (e.key === "ArrowLeft" && seq > 1) go(`/lire/${articleId}/${seq - 1}`);
@@ -189,8 +243,8 @@ export default function Reader({ articleId, seq, theme }: {
     return () => window.removeEventListener("keydown", onKey);
   }, [data, seq, articleId, closeCard]);
 
-  async function complete() {
-    if (!data) return;
+  async function complete(): Promise<boolean> {
+    if (!data) return false;
     setCompleting(true);
     closeCard("unknown");
     await lookupQueue.flush(); // exposures must not count words tapped in this reading
@@ -198,8 +252,10 @@ export default function Reader({ articleId, seq, theme }: {
       const r = await api.complete(data.chapter.id, openedAt.current);
       finishedAt.current = { chapter: r.next_seq ?? seq };
       setDone({ next: r.next_seq, finished: r.finished });
+      return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Erreur");
+      return false;
     } finally {
       setCompleting(false);
     }
@@ -208,20 +264,27 @@ export default function Reader({ articleId, seq, theme }: {
   if (error) return <main className="reader"><p className="error">{error}</p><button className="btn" onClick={() => go("/")}>← Bibliothèque</button></main>;
   if (!data) return <div className="splash">📖</div>;
 
+  const lang = data.article.lang ?? "fr";
+  const t = strings(lang);
   const total = data.chapters.length;
   const alreadyDone = data.progress?.chapters_done.includes(seq);
+  const pics = new Map((data.illustrations ?? []).map((i) => [i.after, i]));
+  // questions to answer here: the main action is "save and finish", finishing alone is the quiet option
+  const open = cqs.filter((q) => q.kind !== "choice");
+  const left = open.filter((q) => !q.answer).length;
+  const answerFirst = left > 0 && !alreadyDone;
 
   return (
-    <div className="reader" ref={rootRef} onClick={onClick}>
+    <div className="reader" ref={rootRef} onClick={onClick} lang={lang}>
       <header className="reader-bar">
-        <button className="btn ghost small" onClick={() => go("/")}>← Bibliothèque</button>
+        <button className="btn ghost small" onClick={() => go("/")}>{t.library}</button>
         <div className="reader-title">
           <span className="rt-book">{data.article.title}</span>
-          <span className="rt-ch">Chapitre {seq} / {total}</span>
+          <span className="rt-ch">{t.chapter} {seq} / {total}</span>
         </div>
         <div className="topbar-actions">
           <button className={`btn ghost icon${underline ? " on" : ""}`} onClick={() => setUnderline(!underline)}
-                  title="Souligner les mots déjà cherchés" aria-label="Souligner les mots déjà cherchés">
+                  title={t.underline} aria-label={t.underline}>
             <span className="u-icon">a͟b</span>
           </button>
           <ThemeButton theme={theme} />
@@ -229,51 +292,72 @@ export default function Reader({ articleId, seq, theme }: {
       </header>
 
       <article className="page">
-        {data.article.status === "draft" && <p className="draft-note">Brouillon — visible seulement par les parents</p>}
+        {data.article.status === "draft" && <p className="draft-note">{t.draft}</p>}
         <h1 className="chapter-title"><span className="ch-num">{seq}</span> {data.chapter.title}</h1>
         <div className="text" ref={textRef}>
+          {pics.get(0) && <Figure pic={pics.get(0)!} onOpen={setBigPic} />}
           {data.paragraphs.map((p) => (
-            <Paragraph key={p.id} text={p.text} tokens={p.tokens} seen={words}
-                       active={card?.tokenId ?? null} underline={underline} />
+            <Fragment key={p.id}>
+              <Paragraph seq={p.seq} text={p.text} tokens={p.tokens} seen={words}
+                         active={card?.tokenId ?? null} underline={underline} />
+              {pics.get(p.seq) && <Figure pic={pics.get(p.seq)!} onOpen={setBigPic} />}
+            </Fragment>
           ))}
         </div>
 
         <footer className="chapter-end">
-          {data.question && (
+          {open.length > 1 && <p className="cq-intro">{t.cqIntro(open.length)}</p>}
+          {open.length > 0 ? open.map((q, i) => (
+            <ChapterQuestion key={q.id} q={q} index={i} count={open.length} lang={lang}
+                             chapterDone={!!(done || alreadyDone)} finish={complete}
+                             onSaved={(nq) => setCqs((all) => all.map((x) => (x.id === nq.id ? nq : x)))}
+                             onEvidence={onEvidence} />
+          )) : data.question && (
             <div className="card think">
-              <div className="think-title">💭 À toi de réfléchir</div>
+              <div className="think-title">{t.think}</div>
               <p>{data.question}</p>
-              <p className="muted small">Relis bien la question : qu’est-ce qu’elle demande exactement ?</p>
+              <p className="muted small">{t.thinkNote}</p>
             </div>
           )}
           {done ? (
             <div className="card bravo">
               <div className="bravo-pop">{done.finished ? "🏆" : "⭐"}</div>
-              <p>{done.finished ? "Bravo, tu as fini toute l’histoire !" : "Chapitre terminé, bravo !"}</p>
+              <p>{done.finished ? t.bookDone : t.chapterDone}</p>
+              {left > 0 && <p className="small cq-left">{t.cqLeft(left)}</p>}
+              {open.length > 1 && left === 0 && <p className="muted small">{t.cqLaterMany}</p>}
               {done.next ? (
                 <button className="btn primary" onClick={() => go(`/lire/${articleId}/${done.next}`)}>
-                  Chapitre {done.next} →
+                  {t.chapter} {done.next} →
                 </button>
               ) : (
-                <button className="btn primary" onClick={() => go("/")}>Retour à la bibliothèque</button>
+                <div className="bravo-actions">
+                  <button className="btn primary" onClick={() => go(`/questions/${articleId}`)}>{t.qGo}</button>
+                  <button className="btn ghost" onClick={() => go("/")}>{t.backToLibrary}</button>
+                </div>
               )}
             </div>
           ) : (
-            <button className="btn primary big" onClick={complete} disabled={completing}>
-              {alreadyDone ? "J’ai relu ce chapitre ✓" : "J’ai fini ce chapitre ✓"}
+            <button className={answerFirst ? "btn ghost" : "btn primary big"} onClick={complete} disabled={completing}>
+              {alreadyDone ? t.rereadChapter : answerFirst ? t.finishWithout : t.finishChapter}
             </button>
           )}
           <nav className="ch-nav">
-            {seq > 1 ? <button className="btn ghost" onClick={() => go(`/lire/${articleId}/${seq - 1}`)}>← Chapitre {seq - 1}</button> : <span />}
-            {seq < total && <button className="btn ghost" onClick={() => go(`/lire/${articleId}/${seq + 1}`)}>Chapitre {seq + 1} →</button>}
+            {seq > 1 ? <button className="btn ghost" onClick={() => go(`/lire/${articleId}/${seq - 1}`)}>← {t.chapter} {seq - 1}</button> : <span />}
+            {seq < total && <button className="btn ghost" onClick={() => go(`/lire/${articleId}/${seq + 1}`)}>{t.chapter} {seq + 1} →</button>}
           </nav>
         </footer>
       </article>
 
+      {bigPic && (
+        <div className="pic-full" role="dialog" aria-label={bigPic.caption ?? "Image"} onClick={() => setBigPic(null)}>
+          <img src={`api/illustrations/${bigPic.id}`} alt={bigPic.caption ?? ""} />
+        </div>
+      )}
+
       {card && (
         <>
           {card.sheet && <div className="sheet-backdrop" />}
-          <WordCard ref={cardRef} info={card} senses={data.senses} style={card.style} sheet={card.sheet}
+          <WordCard ref={cardRef} info={card} senses={data.senses} style={card.style} sheet={card.sheet} lang={lang}
                     onRate={(r) => closeCard(r)} />
         </>
       )}
