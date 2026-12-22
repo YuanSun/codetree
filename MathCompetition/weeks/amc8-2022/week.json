@@ -1,0 +1,39 @@
+{
+  "number": 14.7,
+  "label": "AMC 8 · 2022",
+  "title": "AMC 8 2022 Past Exam",
+  "tagline": "The real 2022 American contest for middle school: 25 questions, 40 minutes. Fast and full of clever ideas.",
+  "level": "AMC 8 · Past Exam",
+  "emoji": "🦅",
+  "skills": [
+    "Counting",
+    "Geometry",
+    "Rates",
+    "Timed"
+  ],
+  "credit": "AMC 8 2022 — © Mathematical Association of America. Typeset by LIVE by Po-Shen Loh. Retyped here for personal study; diagrams redrawn.",
+  "pages": [
+    {
+      "slug": "exam",
+      "type": "exam",
+      "file": "exercises.json",
+      "scripts": [
+        "figures.js"
+      ],
+      "title": "Mock Exam",
+      "emoji": "⏱️",
+      "desc": "The full paper with a 40-minute timer and an answer sheet. 1 point each, no penalty for guessing."
+    },
+    {
+      "slug": "practice",
+      "type": "quiz",
+      "file": "exercises.json",
+      "scripts": [
+        "figures.js"
+      ],
+      "title": "Question Bank",
+      "emoji": "🏋️",
+      "desc": "The same 25 questions, one at a time: 3-step hints, trap explanations, full solutions and things to play with."
+    }
+  ]
+}

@@ -1,0 +1,856 @@
+{
+  "eyebrow": "Gauss 2025 · Grade 7",
+  "title": "Question Bank — Gauss 2025, Grade 7",
+  "intro": "All 25 questions of the May 2025 Gauss Contest (Grade 7). Try each one on paper first; use the hints only when stuck.",
+  "exam": {
+    "title": "Gauss 2025 · Grade 7 — Mock Exam",
+    "intro": "Sit the real May 2025 paper the way you would on contest day: 60 minutes, no hints. Afterwards every question has a full solution.",
+    "minutes": 60,
+    "blank": 2,
+    "blankMax": 10,
+    "guess": "a wild guess is worth less than a blank. But once you are down to **2 choices** (or 3 in Part C), guessing is worth it.",
+    "review": "practice",
+    "rules": [
+      "🧮 A simple calculator is allowed (no internet, no stored notes). You may use a ruler, a compass and scrap paper.",
+      "📐 Diagrams are not drawn to scale: they are aids only."
+    ]
+  },
+  "groups": [
+    {
+      "id": "A",
+      "label": "Part A",
+      "emoji": "🅰️",
+      "color": "#3b82f6",
+      "points": 5
+    },
+    {
+      "id": "B",
+      "label": "Part B",
+      "emoji": "🅱️",
+      "color": "#10b981",
+      "points": 6
+    },
+    {
+      "id": "C",
+      "label": "Part C",
+      "emoji": "🏆",
+      "color": "#f59e0b",
+      "points": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "g01",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q1",
+      "skillLabel": "Arithmetic",
+      "skill": "A",
+      "text": "In a group of 12 friends, each friend gives $5 to a charity. How much money does the group give in total?",
+      "choices": [
+        "$50",
+        "$55",
+        "$60",
+        "$65",
+        "$70"
+      ],
+      "answer": 2,
+      "hints": [
+        "12 friends each give the same amount. Which operation is that?",
+        "12 groups of $5: 12 × 5.",
+        "10 × 5 = 50, and 2 × 5 = 10 more."
+      ],
+      "traps": {
+        "0": "$50 is what **10** friends give. There are 12.",
+        "1": "$55 is what **11** friends give. There are 12."
+      },
+      "solution": [
+        "12 × $5 = $50 + $10 = **$60** → **(C)**."
+      ],
+      "idea": "Equal groups → multiply. Split 12 into 10 + 2 to do it in your head."
+    },
+    {
+      "id": "g02",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q2",
+      "skillLabel": "Fractions",
+      "skill": "A",
+      "text": "In the diagram, what fraction of the area of the regular hexagon is shaded?",
+      "choices": [
+        "[[1/3]]",
+        "[[1/4]]",
+        "[[1/7]]",
+        "[[1/2]]",
+        "[[1/6]]"
+      ],
+      "answer": 4,
+      "hints": [
+        "How many equal pieces is the hexagon cut into?",
+        "The three long diagonals of a regular hexagon make identical triangles. Count them all, shaded one too.",
+        "One piece is shaded, out of 6 equal pieces."
+      ],
+      "traps": {
+        "2": "Count the triangles again, going once around the centre. There are 6, not 7."
+      },
+      "solution": [
+        "A regular hexagon splits into 6 identical (equilateral) triangles.",
+        "1 of the 6 is shaded: **[[1/6]]** → **(E)**."
+      ],
+      "idea": "Fraction shaded = shaded pieces ÷ all the EQUAL pieces.",
+      "figure": {
+        "type": "hexagon"
+      }
+    },
+    {
+      "id": "g03",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q3",
+      "skillLabel": "Graphs",
+      "skill": "A",
+      "text": "The graph shows the number of apples that each of five students ate during a week. Which student ate the greatest number of apples?",
+      "choices": [
+        "Dae",
+        "Joe",
+        "Etta",
+        "Susie",
+        "Vinh"
+      ],
+      "answer": 0,
+      "hints": [
+        "The tallest bar wins.",
+        "Compare the two tallest bars: Dae and Etta.",
+        "One of them reaches 6 and the other reaches 5."
+      ],
+      "traps": {
+        "2": "Etta ate 5 — second place. One bar is a little taller.",
+        "4": "Vinh ate the **fewest** (1). The question asks for the greatest."
+      },
+      "solution": [
+        "Dae 6, Joe 3, Etta 5, Susie 4, Vinh 1. The most is **Dae** → **(A)**."
+      ],
+      "idea": "Read the question word: greatest = tallest bar.",
+      "figure": {
+        "type": "apples"
+      }
+    },
+    {
+      "id": "g04",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q4",
+      "skillLabel": "Balance",
+      "skill": "A",
+      "text": "The equal-arm scale shown is balanced. One square has the same mass as",
+      "choices": [
+        {
+          "type": "dots",
+          "n": 1
+        },
+        {
+          "type": "dots",
+          "n": 2
+        },
+        {
+          "type": "dots",
+          "n": 3
+        },
+        {
+          "type": "dots",
+          "n": 4
+        },
+        {
+          "type": "dots",
+          "n": 8
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "What is on each side of the scale?",
+        "2 squares balance 4 circles.",
+        "Halve both sides and the scale still balances."
+      ],
+      "traps": {
+        "3": "4 circles balance **two** squares. The question asks about one.",
+        "4": "That doubles the circles. We want fewer squares, so we need fewer circles."
+      },
+      "solution": [
+        "2 squares = 4 circles.",
+        "Halve both sides: 1 square = **2 circles** → **(B)**."
+      ],
+      "idea": "Do the same thing to both sides and a scale stays balanced.",
+      "figure": {
+        "type": "scale"
+      }
+    },
+    {
+      "id": "g05",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q5",
+      "skillLabel": "Area",
+      "skill": "A",
+      "text": "Which of the following is equal to the area of a square with side length 8?",
+      "choices": [
+        "8 × 2",
+        "2 × (8 + 8)",
+        "8 × 8",
+        "4 × 8",
+        "8 × 8 × 8 × 8"
+      ],
+      "answer": 2,
+      "hints": [
+        "Area or perimeter? What does each one measure?",
+        "Area of a square = side × side.",
+        "The side is 8. Multiply it by itself."
+      ],
+      "traps": {
+        "3": "4 × 8 is the **perimeter**: four sides of 8.",
+        "1": "2 × (8 + 8) is the **perimeter** (2 × (length + width)).",
+        "4": "That multiplies four 8s. An area multiplies just two lengths."
+      },
+      "solution": [
+        "Area = side × side = **8 × 8** → **(C)**.",
+        "(B) and (D) both equal 32, the perimeter."
+      ],
+      "idea": "Area multiplies length × width; perimeter adds the sides."
+    },
+    {
+      "id": "g06",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q6",
+      "skillLabel": "Angles",
+      "skill": "A",
+      "text": "In the diagram, ∠*PQR* is a straight angle. The value of *x* is",
+      "choices": [
+        "60",
+        "40",
+        "50",
+        "70",
+        "65"
+      ],
+      "answer": 2,
+      "hints": [
+        "How many degrees are in a straight angle?",
+        "The two angles together make 180°.",
+        "180 − 130 = ?"
+      ],
+      "traps": {},
+      "solution": [
+        "Straight angle = 180°.",
+        "*x* = 180 − 130 = **50** → **(C)**."
+      ],
+      "idea": "Angles along a straight line add to 180°.",
+      "figure": {
+        "type": "straight"
+      }
+    },
+    {
+      "id": "g07",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q7",
+      "skillLabel": "Mode",
+      "skill": "A",
+      "text": "The list of seven numbers 3, 15, 8, 8, 9, 9, *n* has exactly one mode, which is 8. What is the value of *n*?",
+      "choices": [
+        "15",
+        "9",
+        "3",
+        "8",
+        "10"
+      ],
+      "answer": 3,
+      "hints": [
+        "The mode is the number that appears most often.",
+        "Right now 8 and 9 both appear twice: a tie.",
+        "*n* has to break the tie so that 8 wins."
+      ],
+      "traps": {
+        "1": "Then 9 would appear three times, so the mode would be 9.",
+        "0": "Then 8, 9 and 15 would all appear twice: three modes.",
+        "2": "Then 3, 8 and 9 would all appear twice: three modes.",
+        "4": "10 leaves 8 and 9 tied, so there would be two modes."
+      },
+      "solution": [
+        "8 and 9 are tied with two each.",
+        "Only another **8** makes 8 the single winner → **(D)**."
+      ],
+      "idea": "Mode = most often. “Exactly one mode” means no ties."
+    },
+    {
+      "id": "g08",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q8",
+      "skillLabel": "Fractions",
+      "skill": "A",
+      "text": "Sam has only one measuring container. The volume of this container is [[1/2]] cup. A recipe needs 2[[1/2]] cups of flour. How many times does Sam fill his [[1/2]] cup container to accurately measure the flour for this recipe?",
+      "choices": [
+        "3",
+        "2[[1/2]]",
+        "10",
+        "4[[1/2]]",
+        "5"
+      ],
+      "answer": 4,
+      "hints": [
+        "How many half cups are in ONE cup?",
+        "2 cups need 4 fills. What about the extra half?",
+        "4 fills + 1 more fill."
+      ],
+      "traps": {
+        "0": "3 counts each whole cup as one fill. A whole cup needs **two** half-cup fills.",
+        "1": "2½ is the number of cups. Each cup needs two fills."
+      },
+      "solution": [
+        "Each cup takes 2 fills, so 2 cups take 4.",
+        "The last half cup takes 1 more: 4 + 1 = **5** → **(E)**.",
+        "Same thing: 2½ ÷ ½ = 2½ × 2 = 5."
+      ],
+      "idea": "Dividing by ½ is the same as doubling."
+    },
+    {
+      "id": "g09",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q9",
+      "skillLabel": "Cycles",
+      "skill": "A",
+      "text": "The month of June has 30 days. If in a certain year June 1 is on a Tuesday, on which day of the week is June 30?",
+      "choices": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "answer": 2,
+      "hints": [
+        "Days of the week repeat every 7. Which other June dates are Tuesdays?",
+        "Tuesdays: June 1, 8, 15, 22, 29.",
+        "June 30 is the day after June 29."
+      ],
+      "traps": {
+        "3": "From June 1 to June 30 is only **29** days, not 30. You counted one day too many.",
+        "1": "June 29 is a Tuesday. The question asks for June 30."
+      },
+      "solution": [
+        "Add 7s: June 1, 8, 15, 22, 29 are all Tuesdays.",
+        "June 30 is one day later: **Wednesday** → **(C)**."
+      ],
+      "idea": "Same weekday every 7 days: jump by 7s, then finish with small steps."
+    },
+    {
+      "id": "g10",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q10",
+      "skillLabel": "Symmetry",
+      "skill": "A",
+      "text": "The words “<b style=\"letter-spacing:.15em\">PUG FOR SALE</b>” are written on a store window. How many of these ten letters look the same when viewed from both sides of the window?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 0,
+      "hints": [
+        "From the other side, left and right are swapped, like in a mirror.",
+        "A letter looks the same if its left half matches its right half.",
+        "Test each one: P, U, G, F, O, R, S, A, L, E."
+      ],
+      "traps": {
+        "1": "One too many. A common slip is E: its top matches its bottom, but its **left** does not match its right."
+      },
+      "solution": [
+        "Seen from behind, left and right swap. A letter survives only if it has a vertical line of symmetry.",
+        "**U**, **O** and **A** do. P, G, F, R, S, L, E do not.",
+        "That makes **3** → **(A)**."
+      ],
+      "idea": "Mirror test: fold the letter down the middle, left onto right."
+    },
+    {
+      "id": "g11",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q11",
+      "skillLabel": "Coordinates",
+      "skill": "B",
+      "text": "The coordinates of *R* are (2, 6), as shown. After which of these translations will *R* move to the point (7, 0)?",
+      "choices": [
+        "right 9, down 6",
+        "left 5, up 6",
+        "right 6, down 5",
+        "left 6, down 5",
+        "right 5, down 6"
+      ],
+      "answer": 4,
+      "hints": [
+        "Handle across (x) and up/down (y) separately.",
+        "x goes from 2 to 7. y goes from 6 to 0.",
+        "7 − 2 = 5 to the right. 6 − 0 = 6 down."
+      ],
+      "traps": {
+        "2": "The two numbers are swapped: 5 is the sideways move and 6 is the downward move.",
+        "0": "9 is 2 + 7. The move is the **difference**, 7 − 2.",
+        "1": "That goes the opposite way: it undoes the move we want."
+      },
+      "solution": [
+        "x: 2 → 7 is **right 5**.",
+        "y: 6 → 0 is **down 6** → **(E)**."
+      ],
+      "idea": "A move is end − start, one direction at a time.",
+      "figure": {
+        "type": "pointR"
+      }
+    },
+    {
+      "id": "g12",
+      "difficulty": "easy",
+      "source": "Gauss 2025, Grade 7 — Q12",
+      "skillLabel": "Common multiples",
+      "skill": "B",
+      "text": "A train stops at Waterloo Station every 3 minutes. A bus stops at Waterloo Station every 5 minutes. A train and a bus both stop at Waterloo Station at 6:25 a.m. The next time that a train and a bus both stop at Waterloo Station at the same time is",
+      "choices": [
+        "6:28 a.m.",
+        "6:30 a.m.",
+        "6:33 a.m.",
+        "6:40 a.m.",
+        "6:55 a.m."
+      ],
+      "answer": 3,
+      "hints": [
+        "How many minutes after 6:25 does each one come?",
+        "Train: 3, 6, 9, 12, 15 … Bus: 5, 10, 15 …",
+        "The first number in both lists is the answer in minutes. Add it to 6:25."
+      ],
+      "traps": {
+        "0": "At 6:28 only the train is there.",
+        "1": "At 6:30 only the bus is there: 5 is not a multiple of 3.",
+        "2": "3 + 5 = 8 minutes, but 8 is not a multiple of 3 or of 5.",
+        "4": "30 minutes works, but they already met before that."
+      },
+      "solution": [
+        "We need the smallest number that is a multiple of both 3 and 5: 15.",
+        "6:25 + 15 minutes = **6:40 a.m.** → **(D)**."
+      ],
+      "idea": "“Together again” → least common multiple.",
+      "explorer": {
+        "type": "trainbus"
+      }
+    },
+    {
+      "id": "g13",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q13",
+      "skillLabel": "Cycles",
+      "skill": "B",
+      "text": "The numbers 2, 0, 2, 5 are repeated to form the pattern 2, 0, 2, 5, 2, 0, 2, 5, … If a total of 50 numbers are written, how many times will the number 5 appear?",
+      "choices": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "25"
+      ],
+      "answer": 2,
+      "hints": [
+        "How long is one block, and how many 5s are in it?",
+        "Each block of 4 numbers has one 5. How many full blocks fit in 50?",
+        "50 = 12 × 4 + 2. What are the 2 leftover numbers?"
+      ],
+      "traps": {
+        "3": "50 ÷ 4 = 12.5, but do not round up: the 2 leftover numbers are 2 and 0, not a 5.",
+        "4": "25 is half of 50. It is the **2** that fills half of each block, not the 5."
+      },
+      "solution": [
+        "One block = 4 numbers with one 5.",
+        "50 ÷ 4 = 12 blocks, remainder 2. The leftovers are 2, 0: no extra 5.",
+        "So 5 appears **12** times → **(C)**."
+      ],
+      "idea": "Count full cycles, then look at the leftovers one by one."
+    },
+    {
+      "id": "g14",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q14",
+      "skillLabel": "Fractions",
+      "skill": "B",
+      "text": "What number goes in the box so that [[28/32]] + [[1/□]] = 1?",
+      "choices": [
+        "24",
+        "−3",
+        "7",
+        "16",
+        "8"
+      ],
+      "answer": 4,
+      "hints": [
+        "How much is missing from 28/32 to make a whole?",
+        "1 = 32/32, so 4/32 is missing.",
+        "Simplify 4/32 so that the top is 1."
+      ],
+      "traps": {},
+      "solution": [
+        "The missing piece is [[32/32]] − [[28/32]] = [[4/32]].",
+        "[[4/32]] = [[1/8]], so the box is **8** → **(E)**."
+      ],
+      "idea": "Find the missing piece first, then simplify."
+    },
+    {
+      "id": "g15",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q15",
+      "skillLabel": "Probability",
+      "skill": "B",
+      "text": "Two standard six-sided dice are rolled. If the two numbers on the top faces are added, which of the following sums is least likely?",
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 4,
+      "hints": [
+        "Which sum can be made in the fewest ways?",
+        "Count ordered rolls: 10 = 4+6, 5+5, 6+4.",
+        "How many ways make 11?"
+      ],
+      "traps": {
+        "0": "7 is the **most** likely sum: 6 different rolls make it.",
+        "3": "10 has 3 ways. One of the choices has only 2."
+      },
+      "solution": [
+        "Ways to make each sum: 7 → 6, 8 → 5, 9 → 4, 10 → 3, 11 → 2 (5+6 and 6+5).",
+        "Fewest ways: **11** → **(E)**."
+      ],
+      "idea": "Likely = many ways. The middle sum (7) is the easiest; the ends are the hardest.",
+      "explorer": {
+        "type": "dice"
+      }
+    },
+    {
+      "id": "g16",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q16",
+      "skillLabel": "Place value",
+      "skill": "B",
+      "text": "Each of the digits 7, 1, 3, 6, 8, and 2 is placed into one of the squares below to make an expression containing three 2-digit numbers.<div style=\"font-size:26px;margin:8px 0;letter-spacing:2px\">▢▢ + ▢▢ − ▢▢</div>When the first two 2-digit numbers are added and the third is subtracted, the greatest possible result is",
+      "choices": [
+        "139",
+        "145",
+        "147",
+        "149",
+        "138"
+      ],
+      "answer": 2,
+      "hints": [
+        "Which places matter most: tens or ones?",
+        "Biggest digits in the tens of the numbers you add; smallest digit in the tens of the number you subtract.",
+        "Tens: 8 and 7, minus 1. Ones: 6 and 3, minus 2."
+      ],
+      "traps": {},
+      "solution": [
+        "Make the subtracted number as small as possible: 12.",
+        "Tens of the added numbers: 8 and 7. Ones: 6 and 3.",
+        "86 + 73 − 12 = 159 − 12 = **147** → **(C)**."
+      ],
+      "idea": "Put digits where they count the most: big in the added tens, small in the subtracted tens."
+    },
+    {
+      "id": "g17",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q17",
+      "skillLabel": "Percent",
+      "skill": "B",
+      "text": "Savanah tossed a fair coin some number of times and 50% of those tosses resulted in tails. She then tossed the coin one final time and the result was tails. If 60% of all tosses resulted in tails, how many tosses did she make in total?",
+      "choices": [
+        "3",
+        "9",
+        "8",
+        "5",
+        "10"
+      ],
+      "answer": 3,
+      "hints": [
+        "Try the choices! The total includes the final toss.",
+        "Before the last toss the number of tosses is even, because exactly half were tails.",
+        "Total 5: 4 tosses first, 2 tails, then 1 more tail. What percent is that?"
+      ],
+      "traps": {
+        "0": "Total 3: first 2 tosses with 1 tail, then 2 tails out of 3 = about 67%.",
+        "1": "Total 9: first 8 tosses with 4 tails, then 5 out of 9 = about 56%.",
+        "2": "Total 8 means 7 tosses before the last, and half of 7 is not whole.",
+        "4": "Total 10 means 9 tosses before the last, and half of 9 is not whole."
+      },
+      "solution": [
+        "The total minus 1 must be even, so the total is 3, 5 or 9.",
+        "Total 5: 4 tosses with 2 tails, then one more tail: 3 out of 5 = 60% ✔.",
+        "She made **5** tosses → **(D)**."
+      ],
+      "idea": "With choices in front of you, test them: it is a real strategy."
+    },
+    {
+      "id": "g18",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q18",
+      "skillLabel": "Angles",
+      "skill": "B",
+      "text": "Four of the angle measurements 62°, 85°, 99°, 108°, 114° are the measures of the angles in the same quadrilateral. Which angle measure is not?",
+      "choices": [
+        "62°",
+        "85°",
+        "99°",
+        "108°",
+        "114°"
+      ],
+      "answer": 3,
+      "hints": [
+        "What do the four angles of a quadrilateral add to?",
+        "Add all FIVE numbers. How much more than 360° is it?",
+        "62 + 85 + 99 + 108 + 114 = 468."
+      ],
+      "traps": {},
+      "solution": [
+        "The four angles add to 360°.",
+        "All five add to 468°. The extra one is 468 − 360 = **108°** → **(D)**."
+      ],
+      "idea": "Add everything, then the extra amount is the odd one out."
+    },
+    {
+      "id": "g19",
+      "difficulty": "medium",
+      "source": "Gauss 2025, Grade 7 — Q19",
+      "skillLabel": "Number types",
+      "skill": "B",
+      "text": "Ten students each receive a card numbered with a different integer from 10 to 19. The students are each given the checklist shown and they check off each box that describes their number. How many students check off exactly two boxes?",
+      "choices": [
+        "10",
+        "9",
+        "8",
+        "7",
+        "6"
+      ],
+      "answer": 1,
+      "hints": [
+        "Every number here is odd or even. That is one box for everybody.",
+        "Every number here is also prime or composite. That is a second box.",
+        "Who gets a third box?"
+      ],
+      "traps": {
+        "0": "Everyone checks **at least** two boxes, but one number is also a perfect square, so it checks three."
+      },
+      "solution": [
+        "Odd or even: exactly 1 box each. Prime or composite: exactly 1 box each. So everyone has 2 already.",
+        "Only 16 = 4 × 4 is a perfect square, so 16 has 3 boxes.",
+        "10 − 1 = **9** → **(B)**."
+      ],
+      "idea": "Look for boxes that come in pairs (odd/even, prime/composite), then find the exception.",
+      "figure": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "g20",
+      "difficulty": "medium-hard",
+      "source": "Gauss 2025, Grade 7 — Q20",
+      "skillLabel": "Geometry",
+      "skill": "B",
+      "text": "In the diagram, ∠*PQR* = ∠*QRS* = ∠*TPQ* = 60°. Also, *PT* is parallel to *SR* and *TS* is parallel to *QR*. If *PQ* = 10 cm and *TS* = 6 cm, the perimeter of figure *PQRST* is",
+      "choices": [
+        "42 cm",
+        "36 cm",
+        "40 cm",
+        "38 cm",
+        "44 cm"
+      ],
+      "answer": 0,
+      "hints": [
+        "Two angles of 60° at P and Q… what triangle could be hiding there?",
+        "Extend PT down until it hits QR at X. Triangle PQX is equilateral with sides of 10, and TSRX is a parallelogram.",
+        "XR = TS = 6 and TX = SR. So PT + SR = PX = 10."
+      ],
+      "traps": {},
+      "solution": [
+        "Extend *PT* to meet *QR* at *X*. Triangle *PQX* has two 60° angles, so it is equilateral: *QX* = *PX* = 10.",
+        "*TSRX* is a parallelogram, so *XR* = *TS* = 6 and *SR* = *TX*.",
+        "*QR* = 10 + 6 = 16, and *PT* + *SR* = *PT* + *TX* = 10.",
+        "Perimeter = 10 + 16 + 10 + 6 = **42 cm** → **(A)**."
+      ],
+      "idea": "60° angles? Hunt for an equilateral triangle and draw the missing line.",
+      "figure": {
+        "type": "trap20"
+      },
+      "explorer": {
+        "type": "trap20",
+        "solved": true
+      }
+    },
+    {
+      "id": "g21",
+      "difficulty": "medium-hard",
+      "source": "Gauss 2025, Grade 7 — Q21",
+      "skillLabel": "Circles & mean",
+      "skill": "C",
+      "text": "Three circles have radii 1 cm, 5 cm, and *x* cm. If the mean (average) area of the three circles is 30π cm², the value of *x* is",
+      "choices": [
+        "64",
+        "5",
+        "24",
+        "8",
+        "2"
+      ],
+      "answer": 3,
+      "hints": [
+        "Work with the total. What do the three areas add to?",
+        "Total = 3 × 30π = 90π. The areas are 1π, 25π and x²π.",
+        "x² = 90 − 1 − 25."
+      ],
+      "traps": {
+        "0": "64 is *x*². One more step: which number times itself is 64?",
+        "2": "1 + 5 + 24 = 30, but that adds **radii**. The 30π is a mean of areas, so square each radius first."
+      },
+      "solution": [
+        "Total area = 3 × 30π = 90π.",
+        "1² + 5² + *x*² = 90, so *x*² = 90 − 26 = 64.",
+        "*x* = **8** → **(D)**."
+      ],
+      "idea": "Mean → work with the total. Circle area = π × radius × radius."
+    },
+    {
+      "id": "g22",
+      "difficulty": "medium-hard",
+      "source": "Gauss 2025, Grade 7 — Q22",
+      "skillLabel": "Probability",
+      "skill": "C",
+      "text": "Each of three doors is painted one colour: either black or white or gold. Each colour is equally likely to be chosen for each door. What is the probability that at least one colour is not used?",
+      "choices": [
+        "[[7/9]]",
+        "[[5/9]]",
+        "[[20/27]]",
+        "[[2/9]]",
+        "[[2/3]]"
+      ],
+      "answer": 0,
+      "hints": [
+        "“At least one” is a clue: count the opposite.",
+        "The opposite is: all three colours ARE used. How many ways?",
+        "All colourings: 3 × 3 × 3 = 27. All different: 3 × 2 × 1 = 6."
+      ],
+      "traps": {
+        "3": "2/9 is the chance that **all three** colours are used. We want the opposite."
+      },
+      "solution": [
+        "All colourings: 3 × 3 × 3 = 27.",
+        "All three colours used: 3 × 2 × 1 = 6 ways.",
+        "At least one colour missing: 27 − 6 = 21 ways, so [[21/27]] = **[[7/9]]** → **(A)**."
+      ],
+      "idea": "“At least one…” → count the opposite and subtract."
+    },
+    {
+      "id": "g23",
+      "difficulty": "hard",
+      "source": "Gauss 2025, Grade 7 — Q23",
+      "skillLabel": "Divisibility",
+      "skill": "C",
+      "text": "Suppose *a*, *b* and *c* are the last three digits of the six-digit integer *N* = 111 *abc*. If *N* is divisible by 18, how many possibilities are there for *N*?",
+      "choices": [
+        "50",
+        "55",
+        "56",
+        "110",
+        "112"
+      ],
+      "answer": 2,
+      "hints": [
+        "N is somewhere from 111 000 to 111 999. You are counting multiples of 18.",
+        "Find the first multiple of 18 in that range. (Digit sum must be a multiple of 9, and N must be even.)",
+        "First: 111 006. Last: 111 996. How many steps of 18 between them?"
+      ],
+      "traps": {
+        "1": "(111 996 − 111 006) ÷ 18 = 55 counts the **steps**. Numbers on the list = steps + 1.",
+        "3": "110 steps is what steps of 9 give. *N* must also be even.",
+        "4": "That is about how many multiples of **9** there are. *N* must also be even."
+      },
+      "solution": [
+        "Divisible by 18 = even, and digit sum divisible by 9.",
+        "First one from 111 000 up: 111 006 (digits add to 9, even). Last: 111 996 (digits add to 27, even).",
+        "Steps of 18: 990 ÷ 18 = 55, so there are 55 + 1 = **56** numbers → **(C)**."
+      ],
+      "idea": "Counting a list: (last − first) ÷ step + 1. Don’t forget the + 1."
+    },
+    {
+      "id": "g24",
+      "difficulty": "hard",
+      "source": "Gauss 2025, Grade 7 — Q24",
+      "skillLabel": "Logic puzzle",
+      "skill": "C",
+      "text": "In the diagram, each row, each column, and each shape shown by the thick lines must contain the letters A, B, C, D, and E. If each square contains exactly one letter, what letter must be placed in the shaded square?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": 1,
+      "hints": [
+        "Compare the first column with the shape that covers most of it. What must be in the bottom-left corner?",
+        "The same trick works for the top row (top-left corner = A) and the bottom row (the square above it that belongs to its shape = E).",
+        "You now know the shaded square is not A, C or E. Fill in the middle shape next."
+      ],
+      "traps": {
+        "2": "The shape on the left already has its C. (So C goes in the bottom-left corner.)",
+        "0": "The top-left corner must be A, and it is in the same column.",
+        "4": "The square to the right of the shaded one must be E, and it is in the same row.",
+        "3": "So close: it comes down to B or D. Fill in the top row: its last letter tells you which."
+      },
+      "solution": [
+        "**Compare a line with its shape.** The left shape = column 1 without its bottom square, plus the C. So the bottom-left corner is C. In the same way the top-left corner is A, and the square next to the shaded one is E.",
+        "**Middle shape:** the square left of D can only be B. The others are A, C, E: E goes in row 3, then row 4 has A, C.",
+        "**Row 2** is then E, B, D, A, C. Column 1 is A, E, ?, ?, C: the shaded square is B or D.",
+        "**Top row:** A, D, C, E, B. Its last letter, B, must also be the letter in row 3, column 4 (same compare trick on the right side). So row 3 has its B already and starts with D.",
+        "The shaded square is **B** → **(B)**."
+      ],
+      "idea": "Compare a row or column with a shape that nearly matches it: the leftover squares must be equal.",
+      "figure": {
+        "type": "sudoku"
+      },
+      "explorer": {
+        "type": "sudoku",
+        "solved": true
+      }
+    },
+    {
+      "id": "g25",
+      "difficulty": "hard",
+      "source": "Gauss 2025, Grade 7 — Q25",
+      "skillLabel": "Number grids",
+      "skill": "C",
+      "text": "In an *arithmetic grid*, adjacent numbers increase by a fixed integer *a* > 0 moving left to right within each row. Also, adjacent numbers increase by a fixed integer *b* > 0 moving top to bottom within each column. For example, the grid shown is a 3 × 3 arithmetic grid with *a* = 2 and *b* = 5. Suppose that an 8 × 8 arithmetic grid has a 1 in the top left corner, and a number less than 75 in the bottom right corner. How many such grids have a 45 somewhere in column 5?",
+      "choices": [
+        "6",
+        "3",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": 0,
+      "hints": [
+        "To reach the bottom-right corner you take 7 steps right and 7 down: 1 + 7a + 7b < 75. What does that say about a + b?",
+        "Column 5 is 4 steps right. A 45 there means 4a + (some steps down) × b = 44, with 0 to 7 steps down.",
+        "a + b is at most 10. Try a = 1, 2, 3 … and see which b works."
+      ],
+      "traps": {},
+      "solution": [
+        "Corner: 7(*a* + *b*) < 74, so *a* + *b* ≤ 10.",
+        "45 in column 5: 4*a* + *k* × *b* = 44, where *k* (steps down) is 0 to 7.",
+        "Try each *a*: *a*=1: 40 = 5 × 8 ✔ · *a*=2: 36 = 6 × 6 ✔ · *a*=3: 32 needs *b* ≤ 7 and *k* ≤ 7 ✘ · *a*=4: 28 = 7 × 4 ✔ · *a*=5: 24 = 6 × 4 ✔.",
+        "*a*=6: 20 = 5 × 4 ✔ · *a*=7: 16 needs *b* ≤ 3 ✘ · *a*=8: 12 = 6 × 2 ✔ · *a*=9: 8 needs *b* = 1 but then *k* = 8 ✘.",
+        "That is **6** grids → **(A)**."
+      ],
+      "idea": "Turn “somewhere in column 5” into an equation, then list the cases in order.",
+      "figure": {
+        "type": "agrid"
+      },
+      "explorer": {
+        "type": "gridmaker"
+      }
+    }
+  ]
+}

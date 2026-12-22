@@ -168,8 +168,8 @@ class ServerTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0], 200)
         _, home, _ = self.get("/")
-        order = [home.index(f'/week/{i}/"') for i in ("week12", "week11", "week10", "cjmc2024", "week09", "cjmc2021-exam2", "week08", "week07")]
-        self.assertEqual(order, sorted(order))                         # week 10, 9.5 exam, week 9, the 8.5 exam, week 8, week 7
+        order = [home.index(f'/week/{i}/"') for i in ("week15", "gauss2025-g7", "amc8-2025", "amc8-2022", "week14", "cjmc2026", "week13", "week12", "week11", "week10", "cjmc2024", "week09", "cjmc2021-exam2", "week08", "week07")]
+        self.assertEqual(order, sorted(order))                         # newest first; past exams sit between weeks
         self.assertIn("Exam 2", home)
         self.assertIn("Exam 3", home)
 
@@ -329,6 +329,14 @@ class ServerTests(unittest.TestCase):
             self.assertIn('"answer"', self.get("/week/week14/homework")[1])
         finally:
             server.datetime = real
+
+    @at(2026, 12, 23)
+    def test_week15_homework_is_held_back_until_sunday_27_december(self):
+        _, body, _ = self.get("/week/week15/homework")
+        data = json.loads(body.split('id="quiz-data" type="application/json">')[1].split("</script>")[0].replace("<\\/", "</"))
+        self.assertEqual(data["locked"]["label"], "Sunday 27 December")
+        for secret in ('"answer"', '"traps"', '"solution"'):
+            self.assertNotIn(secret, json.dumps(data))
 
     def test_aqjm_every_problem_has_an_english_version(self):
         data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))
@@ -536,6 +544,37 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(len(data["questions"]), 15)
         self.assertEqual(sum(g["points"] * sum(1 for q in data["questions"] if q["skill"] == g["id"]) for g in data["groups"]), 80)
         self.assertEqual([g["points"] for g in data["groups"]], [5, 5, 6])
+
+    def test_answer_keys_of_the_newer_units(self):
+        # the PDFs come without keys: these were worked out while building the units, most of them by brute force
+        keys = {
+            ("gauss2025-g7", "exercises"): "CEABCCDECA" "EDCEECDDBA" "DACBA",
+            ("amc8-2022", "exercises"): "ADEECCBBBE" "DBDDCBBCCD" "CADCE",
+            ("amc8-2025", "exercises"): "BBCBCCDABD" "CCAECCDBDA" "ADBEB",
+            ("week15", "homework"): "EACBCAADBCA",
+        }
+        for (unit, name), key in keys.items():
+            with self.subTest(unit=unit):
+                data = json.loads((ROOT / "weeks" / unit / f"{name}.json").read_text(encoding="utf-8"))
+                self.assertEqual("".join("ABCDE"[q["answer"]] for q in data["questions"]), key)
+
+    def test_exam_scoring_rules(self):
+        for unit, top, minutes, blank, blank_max in (("gauss2025-g7", 150, 60, 2, 10), ("amc8-2022", 25, 40, 0, None), ("amc8-2025", 25, 40, 0, None)):
+            with self.subTest(unit=unit):
+                data = json.loads((ROOT / "weeks" / unit / "exercises.json").read_text(encoding="utf-8"))
+                points = {g["id"]: g["points"] for g in data["groups"]}
+                self.assertEqual(sum(points[q["skill"]] for q in data["questions"]), top)
+                self.assertEqual((data["exam"]["minutes"], data["exam"]["blank"], data["exam"].get("blankMax")), (minutes, blank, blank_max))
+
+    def test_picture_choices_and_figures_have_a_widget(self):
+        for path in (ROOT / "weeks").glob("*/*.json"):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            js = path.parent / "figures.js"
+            code = js.read_text(encoding="utf-8") if js.is_file() else ""
+            for q in data.get("questions", []):
+                for w in [q.get("figure"), q.get("explorer"), *q.get("choices", [])]:
+                    if isinstance(w, dict):
+                        self.assertIn(f"MC.widgets.{w['type']} =", code, f"{path.parent.name} {q['id']}")
 
     def test_checker_catches_bad_answer_index(self):
         bad = {"questions": [{"id": "q", "text": "t", "choices": ["a", "b"], "answer": 5, "difficulty": "easy", "hints": ["h"], "solution": ["s"]}]}

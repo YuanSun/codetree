@@ -1,0 +1,896 @@
+{
+  "eyebrow": "AMC 8 · 2022",
+  "title": "Question Bank — AMC 8 2022",
+  "intro": "All 25 questions of the 2022 AMC 8. Try each one on paper first; use the hints only when stuck.",
+  "exam": {
+    "title": "AMC 8 2022 — Mock Exam",
+    "intro": "Sit the real 2022 paper the way you would on contest day: 25 questions, 40 minutes, no hints. Afterwards every question has a full solution.",
+    "minutes": 40,
+    "blank": 0,
+    "guess": "so **always answer**, even if you have to guess. Rule out what you can first.",
+    "review": "practice",
+    "rules": [
+      "📵 No phones or calculators. Pencil, scrap paper and a ruler are fine.",
+      "🏃 About **1½ minutes a question**. The questions get harder: if one eats your time, skip it, finish the others, then come back."
+    ]
+  },
+  "groups": [
+    {
+      "id": "1",
+      "label": "Q1–10",
+      "emoji": "🌱",
+      "color": "#3b82f6",
+      "points": 1
+    },
+    {
+      "id": "2",
+      "label": "Q11–20",
+      "emoji": "🧗",
+      "color": "#10b981",
+      "points": 1
+    },
+    {
+      "id": "3",
+      "label": "Q21–25",
+      "emoji": "🏆",
+      "color": "#f59e0b",
+      "points": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "a01",
+      "difficulty": "easy",
+      "source": "AMC 8 2022 — Q1",
+      "skillLabel": "Area",
+      "skill": "1",
+      "text": "The Math Team designed a logo shaped like a multiplication symbol, shown below on a grid of 1-inch squares. What is the area of the logo in square inches?",
+      "choices": [
+        "10",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 0,
+      "hints": [
+        "Count whole squares first, then deal with the slanted parts.",
+        "Every slanted edge cuts a grid square exactly in half.",
+        "4 whole squares in the middle, plus the half squares around them. Count the halves."
+      ],
+      "traps": {},
+      "solution": [
+        "4 whole squares in the centre.",
+        "12 half squares around them: 12 × ½ = 6.",
+        "4 + 6 = **10** → **(A)**."
+      ],
+      "idea": "On a grid: whole squares + half squares ÷ 2.",
+      "figure": {
+        "type": "logo"
+      }
+    },
+    {
+      "id": "a02",
+      "difficulty": "easy",
+      "source": "AMC 8 2022 — Q2",
+      "skillLabel": "New operations",
+      "skill": "1",
+      "text": "Consider these two operations:<div style='font-size:22px;margin:8px 0'>*a* ◆ *b* = *a*² − *b*²<br>*a* ★ *b* = (*a* − *b*)²</div>Compute the value:<div style='font-size:22px;margin:8px 0'>(5 ◆ 3) ★ 6</div>",
+      "choices": [
+        "−20",
+        "4",
+        "16",
+        "100",
+        "220"
+      ],
+      "answer": 3,
+      "hints": [
+        "The symbols are just recipes. Brackets first: which recipe is ◆?",
+        "5 ◆ 3 = 5² − 3² = 25 − 9.",
+        "You get 16. Now use the ★ recipe: (16 − 6)²."
+      ],
+      "traps": {
+        "0": "−20 comes from swapping the two recipes: (5 − 3)² = 4, then 4² − 6². Check which symbol is which.",
+        "2": "16 is 5 ◆ 3. There is still a ★ 6 to do.",
+        "4": "220 = 16² − 6² uses ◆ twice. The second symbol is ★."
+      },
+      "solution": [
+        "5 ◆ 3 = 25 − 9 = 16.",
+        "16 ★ 6 = (16 − 6)² = 10² = **100** → **(D)**."
+      ],
+      "idea": "A strange symbol is a recipe: copy the recipe, put the numbers in."
+    },
+    {
+      "id": "a03",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q3",
+      "skillLabel": "Factors",
+      "skill": "1",
+      "text": "When three positive integers *a*, *b*, and *c* are multiplied together, their product is 100. Suppose *a* < *b* < *c*. In how many ways can the numbers be chosen?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 4,
+      "hints": [
+        "List the factors of 100: 1, 2, 4, 5, 10, 20, 25, 50, 100.",
+        "Go in order: first all the ways with a = 1, then a = 2 …",
+        "With a = 1: b × c = 100 with b < c and b bigger than 1. With a = 2: b × c = 50."
+      ],
+      "traps": {
+        "3": "There are three ways with *a* = 1. Did you also try *a* = 2?"
+      },
+      "solution": [
+        "*a* = 1: 1×2×50, 1×4×25, 1×5×20 (not 1×10×10: the numbers must be different).",
+        "*a* = 2: 2×5×10. *a* = 4: 25 = *b* × *c* has no pair with 4 < *b* < *c*.",
+        "Total: **4** ways → **(E)**."
+      ],
+      "idea": "List in order of the smallest number, so nothing is missed or counted twice."
+    },
+    {
+      "id": "a04",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q4",
+      "skillLabel": "Reflections",
+      "skill": "1",
+      "text": "The letter **M** in the figure below is first reflected over the line *q* and then reflected over the line *p*. What is the resulting image?",
+      "choices": [
+        {
+          "type": "mlines",
+          "x": 65,
+          "y": -26,
+          "rot": -90
+        },
+        {
+          "type": "mlines",
+          "x": -26,
+          "y": 65,
+          "rot": 90
+        },
+        {
+          "type": "mlines",
+          "x": -65,
+          "y": 26,
+          "rot": -90
+        },
+        {
+          "type": "mlines",
+          "x": -26,
+          "y": -65,
+          "rot": 180
+        },
+        {
+          "type": "mlines",
+          "x": 65,
+          "y": -26,
+          "rot": 90
+        }
+      ],
+      "answer": 4,
+      "hints": [
+        "Do one mirror at a time. q is the slanted line: where does M land after the first flip?",
+        "Flipping over q swaps “across” and “up”: M goes from high-up-near-the-middle to far-right-just-above p. Its top now points right.",
+        "Now flip over p (the horizontal line): it moves just below p, and its top still points right."
+      ],
+      "traps": {
+        "0": "The place is right, but the letter faces the wrong way. Follow the **top** of the M through both flips.",
+        "2": "That is what you get when you reflect over *p* first and *q* second. The order matters.",
+        "3": "That is a half turn. Follow the two mirrors one at a time."
+      },
+      "solution": [
+        "Over *q* (slanted): M lands on the right, just above *p*, and its top now points **right**.",
+        "Over *p* (horizontal): it moves to just **below** *p*. Up and down swap, but the top still points right.",
+        "That picture is **(E)**."
+      ],
+      "idea": "Two flips: draw the middle step, and track which way the top points.",
+      "figure": {
+        "type": "mlines",
+        "x": 26,
+        "y": 65,
+        "rot": 0,
+        "w": 230
+      },
+      "explorer": {
+        "type": "mflip"
+      }
+    },
+    {
+      "id": "a05",
+      "difficulty": "easy",
+      "source": "AMC 8 2022 — Q5",
+      "skillLabel": "Ages",
+      "skill": "1",
+      "text": "Anna and Bella are celebrating their birthdays together. Five years ago, when Bella turned 6 years old, she received a newborn kitten as a birthday present. Today the sum of the ages of the two children and the kitten is 30 years. How many years older than Bella is Anna?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "hints": [
+        "How old are Bella and the kitten **today**?",
+        "Bella: 6 + 5 = 11. Kitten: 0 + 5 = 5.",
+        "Anna = 30 − 11 − 5."
+      ],
+      "traps": {},
+      "solution": [
+        "Today Bella is 11 and the kitten is 5.",
+        "Anna is 30 − 11 − 5 = 14.",
+        "14 − 11 = **3** years older → **(C)**."
+      ],
+      "idea": "Bring everyone to the same moment (today) before adding."
+    },
+    {
+      "id": "a06",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q6",
+      "skillLabel": "Number line",
+      "skill": "1",
+      "text": "Three positive integers are equally spaced on a number line. The middle number is 15 and the largest number is 4 times the smallest number. What is the smallest of these three numbers?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "hints": [
+        "The middle of equally spaced numbers is halfway between the two ends.",
+        "So smallest + largest = 2 × 15 = 30.",
+        "Smallest + 4 × smallest = 30."
+      ],
+      "traps": {
+        "0": "4 and 16 have 10 in the middle, not 15.",
+        "1": "5 and 20 have 12.5 in the middle, not 15.",
+        "3": "7 and 28 have 17.5 in the middle, not 15.",
+        "4": "8 and 32 have 20 in the middle, not 15."
+      },
+      "solution": [
+        "Smallest + largest = 2 × 15 = 30.",
+        "Largest = 4 × smallest, so 5 × smallest = 30.",
+        "Smallest = **6** (6, 15, 24) → **(C)**."
+      ],
+      "idea": "Equally spaced → the middle is the average of the ends."
+    },
+    {
+      "id": "a07",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q7",
+      "skillLabel": "Rates",
+      "skill": "1",
+      "text": "When the World Wide Web first became popular in the 1990s, download speeds reached a maximum of about 56 kilobits per second. Approximately how many minutes would the download of a 4.2-megabyte song have taken at that speed? (Note that there are 8000 kilobits in a megabyte.)",
+      "choices": [
+        "0.6",
+        "10",
+        "1800",
+        "7200",
+        "36000"
+      ],
+      "answer": 1,
+      "hints": [
+        "Change megabytes to kilobits first.",
+        "4.2 × 8000 = 33 600 kilobits. At 56 per second, how many seconds?",
+        "33 600 ÷ 56 = 600 seconds. The question wants minutes."
+      ],
+      "traps": {
+        "4": "36 000 = 600 × 60. Going from seconds to minutes, you **divide** by 60."
+      },
+      "solution": [
+        "4.2 × 8000 = 33 600 kilobits.",
+        "33 600 ÷ 56 = 600 seconds.",
+        "600 ÷ 60 = **10 minutes** → **(B)**."
+      ],
+      "idea": "Same units first; then check which unit the question wants."
+    },
+    {
+      "id": "a08",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q8",
+      "skillLabel": "Fractions",
+      "skill": "1",
+      "text": "What is the value of:<div style='font-size:22px;margin:8px 0'>[[1/3]] · [[2/4]] · [[3/5]] ⋯ [[18/20]] · [[19/21]] · [[20/22]]</div>",
+      "choices": [
+        "[[1/462]]",
+        "[[1/231]]",
+        "[[1/132]]",
+        "[[2/213]]",
+        "[[1/22]]"
+      ],
+      "answer": 1,
+      "hints": [
+        "Do not multiply it all out! What appears on the top AND on the bottom?",
+        "Tops: 1 to 20. Bottoms: 3 to 22. Everything from 3 to 20 cancels.",
+        "Left on top: 1 × 2. Left on the bottom: 21 × 22."
+      ],
+      "traps": {
+        "0": "1/462 forgets the **2** that is left on top.",
+        "4": "The 21 on the bottom does not cancel either: the tops stop at 20."
+      },
+      "solution": [
+        "Tops: 1, 2, 3, …, 20. Bottoms: 3, 4, …, 22. The numbers 3 to 20 cancel.",
+        "[[1 × 2/21 × 22]] = [[2/462]] = **[[1/231]]** → **(B)**."
+      ],
+      "idea": "A long product of fractions → cancel, and see what survives at the two ends."
+    },
+    {
+      "id": "a09",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q9",
+      "skillLabel": "Halving",
+      "skill": "1",
+      "text": "A cup of boiling water (212°F) is placed to cool in a room whose temperature remains constant at 68°F. Suppose the difference between the water temperature and the room temperature is halved every 5 minutes. What is the water temperature, in degrees Fahrenheit, after 15 minutes?",
+      "choices": [
+        "77",
+        "86",
+        "92",
+        "98",
+        "104"
+      ],
+      "answer": 1,
+      "hints": [
+        "What gets halved: the temperature, or the **difference** with the room?",
+        "The difference starts at 212 − 68 = 144. How many halvings in 15 minutes?",
+        "144 → 72 → 36 → 18. Now add the room temperature back."
+      ],
+      "traps": {
+        "4": "104 = 68 + 36 is after only 2 halvings (10 minutes).",
+        "0": "77 = 68 + 9 is after 4 halvings (20 minutes)."
+      },
+      "solution": [
+        "Difference: 212 − 68 = 144.",
+        "15 minutes = 3 halvings: 144 → 72 → 36 → 18.",
+        "Water = 68 + 18 = **86°F** → **(B)**."
+      ],
+      "idea": "Halve the difference, then add the room temperature back."
+    },
+    {
+      "id": "a10",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q10",
+      "skillLabel": "Graphs",
+      "skill": "1",
+      "text": "One sunny day, Ling decided to take a hike in the mountains. She left her house at 8 a.m., drove at a constant speed of 45 miles per hour, and arrived at the hiking trail at 10 a.m. After hiking for 3 hours, Ling drove home at a constant speed of 60 miles per hour. Which of the following graphs best illustrates the distance between Ling’s car and her house over the course of her trip?",
+      "choices": [
+        {
+          "type": "trip",
+          "top": 90,
+          "end": 15
+        },
+        {
+          "type": "trip",
+          "top": 45,
+          "end": 15
+        },
+        {
+          "type": "trip",
+          "top": 45,
+          "end": 14.5
+        },
+        {
+          "type": "trip",
+          "top": 120,
+          "end": 16
+        },
+        {
+          "type": "trip",
+          "top": 90,
+          "end": 14.5
+        }
+      ],
+      "answer": 4,
+      "hints": [
+        "How far away is the trail? She drove 2 hours at 45 miles per hour.",
+        "90 miles. So the flat part must be at 90. Which graphs are left?",
+        "Going home: 90 miles at 60 miles per hour takes 1½ hours. She leaves at 1 p.m."
+      ],
+      "traps": {
+        "0": "The height (90) is right. But at 60 mph the drive home takes 1½ hours, so she is home at 2:30, not 3:00.",
+        "1": "45 is the distance after **one** hour. She drove for two.",
+        "2": "The arrival time is right, but the trail is 2 × 45 = 90 miles away.",
+        "3": "120 miles would need 60 mph on the way there. She drove at 45 mph."
+      },
+      "solution": [
+        "Distance to the trail: 2 × 45 = 90 miles.",
+        "She hikes from 10 to 1: the car does not move, so the graph is flat at 90.",
+        "Home: 90 ÷ 60 = 1½ hours, so she arrives at 2:30 → **(E)**."
+      ],
+      "idea": "Read a trip graph in three parts: how high, how long flat, when back to 0."
+    },
+    {
+      "id": "a11",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q11",
+      "skillLabel": "Counting",
+      "skill": "2",
+      "text": "Henry the donkey has a very long piece of pasta. He takes a number of bites of pasta, each time eating 3 inches of pasta from the middle of one piece. In the end, he has 10 pieces of pasta whose total length is 17 inches. How long, in inches, was the piece of pasta he started with?",
+      "choices": [
+        "34",
+        "38",
+        "41",
+        "44",
+        "47"
+      ],
+      "answer": 3,
+      "hints": [
+        "What does one bite from the middle do to the number of pieces?",
+        "Each bite adds one piece. He goes from 1 piece to 10.",
+        "9 bites of 3 inches were eaten, and 17 inches are left."
+      ],
+      "traps": {
+        "4": "47 = 17 + 10 × 3 counts 10 bites. He **started** with 1 piece, so 10 pieces means 9 bites."
+      },
+      "solution": [
+        "Each bite turns one piece into two: +1 piece. From 1 to 10 pieces takes 9 bites.",
+        "Eaten: 9 × 3 = 27 inches.",
+        "Start: 27 + 17 = **44** → **(D)**."
+      ],
+      "idea": "Cuts = pieces − 1."
+    },
+    {
+      "id": "a12",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q12",
+      "skillLabel": "Probability",
+      "skill": "2",
+      "text": "The arrows on the two spinners shown below are spun. Let the number *N* equal 10 times the number on Spinner A, added to the number on Spinner B. What is the probability that *N* is a perfect square number?",
+      "choices": [
+        "[[1/16]]",
+        "[[1/8]]",
+        "[[1/4]]",
+        "[[3/8]]",
+        "[[1/2]]"
+      ],
+      "answer": 1,
+      "hints": [
+        "N is just a two-digit number: Spinner A gives the tens, Spinner B the ones.",
+        "How many different numbers are possible? 4 × 4 = 16.",
+        "Perfect squares between 51 and 84: 64 and 81. Can the spinners make them?"
+      ],
+      "traps": {
+        "0": "One square found. There is another one: check the tens digits 5, 6, 7 and 8 again."
+      },
+      "solution": [
+        "*N* has tens digit 5, 6, 7 or 8 and ones digit 1, 2, 3 or 4: 16 equally likely numbers.",
+        "Perfect squares in that range: 64 ✔ and 81 ✔.",
+        "[[2/16]] = **[[1/8]]** → **(B)**."
+      ],
+      "idea": "10 × A + B is a two-digit number. Then list the squares.",
+      "figure": {
+        "type": "spinners"
+      }
+    },
+    {
+      "id": "a13",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q13",
+      "skillLabel": "Equations",
+      "skill": "2",
+      "text": "How many positive integers can fill the blank in the sentence below?<br><br>“One positive integer is ___ more than twice another, and the sum of the two numbers is 28.”",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 3,
+      "hints": [
+        "Call the smaller one n and the blank k. Write the other number.",
+        "The other is 2n + k. The sum is 3n + k = 28.",
+        "k = 28 − 3n must be at least 1. Which n work?"
+      ],
+      "traps": {
+        "4": "10 would include *n* = 0 (blank 28). But both numbers must be **positive**."
+      },
+      "solution": [
+        "Numbers: *n* and 2*n* + *k*. Sum: 3*n* + *k* = 28.",
+        "*k* = 28 − 3*n*: 25, 22, 19, 16, 13, 10, 7, 4, 1 for *n* = 1 to 9.",
+        "That is **9** values → **(D)**."
+      ],
+      "idea": "Translate the sentence into an equation, then count what fits."
+    },
+    {
+      "id": "a14",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q14",
+      "skillLabel": "Arrangements",
+      "skill": "2",
+      "text": "In how many ways can the letters in **BEEKEEPER** be rearranged so that two or more E’s do not appear together?",
+      "choices": [
+        "1",
+        "4",
+        "12",
+        "24",
+        "120"
+      ],
+      "answer": 3,
+      "hints": [
+        "Count the letters: how many E’s, how many others?",
+        "5 E’s and 4 others (B, K, P, R). No two E’s can touch. What must the pattern look like?",
+        "E _ E _ E _ E _ E. In how many ways can B, K, P, R fill the four gaps?"
+      ],
+      "traps": {
+        "4": "120 = 5 × 4 × 3 × 2 × 1 arranges five different things. The E’s are all the same: only the **4** other letters matter."
+      },
+      "solution": [
+        "5 E’s and only 4 other letters, so the only pattern is E _ E _ E _ E _ E.",
+        "Fill the gaps with B, K, P, R: 4 × 3 × 2 × 1 = **24** → **(D)**."
+      ],
+      "idea": "Place the letters that must stay apart first, then fill the gaps."
+    },
+    {
+      "id": "a15",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q15",
+      "skillLabel": "Scatter plot",
+      "skill": "2",
+      "text": "Laszlo went online to shop for black pepper and found thirty different black pepper options varying in weight and price, shown in the scatter plot below. In ounces, what is the weight of the pepper that offers the lowest price per ounce?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "hints": [
+        "Price per ounce = price ÷ weight. Only the lowest dot at each weight can win.",
+        "Imagine a line from the corner (0, 0) through a dot: the flatter the line, the cheaper per ounce.",
+        "Lowest dots: 1 oz for about $1.20, 2 oz for $2, 3 oz for $2.50, 4 oz for $3.90, 5 oz for $4.50. Divide."
+      ],
+      "traps": {
+        "0": "That one has the lowest **price**, but it costs about $1.20 for a single ounce.",
+        "1": "$2 ÷ 2 = $1.00 per ounce. One dot beats $1.",
+        "3": "About $3.90 ÷ 4 = $0.98 per ounce. Good, but not the best.",
+        "4": "$4.50 ÷ 5 = $0.90 per ounce. Very good, but one is lower."
+      },
+      "solution": [
+        "Compare the lowest dot at each weight.",
+        "1 oz: ≈ $1.20 · 2 oz: $1.00 · 3 oz: $2.50 ÷ 3 ≈ $0.83 · 4 oz: ≈ $0.98 · 5 oz: $0.90.",
+        "The cheapest per ounce is **3** ounces → **(C)**."
+      ],
+      "idea": "Best buy = price ÷ weight = the flattest line from the corner.",
+      "figure": {
+        "type": "pepper"
+      },
+      "explorer": {
+        "type": "pepper",
+        "line": true
+      }
+    },
+    {
+      "id": "a16",
+      "difficulty": "medium",
+      "source": "AMC 8 2022 — Q16",
+      "skillLabel": "Averages",
+      "skill": "2",
+      "text": "Four numbers are written in a row. The average of the first two is 21, the average of the middle two is 26, and the average of the last two is 30. What is the average of the first and last of the numbers?",
+      "choices": [
+        "24",
+        "25",
+        "26",
+        "27",
+        "28"
+      ],
+      "answer": 1,
+      "hints": [
+        "Work with totals, not averages.",
+        "First two add to 42, middle two to 52, last two to 60.",
+        "42 + 60 counts all four numbers. Take away the middle two."
+      ],
+      "traps": {
+        "2": "The average of 21, 26 and 30 is about 26, but the middle numbers were counted twice. Use totals."
+      },
+      "solution": [
+        "Totals: first two 42, middle two 52, last two 60.",
+        "All four: 42 + 60 = 102. First + last = 102 − 52 = 50.",
+        "Average = 50 ÷ 2 = **25** → **(B)**."
+      ],
+      "idea": "Average → work with the total."
+    },
+    {
+      "id": "a17",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q17",
+      "skillLabel": "Cycles & units digits",
+      "skill": "2",
+      "text": "If *n* is an even positive integer, the *double factorial* notation *n*!! represents the product of all the even integers from 2 to *n*. For example:<div style='font-size:22px;margin:8px 0'>8!! = 2 × 4 × 6 × 8</div>What is the units digit of the following sum?<div style='font-size:22px;margin:8px 0'>2!! + 4!! + 6!! + ⋯ + 2018!! + 2020!! + 2022!!</div>",
+      "choices": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 1,
+      "hints": [
+        "Only units digits matter. Work out the first few: 2!!, 4!!, 6!!, 8!!, 10!! …",
+        "What happens to the units digit once 10 is one of the numbers multiplied?",
+        "2!! = 2, 4!! = 8, 6!! = 48, 8!! = 384, and from 10!! on everything ends in 0."
+      ],
+      "traps": {},
+      "solution": [
+        "Units digits: 2!! → 2, 4!! → 8, 6!! → 48 → 8, 8!! → 384 → 4.",
+        "10!! and all the later ones contain × 10, so they end in 0.",
+        "2 + 8 + 8 + 4 = 22, so the units digit is **2** → **(B)**."
+      ],
+      "idea": "A scary long sum often dies out: once × 10 appears, the units digit is 0 forever."
+    },
+    {
+      "id": "a18",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q18",
+      "skillLabel": "Coordinates",
+      "skill": "2",
+      "text": "The midpoints of the four sides of a rectangle are (−3, 0), (2, 0), (5, 4), and (0, 4). What is the area of the rectangle?",
+      "choices": [
+        "20",
+        "25",
+        "40",
+        "50",
+        "80"
+      ],
+      "answer": 2,
+      "hints": [
+        "Plot the four midpoints and join them. What shape do you get?",
+        "Joining the midpoints of a rectangle gives a shape with exactly HALF the rectangle’s area.",
+        "The midpoint shape is a parallelogram with base 5 and height 4."
+      ],
+      "traps": {
+        "0": "20 is the area of the shape made by the **midpoints**. The rectangle around it is twice as big."
+      },
+      "solution": [
+        "The midpoints make a parallelogram with base 2 − (−3) = 5 and height 4: area 20.",
+        "Cut the rectangle through its midpoints: the shape inside is always half of it.",
+        "Rectangle = 2 × 20 = **40** → **(C)**."
+      ],
+      "idea": "Joining the midpoints of a rectangle gives half its area.",
+      "explorer": {
+        "type": "midrect"
+      }
+    },
+    {
+      "id": "a19",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q19",
+      "skillLabel": "Median",
+      "skill": "2",
+      "text": "Mr. Ramos gave a test to his class of 20 students. The dot plot below shows the distribution of test scores. Later Mr. Ramos discovered that there was a scoring error on one of the questions. He regraded the tests, awarding some of the students 5 extra points, which increased the median test score to 85. What is the minimum number of students who received extra points?<br><br><small>(Note that the median test score equals the average of the 2 scores in the middle if the 20 test scores are arranged in increasing order.)</small>",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "hints": [
+        "With 20 scores, the median is the average of the 10th and 11th.",
+        "Both of those must become 85. So how many scores may stay below 85?",
+        "At most 9 may stay below 85. Right now 13 are below. Who is easiest to lift?"
+      ],
+      "traps": {
+        "1": "After 3 lifts, 10 scores are still below 85, so the 10th score is 80 and the median is 82.5.",
+        "0": "After 2 lifts, 11 scores are still below 85: the 10th and 11th are both 80."
+      },
+      "solution": [
+        "Scores below 85 now: 2 + 2 + 4 + 5 = 13.",
+        "For the 10th **and** 11th scores to be 85, only 9 may be below.",
+        "Lift 13 − 9 = **4** students from 80 to 85 → **(C)**."
+      ],
+      "idea": "Median of 20 = the 10th and 11th. Count how many sit below.",
+      "figure": {
+        "type": "dotplot"
+      }
+    },
+    {
+      "id": "a20",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2022 — Q20",
+      "skillLabel": "Number puzzle",
+      "skill": "2",
+      "text": "The grid below is to be filled with integers in such a way that the sum of the numbers in each row and the sum of the numbers in each column are the same. Four numbers are missing. The number *x* in the lower left corner is larger than the other three missing numbers. What is the smallest possible value of *x*?",
+      "choices": [
+        "−1",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": 3,
+      "hints": [
+        "One row is complete. What does every row and column add to?",
+        "The sum is 12. Write the other missing numbers using x.",
+        "Middle-left = 14 − x, centre = x − 1, bottom-middle = 4 − x. x must beat them all."
+      ],
+      "traps": {
+        "2": "With *x* = 6 the middle-left number is 14 − 6 = 8, which is bigger than *x*.",
+        "1": "With *x* = 5 the middle-left number is 9, which is bigger than *x*.",
+        "4": "9 works, but the question asks for the **smallest** *x* that works."
+      },
+      "solution": [
+        "Top row: −2 + 9 + 5 = 12, so every row and column adds to 12.",
+        "Column 1: middle-left = 14 − *x*. Row 3: bottom-middle = 4 − *x*. Row 2: centre = *x* − 1.",
+        "*x* > 14 − *x* means *x* > 7. The other two are smaller than *x* then.",
+        "Smallest: *x* = **8** → **(D)**."
+      ],
+      "idea": "Find the magic sum first, then write everything with *x*.",
+      "figure": {
+        "type": "grid20"
+      }
+    },
+    {
+      "id": "a21",
+      "difficulty": "hard",
+      "source": "AMC 8 2022 — Q21",
+      "skillLabel": "Percent",
+      "skill": "3",
+      "text": "Steph scored 15 baskets out of 20 attempts in the first half of a game, and 10 baskets out of 10 attempts in the second half. Candace took 12 attempts in the first half and 18 attempts in the second. In each half, Steph scored a higher percentage of baskets than Candace. Surprisingly they ended with the same overall percentage of baskets scored. How many more baskets did Candace score in the second half than in the first?",
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "hints": [
+        "Count the attempts for each player over the whole game.",
+        "Both took 30 shots, so “same percentage” means same number of baskets: 25.",
+        "First half: Candace is below 75% of 12 = 9. Second half: below 100% of 18. Which two numbers add to 25?"
+      ],
+      "traps": {},
+      "solution": [
+        "Both players took 30 shots, so Candace also scored 25.",
+        "First half: less than 75% of 12 = 9, so at most 8. Second half: less than 18, so at most 17.",
+        "8 + 17 = 25: she needs the maximum both times.",
+        "17 − 8 = **9** → **(C)**."
+      ],
+      "idea": "Same total attempts → same percent means same count.",
+      "figure": {
+        "type": "hoops"
+      }
+    },
+    {
+      "id": "a22",
+      "difficulty": "hard",
+      "source": "AMC 8 2022 — Q22",
+      "skillLabel": "Rates & simulation",
+      "skill": "3",
+      "text": "A bus takes 2 minutes to drive from one stop to the next, and waits 1 minute at each stop to let passengers board. Zia takes 5 minutes to walk from one bus stop to the next. As Zia reaches a bus stop, if the bus is at the previous stop or has already left the previous stop, then she will wait for the bus. Otherwise she will start walking toward the next stop. Suppose the bus and Zia start at the same time toward the library, with the bus 3 stops behind. After how many minutes will Zia board the bus?",
+      "choices": [
+        "17",
+        "19",
+        "20",
+        "21",
+        "23"
+      ],
+      "answer": 0,
+      "hints": [
+        "Make a timetable. Number the stops: Zia starts at stop 0, the bus at stop −3.",
+        "The bus reaches a new stop every 3 minutes: stop −2 at 2, stop −1 at 5, stop 0 at 8, stop 1 at 11, stop 2 at 14, stop 3 at 17.",
+        "Zia is at stop 1 at minute 5, stop 2 at minute 10, stop 3 at minute 15. At each one: where is the bus?"
+      ],
+      "traps": {},
+      "solution": [
+        "Bus arrives: stop −2 at 2, −1 at 5, 0 at 8, 1 at 11, 2 at 14, 3 at 17 (then waits 1 minute each time).",
+        "Minute 5: Zia at stop 1, bus at stop −1 → walk. Minute 10: Zia at stop 2, bus between 0 and 1 → walk.",
+        "Minute 15: Zia at stop 3, the bus is at stop 2, the previous stop → **wait**.",
+        "The bus arrives at stop 3 at minute **17** → **(A)**."
+      ],
+      "idea": "Two things moving → make a timetable and check the key moments.",
+      "figure": {
+        "type": "busline"
+      },
+      "explorer": {
+        "type": "bussim"
+      }
+    },
+    {
+      "id": "a23",
+      "difficulty": "hard",
+      "source": "AMC 8 2022 — Q23",
+      "skillLabel": "Counting",
+      "skill": "3",
+      "text": "A △ or ◯ is placed in each of the nine squares in a 3 × 3 grid. Shown below is a sample configuration with three △’s in a line. How many configurations will have three △’s in a line **and** three ◯’s in a line?",
+      "choices": [
+        "39",
+        "42",
+        "78",
+        "84",
+        "96"
+      ],
+      "answer": 3,
+      "hints": [
+        "Can a △ line and a ◯ line cross? What does that say about the two lines?",
+        "They must be parallel: both rows, or both columns. (A diagonal crosses everything.) Count the rows case and double it.",
+        "Rows: one row all △, one row all ◯, and a third row. Treat “third row mixed” and “third row all the same” separately."
+      ],
+      "traps": {
+        "1": "42 counts only the rows. Columns work in just the same way.",
+        "4": "96 counts some grids twice: when two rows are all △ (or all ◯), it does not matter which one you call “the” △ row."
+      },
+      "solution": [
+        "The two lines cannot share a square, so both are rows or both are columns.",
+        "Rows, third row **mixed** (6 ways): choose which row is △ (3), which is ◯ (2): 3 × 2 × 6 = 36.",
+        "Rows, third row **all the same**: △△◯ in some order (3) or ◯◯△ (3): 6. Total for rows: 42.",
+        "Columns too: 2 × 42 = **84** → **(D)**."
+      ],
+      "idea": "Split into cases that never overlap, and use symmetry to double.",
+      "figure": {
+        "type": "tictac"
+      }
+    },
+    {
+      "id": "a24",
+      "difficulty": "hard",
+      "source": "AMC 8 2022 — Q24",
+      "skillLabel": "Nets & volume",
+      "skill": "3",
+      "text": "The figure below shows a polygon *ABCDEFGH*, consisting of rectangles and right triangles. When cut out and folded on the dotted lines, the polygon forms a triangular prism. Suppose that *AH* = *EF* = 8 and *GH* = 14. What is the volume of the prism?",
+      "choices": [
+        "112",
+        "128",
+        "192",
+        "240",
+        "288"
+      ],
+      "answer": 2,
+      "hints": [
+        "The prism’s two ends are the right triangles BJG and CIF. You need one triangle’s area and the length between them.",
+        "ABJH is a rectangle, so BJ = AH = 8. And the rectangle next to triangle CIF has EF = 8: that is the length of the prism.",
+        "HJ is also a prism length, so HJ = 8 and JG = 14 − 8."
+      ],
+      "traps": {
+        "1": "Check the triangle’s legs: *BJ* = 8, and *JG* = 14 − 8."
+      },
+      "solution": [
+        "Rectangle *ABJH*: *BJ* = *AH* = 8, one leg of the triangle.",
+        "*EF* = 8 is the length of the prism. *HJ* folds to be that same length, so *HJ* = 8.",
+        "*JG* = *GH* − *HJ* = 14 − 8 = 6, the other leg.",
+        "Volume = (8 × 6 ÷ 2) × 8 = 24 × 8 = **192** → **(C)**."
+      ],
+      "idea": "Prism volume = area of the end × length. In a net, edges that meet when folded are equal.",
+      "figure": {
+        "type": "net24"
+      }
+    },
+    {
+      "id": "a25",
+      "difficulty": "hard",
+      "source": "AMC 8 2022 — Q25",
+      "skillLabel": "Probability",
+      "skill": "3",
+      "text": "A cricket randomly hops between 4 leaves, on each turn hopping to one of the other 3 leaves with equal probability. After 4 hops, what is the probability that the cricket has returned to the leaf where it started?",
+      "choices": [
+        "[[2/9]]",
+        "[[19/80]]",
+        "[[20/81]]",
+        "[[1/4]]",
+        "[[7/27]]"
+      ],
+      "answer": 4,
+      "hints": [
+        "To be home after a hop, where must it be just before? Not home!",
+        "If it is away from home, the chance to hop home is 1/3. Go one hop at a time.",
+        "Home after 1 hop: 0. After 2: 1/3. After 3: (2/3) × 1/3 = 2/9. After 4: ?"
+      ],
+      "traps": {
+        "0": "2/9 is the chance after **3** hops. One more hop to go.",
+        "3": "1/4 would be right if every leaf were equally likely. But the cricket can never stay on its leaf, so it is not quite even."
+      },
+      "solution": [
+        "Chance of being home next = (chance of being away now) × [[1/3]].",
+        "After 1 hop: 0. After 2: 1 × [[1/3]] = [[1/3]]. After 3: [[2/3]] × [[1/3]] = [[2/9]].",
+        "After 4: [[7/9]] × [[1/3]] = **[[7/27]]** → **(E)**."
+      ],
+      "idea": "Step by step: track just “home” or “away”, not every path."
+    }
+  ]
+}

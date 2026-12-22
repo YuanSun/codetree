@@ -91,6 +91,9 @@ link to each other. Behind the hosting gateway the study track lives at `/math/s
 | `study/sem05` | **Fractions** — a fraction *of* a fraction, brackets & dividing by a fraction, the farm problem. Quest + Class Sheet | Hu Education 190-Grace, Sem-5 sheet |
 | `study/sem06` | **PPCM & PGCD** — beep race, prime-factor bubbles, divide-down ladder, marble bags, fractions review. Quest + Class Sheet | Hu Education 190-Grace, Sem-6 sheet |
 | `study/sem0506` | **Parcours d'étude** — French study playground for both sheets: fractions, PPCM/PGCD, pronoms relatifs, subordonnées (14 exercises, animated steps, read-aloud). *Standalone page* | same sheets |
+| `weeks/week15` | **Cycles & Units Digits** — week wheel, pattern cutter, units-digit engine, glue trick, two wheels. Quest (own warm-up missions, so the homework is not given away) + Homework (10 + 1 optional; answers open on Sunday 27 December) | The Learning Lab, Homework Week 15 |
+| `weeks/gauss2025-g7` | **Gauss 2025 · Grade 7** past exam — *Mock Exam* (60 min, 5/6/8 points, blank = 2 for at most 10) + *Question Bank* (25 questions) | CEMC Gauss Contest, May 2025 |
+| `weeks/amc8-2025`, `weeks/amc8-2022` | **AMC 8** past exams — *Mock Exam* (40 min, 1 point each, no penalty) + *Question Bank* (25 questions each) | MAA AMC 8, typeset by LIVE by Po-Shen Loh |
 | `study/sem07` | **PPCM, Means, Fractions & Clauses** — factor machine (PPCM/PGCD), level-the-bars means (missing numbers, weighted), fraction-of-a-fraction grid, clause detective + indicatif/subjonctif sorter. Quest (12 tasks) + Class Sheet (28 questions) | Hu Education 190-Grace, Sem-7 sheet |
 | `study/sem08` | **Negative Numbers, Powers & Tout** — number-line walker, sign machine, power parser (brackets), BC timeline, the *tout* machine (déterminant / pronom / adverbe). Quest (11 tasks) + Class Sheet (43 questions) | Hu Education 190-Grace, Sem-8 sheet |
 | `study/sem09` | **Missing Numbers, the Lift & Sentence Analysis** — gap finder (add / subtract to a target), lift, lifelines before Christ, temperature change, PPCM/PGCD revision, sentence labeler + erase-and-move test. Quest (11 tasks) + Class Sheet (25 questions) | Hu Education 190-Grace, Sem-9 sheet |
@@ -190,5 +193,5 @@ MATHLAB_TEST_URL=postgresql://you@localhost/mathlab_test python3 -m unittest dis
 ## Notes
 
 - **Reset progress** (not signed in): in the browser console run `localStorage.removeItem('mc.progress.v1')`. For a profile, delete its rows: `DELETE FROM mathlab.progress WHERE user_id = …`.
-- **Copyright**: the contest questions are © CEMC, University of Waterloo (CJMC & Gauss) and the slides are from The Learning Lab;
+- **Copyright**: the contest questions are © CEMC, University of Waterloo (Gauss), the Canadian Mathematical Society (CJMC) and the Mathematical Association of America (AMC 8), and the slides are from The Learning Lab;
   they are retyped here for personal study. The original PDFs are git-ignored — keep this repo private if it holds more than the retyped text.

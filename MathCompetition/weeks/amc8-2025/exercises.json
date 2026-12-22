@@ -1,0 +1,898 @@
+{
+  "eyebrow": "AMC 8 · 2025",
+  "title": "Question Bank — AMC 8 2025",
+  "intro": "All 25 questions of the 2025 AMC 8. Try each one on paper first; use the hints only when stuck.",
+  "exam": {
+    "title": "AMC 8 2025 — Mock Exam",
+    "intro": "Sit the real 2025 paper the way you would on contest day: 25 questions, 40 minutes, no hints. Afterwards every question has a full solution.",
+    "minutes": 40,
+    "blank": 0,
+    "guess": "so **always answer**, even if you have to guess. Rule out what you can first.",
+    "review": "practice",
+    "rules": [
+      "📵 No phones or calculators. Pencil, scrap paper and a ruler are fine.",
+      "🏃 About **1½ minutes a question**. The questions get harder: if one eats your time, skip it, finish the others, then come back."
+    ]
+  },
+  "groups": [
+    {
+      "id": "1",
+      "label": "Q1–10",
+      "emoji": "🌱",
+      "color": "#3b82f6",
+      "points": 1
+    },
+    {
+      "id": "2",
+      "label": "Q11–20",
+      "emoji": "🧗",
+      "color": "#10b981",
+      "points": 1
+    },
+    {
+      "id": "3",
+      "label": "Q21–25",
+      "emoji": "🏆",
+      "color": "#f59e0b",
+      "points": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "b01",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q1",
+      "skillLabel": "Area",
+      "skill": "1",
+      "text": "The eight-pointed star, shown in the figure below, is a popular quilting pattern. What percent of the entire 4-by-4 grid is covered by the star?",
+      "choices": [
+        "40",
+        "50",
+        "60",
+        "75",
+        "80"
+      ],
+      "answer": 1,
+      "hints": [
+        "The grid has 16 squares. How many are fully covered?",
+        "The 4 middle squares are full. Every other piece of the star is half a square.",
+        "4 full squares + 8 half squares = ? out of 16."
+      ],
+      "traps": {},
+      "solution": [
+        "The 4 centre squares are fully covered.",
+        "The 8 points are half squares: 8 × ½ = 4.",
+        "4 + 4 = 8 squares out of 16 = **50%** → **(B)**."
+      ],
+      "idea": "Count whole squares, then pair up the halves.",
+      "figure": {
+        "type": "star"
+      }
+    },
+    {
+      "id": "b02",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q2",
+      "skillLabel": "Place value",
+      "skill": "1",
+      "text": "The table below shows the ancient Egyptian hieroglyphs that were used to represent different numbers. For example, the number 32 was represented by <b>∩∩∩||</b> (three 10s and two 1s). What number was represented by the following combination of hieroglyphs?",
+      "choices": [
+        "1,423",
+        "10,423",
+        "14,023",
+        "14,203",
+        "14,230"
+      ],
+      "answer": 1,
+      "hints": [
+        "Match each symbol to its value and count how many there are.",
+        "One finger (10,000), four coils (100 each), two arches (10 each), three strokes (1 each).",
+        "10,000 + 400 + 20 + 3."
+      ],
+      "traps": {
+        "0": "The first symbol is the finger = **10,000**. The 1,000 symbol is the flower on a stem.",
+        "2": "There are four **coils**, and a coil is worth 100, so that is 400, not 4,000."
+      },
+      "solution": [
+        "1 finger = 10,000; 4 coils = 400; 2 arches = 20; 3 strokes = 3.",
+        "Total: **10,423** → **(B)**."
+      ],
+      "idea": "No place value here: just add up the symbols.",
+      "figure": {
+        "type": "glyphs"
+      }
+    },
+    {
+      "id": "b03",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q3",
+      "skillLabel": "Sharing",
+      "skill": "1",
+      "text": "Buffalo Shuffle-o is a card game in which all the cards are distributed evenly among all players at the start of the game. When Annika and 3 of her friends play Buffalo Shuffle-o, each player is dealt 15 cards. Suppose 2 more friends join the next game. How many cards will be dealt to each player?",
+      "choices": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 2,
+      "hints": [
+        "How many cards are in the whole deck?",
+        "Annika + 3 friends = 4 players with 15 cards each.",
+        "60 cards, now shared among 6 players."
+      ],
+      "traps": {
+        "4": "12 = 60 ÷ 5. Did you forget to count Annika? She plus 3 friends plus 2 more is 6."
+      },
+      "solution": [
+        "Deck: 4 players × 15 = 60 cards.",
+        "New game: 4 + 2 = 6 players.",
+        "60 ÷ 6 = **10** → **(C)**."
+      ],
+      "idea": "Find the total first, then share it again."
+    },
+    {
+      "id": "b04",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q4",
+      "skillLabel": "Patterns",
+      "skill": "1",
+      "text": "Lucius is counting backward by 7s. His first three numbers are 100, 93, and 86. What is his 10th number?",
+      "choices": [
+        "30",
+        "37",
+        "42",
+        "44",
+        "47"
+      ],
+      "answer": 1,
+      "hints": [
+        "From the 1st number to the 10th, how many jumps?",
+        "9 jumps of 7.",
+        "100 − 63."
+      ],
+      "traps": {
+        "0": "30 is after **10** jumps. The first number needs no jump, so the 10th needs 9.",
+        "3": "44 is after 8 jumps: that is the 9th number."
+      },
+      "solution": [
+        "From the 1st to the 10th number there are 9 jumps.",
+        "100 − 9 × 7 = 100 − 63 = **37** → **(B)**."
+      ],
+      "idea": "Jumps = position − 1."
+    },
+    {
+      "id": "b05",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q5",
+      "skillLabel": "Grid distance",
+      "skill": "1",
+      "text": "Betty drives a truck to deliver packages in a neighborhood whose street map is shown below. Betty starts at the factory (labeled *F*) and drives to location *A*, then *B*, then *C*, before returning to *F*. What is the shortest distance, in blocks, she can drive to complete the route?",
+      "choices": [
+        "20",
+        "22",
+        "24",
+        "26",
+        "28"
+      ],
+      "answer": 2,
+      "hints": [
+        "On a street grid, the shortest way = blocks across + blocks up or down.",
+        "F to A: 1 across + 2 down = 3. A to B: 7 across + 3 down = 10.",
+        "B to C: 2 across + 4 up. C to F: 4 across + 1 up. Add all four."
+      ],
+      "traps": {},
+      "solution": [
+        "*F* → *A*: 1 + 2 = 3. *A* → *B*: 7 + 3 = 10.",
+        "*B* → *C*: 2 + 4 = 6. *C* → *F*: 4 + 1 = 5.",
+        "3 + 10 + 6 + 5 = **24** → **(C)**."
+      ],
+      "idea": "City-block distance = across + up/down.",
+      "figure": {
+        "type": "map5"
+      }
+    },
+    {
+      "id": "b06",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q6",
+      "skillLabel": "Remainders",
+      "skill": "1",
+      "text": "Sekou writes the numbers 15, 16, 17, 18, 19. After he erases one of the numbers, the sum of the remaining four numbers is a multiple of 4. Which number did he erase?",
+      "choices": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "answer": 2,
+      "hints": [
+        "Add all five numbers first.",
+        "85 = 84 + 1, so 85 has remainder 1 when divided by 4.",
+        "The erased number must take away that remainder of 1."
+      ],
+      "traps": {
+        "0": "85 − 15 = 70, and 70 ÷ 4 leaves 2.",
+        "1": "85 − 16 = 69, an odd number.",
+        "3": "85 − 18 = 67, an odd number.",
+        "4": "85 − 19 = 66, and 66 ÷ 4 leaves 2."
+      },
+      "solution": [
+        "15 + 16 + 17 + 18 + 19 = 85.",
+        "85 is 1 more than a multiple of 4, so erase a number that is also 1 more than a multiple of 4: 17 = 16 + 1.",
+        "Check: 85 − 17 = 68 = 4 × 17 ✔. He erased **17** → **(C)**."
+      ],
+      "idea": "Compare remainders instead of trying everything."
+    },
+    {
+      "id": "b07",
+      "difficulty": "easy",
+      "source": "AMC 8 2025 — Q7",
+      "skillLabel": "Data",
+      "skill": "1",
+      "text": "On the most recent exam in Prof. Xochi’s class,<ul><li>5 students earned a score of at least 95%,</li><li>13 students earned a score of at least 90%,</li><li>27 students earned a score of at least 85%, and</li><li>50 students earned a score of at least 80%.</li></ul>How many students earned a score of at least 80% and less than 90%?",
+      "choices": [
+        "8",
+        "14",
+        "22",
+        "37",
+        "45"
+      ],
+      "answer": 3,
+      "hints": [
+        "“At least 80%” includes the students with 90% and 95% too.",
+        "Start with the 50 who got at least 80%. Who must be taken out?",
+        "Take out everyone with at least 90%: that is 13 (the 5 are already among them)."
+      ],
+      "traps": {
+        "1": "27 − 13 = 14 is only the group from 85% to 90%.",
+        "4": "50 − 5 removes only the students with 95% or more.",
+        "2": "27 − 5 = 22 is the group from 85% to 95%."
+      },
+      "solution": [
+        "At least 80%: 50 students. At least 90%: 13 of those.",
+        "50 − 13 = **37** → **(D)**."
+      ],
+      "idea": "“At least” groups sit inside each other: subtract, don’t add."
+    },
+    {
+      "id": "b08",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q8",
+      "skillLabel": "Cube net",
+      "skill": "1",
+      "text": "Isaiah cuts open a cardboard cube along some of its edges to form the flat shape shown, which has an area of 18 square centimeters. What was the volume of the cube in cubic centimeters?",
+      "choices": [
+        "3√3",
+        "6",
+        "9",
+        "6√3",
+        "9√3"
+      ],
+      "answer": 0,
+      "hints": [
+        "How many faces does the flat shape have? What is the area of one?",
+        "18 ÷ 6 = 3, so one face has area 3. What is the side?",
+        "Side = √3 (the number that gives 3 when multiplied by itself). Volume = side × side × side."
+      ],
+      "traps": {
+        "2": "9 = 3 × 3. But 3 is the **area** of a face, not the side."
+      },
+      "solution": [
+        "6 faces, so each has area 18 ÷ 6 = 3.",
+        "Side = √3 because √3 × √3 = 3.",
+        "Volume = (√3 × √3) × √3 = **3√3** → **(A)**."
+      ],
+      "idea": "Volume of a cube = area of one face × side.",
+      "figure": {
+        "type": "net8"
+      }
+    },
+    {
+      "id": "b09",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q9",
+      "skillLabel": "Averages",
+      "skill": "1",
+      "text": "Ningli looks at the 6 pairs of numbers directly across from each other on a clock. She takes the average of each pair of numbers. What is the average of the resulting 6 numbers?",
+      "choices": [
+        "5",
+        "6.5",
+        "8",
+        "9.5",
+        "12"
+      ],
+      "answer": 1,
+      "hints": [
+        "All the pairs have the same size (2 numbers). What does that do to the average?",
+        "The average of the 6 averages is just the average of all 12 numbers.",
+        "Average of 1 to 12: (1 + 12) ÷ 2."
+      ],
+      "traps": {},
+      "solution": [
+        "Every number from 1 to 12 is in exactly one pair, and all pairs are the same size.",
+        "So the answer is the average of 1 to 12: 78 ÷ 12 = **6.5** → **(B)**."
+      ],
+      "idea": "Averages of equal-sized groups: the average of averages IS the overall average (only then!).",
+      "figure": {
+        "type": "clock9"
+      }
+    },
+    {
+      "id": "b10",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q10",
+      "skillLabel": "Overlapping area",
+      "skill": "1",
+      "text": "In the figure below, *ABCD* is a rectangle with sides of length *AB* = 5 inches and *AD* = 3 inches. Rectangle *ABCD* is rotated 90° clockwise around the midpoint of side *DC* to give a second rectangle. What is the total area, in square inches, covered by the two overlapping rectangles?",
+      "choices": [
+        "21",
+        "22.25",
+        "23",
+        "23.75",
+        "25"
+      ],
+      "answer": 3,
+      "hints": [
+        "Add the two areas, then take away what was counted twice.",
+        "Two rectangles: 15 + 15 = 30. What shape is the overlap?",
+        "The overlap goes from the midpoint 2.5 to the right and 2.5 up: a square."
+      ],
+      "traps": {},
+      "solution": [
+        "Each rectangle: 5 × 3 = 15, together 30.",
+        "The overlap is a square with side 2.5 (half of 5): 2.5 × 2.5 = 6.25.",
+        "30 − 6.25 = **23.75** → **(D)**."
+      ],
+      "idea": "Total covered = area + area − overlap.",
+      "figure": {
+        "type": "rot10"
+      },
+      "explorer": {
+        "type": "rot10",
+        "solved": true
+      }
+    },
+    {
+      "id": "b11",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q11",
+      "skillLabel": "Tiling puzzle",
+      "skill": "2",
+      "text": "A *tetromino* consists of four squares connected along their edges. There are five possible tetromino shapes, I, O, L, T, and S, shown below, which can be rotated or flipped over. Three tetrominoes are used to completely cover a 3 × 4 rectangle. At least one of the tiles is an S tile. What are the other two tiles?",
+      "choices": [
+        "I and L",
+        "I and T",
+        "L and L",
+        "L and S",
+        "O and T"
+      ],
+      "answer": 2,
+      "hints": [
+        "Draw the 3 × 4 rectangle and place the S somewhere. Which corners are left lonely?",
+        "Try the S in the middle, so the space on both sides can still be filled.",
+        "With the S in the middle, the two leftover spaces have the same shape. Which one?"
+      ],
+      "traps": {},
+      "solution": [
+        "Put the S tile in the middle of the rectangle.",
+        "A piece of 4 squares is left on each side, and both are L shapes.",
+        "The other two tiles are **L and L** → **(C)**."
+      ],
+      "idea": "Place the awkward piece first.",
+      "figure": {
+        "type": "tetro"
+      },
+      "explorer": {
+        "type": "tiling"
+      }
+    },
+    {
+      "id": "b12",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q12",
+      "skillLabel": "Circles",
+      "skill": "2",
+      "text": "The region shown below consists of 24 squares, each with side length 1 centimeter. What is the area, in square centimeters, of the largest circle that can fit inside the region, possibly touching the boundaries?",
+      "choices": [
+        "3π",
+        "4π",
+        "5π",
+        "6π",
+        "8π"
+      ],
+      "answer": 2,
+      "hints": [
+        "Put the centre of the circle in the exact middle. What stops it from growing?",
+        "The inside corners stop it, for example the one 1 across and 2 up from the centre.",
+        "Radius² = 1² + 2² (Pythagoras)."
+      ],
+      "traps": {
+        "1": "A circle with radius 2 fits, but there is still room to grow until it touches the inside corners.",
+        "4": "8π needs radius² = 8, the distance to a point 2 across and 2 up. The circle would already poke out of the inside corners."
+      },
+      "solution": [
+        "The nearest corners of the boundary are 1 across and 2 up (or 2 across and 1 up) from the centre.",
+        "Radius² = 1² + 2² = 5.",
+        "Area = π × radius² = **5π** → **(C)**."
+      ],
+      "idea": "A circle grows until it hits the nearest corner. You only need radius², not the radius.",
+      "figure": {
+        "type": "region12"
+      },
+      "explorer": {
+        "type": "circle12"
+      }
+    },
+    {
+      "id": "b13",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q13",
+      "skillLabel": "Remainder cycles",
+      "skill": "2",
+      "text": "Each of the even numbers 2, 4, 6, …, 50 is divided by 7. The remainders are recorded. Which histogram displays the number of times each remainder occurs?",
+      "choices": [
+        {
+          "type": "histo",
+          "v": [
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "histo",
+          "v": [
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "histo",
+          "v": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "type": "histo",
+          "v": [
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "histo",
+          "v": [
+            4,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3
+          ]
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "Write the remainders of 2, 4, 6, 8, 10, 12, 14. What happens after that?",
+        "The remainders repeat: 2, 4, 6, 1, 3, 5, 0. There are 25 even numbers.",
+        "25 = 3 full cycles of 7, plus 4 more. Which 4 remainders get one extra?"
+      ],
+      "traps": {
+        "3": "The first four remainders in the cycle are 2, 4, 6 and then **1** (from 8 ÷ 7), not 0."
+      },
+      "solution": [
+        "Remainders cycle: 2, 4, 6, 1, 3, 5, 0, and then again.",
+        "25 numbers = 3 full cycles (3 of each) + 4 extra: 2, 4, 6, 1.",
+        "So 1, 2, 4, 6 happen 4 times, and 0, 3, 5 happen 3 times → **(A)**."
+      ],
+      "idea": "Remainders of an even-step list cycle. Full cycles + leftovers."
+    },
+    {
+      "id": "b14",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q14",
+      "skillLabel": "Mean & median",
+      "skill": "2",
+      "text": "A number *N* is inserted into the list 2, 6, 7, 7, 28. The mean is now twice as great as the median. What is *N*?",
+      "choices": [
+        "7",
+        "14",
+        "20",
+        "28",
+        "34"
+      ],
+      "answer": 4,
+      "hints": [
+        "What is the median once a sixth number joins? Try a big N and a small N.",
+        "If N is 7 or more, the two middle numbers are 7 and 7: the median is 7.",
+        "Then the mean is 14, so the total of 6 numbers is 84."
+      ],
+      "traps": {
+        "1": "14 is the **mean**. *N* is the number that makes the mean 14."
+      },
+      "solution": [
+        "All the choices are 7 or more, so the middle two are 7 and 7: median 7.",
+        "Mean = 14, so the total is 6 × 14 = 84.",
+        "2 + 6 + 7 + 7 + 28 = 50, so *N* = 84 − 50 = **34** → **(E)**."
+      ],
+      "idea": "Mean → work with the total."
+    },
+    {
+      "id": "b15",
+      "difficulty": "medium",
+      "source": "AMC 8 2025 — Q15",
+      "skillLabel": "Extremes",
+      "skill": "2",
+      "text": "Kei draws a 6-by-6 grid. He colors 13 of the unit squares silver and the remaining squares gold. Kei then folds the grid in half vertically, forming pairs of overlapping unit squares. Let *m* and *M* equal the least and greatest possible number of gold-on-gold pairs, respectively. What is the value of *m* + *M*?",
+      "choices": [
+        "12",
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "hints": [
+        "36 squares fold into 18 pairs. A pair is gold-on-gold only if it has NO silver.",
+        "Fewest gold pairs: spread the silver out, one per pair. Most: pack two silvers into each pair.",
+        "Spread: 13 pairs are spoiled. Packed: 13 silvers spoil 7 pairs (6 full pairs + 1)."
+      ],
+      "traps": {},
+      "solution": [
+        "18 pairs in total.",
+        "Least: each silver spoils its own pair, *m* = 18 − 13 = 5.",
+        "Greatest: silvers doubled up spoil 6 pairs, and the 13th spoils one more: *M* = 18 − 7 = 11.",
+        "5 + 11 = **16** → **(C)**."
+      ],
+      "idea": "Least and greatest: spread them out, then pack them together."
+    },
+    {
+      "id": "b16",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2025 — Q16",
+      "skillLabel": "Pairing",
+      "skill": "2",
+      "text": "Five distinct integers from 1 to 10 are chosen, and five distinct integers from 11 to 20 are chosen. No two numbers differ by exactly 10. What is the sum of the ten chosen numbers?",
+      "choices": [
+        "95",
+        "100",
+        "105",
+        "110",
+        "115"
+      ],
+      "answer": 2,
+      "hints": [
+        "Pair up the numbers that differ by 10: 1 & 11, 2 & 12, … How many pairs?",
+        "10 pairs, 10 chosen numbers, never both from one pair. So exactly one from each pair.",
+        "Take 10 away from each of the five big numbers. What do you have?"
+      ],
+      "traps": {},
+      "solution": [
+        "Ten pairs (1, 11), (2, 12), …, (10, 20). At most one from each pair, and 10 are chosen: exactly one each.",
+        "So the ones digits cover 1 to 10 once each: 1 + 2 + … + 10 = 55.",
+        "The five big ones each add 10 more: 55 + 50 = **105** → **(C)**."
+      ],
+      "idea": "Pair things up: it can force the answer whatever the choice."
+    },
+    {
+      "id": "b17",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2025 — Q17",
+      "skillLabel": "Fractions of a group",
+      "skill": "2",
+      "text": "In the land of Markovia, there are three cities: *A*, *B*, and *C*. There are 100 people who live in *A*, 120 who live in *B*, and 160 who live in *C*. Everyone works in one of the three cities, and a person may work in the same city where they live. In the figure below, an arrow pointing from one city to another is labeled with the fraction of people living in the first city who work in the second city. (For example, [[1/4]] of the people who live in *A* work in *B*.) How many people work in *A*?",
+      "choices": [
+        "55",
+        "60",
+        "85",
+        "115",
+        "160"
+      ],
+      "answer": 3,
+      "hints": [
+        "Three groups work in A: people from A who stay, people from B, people from C.",
+        "Leaving A: 1/4 of 100 and 1/5 of 100. The rest stay.",
+        "Coming in: 1/3 of 120 from B and 1/8 of 160 from C."
+      ],
+      "traps": {
+        "0": "55 people **stay** in *A*. Others come in from *B* and *C*.",
+        "1": "60 people come in from *B* and *C*. Some people from *A* also work in *A*."
+      },
+      "solution": [
+        "From *A*: 100 − 25 − 20 = 55 stay.",
+        "From *B*: [[1/3]] × 120 = 40. From *C*: [[1/8]] × 160 = 20.",
+        "55 + 40 + 20 = **115** → **(D)**."
+      ],
+      "idea": "Follow the arrows: who stays + who comes in.",
+      "figure": {
+        "type": "cities"
+      }
+    },
+    {
+      "id": "b18",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2025 — Q18",
+      "skillLabel": "Scaling",
+      "skill": "2",
+      "text": "The circle shown below on the left has a radius of 1 unit. The region between the circle and the inscribed square is shaded. In the circle shown on the right, one quarter of the region between the circle and the inscribed square is shaded. The shaded regions in the two circles have the same area. What is the radius *R*, in units, of the circle on the right?",
+      "choices": [
+        "√2",
+        "2",
+        "2√2",
+        "4",
+        "4√2"
+      ],
+      "answer": 1,
+      "hints": [
+        "The two pictures are the same shape in different sizes. No π needed!",
+        "One quarter of the big region equals the whole small region. So how many times bigger is the big area?",
+        "Area is 4 times bigger. What does the length do when the area is × 4?"
+      ],
+      "traps": {
+        "3": "4 is how many times bigger the **area** is. Lengths grow more slowly: 2 × 2 = 4."
+      },
+      "solution": [
+        "¼ of the big region = the small region, so the big region has 4 times the area.",
+        "Same shape: area × 4 means length × 2.",
+        "*R* = 2 × 1 = **2** → **(B)**."
+      ],
+      "idea": "Length × k makes area × k × k.",
+      "figure": {
+        "type": "circles18"
+      }
+    },
+    {
+      "id": "b19",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2025 — Q19",
+      "skillLabel": "Meeting",
+      "skill": "2",
+      "text": "Two towns, *A* and *B*, are connected by a straight road, 15 miles long. Traveling from town *A* to town *B*, the speed limit changes every 5 miles: from 25 to 40 to 20 miles per hour (mph). Two cars, one at town *A* and one at town *B*, start moving toward each other at the same time. They drive at exactly the speed limit in each portion of the road. How far from town *A*, in miles, will the two cars meet?",
+      "choices": [
+        "7.75",
+        "8",
+        "8.25",
+        "8.5",
+        "8.75"
+      ],
+      "answer": 3,
+      "hints": [
+        "How many minutes does each car need for its first 5 miles?",
+        "Car A: 5 miles at 25 mph = 12 minutes. Car B: 5 miles at 20 mph = 15 minutes.",
+        "At minute 15, car A has driven 3 minutes at 40 mph. How far apart are they? Then both go 40 mph."
+      ],
+      "traps": {},
+      "solution": [
+        "Car *A* does its first 5 miles in 12 minutes, car *B* in 15 minutes.",
+        "From minute 12 to 15, car *A* goes 3 minutes at 40 mph = 2 miles, so it is at mile 7. Car *B* is at mile 10.",
+        "They are 3 miles apart and both drive at 40 mph, so each covers half: 1.5 miles.",
+        "7 + 1.5 = **8.5** → **(D)**."
+      ],
+      "idea": "Break the trip where something changes. Equal speeds meet in the middle.",
+      "figure": {
+        "type": "road19"
+      },
+      "explorer": {
+        "type": "cars19"
+      }
+    },
+    {
+      "id": "b20",
+      "difficulty": "medium-hard",
+      "source": "AMC 8 2025 — Q20",
+      "skillLabel": "Fractions",
+      "skill": "2",
+      "text": "Sarika, Dev, and Rajiv are sharing a large block of cheese. They take turns cutting off half of what remains and eating it: first Sarika eats half of the cheese, then Dev eats half of the remaining half, then Rajiv eats half of what remains, then back to Sarika, and so on. They stop when the cheese is too small to see. About what fraction of the original block of cheese does Sarika eat in total?",
+      "choices": [
+        "[[4/7]]",
+        "[[3/5]]",
+        "[[2/3]]",
+        "[[3/4]]",
+        "[[7/8]]"
+      ],
+      "answer": 0,
+      "hints": [
+        "In the first round, compare what each person eats: 1/2, 1/4, 1/8.",
+        "Sarika always eats twice as much as Dev, and Dev twice as much as Rajiv.",
+        "So the shares are 4 : 2 : 1 in every round."
+      ],
+      "traps": {
+        "4": "7/8 is what all **three** of them eat in the first round."
+      },
+      "solution": [
+        "Round 1: Sarika [[1/2]], Dev [[1/4]], Rajiv [[1/8]], a ratio of 4 : 2 : 1.",
+        "Every later round has the same ratio, and in the end all the cheese is eaten.",
+        "4 + 2 + 1 = 7 parts, and Sarika has 4: **[[4/7]]** → **(A)**."
+      ],
+      "idea": "If every round has the same ratio, the total has that ratio too."
+    },
+    {
+      "id": "b21",
+      "difficulty": "hard",
+      "source": "AMC 8 2025 — Q21",
+      "skillLabel": "Logic",
+      "skill": "3",
+      "text": "The Konigsberg School has assigned grades 1 through 7 to pods *A* through *G*, one grade per pod. Some of the pods are connected by walkways, as shown in the figure below. The school noticed that each pair of connected pods has been assigned grades differing by 2 or more grade levels. (For example, grades 1 and 2 will not be in pods directly connected by a walkway.) What is the sum of the grade levels assigned to pods *C*, *E*, and *F*?",
+      "choices": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": 0,
+      "hints": [
+        "Which pods have the most walkways? Those are the hardest to place.",
+        "C touches everyone but G. F touches everyone but D. A grade like 4 has two forbidden neighbours (3 and 5), but 1 and 7 have only one.",
+        "So C and F are 1 and 7. Say C = 1: then 2 must go in G. F = 7: then 6 must go in D."
+      ],
+      "traps": {},
+      "solution": [
+        "*C* is connected to all pods except *G*; *F* to all except *D*. Only grades 1 and 7 have a single “too close” neighbour, so *C* and *F* are 1 and 7.",
+        "Say *C* = 1 and *F* = 7. Then 2 goes to *G* and 6 goes to *D*.",
+        "*A*, *B*, *E* get 3, 4, 5. *A* and *B* are connected, so they are 3 and 5, and *E* = 4.",
+        "1 + 7 + 4 = **12** → **(A)**. (With *C* = 7 and *F* = 1 the sum is the same.)"
+      ],
+      "idea": "Start with the most connected spot: it has the fewest possibilities.",
+      "figure": {
+        "type": "pods"
+      },
+      "explorer": {
+        "type": "pods",
+        "solved": true
+      }
+    },
+    {
+      "id": "b22",
+      "difficulty": "hard",
+      "source": "AMC 8 2025 — Q22",
+      "skillLabel": "Equal gaps",
+      "skill": "3",
+      "text": "A classroom has a row of 35 coat hooks. Paulina likes coats to be equally spaced, so that there is the same number of empty hooks before the first coat, after the last coat, and between every coat and the next one. Suppose there is at least 1 coat and at least 1 empty hook. How many different numbers of coats can satisfy Paulina’s pattern?",
+      "choices": [
+        "2",
+        "4",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": 3,
+      "hints": [
+        "With n coats, how many gaps are there?",
+        "n coats make n + 1 gaps. Pretend there is one extra coat on hook 36.",
+        "Now the row is made of identical blocks “gap + coat” with total length 36. What block sizes are possible?"
+      ],
+      "traps": {
+        "4": "36 has 9 factors, but two are not allowed: one gives 0 coats and one gives 0 empty hooks."
+      },
+      "solution": [
+        "Add an imaginary coat on hook 36. The row is now identical blocks: some empty hooks, then a coat.",
+        "So the block size divides 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+        "Size 1 has no empty hooks, and size 36 has no real coat. That leaves 9 − 2 = **7** → **(D)**."
+      ],
+      "idea": "Fence-post trick: add one extra post and the pattern becomes equal blocks.",
+      "explorer": {
+        "type": "hooks"
+      }
+    },
+    {
+      "id": "b23",
+      "difficulty": "hard",
+      "source": "AMC 8 2025 — Q23",
+      "skillLabel": "Number theory",
+      "skill": "3",
+      "text": "How many four-digit numbers have all three of the following properties?<br><br>(I) The tens digit and ones digit are both 9.<br>(II) The number is 1 less than a perfect square.<br>(III) The number is the product of exactly two prime numbers.",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "hints": [
+        "If a number ends in 99, how does the perfect square just above it end?",
+        "The square ends in 00, so it is 40², 50², …, 100². And n² − 1 = (n − 1)(n + 1).",
+        "For each n, are n − 1 and n + 1 BOTH prime? 39×41, 49×51, 59×61, 69×71, 79×81, 89×91, 99×101."
+      ],
+      "traps": {},
+      "solution": [
+        "The square ends in 00, so it is *n*² with *n* = 40, 50, 60, 70, 80, 90 or 100.",
+        "*n*² − 1 = (*n* − 1)(*n* + 1), so both of those must be prime.",
+        "39 = 3×13 ✘, 49 = 7×7 ✘, 59 and 61 ✔, 69 = 3×23 ✘, 81 = 9×9 ✘, 91 = 7×13 ✘, 99 ✘.",
+        "Only 59 × 61 = 3599: **1** number → **(B)**."
+      ],
+      "idea": "One less than a square: *n*² − 1 = (*n* − 1)(*n* + 1)."
+    },
+    {
+      "id": "b24",
+      "difficulty": "hard",
+      "source": "AMC 8 2025 — Q24",
+      "skillLabel": "Trapezoids",
+      "skill": "3",
+      "text": "In trapezoid *ABCD*, angles *B* and *C* measure 60° and *AB* = *DC*. The side lengths are all positive integers and the perimeter of *ABCD* is 30 units. How many non-congruent trapezoids satisfy all of these conditions?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 4,
+      "hints": [
+        "60° angles: cut off an equilateral triangle. How much longer is BC than AD?",
+        "If AB = DC = s and AD = t, then BC = t + s.",
+        "Perimeter: t + s + s + (t + s) = 2t + 3s = 30. Find the positive whole-number solutions."
+      ],
+      "traps": {},
+      "solution": [
+        "Slide *DC* over to *A*: it cuts off an equilateral triangle, so *BC* = *AD* + *AB*.",
+        "With *AB* = *DC* = *s* and *AD* = *t*: 2*t* + 3*s* = 30, so *s* must be even.",
+        "*s* = 2, 4, 6, 8 give *t* = 12, 9, 6, 3. (*s* = 10 would give *t* = 0.)",
+        "**4** trapezoids → **(E)**."
+      ],
+      "idea": "60° → equilateral triangle. Then list the whole-number solutions.",
+      "figure": {
+        "type": "trap24"
+      }
+    },
+    {
+      "id": "b25",
+      "difficulty": "hard",
+      "source": "AMC 8 2025 — Q25",
+      "skillLabel": "Symmetry & counting",
+      "skill": "3",
+      "text": "Makayla finds all the possible ways to draw a path in a 5 × 5 diamond-shaped grid. Each path starts at the bottom of the grid and ends at the top, always moving one unit northeast or northwest. She computes the area of the region between each path and the right side of the grid. Two examples are shown in the figures below. What is the sum of the areas determined by all possible paths?",
+      "choices": [
+        "2520",
+        "3150",
+        "3840",
+        "4730",
+        "5050"
+      ],
+      "answer": 1,
+      "hints": [
+        "Flip a path left-to-right, like in a mirror. What do the two areas add to?",
+        "A path and its mirror image always share the whole grid: together 25. So the average area is 12.5.",
+        "How many paths? 10 steps, choose which 5 go northeast: 252."
+      ],
+      "traps": {},
+      "solution": [
+        "Pair each path with its mirror image: the areas add to 25. So on average a path has area 12.5.",
+        "Number of paths: 10 steps, 5 of them northeast: [[10 × 9 × 8 × 7 × 6/5 × 4 × 3 × 2 × 1]] = 252.",
+        "252 × 12.5 = **3150** → **(B)**."
+      ],
+      "idea": "Do not add hundreds of areas: pair them up so each pair has the same total.",
+      "figure": {
+        "type": "paths25"
+      },
+      "explorer": {
+        "type": "pathflip"
+      }
+    }
+  ]
+}
