@@ -55,6 +55,9 @@ link to each other. Behind the hosting gateway the study track lives at `/math/s
 | `study/sem05` | **Fractions** — a fraction *of* a fraction, brackets & dividing by a fraction, the farm problem. Quest + Class Sheet | Hu Education 190-Grace, Sem-5 sheet |
 | `study/sem06` | **PPCM & PGCD** — beep race, prime-factor bubbles, divide-down ladder, marble bags, fractions review. Quest + Class Sheet | Hu Education 190-Grace, Sem-6 sheet |
 | `study/sem0506` | **Parcours d'étude** — French study playground for both sheets: fractions, PPCM/PGCD, pronoms relatifs, subordonnées (14 exercises, animated steps, read-aloud). *Standalone page* | same sheets |
+| `weeks/week15` | **Cycles & Units Digits** — week wheel, pattern cutter, units-digit engine, glue trick, two wheels. Quest (own warm-up missions, so the homework is not given away) + Homework (10 + 1 optional) | The Learning Lab, Homework Week 15 |
+| `weeks/gauss2025-g7` | **Gauss 2025 · Grade 7** past exam — *Mock Exam* (60 min, 5/6/8 points, blank = 2 for at most 10) + *Question Bank* (25 questions) | CEMC Gauss Contest, May 2025 |
+| `weeks/amc8-2025`, `weeks/amc8-2022` | **AMC 8** past exams — *Mock Exam* (40 min, 1 point each, no penalty) + *Question Bank* (25 questions each) | MAA AMC 8, typeset by LIVE by Po-Shen Loh |
 | `weeks/week09` | **Rates & Word Problems** — share-out machine, swap lab, compare-the-carts, vending detective. Quest + Homework (3 + 1 optional) | The Learning Lab, Homework Week 9 |
 | `weeks/cjmc2021-exam2` | **CJMC 2021 · Gray Jay past exam** — a timed *Mock Exam* (90 min, official 4/5/7-point scoring, blank = 1) + a *Question Bank* with hints, traps, solutions and redrawn diagrams for all 15 questions | CMS Canadian Mathematical Gray Jay Competition 2021 |
 | `weeks/week07` | **Area & Perimeter** — *Math Detective* (standalone page, see below) | The Learning Lab, Week 7 homework |
@@ -122,5 +125,5 @@ every week's answer keys are valid indices). The Week 8 answer keys were additio
 ## Notes
 
 - **Reset progress**: in the browser console run `localStorage.removeItem('mc.progress.v1')`.
-- **Copyright**: the contest questions are © CEMC, University of Waterloo (CJMC & Gauss) and the slides are from The Learning Lab;
+- **Copyright**: the contest questions are © CEMC, University of Waterloo (Gauss), the Canadian Mathematical Society (CJMC) and the Mathematical Association of America (AMC 8), and the slides are from The Learning Lab;
   they are retyped here for personal study. The original PDFs are git-ignored — keep this repo private if it holds more than the retyped text.

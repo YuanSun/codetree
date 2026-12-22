@@ -45,6 +45,14 @@
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
       .replace(/\*([^*<>]+)\*/g, '<i>$1</i>');
 
+  /** An answer choice as HTML: a text string, or a widget config ({"type": "minigraph", …}) when the choice is a picture. */
+  MC.choice = (c) => {
+    if (typeof c === 'string') return MC.fmt(c);
+    const box = h('div');
+    if (MC.widgets[c.type]) MC.widgets[c.type](box, c, { choice: true });
+    return box.innerHTML;
+  };
+
   /** "$1,200", "3/8", "1 1/2", "45 min", "25%" -> number (NaN if there is none). */
   MC.parseNum = function (raw) {
     if (typeof raw === 'number') return raw;
@@ -64,8 +72,33 @@
   MC.svg = (tag, attrs = {}, ...kids) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-    for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    for (const kid of kids.flat(Infinity)) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
     return el;
+  };
+
+  /** Small SVG drawing kit for figures.js files: const { S, T, P, L, R, C } = MC.draw;  (S's last option: max display width in px) */
+  const INK = '#1d2150';
+  MC.draw = {
+    INK, MUTED: '#666d96', LINE: '#c8cdf0', FILL: '#aaa8e6', PALE: '#d7d6f4',
+    S: (w, hgt, max, ...kids) => MC.svg('svg', { viewBox: `0 0 ${w} ${hgt}`, style: `width:100%;max-width:${max}px;display:block;margin:6px auto;background:#fff;border-radius:12px` }, ...kids),
+    T: (x, y, text, o = {}) => MC.svg('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: INK, 'font-family': 'Nunito, sans-serif' }, o), text),
+    P: (pts, o = {}) => MC.svg('polygon', Object.assign({ points: pts.map((p) => p.join(',')).join(' '), fill: '#fff', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }, o)),
+    L: (x1, y1, x2, y2, o = {}) => MC.svg('line', Object.assign({ x1, y1, x2, y2, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' }, o)),
+    R: (x, y, w, hh, o = {}) => MC.svg('rect', Object.assign({ x, y, width: w, height: hh, fill: '#fff', stroke: INK, 'stroke-width': 2 }, o)),
+    C: (cx, cy, r, o = {}) => MC.svg('circle', Object.assign({ cx, cy, r, fill: '#fff', stroke: INK, 'stroke-width': 2 }, o)),
+    path: (d, o = {}) => MC.svg('path', Object.assign({ d, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, o)),
+    /** straight arrow with a drawn head (no <marker> ids, so it is safe to repeat on one page) */
+    arrow(x1, y1, x2, y2, o = {}) {
+      const a = Math.atan2(y2 - y1, x2 - x1), s = o.head || 9, pt = (d) => `${x2 - s * Math.cos(a + d)},${y2 - s * Math.sin(a + d)}`, color = o.stroke || INK;
+      return MC.svg('g', {}, MC.draw.L(x1, y1, x2, y2, o), MC.svg('polygon', { points: `${x2},${y2} ${pt(0.4)} ${pt(-0.4)}`, fill: color }));
+    },
+  };
+  /** Labelled slider row for explorers. */
+  MC.range = (label, min, max, value, onInput, unit = '', step = 1) => {
+    const out = h('b', {}), inp = h('input', { type: 'range', min, max, step, value, 'aria-label': label });
+    const sync = () => { out.textContent = `${inp.value}${unit}`; };
+    inp.oninput = () => { sync(); onInput(+inp.value); }; sync();
+    return h('div', { class: 'slider', style: { display: 'grid', gridTemplateColumns: 'minmax(90px,150px) 1fr 80px', gap: '10px', alignItems: 'center', fontWeight: 800 } }, h('span', {}, label), inp, out);
   };
 
   /* -------------------------------------------------------------------- store */
@@ -355,7 +388,7 @@
         const struck = s.wrong.includes(i);
         const b = h('button', {
           class: 'opt' + (struck ? ' wrong' : '') + (finished && i === q.answer ? ' right' : '') + (s.picked === i ? ' picked' : ''),
-          disabled: finished || struck, html: `<span class="letter">${'ABCDE'[i]}</span><span>${MC.fmt(c)}</span>`,
+          disabled: finished || struck, html: `<span class="letter">${'ABCDE'[i]}</span><span>${MC.choice(c)}</span>`,
         });
         b.onclick = () => { s.picked = i; $$('.opt', optBox).forEach((o, j) => o.classList.toggle('picked', j === i)); checkBtn.disabled = false; };
         optBox.append(b);

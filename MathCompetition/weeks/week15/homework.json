@@ -1,0 +1,424 @@
+{
+  "eyebrow": "Week 15 · Cycles, with counting review",
+  "title": "Homework Week 15",
+  "intro": "Do problems 1 to 10 on paper first, then check them here. Problems 9 and 10 are counting review. The last one is an optional challenge.",
+  "questions": [
+    {
+      "id": "hw01",
+      "difficulty": "easy",
+      "source": "Gauss 2018, Grade 7 — Q14",
+      "skillLabel": "Cycles",
+      "text": "Dalia’s birthday is on a Wednesday and Bruce’s birthday is 60 days after Dalia’s. On what day of the week is Bruce’s birthday?",
+      "choices": [
+        "Monday",
+        "Tuesday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "answer": 4,
+      "hints": [
+        "The days of the week repeat every 7 days. How many full weeks fit in 60 days, and how many days are left over?",
+        "7 × 8 = 56. Full weeks bring you back to Wednesday.",
+        "60 = 8 weeks + 4 days. Count 4 days on from Wednesday."
+      ],
+      "traps": {
+        "3": "Saturday is 3 days after Wednesday. Check the leftover: 60 − 56 = 4.",
+        "0": "Monday is 5 days after Wednesday. Check the leftover: 60 − 56 = 4."
+      },
+      "solution": [
+        "60 ÷ 7 = 8 weeks, remainder 4.",
+        "After 8 full weeks it is Wednesday again.",
+        "4 more days: Thursday, Friday, Saturday, **Sunday** → **(E)**."
+      ],
+      "idea": "Throw away the full weeks. Only the remainder moves you.",
+      "explorer": {
+        "type": "weekwheel",
+        "start": 2,
+        "n": 60
+      }
+    },
+    {
+      "id": "hw02",
+      "difficulty": "easy",
+      "source": "AMC 8 2008 — Q3",
+      "skillLabel": "Cycles",
+      "text": "If February is a month that contains Friday the 13th, what day of the week is February 1?",
+      "choices": [
+        "Sunday",
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "answer": 0,
+      "hints": [
+        "Go backwards from the 13th to the 1st. How many days is that? Use the 7-day cycle.",
+        "13 − 1 = 12 days back. Jump back 7 first: the 6th is also a Friday.",
+        "From Friday the 6th, go back 5 more days."
+      ],
+      "traps": {
+        "4": "Saturday is 13 days back. From the 13th to the 1st is only 12 days.",
+        "2": "Wednesday is 12 days **after** a Friday. We need to go back in time."
+      },
+      "solution": [
+        "The 13th and the 6th are both Fridays (7 days apart).",
+        "From the 6th back to the 1st is 5 days: Thu, Wed, Tue, Mon, **Sun**.",
+        "February 1 is a **Sunday** → **(A)**."
+      ],
+      "idea": "Jump by 7s to a nearby date first, then take small steps."
+    },
+    {
+      "id": "hw03",
+      "difficulty": "easy",
+      "source": "CJMC 2022, Part B — Q6",
+      "skillLabel": "Cycles",
+      "text": "Hiroshi writes down a pattern of digits<div style=\"font-size:20px;margin:8px 0;overflow-wrap:anywhere\">123456789876543212345678987…</div>If he continues his pattern, what is the 2021<sup>st</sup> digit he writes down?",
+      "choices": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": 2,
+      "hints": [
+        "Write the digits until the pattern starts again. How long is one cycle? Then use the remainder.",
+        "One cycle is 1234567898765432. The next 1 already belongs to the next cycle! Count: 16 digits.",
+        "2021 = 126 × 16 + 5. So it is the same as the 5th digit."
+      ],
+      "traps": {
+        "1": "3 is what you get with a cycle of 17 digits. The 1 between two “hills” is written only once, so the cycle is 16."
+      },
+      "solution": [
+        "The repeating block is 1234567898765432: **16** digits (the next 1 starts a new block).",
+        "2021 ÷ 16 = 126, remainder 5.",
+        "The 5th digit of the block is **5** → **(C)**."
+      ],
+      "idea": "Careful with the cycle length: do not count the restart twice.",
+      "explorer": {
+        "type": "hill"
+      }
+    },
+    {
+      "id": "hw04",
+      "difficulty": "easy",
+      "source": "Gauss 2019, Grade 8 — Q16",
+      "skillLabel": "Cycles",
+      "text": "A Gauss brand light bulb will work for 24 999 hours. If it is used for exactly 2 hours every day starting on a Monday, on what day of the week will it stop working?",
+      "choices": [
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+        "Monday"
+      ],
+      "answer": 1,
+      "hints": [
+        "The bulb is used 2 hours a day. How many days of use is 24 999 hours? Watch the last half day.",
+        "24 999 ÷ 2 = 12 499 full days, and 1 hour is left. So it stops during day number 12 500.",
+        "Day 1 is Monday, so day 7 is Sunday. 12 500 = 7 × 1785 + 5. What is day 5?"
+      ],
+      "traps": {
+        "0": "Thursday is day 12 499, the last **full** day. One hour is left, so the bulb still works the next day.",
+        "2": "Day **1** is Monday, so a remainder of 5 means the 5th day, not 5 days after Monday."
+      },
+      "solution": [
+        "24 999 = 2 × 12 499 + 1: after 12 499 full days one hour is left, so it stops on day 12 500.",
+        "12 500 ÷ 7 = 1785 weeks, remainder 5.",
+        "Day 1 = Monday, so day 5 = **Friday** → **(B)**."
+      ],
+      "idea": "“Day number 5” is only 4 steps after day 1."
+    },
+    {
+      "id": "hw05",
+      "difficulty": "easy",
+      "source": "AMC 8 2002 — Q5",
+      "skillLabel": "Cycles",
+      "text": "Carlos Montado was born on Saturday, November 9, 2002. On what day of the week will Carlos be 706 days old?",
+      "choices": [
+        "Monday",
+        "Wednesday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "answer": 2,
+      "hints": [
+        "How many full weeks are in 706 days? Count the days that are left over.",
+        "700 is a multiple of 7, so 700 days later is a Saturday again.",
+        "6 more days after Saturday. (Or: one day less than a full week!)"
+      ],
+      "traps": {
+        "3": "It would be Saturday again after 700 or 707 days. 706 is not a multiple of 7.",
+        "4": "Sunday is one day **after** Saturday. 706 is one day **before** a full week (707)."
+      },
+      "solution": [
+        "706 = 7 × 100 + 6.",
+        "6 days after Saturday is the same as 1 day before Saturday.",
+        "**Friday** → **(C)**."
+      ],
+      "idea": "Remainder 6 = one step back. Go the short way round."
+    },
+    {
+      "id": "hw06",
+      "difficulty": "medium",
+      "source": "AMC 8 1994 — Q15",
+      "skillLabel": "Cycles",
+      "text": "If this path is to continue in the same pattern, then which sequence of arrows goes from point 425 to point 427?",
+      "choices": [
+        {
+          "type": "arrows",
+          "d": [
+            "U",
+            "R"
+          ]
+        },
+        {
+          "type": "arrows",
+          "d": [
+            "R",
+            "U"
+          ]
+        },
+        {
+          "type": "arrows",
+          "d": [
+            "D",
+            "R"
+          ]
+        },
+        {
+          "type": "arrows",
+          "d": [
+            "R",
+            "D"
+          ]
+        },
+        {
+          "type": "arrows",
+          "d": [
+            "D",
+            "L"
+          ]
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "Find the part of the path that repeats. How many points does one repeat use? Compare 425 and 427 with the first points.",
+        "The path does right, up, right, down and then repeats: a cycle of 4.",
+        "425 = 4 × 106 + 1. So 425 → 427 looks just like 1 → 3."
+      ],
+      "traps": {
+        "1": "Right then up is 0 → 2. That is for multiples of 4, but 425 has remainder 1.",
+        "2": "Down then right is 3 → 5. That is for remainder 3.",
+        "3": "Right then down is 2 → 4. That is for remainder 2."
+      },
+      "solution": [
+        "The moves repeat every 4: right, up, right, down.",
+        "425 ÷ 4 leaves remainder 1, so point 425 looks like point 1.",
+        "From 1 to 3 the path goes **up, then right** → **(A)**."
+      ],
+      "idea": "Big number, same picture: replace it by its remainder.",
+      "figure": {
+        "type": "steppath"
+      }
+    },
+    {
+      "id": "hw07",
+      "difficulty": "medium",
+      "source": "AMC 8 2012 — Q12",
+      "skillLabel": "Units digits",
+      "text": "What is the units digit of 13<sup>2012</sup>?",
+      "choices": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": 0,
+      "hints": [
+        "Write the units digits of 13, 13 × 13, 13 × 13 × 13, … until they repeat.",
+        "Only the 3 matters: 3, 9, 7, 1, and then 3 again. A cycle of 4.",
+        "2012 ÷ 4 has remainder 0. That means the END of a cycle."
+      ],
+      "traps": {
+        "1": "3 is for exponents with remainder 1. 2012 has remainder 0.",
+        "4": "9 is for exponents with remainder 2. 2012 has remainder 0.",
+        "3": "7 is for exponents with remainder 3. 2012 has remainder 0."
+      },
+      "solution": [
+        "Units digits of the powers: 3, 9, 7, 1, 3, 9, 7, 1, …",
+        "2012 = 4 × 503, remainder 0: the last one of the cycle.",
+        "Units digit **1** → **(A)**."
+      ],
+      "idea": "Remainder 0 = last in the cycle, not first.",
+      "explorer": {
+        "type": "powers",
+        "base": 3
+      }
+    },
+    {
+      "id": "hw08",
+      "difficulty": "medium",
+      "source": "AMC 8 2000 — Q14",
+      "skillLabel": "Units digits",
+      "text": "What is the units digit of 19<sup>19</sup> + 99<sup>99</sup>?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "8",
+        "9"
+      ],
+      "answer": 3,
+      "hints": [
+        "Find the units digit of each power separately. 19 and 99 each follow a short cycle.",
+        "Powers of a number ending in 9: 9, 1, 9, 1, … Odd exponent → 9.",
+        "19 and 99 are both odd. So the last digits are 9 + 9."
+      ],
+      "traps": {
+        "2": "2 = 1 + 1 would need both exponents to be even. 19 and 99 are odd.",
+        "0": "0 comes from 9 + 1. Check if each exponent is odd or even.",
+        "4": "9 is the units digit of just one of the two powers. Add them."
+      },
+      "solution": [
+        "Both bases end in 9. The units digits go 9, 1, 9, 1, …: 9 for odd exponents.",
+        "19 and 99 are odd, so both powers end in 9.",
+        "9 + 9 = 18, so the units digit is **8** → **(D)**."
+      ],
+      "idea": "Ends in 9: odd exponent → 9, even exponent → 1.",
+      "explorer": {
+        "type": "powers",
+        "base": 9
+      }
+    },
+    {
+      "id": "hw09",
+      "difficulty": "easy",
+      "source": "Gauss 2018, Grade 8 — Q15",
+      "skillLabel": "Counting review",
+      "text": "Five classmates, Barry, Hwan, Daya, Cindy, and Ed will compete in a contest. There are no ties allowed. In how many ways can first, second and third place awards be given out?",
+      "choices": [
+        "6",
+        "60",
+        "125",
+        "3",
+        "27"
+      ],
+      "answer": 1,
+      "hints": [
+        "How many choices are there for first place? Then for second place? Then for third place?",
+        "5 for first. The winner cannot also be second, so 4 are left.",
+        "5 × 4 × 3."
+      ],
+      "traps": {
+        "2": "125 = 5 × 5 × 5 lets the same person win more than one place.",
+        "0": "6 = 3 × 2 × 1 is the number of ways once you already know **which** three win.",
+        "4": "27 = 3 × 3 × 3. But there are 5 classmates to choose from, and nobody can win twice."
+      },
+      "solution": [
+        "First: 5 choices. Second: 4. Third: 3.",
+        "5 × 4 × 3 = **60** → **(B)**."
+      ],
+      "idea": "Fill the places one by one. Used up = one fewer choice."
+    },
+    {
+      "id": "hw10",
+      "difficulty": "medium",
+      "source": "AMC 8 2020 — Q10",
+      "skillLabel": "Counting review",
+      "text": "Zara has a collection of 4 marbles: an Aggie, a Bumblebee, a Steelie, and a Tiger. She wants to display them in a row on a shelf, but does not want to put the Steelie and the Tiger next to one another. In how many ways can she do this?",
+      "choices": [
+        "6",
+        "8",
+        "12",
+        "18",
+        "24"
+      ],
+      "answer": 2,
+      "hints": [
+        "Count all the ways to line up the 4 marbles, then take away the ways where the Steelie and the Tiger are together.",
+        "All: 4 × 3 × 2 × 1 = 24. Now glue S and T together: 3 things to line up.",
+        "Glued: 3 × 2 × 1 = 6, times 2 because it can be ST or TS."
+      ],
+      "traps": {
+        "4": "24 counts **all** the ways, even those with the Steelie next to the Tiger.",
+        "3": "18 = 24 − 6. The glued pair can be ST **or** TS, so take away 6 × 2."
+      },
+      "solution": [
+        "All line-ups: 4 × 3 × 2 × 1 = 24.",
+        "Together: glue S and T into one block. 3 things → 6 ways, and the block can be ST or TS: 12 ways.",
+        "Apart: 24 − 12 = **12** → **(C)**."
+      ],
+      "idea": "“Not together” = all − together. Glue them to count “together”, and don’t forget × 2.",
+      "explorer": {
+        "type": "marbles"
+      }
+    },
+    {
+      "id": "hw11",
+      "difficulty": "hard",
+      "source": "AMC 8 2003 — Q23",
+      "skillLabel": "Two cycles",
+      "text": "In the pattern below, the cat moves clockwise through the four squares and the mouse moves counterclockwise through the eight exterior segments of the four squares. If the pattern is continued, where would the cat and mouse be after the 247<sup>th</sup> move?",
+      "choices": [
+        {
+          "type": "catmouse",
+          "cat": 3,
+          "mouse": 7,
+          "small": true
+        },
+        {
+          "type": "catmouse",
+          "cat": 2,
+          "mouse": 7,
+          "small": true
+        },
+        {
+          "type": "catmouse",
+          "cat": 3,
+          "mouse": 6,
+          "small": true
+        },
+        {
+          "type": "catmouse",
+          "cat": 4,
+          "mouse": 6,
+          "small": true
+        },
+        {
+          "type": "catmouse",
+          "cat": 1,
+          "mouse": 1,
+          "small": true
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "The cat repeats every 4 moves and the mouse repeats every 8 moves. Use the remainder of 247 for each.",
+        "247 = 4 × 61 + 3, so the cat is where it was in picture 3.",
+        "247 = 8 × 30 + 7, so the mouse is at its 7th spot. Picture 5 is at the top left: go on two more, counterclockwise."
+      ],
+      "traps": {
+        "1": "The mouse is right. The cat is where it was in picture 2, but 247 ÷ 4 has remainder 3.",
+        "2": "The cat is right. The mouse is at its 6th spot, but 247 ÷ 8 has remainder 7: one more step."
+      },
+      "solution": [
+        "Cat: 247 ÷ 4 leaves 3 → same as picture 3: **bottom right**.",
+        "Mouse: 247 ÷ 8 leaves 7 → 7th spot. Spot 5 = top edge (left), 6 = left edge (top), 7 = **left edge (bottom)**.",
+        "That is picture **(A)**."
+      ],
+      "idea": "Two cycles? Do each one on its own, with its own remainder.",
+      "title": "🏆 Optional challenge",
+      "optional": true,
+      "figure": {
+        "type": "catstrip"
+      },
+      "explorer": {
+        "type": "catplay"
+      }
+    }
+  ]
+}

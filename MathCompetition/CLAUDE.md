@@ -30,11 +30,13 @@ for an **11-year-old**. Goal: the child *understands the concept by interacting*
 
 ## Past exams: the `exam` page type
 
-For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` with two pages built from ONE `exercises.json`:
+For a full past paper (CJMC / Gauss / AMC 8) use a unit like `weeks/cjmc2021-exam2/` with two pages built from ONE `exercises.json`:
 `{"slug":"exam","type":"exam",…}` (timed mock exam, `static/js/exam.js`) and `{"slug":"practice","type":"quiz",…}` (hints / traps / solutions).
 - The JSON is a normal quiz file plus an `"exam"` block (`minutes`, `blank` = points for an unanswered question, `review` = quiz slug, `rules[]`) and
   `points` on every group (a question's `skill` names its group: Part A 4, Part B 5, Part C 7). `weekctl check` enforces this.
-- Wrong = 0, blank = `blank`: the intro and the results explain why guessing blindly does not pay (that is the contest's own rule).
+- Scoring differs per contest: CJMC `blank: 1` · Gauss `blank: 2, blankMax: 10` · AMC 8 `blank: 0`. Set `"guess"` to the advice that follows from it
+  (AMC 8: always answer). AMC 8 has no parts: use groups Q1–10 / Q11–20 / Q21–25 with 1 point each, and put the topic in `skillLabel`.
+- Without `"guess"`: wrong = 0, blank = `blank`: the intro and the results explain why guessing blindly does not pay (that is the contest's own rule).
 - `"number": 8.5` + `"label": "Exam 2"` in `week.json` slots the unit between weeks on the home page (sorted newest first).
 - Every diagram must be redrawn in `figures.js` (the child never sees the PDF); verify answers independently — for puzzles, with a solver
   (see how Q15's hexagon grid has a unique solution) — and zoom the PDF page (`pdftoppm -r 220`) before trusting a fold/diagram question.
@@ -51,7 +53,7 @@ For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` wit
     "title": "optional", "skillLabel": "optional tag", "optional": false,
     "text": "HTML allowed. [[3/8]] = stacked fraction, **bold**, *italic*",
     "figure": {"type":"receipt|barchart|park", ...} /* or raw HTML */, "explorer": {"type":"park","interactive":true},
-    "choices": ["…","…"], "answer": 3,         // 0-based index
+    "choices": ["…","…"], "answer": 3,         // 0-based index; a picture choice is a widget config: {"type":"trip","top":90,"end":15}
     "hints": ["nudge: what is it asking?", "set-up", "almost everything"],      // ladder of 3
     "traps": { "1": "why a child picks B and what to check — never just 'wrong'" },   // keys = choice indexes
     "solution": ["step", "step → **(D)**"], "idea": "one-line skill reminder" } ] }
@@ -77,6 +79,14 @@ For a full past paper (CJMC / Gauss) use a unit like `weeks/cjmc2021-exam2/` wit
 - Hints must not give the answer until the last rung. Solutions show the *thinking*, and a shortcut when there is one.
 - Keep the slides' habit-phrases (e.g. "Find ONE first", "Percent is a multiplier", "Work with the total") — repeat them, they are the point.
 - The child should *do* the step (type/choose/build); the UI never reveals the next step on a plain "Next" button.
+
+- If the PDF is homework only (no slides, e.g. Week 15), write your *own* warm-up missions with other numbers and tag them “🧭 Warm-up mission”:
+  using the homework questions in the Quest would give the homework away.
+
+## Shared drawing kit
+
+`MC.draw` (`S` svg, `T` text, `P` polygon, `L` line, `R` rect, `C` circle, `path`, `arrow`) and `MC.range(label, min, max, value, fn, unit, step)` in `core.js`
+replace the helpers older `figures.js` files define for themselves. A lesson may load its unit's `figures.js` too (Week 15 does).
 
 ## Gotchas learned building Week 8
 
