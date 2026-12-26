@@ -201,7 +201,7 @@ body.menu-open { overflow: hidden; }
   font-family: var(--read); line-height: 1.7; max-width: 65ch; /* ~65 characters per line */
   hyphens: manual; -webkit-hyphens: manual;
 }
-.text p { margin: 0 0 0.55em; text-indent: 1.2em; }
+.text p { margin: 0 0 0.55em; text-indent: 1.2em; overflow-wrap: anywhere; }
 .text p.dialogue { text-indent: 0; }
 .pic { margin: 1.1em 0 1.3em; text-align: center; }
 .pic-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
