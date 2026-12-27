@@ -125,7 +125,15 @@
     const timeLeft = () => limit() - st.secs;
     const timeUp = () => st.mode === 'exam' && timeLeft() <= 0;
 
+    function countTime() {                            // add the time since the last count (a sleeping laptop or hidden page does not eat the clock)
+      const now = Date.now();
+      if (document.visibilityState === 'visible') st.secs += Math.min(5, (now - last) / 1000);
+      last = now;
+    }
+
     function paper() {
+      // paper() runs again on every jump (Next, Previous, answer sheet): count the part-second and stop the running clock, never add a second one
+      if (timer) { countTime(); clearInterval(timer); timer = null; }
       const { sample, cat: c } = cur, probs = probsOf(sample, c);
       const clock = h('span', { class: 'aq-clock', title: 'Time left' });
       const paintClock = () => {
@@ -157,15 +165,11 @@
       redraw = render;
       render();
 
-      // paper() runs again on every jump from the answer sheet: replace the running clock (keeping its part-second), never add a second one
-      if (!timer) last = Date.now();
-      clearInterval(timer); timer = null;
       if (st.mode === 'exam' && !timeUp()) {
         let n = 0;
+        last = Date.now();
         timer = setInterval(() => {
-          const now = Date.now();
-          if (document.visibilityState === 'visible') st.secs += Math.min(5, (now - last) / 1000);   // a sleeping laptop does not eat the clock
-          last = now; paintClock();
+          countTime(); paintClock();
           if (++n % 5 === 0) persist();
           if (timeUp()) { persist(); stop(); render(); MC.toast('⏰ Time is up!'); }
         }, 1000);

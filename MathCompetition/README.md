@@ -181,7 +181,8 @@ python3 -m unittest discover -s tests
 ```
 
 Covers routing, path-traversal protection, JSON embedding and the content checker (including a check that
-every week's answer keys are valid indices). The profile tests that need Postgres are skipped unless you give them a
+every week's answer keys are valid indices). The AQJM exam clock runs in the browser, so its test is JavaScript
+(`tests/aqjm_clock.js`, fake page and fake time, no packages); it is skipped when Node.js is not installed. The profile tests that need Postgres are skipped unless you give them a
 scratch database (the tests wipe the `mathlab` tables there and create a stand-in `lecture.app_user`, so its name must contain "test"):
 
 ```bash
