@@ -22,7 +22,7 @@
     const rec = (s, c) => MC.store.get(week, page, itemId(s, c));
     const pref = () => (MC.store.get(week, page, 'meta.cat') || {}).v;
     let cat = catOf(pref() || (cats.find((c) => c.id === 'P2') || cats[0]).id);     // most children start at P2; the choice is remembered
-    let timer = null, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
+    let timer = null, last = 0, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
 
     /* French is the contest language; the parent can flip the problem text to English (answers are still typed as in the contest). */
     let lang = (MC.store.get(week, page, 'meta.lang') || {}).v === 'en' ? 'en' : 'fr';
@@ -157,8 +157,11 @@
       redraw = render;
       render();
 
+      // paper() runs again on every jump from the answer sheet: replace the running clock (keeping its part-second), never add a second one
+      if (!timer) last = Date.now();
+      clearInterval(timer); timer = null;
       if (st.mode === 'exam' && !timeUp()) {
-        let last = Date.now(), n = 0;
+        let n = 0;
         timer = setInterval(() => {
           const now = Date.now();
           if (document.visibilityState === 'visible') st.secs += Math.min(5, (now - last) / 1000);   // a sleeping laptop does not eat the clock
