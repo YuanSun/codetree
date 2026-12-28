@@ -29,6 +29,16 @@ const tests = {
   'a hidden page pauses it': () => { const p = exam(); p.document.visibilityState = 'hidden'; near(lost(p, 300), 0); p.document.visibilityState = 'visible'; near(lost(p, 60), 60); },
   'a reload resumes from the saved time': () => { const p = exam(); p.run(60); p.boot(); near(7200 - p.left(), 60, 5); },
   'time up locks the answers': () => { const p = exam(); p.run(7201); assert.equal(p.left(), 0); assert(p.shows('Time is up')); assert(p.input().disabled); },
+  'Start over gives a fresh paper and a full clock': () => {
+    const p = exam(), box = p.input(); box.value = '12'; box.oninput(); p.run(600); p.click('← Papers');
+    assert(p.shows('1 / 4 answered')); p.click('Start over');
+    assert(/answers to 1 problem and the time used/.test(p.asked[0]), p.asked[0]); assert(!p.shows('Continue'));
+    p.run(60); p.click('Exam'); assert.equal(p.left(), 7200); assert.equal(p.input().value, ''); near(lost(p, 60), 60);
+  },
+  'saying no to Start over keeps the paper': () => {
+    const p = exam(), box = p.input(); box.value = '12'; box.oninput(); p.run(600); p.click('← Papers');
+    p.answer.yes = false; p.click('Start over'); p.click('Continue'); near(7200 - p.left(), 600); assert.equal(p.input().value, '12');
+  },
   'practice has no clock': () => { const p = page(); p.click('Practice'); p.run(60); assert.throws(() => p.left()); },
 };
 runTests(tests);

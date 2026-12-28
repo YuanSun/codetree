@@ -98,7 +98,8 @@
         const left = r.mode === 'exam' ? ` · ⏱ ${mmss(cat.minutes * 60 - (r.secs || 0))} left` : '';
         body = [h('div', { class: 'aq-score' }, h('b', {}, `${got} / ${n}`), h('span', { class: 'muted' }, ` answered · ${r.mode === 'exam' ? 'exam' : 'practice'}${left}`)),
           h('div', { class: 'meter' }, h('i', { style: { width: Math.round((100 * got) / n) + '%' } })),
-          h('div', { class: 'aq-actions' }, h('button', { class: 'btn go small', onclick: () => open(s, cat) }, '▶ Continue'))];
+          h('div', { class: 'aq-actions' }, h('button', { class: 'btn go small', onclick: () => open(s, cat) }, '▶ Continue'),
+            h('button', { class: 'btn ghost small', onclick: () => { if (confirm(`Start this paper over? ${got ? `Your answers to ${got} problem${got > 1 ? 's' : ''}` : 'Your attempt'}${r.mode === 'exam' ? ' and the time used' : ''} will be erased.`)) { MC.store.del(week, page, itemId(s, cat)); home(); } } }, '↺ Start over'))];
       } else {
         body = [h('div', { class: 'muted' }, `${n} problems${core() && n > core() ? ` (1–${core()} for Grade 6–7)` : ''} · exam clock ${cat.minutes} min`),
           h('div', { class: 'aq-actions' }, h('button', { class: 'btn small', onclick: () => start(s, 'practice') }, '📝 Practice'),
