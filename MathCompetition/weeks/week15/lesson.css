@@ -1,0 +1,17 @@
+/* Week 15 lesson — week wheel, pattern cutter, digit engine, podium, two wheels */
+.strip { display: flex; flex-wrap: wrap; gap: 3px; margin: 10px 0; }
+.strip span { width: 34px; height: 38px; display: grid; place-items: center; border-radius: 8px; font-size: 20px; font-weight: 800; background: #eef0ff; }
+.strip span.b1 { background: #fff0c9; } .strip span.b2 { background: #d8f2e4; } .strip span.bad { background: #ffd6d6; }
+.cycbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; font-weight: 800; }
+.cycbtns button, .animals button { font: inherit; font-family: var(--head); font-weight: 600; border: 3px solid var(--line); background: #fff; border-radius: 14px; padding: 6px 14px; cursor: pointer; color: var(--navy); }
+.cycbtns button.on { border-color: var(--navy-2); background: #e6e9ff; }
+.wheels { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.wheels > div { flex: 1 1 220px; max-width: 280px; text-align: center; font-weight: 800; }
+.podium { display: flex; gap: 12px; margin: 10px 0; }
+.podium div { flex: 1; max-width: 150px; min-height: 86px; border-radius: 16px; background: #f6f5ff; border: 3px dashed var(--line); display: grid; place-items: center; font-size: 34px; }
+.podium small { font-size: 14px; font-weight: 800; color: var(--muted); }
+.animals { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.animals button { font-size: 28px; padding: 4px 12px; } .animals button:disabled { opacity: .25; cursor: default; }
+.lineups { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
+.lineups button { font: inherit; font-size: 26px; border: 3px solid var(--line); background: #fff; border-radius: 14px; padding: 6px; cursor: pointer; }
+.lineups button.tog { background: #ffe3e3; border-color: #f3a6a6; }

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 12 · The Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/lesson-common.css">
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body data-page="lesson" data-week="week12" data-page-slug="lesson" data-week-title="Week 12">
+<div id="mc-nav"></div>
+<main class="wrap">
+
+  <section class="hero-quest">
+    <div class="floaters" aria-hidden="true">
+      <span style="left:5%;top:14%;font-size:54px">🗼</span><span style="left:90%;top:18%;font-size:46px;animation-delay:-2s">🏹</span>
+      <span style="left:18%;top:70%;font-size:60px;animation-delay:-4s">✖️</span><span style="left:78%;top:62%;font-size:52px;animation-delay:-1s">½</span>
+    </div>
+    <div class="eyebrow">Week 12 · The Quest</div>
+    <h1>Tower of Hanoi &amp; <span class="one">Zeno</span></h1>
+    <p>A golden tower that could end the world — and an arrow that never arrives. First we <b>double</b> and see how fast numbers explode. Then we keep taking <b>half</b> and find out how an endless list can still have a finish line.</p>
+    <div class="four">
+      <a class="skill sk-rates" href="#hanoi"><i>🗼</i><b>Hanoi</b><span>Play it. Find the <u>rule</u>.</span></a>
+      <a class="skill sk-ratio" href="#doubling"><i>✖️</i><b>Doubling</b><span>Powers of 2 and how <u>big</u> they get.</span></a>
+      <a class="skill sk-percent" href="#halving"><i>🪵</i><b>Halving</b><span>½ + ¼ + ⅛ … stays <u>below 1</u>.</span></a>
+      <a class="skill sk-mean" href="#zeno"><i>🏹</i><b>Zeno</b><span>Can the arrow <u>arrive</u>?</span></a>
+    </div>
+    <a class="btn warm start" href="#hanoi">▶ Start the quest</a>
+  </section>
+
+  <!-- ============================================================ WORLD 1: HANOI -->
+  <section class="level sk-rates" id="hanoi">
+    <div class="world-banner" data-bg="🗼"><div class="big">🗼</div><div><div class="eyebrow">World 1</div><h2>The Tower of Hanoi</h2><p>Long, long ago, in a temple, priests move <b>64 golden discs</b> from one needle to another. <b>When the last disc is moved, the world will end.</b> When will that be?</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>Three rules. Fewest moves.<small>1. Move only <b>one</b> disc at a time. 2. Move only the <b>top</b> disc of a stack. 3. Never put a <b>bigger</b> disc on a <b>smaller</b> one. Goal: the whole tower from needle <b>A</b> to needle <b>C</b>.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🎮 Play · The tower</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Tap a needle to lift its top disc, then tap the needle where it should go. Start with <b>3 discs</b>, then try 4 and 5. Watch the move counter — and <b>write down the fewest moves</b> you find for each number of discs. You will need them in a minute!</div></div>
+      <div id="hanoi-lab"></div>
+    </div>
+    <div class="mission" style="--c:var(--rates)">
+      <div class="mission-top"><span class="src">📜 Slides · Hanoi · Your turn</span><span class="tag easy">Easy</span></div>
+      <p class="ask">🗼 How many moves does the <b>fewest-move</b> solution need for 1, 2, 3, 4 and 5 discs? (Play it above — don’t just guess!)</p>
+      <div id="moves-steps"></div>
+    </div>
+    <div class="big-idea"><span>⚡</span><div>Key question: before the BIGGEST disc moves, where must all the others be?<small>To move <b>n</b> discs: first move the top <b>n − 1</b> discs out of the way, then the biggest disc, then the <b>n − 1</b> discs back on top. So <b>moves(n) = 2 × moves(n − 1) + 1</b>. Each answer is <b>double the last one, plus 1</b>: 1 → 3 → 7 → 15 → 31 → ?</small></div></div>
+    <div class="mission" style="--c:var(--rates)">
+      <div class="mission-top"><span class="src">📜 Slides · The secret rule</span><span class="tag easy">Easy</span></div>
+      <p class="ask">🧠 Use the rule “<b>double and add 1</b>” — this is called <b>recursion</b>: a rule that uses itself on a smaller copy of the problem.</p>
+      <div id="rule-steps"></div>
+    </div>
+    <div class="lab">
+      <div class="lab-title">🔢 Explore · Count the moves disc by disc</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Set the lab to <b>4 discs</b> and press <b>Watch the best solution</b>. The table counts how many times <b>each disc</b> moves. Do you see a pattern?</div></div>
+      <div id="hanoi-tally-lab"></div>
+      <div id="perdisc-steps"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ WORLD 2: DOUBLING -->
+  <section class="level sk-ratio" id="doubling">
+    <div class="world-banner" data-bg="✖️"><div class="big">✖️</div><div><div class="eyebrow">World 2</div><h2>Doubling &amp; powers of 2</h2><p>Keep doubling and numbers explode. Knowing the <b>powers of 2</b> by heart is a superpower in contests <i>and</i> in computer science.</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>2³ means 2 × 2 × 2 = 8.<small>2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32 … Each step <b>doubles</b>. Memorise them up to <b>2¹⁰ = 1024</b>.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🪜 Climb · The doubling ladder</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">The first five rungs are filled in. Keep <b>doubling</b> and type the rest!</div></div>
+      <div id="ladder-lab"></div><div id="ladder-steps"></div>
+    </div>
+    <div class="big-idea"><span>⚡</span><div>Hanoi in one line: the fewest moves for n discs is 2ⁿ − 1.<small>Opening up “double and add 1” gives <b>8 + 4 + 2 + 1 = 15</b>. And 1 + 2 + 4 + … + 2<sup>n−1</sup> = <b>2ⁿ − 1</b>. The extra 1 joins all the blocks into the next power of 2.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🧱 Explore · The doubles add up</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Slide the number of blocks, then press <b>Add 1 more</b>. What happens to the total?</div></div>
+      <div id="sum-lab"></div>
+    </div>
+    <div class="mission" style="--c:var(--ratio)">
+      <div class="mission-top"><span class="src">📜 Slides · Hanoi · Three quick ones</span><span class="tag easy">Easy</span></div>
+      <p class="ask">⚡ (1) Add 1 + 2 + 4 + 8 + 16 + 32 + 64. (2) How many moves does a tower of <b>8</b> discs need? (3) A tower needs <b>1023</b> moves — how many discs?</p>
+      <div id="quick-steps"></div>
+    </div>
+    <div class="big-idea"><span>⚡</span><div>How big does 2ⁿ − 1 get? <i>Very</i> big.<small>10 discs: 1,023 moves — about 17 minutes. 20 discs: 12 days. 30 discs: 34 years. And 64 discs? Slide and see.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">⏳ Explore · Will the world end soon?</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Slide all the way to <b>64 discs</b>. How long would the priests need if they make one move every second?</div></div>
+      <div id="time-lab"></div><div id="time-steps"></div>
+    </div>
+    <div class="mission" style="--c:var(--ratio)">
+      <div class="mission-top"><span class="src">📜 Canadian Math Kangaroo 2014 · Grades 7–8 · Q4</span><span class="tag easy">Easy</span></div>
+      <p class="ask">💯 Write <b>100</b> as a sum of powers of 2. What is the <b>fewest</b> powers of two you can use?</p>
+      <details><summary>Show the exact wording</summary><div class="orig">The number 100 can be written as a sum of powers of 2. What is the least number of powers of two, the sum of which equals 100? (A) 2 (B) 3 (C) 4 (D) 5 (E) this is not possible</div></details>
+      <div id="powerbits-lab"></div><div id="k14-steps"></div>
+    </div>
+    <div class="mission" style="--c:var(--ratio)">
+      <div class="mission-top"><span class="src">📜 Canadian Math Kangaroo 2015 · Grades 5–6 · Q24</span><span class="tag medium">Medium</span></div>
+      <p class="ask">🐱 <b>Tom</b> catches <b>twice</b> as many mice as the day before. <b>Bob</b> catches <b>2 more</b> than the day before. After 3 days they have caught the <b>same</b> number, and <b>42</b> mice together. How many did they catch together on day 1?</p>
+      <details><summary>Show the exact wording</summary><div class="orig">Two cats, Tom and Bob, caught together 42 mice in three days. Each day, Tom caught twice as many mice as in the previous day, while Bob caught two more mice than in the previous day. Nonetheless, both cats caught the same number of mice for the three days. How many mice did Tom and Bob catch together during the first day? (A) 5 (B) 7 (C) 8 (D) 9 (E) 10</div></details>
+      <div id="cats-lab"></div><div id="cats-steps"></div>
+    </div>
+    <div class="lab">
+      <div class="lab-title">🔎 Fun fact · Is 2ⁿ − 1 prime?</div>
+      <div id="mersenne-lab"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ WORLD 3: HALVING -->
+  <section class="level sk-percent" id="halving">
+    <div class="world-banner" data-bg="🪵"><div class="big">🪵</div><div><div class="eyebrow">World 3</div><h2>Halving forever</h2><p>Doubling makes totals bigger and bigger. Now turn it around: keep taking <b>half</b>. The pieces get smaller and smaller — what does the total do?</p></div></div>
+    <div class="big-idea"><span>📜</span><div>一尺之棰，日取其半，万世不竭<small>Zhuangzi, 4th century BC: <b>“Take half of a one-foot stick every day. Even after ten thousand ages, you will still not be able to finish it.”</b> People were thinking about halving forever 2,300 years ago.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🪵 Cut · The stick</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Press <b>Cut half</b> again and again. Each day we cut <b>half of what is left</b>. Watch the table!</div></div>
+      <div id="stick-lab"></div>
+      <div id="stick-steps"></div>
+    </div>
+    <div class="big-idea"><span>⚡</span><div>½ + ¼ + ⅛ + 1/16 + … fits inside one whole.<small>Each piece is half the one before. After <b>n</b> days the total cut is <b>1 − 1/2ⁿ</b> — close to 1, but the little leftover piece is as small as the last piece you added.</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🟧 Explore · Add up the pieces</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Slide the number of pieces. The grey part is what is <b>left over</b>. Can it ever disappear?</div></div>
+      <div id="sq-lab"></div><div id="cut-steps"></div>
+    </div>
+    <div class="mission" style="--c:var(--percent)">
+      <div class="mission-top"><span class="src">📜 Canadian Math Kangaroo 2013 · Grades 5–6 · Q3</span><span class="tag easy">Easy</span></div>
+      <p class="ask">🏠 A line shows the road from Mara’s house to Bunica’s house. The marks for <b>½, ¼ and ⅛</b> of the distance are drawn, and the first <b>⅛</b> is <b>100 m</b>. How long is the whole road?</p>
+      <details><summary>Show the exact wording</summary><div class="orig">The diagram is a scale representation of the distance between Mara’s house and the house of her friend Bunica. One half, one quarter and one eighth of the distance are marked on the diagram. What is the real distance between the two houses? (A) 300 m (B) 400 m (C) 800 m (D) 1 km (E) 700 m</div></details>
+      <div id="k13-lab"></div><div id="k13-steps"></div>
+    </div>
+    <div class="mission" style="--c:var(--percent)">
+      <div class="mission-top"><span class="src">📜 Canadian Math Kangaroo 2016 · Grades 7–8 · Q9</span><span class="tag medium">Medium</span></div>
+      <p class="ask">🥂 After a party, Jane washed <b>half</b> of the glasses, Alex <b>half of the rest</b>, then Sasha <b>half of what remained</b>. David had only <b>3</b> glasses left. Half of the guests used 1 glass each, the other half used 2. How many people were at the party? <b>Work backwards!</b></p>
+      <details><summary>Show the exact wording</summary><div class="orig">After a party, Jane washed half of the glasses, Alex washed half of the rest and then Sasha washed half of the remaining glasses. There were only three glasses left for David to wash. Half of the guests used one glass each and the other half of the guests used two glasses each. How many people were there at the party? (A) 8 (B) 16 (C) 18 (D) 24 (E) 36</div></details>
+      <div id="glasses-lab"></div><div id="glasses-steps"></div>
+    </div>
+    <div class="mission" style="--c:var(--percent)">
+      <div class="mission-top"><span class="src">📜 AMC 8 2008 · Problem 12</span><span class="tag medium">Medium</span></div>
+      <p class="ask">⚽ A ball is dropped from <b>3 m</b>. On bounce 1 it rises to <b>2 m</b>, and each bounce reaches <b>⅔</b> of the one before. On which bounce does it <b>not</b> reach 0.5 m?</p>
+      <details><summary>Show the exact wording</summary><div class="orig">A ball is dropped from a height of 3 meters. On its first bounce it rises to a height of 2 meters. It keeps falling and bouncing to 2/3 of the height it reached in the previous bounce. On which bounce will it not rise to a height of 0.5 meters? (A) 3 (B) 4 (C) 5 (D) 6 (E) 7</div></details>
+      <div id="bounce-lab"></div><div id="ball-steps"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ WORLD 4: ZENO -->
+  <section class="level sk-mean" id="zeno">
+    <div class="world-banner" data-bg="🏹"><div class="big">🏹</div><div><div class="eyebrow">World 4</div><h2>Zeno’s paradox</h2><p><b>Zeno of Elea</b> lived in ancient Greece about 2,500 years ago. A <b>paradox</b> is an argument that sounds logical but leads to something that seems impossible.</p></div></div>
+    <div class="big-idea"><span>🚪</span><div>You can never reach the door!<small>To walk to the door you must first walk <b>half</b> of the way. Then half of what is left. Then half again… There is <b>always</b> some distance left, and you must always walk half of it first. So, says Zeno, you can never arrive. (<i>Dichotomy</i> = cutting in two.)</small></div></div>
+    <div class="lab">
+      <div class="lab-title">🏹 Explore · The archer</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">The arrow flies half of the way, then half of the rest… Slide the steps — or press <b>Fly the arrow</b>. Look at the <b>gap</b> and at the <b>last step</b>.</div></div>
+      <div id="archer-lab"></div><div id="archer-steps"></div>
+    </div>
+    <div class="big-idea"><span>🎯</span><div>But arrows DO hit targets!<small>Adding <b>infinitely many</b> pieces does not always give an infinite answer. ½ + ¼ + ⅛ + … <b>stays below 1</b>. Zeno’s argument must hide a mistake — but where? Mathematicians needed about <b>2,000 years</b> to explain it clearly (with <i>limits</i> and calculus, which you will meet at CEGEP).</small></div></div>
+    <div class="lab">
+      <div class="lab-title">⏱️ Open question · Does the total TIME stay finite?</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">The arrow flies at a <b>steady speed</b>. Half of the distance takes some time; each next step is half as long, so it takes <b>half as much time</b>. We add up the time of <b>infinitely many</b> steps. Finite or infinite? Let the numbers decide — and try your calculator!</div></div>
+      <div id="timesum-lab"></div><div id="time2-steps"></div>
+    </div>
+    <div class="lab">
+      <div class="lab-title">🧪 Fun fact 1 · Shrinking pieces do NOT always add up to something small</div>
+      <div id="harmonic-lab"></div>
+    </div>
+    <div class="lab">
+      <div class="lab-title">❄️ Fun fact 2 · A snowflake with an infinite edge</div>
+      <div id="koch-lab"></div>
+    </div>
+  </section>
+
+  <section class="level" id="finale">
+    <div class="finale">
+      <div class="eyebrow" style="color:var(--gold)">The point to land</div>
+      <h2>Doubling blows up. Halving <u>settles down</u>.</h2>
+      <ul class="finale-list">
+        <li style="--c:#8fbaff"><b>Hanoi</b> → moves(n) = 2 × moves(n − 1) + 1 = 2ⁿ − 1</li>
+        <li style="--c:#7ee8c0"><b>Powers of 2</b> → 1 + 2 + 4 + … + 2<sup>n−1</sup> = 2ⁿ − 1</li>
+        <li style="--c:#ffd08a"><b>Halving</b> → ½ + ¼ + ⅛ + … is always less than 1</li>
+        <li style="--c:#d4b8ff"><b>Zeno</b> → infinitely many steps can still add up to a finite distance — and a finite time</li>
+      </ul>
+      <div class="row"><a class="btn warm" href="practice">📝 Do the contest questions in Practice</a> <a class="btn warm" href="homework">🏠 Homework — solve at least 6!</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/view3d.js"></script>
+<script src="figures.js"></script>
+<script src="labs.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

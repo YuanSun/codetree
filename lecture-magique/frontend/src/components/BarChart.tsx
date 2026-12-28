@@ -1,7 +1,7 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 /**
- * Single-series weekly bar chart (one measure per chart, one axis).
+ * Single-series bar chart (weeks, days or chapters) (one measure per chart, one axis).
  * Thin bars with 4px rounded tops on the baseline, a 2px surface gap, a recessive grid,
  * a tap/hover tooltip per bar, the latest value labelled, and a table view for exact numbers.
  */
@@ -24,8 +24,21 @@ function topRounded(x: number, y: number, w: number, h: number, r: number) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export default function BarChart({ title, bars, color, unit, max }: {
+/** keep the tooltip inside the card: centred on its bar, but anchored left or right near the edges */
+function tipPos(f: number): React.CSSProperties {
+  if (f < 0.3) return { left: `${f * 100}%`, transform: "translateX(-12px)" };
+  if (f > 0.7) return { left: `${f * 100}%`, transform: "translateX(calc(-100% + 12px))" };
+  return { left: `${f * 100}%` };
+}
+
+export default function BarChart({ title, bars, color, unit, max, onPick, picked, action }: {
   title: string; bars: Bar[]; color: "c1" | "c2"; unit: string; max?: number;
+  /** tapping a bar picks it (e.g. a week, to see its days) instead of only showing its tooltip */
+  onPick?: (i: number) => void;
+  /** the picked bar is drawn as selected */
+  picked?: number | null;
+  /** extra control next to the title (e.g. the week / day switch) */
+  action?: React.ReactNode;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const [table, setTable] = useState(false);
@@ -34,7 +47,7 @@ export default function BarChart({ title, bars, color, unit, max }: {
   const ih = H - PAD.top - PAD.bottom;
   const slot = iw / bars.length;
   const bw = Math.min(22, slot * 0.6);
-  const every = bars.length > 6 ? 2 : 1; // label every other week when space is tight (latest always labelled)
+  const every = Math.max(1, Math.ceil(bars.length / 7)); // thin the labels when space is tight (latest always labelled)
   const y = (v: number) => PAD.top + ih - (ih * v) / top;
   const ticks = [0, top / 2, top];
   let lastWithValue = -1;
@@ -46,6 +59,7 @@ export default function BarChart({ title, bars, color, unit, max }: {
         <span className="chart-title">{title}</span>
         <button className="link small" onClick={() => setTable(!table)}>{table ? "Graphique" : "Tableau"}</button>
       </figcaption>
+      {action && <div className="chart-action">{action}</div>}
       {table ? (
         <table className="chart-table">
           <tbody>
@@ -68,7 +82,7 @@ export default function BarChart({ title, bars, color, unit, max }: {
               return (
                 <g key={b.label}>
                   {b.value !== null && h > 0 && (
-                    <path d={topRounded(cx - bw / 2, y(v), bw, h, 4)} className={`bar ${color}${hover === i ? " on" : ""}`} />
+                    <path d={topRounded(cx - bw / 2, y(v), bw, h, 4)} className={`bar ${color}${hover === i ? " on" : ""}${picked === i ? " picked" : ""}`} />
                   )}
                   {b.value === null && <text x={cx} y={y(0) - 4} className="tick" textAnchor="middle">–</text>}
                   {i === lastWithValue && b.value !== null && hover === null && (
@@ -80,13 +94,13 @@ export default function BarChart({ title, bars, color, unit, max }: {
                   {/* hit target: the whole column, bigger than the bar */}
                   <rect x={cx - slot / 2} y={PAD.top} width={slot} height={ih} className="hit"
                         onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
-                        onClick={() => setHover(hover === i ? null : i)} />
+                        onClick={() => { if (onPick) { setHover(null); onPick(i); } else setHover(hover === i ? null : i); }} />
                 </g>
               );
             })}
           </svg>
-          {hover !== null && (
-            <div className="tooltip" style={{ left: `${((PAD.left + slot * hover + slot / 2) / W) * 100}%` }}>
+          {hover !== null && hover < bars.length && (
+            <div className="tooltip" style={tipPos((PAD.left + slot * hover + slot / 2) / W)}>
               <b>{bars[hover].label}</b><br />{bars[hover].tip}
             </div>
           )}

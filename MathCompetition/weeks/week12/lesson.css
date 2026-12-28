@@ -1,0 +1,4 @@
+/* Week 12 lesson — only a few touches; the labs style themselves (figures.js / labs.js) */
+#hanoi .w12-svg, #doubling .w12-svg, #halving .w12-svg, #zeno .w12-svg { margin: 6px auto; }
+.lab .w12-note { margin: 6px 0; }
+.finale .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }

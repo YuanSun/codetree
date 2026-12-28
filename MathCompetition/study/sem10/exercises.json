@@ -1,0 +1,1352 @@
+{
+  "eyebrow": "Sem 10 · Angles & analyse grammaticale",
+  "title": "Class Sheet — Sem 10",
+  "intro": "Every exercise of the Sem-10 sheet: the **angle vocabulary** (opposite, adjacent, corresponding, alternate), **complementary / supplementary**, the two pair-hunting and **find-the-angle-and-explain** exercises with parallel lines, and the **analyse grammaticale** of five more sentences.",
+  "groups": [
+    {
+      "id": "vocab",
+      "label": "Vocabulaire des angles",
+      "emoji": "📐",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "pairs",
+      "label": "Paires d’angles",
+      "emoji": "🔍",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "find",
+      "label": "Mesures & raisons",
+      "emoji": "🧮",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "gram10",
+      "label": "Analyse grammaticale",
+      "emoji": "🧩",
+      "color": "#10b981"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s10_v01",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 1)",
+      "text": "Which pair is a pair of **angles opposés par le sommet** (vertically opposite)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two lines d1 and d2 cut by a secant s; angles a to h\">\n<line x1=\"30\" y1=\"95\" x2=\"530\" y2=\"95\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"85\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"30\" y1=\"210\" x2=\"530\" y2=\"210\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"200\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"270\" y1=\"20.8\" x2=\"163.6\" y2=\"284.2\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"280\" y=\"24.8\" font-size=\"14\" fill=\"#3a43b8\" font-style=\"italic\">s</text>\n<text x=\"260.7\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">a</text>\n<text x=\"226\" y=\"79.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">b</text>\n<text x=\"219.3\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">c</text>\n<text x=\"254\" y=\"120.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">d</text>\n<text x=\"214.3\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">e</text>\n<text x=\"179.6\" y=\"194.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">f</text>\n<text x=\"172.8\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">g</text>\n<text x=\"207.5\" y=\"235.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">h</text>\n</svg>",
+      "choices": [
+        "a–e",
+        "a–c",
+        "a–b",
+        "a–g"
+      ],
+      "answer": 1,
+      "hints": [
+        "Opposed at the SAME crossing: they only touch at the vertex.",
+        "Imagine the two crossing lines: the angles facing each other.",
+        "Same crossing, opposite corners."
+      ],
+      "traps": {
+        "0": "∠a and ∠e: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠a and ∠b: adjacent — they share the vertex and one side, side by side at the same crossing.",
+        "3": "∠a and ∠g: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠a and ∠c: they face each other at the same crossing (they share only the vertex).",
+        "So they are vertically opposite (opposés par le sommet)."
+      ]
+    },
+    {
+      "id": "s10_v02",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 2)",
+      "text": "Which pair is a pair of **adjacent angles**?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two lines d1 and d2 cut by a secant s; angles a to h\">\n<line x1=\"30\" y1=\"95\" x2=\"530\" y2=\"95\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"85\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"30\" y1=\"210\" x2=\"530\" y2=\"210\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"200\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"270\" y1=\"20.8\" x2=\"163.6\" y2=\"284.2\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"280\" y=\"24.8\" font-size=\"14\" fill=\"#3a43b8\" font-style=\"italic\">s</text>\n<text x=\"260.7\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">a</text>\n<text x=\"226\" y=\"79.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">b</text>\n<text x=\"219.3\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">c</text>\n<text x=\"254\" y=\"120.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">d</text>\n<text x=\"214.3\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">e</text>\n<text x=\"179.6\" y=\"194.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">f</text>\n<text x=\"172.8\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">g</text>\n<text x=\"207.5\" y=\"235.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">h</text>\n</svg>",
+      "choices": [
+        "b–f",
+        "c–e",
+        "d–a",
+        "b–d"
+      ],
+      "answer": 2,
+      "hints": [
+        "They share the vertex AND one side.",
+        "Same crossing, next to each other.",
+        "Same crossing, neighbours (not opposite)."
+      ],
+      "traps": {
+        "0": "∠b and ∠f: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "1": "∠c and ∠e: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant.",
+        "3": "∠b and ∠d: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex)."
+      },
+      "solution": [
+        "∠d and ∠a: they share the vertex and one side, side by side at the same crossing.",
+        "So they are adjacent."
+      ]
+    },
+    {
+      "id": "s10_v03",
+      "skill": "vocab",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 3)",
+      "text": "Which pair is a pair of **corresponding angles** (angles correspondants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two lines d1 and d2 cut by a secant s; angles a to h\">\n<line x1=\"30\" y1=\"95\" x2=\"530\" y2=\"95\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"85\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"30\" y1=\"210\" x2=\"530\" y2=\"210\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"200\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"270\" y1=\"20.8\" x2=\"163.6\" y2=\"284.2\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"280\" y=\"24.8\" font-size=\"14\" fill=\"#3a43b8\" font-style=\"italic\">s</text>\n<text x=\"260.7\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">a</text>\n<text x=\"226\" y=\"79.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">b</text>\n<text x=\"219.3\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">c</text>\n<text x=\"254\" y=\"120.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">d</text>\n<text x=\"214.3\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">e</text>\n<text x=\"179.6\" y=\"194.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">f</text>\n<text x=\"172.8\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">g</text>\n<text x=\"207.5\" y=\"235.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">h</text>\n</svg>",
+      "choices": [
+        "b–h",
+        "c–e",
+        "a–c",
+        "b–f"
+      ],
+      "answer": 3,
+      "hints": [
+        "Corresponding = in the SAME position at the two crossings.",
+        "Both up-right, both up-left, both down-left, or both down-right.",
+        "One at the top crossing, one at the bottom, same corner."
+      ],
+      "traps": {
+        "0": "∠b and ∠h: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant.",
+        "1": "∠c and ∠e: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant.",
+        "2": "∠a and ∠c: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex)."
+      },
+      "solution": [
+        "∠b and ∠f: same place at the two crossings (both up-right, both down-left, …).",
+        "So they are corresponding (correspondants)."
+      ]
+    },
+    {
+      "id": "s10_v04",
+      "skill": "vocab",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 4)",
+      "text": "Which pair is a pair of **alternate-interior angles** (alternes-internes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two lines d1 and d2 cut by a secant s; angles a to h\">\n<line x1=\"30\" y1=\"95\" x2=\"530\" y2=\"95\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"85\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"30\" y1=\"210\" x2=\"530\" y2=\"210\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"200\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"270\" y1=\"20.8\" x2=\"163.6\" y2=\"284.2\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"280\" y=\"24.8\" font-size=\"14\" fill=\"#3a43b8\" font-style=\"italic\">s</text>\n<text x=\"260.7\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">a</text>\n<text x=\"226\" y=\"79.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">b</text>\n<text x=\"219.3\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">c</text>\n<text x=\"254\" y=\"120.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">d</text>\n<text x=\"214.3\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">e</text>\n<text x=\"179.6\" y=\"194.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">f</text>\n<text x=\"172.8\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">g</text>\n<text x=\"207.5\" y=\"235.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">h</text>\n</svg>",
+      "choices": [
+        "c–e",
+        "a–g",
+        "b–d",
+        "c–g"
+      ],
+      "answer": 0,
+      "hints": [
+        "Interior = between the two lines. Alternate = on opposite sides of the secant.",
+        "One at the top crossing (below d₁), one at the bottom crossing (above d₂), on different sides.",
+        "Look for a Z shape."
+      ],
+      "traps": {
+        "1": "∠a and ∠g: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant.",
+        "2": "∠b and ∠d: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex).",
+        "3": "∠c and ∠g: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …)."
+      },
+      "solution": [
+        "∠c and ∠e: between the two lines, on opposite sides of the secant.",
+        "So they are alternate-interior (alternes-internes)."
+      ]
+    },
+    {
+      "id": "s10_v05",
+      "skill": "vocab",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 5)",
+      "text": "Which pair is a pair of **alternate-exterior angles** (alternes-externes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two lines d1 and d2 cut by a secant s; angles a to h\">\n<line x1=\"30\" y1=\"95\" x2=\"530\" y2=\"95\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"85\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"30\" y1=\"210\" x2=\"530\" y2=\"210\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"505\" y=\"200\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"270\" y1=\"20.8\" x2=\"163.6\" y2=\"284.2\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"280\" y=\"24.8\" font-size=\"14\" fill=\"#3a43b8\" font-style=\"italic\">s</text>\n<text x=\"260.7\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">a</text>\n<text x=\"226\" y=\"79.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">b</text>\n<text x=\"219.3\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">c</text>\n<text x=\"254\" y=\"120.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">d</text>\n<text x=\"214.3\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">e</text>\n<text x=\"179.6\" y=\"194.3\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">f</text>\n<text x=\"172.8\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">g</text>\n<text x=\"207.5\" y=\"235.7\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">h</text>\n</svg>",
+      "choices": [
+        "b–h",
+        "c–g",
+        "d–f",
+        "f–h"
+      ],
+      "answer": 0,
+      "hints": [
+        "Exterior = outside the two lines. Alternate = on opposite sides of the secant.",
+        "One above d₁, one below d₂, on different sides of the secant.",
+        "Think of a big Z with the angles on the outside."
+      ],
+      "traps": {
+        "1": "∠c and ∠g: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠d and ∠f: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant.",
+        "3": "∠f and ∠h: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex)."
+      },
+      "solution": [
+        "∠b and ∠h: outside the two lines, on opposite sides of the secant.",
+        "So they are alternate-exterior (alternes-externes)."
+      ]
+    },
+    {
+      "id": "s10_v06",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 6)",
+      "text": "Two angles add up to **90°**. They are…",
+      "choices": [
+        "complementary (complémentaires)",
+        "supplementary (supplémentaires)",
+        "opposite (opposés par le sommet)"
+      ],
+      "answer": 0,
+      "hints": [
+        "Complementary: **C**orner = 90°.",
+        "Supplementary: **S**traight line = 180°.",
+        "90° → the corner of a square."
+      ],
+      "traps": {
+        "1": "Supplementary angles add up to 180°, not 90°.",
+        "2": "Vertically opposite angles are equal: they have nothing to do with the sum."
+      },
+      "solution": [
+        "Angle 1 + Angle 2 = 90° → **complementary**."
+      ],
+      "idea": "Complementary 90° · supplementary 180°."
+    },
+    {
+      "id": "s10_v07",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 7)",
+      "text": "Two angles add up to **180°**. They are…",
+      "choices": [
+        "alternate-interior",
+        "complementary (complémentaires)",
+        "supplementary (supplémentaires)"
+      ],
+      "answer": 2,
+      "hints": [
+        "Supplementary: **S** for Straight line.",
+        "A straight line is 180°.",
+        "180°"
+      ],
+      "traps": {
+        "0": "Alternate-interior angles are EQUAL when the lines are parallel: they are not defined by a sum.",
+        "1": "Complementary angles add up to 90° (a corner), not 180° (a straight line)."
+      },
+      "solution": [
+        "Angle 1 + Angle 2 = 180° → **supplementary**."
+      ],
+      "idea": "Complementary 90° · supplementary 180°."
+    },
+    {
+      "id": "s10_v08",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 8–10)",
+      "text": "An angle of **48°** is…",
+      "choices": [
+        "obtuse (obtus)",
+        "right (droit)",
+        "acute (aigu)"
+      ],
+      "answer": 2,
+      "hints": [
+        "Compare it with 90°.",
+        "Less than 90° = acute · exactly 90° = right · more than 90° = obtuse.",
+        "48° < 90°"
+      ],
+      "traps": {
+        "0": "An obtuse angle is bigger than 90°. 48° is not.",
+        "1": "A right angle is exactly 90°. 48° is not."
+      },
+      "solution": [
+        "48° < 90° → **acute**."
+      ],
+      "idea": "Acute < 90° · right = 90° · obtuse > 90°."
+    },
+    {
+      "id": "s10_v09",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 8–10)",
+      "text": "An angle of **90°** is…",
+      "choices": [
+        "acute (aigu)",
+        "obtuse (obtus)",
+        "right (droit)"
+      ],
+      "answer": 2,
+      "hints": [
+        "Compare it with 90°.",
+        "Less than 90° = acute · exactly 90° = right · more than 90° = obtuse.",
+        "exactly 90°"
+      ],
+      "traps": {
+        "0": "An acute angle is smaller than 90°. 90° is not.",
+        "1": "An obtuse angle is bigger than 90°. 90° is not."
+      },
+      "solution": [
+        "exactly 90° → **right**."
+      ],
+      "idea": "Acute < 90° · right = 90° · obtuse > 90°."
+    },
+    {
+      "id": "s10_v10",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · 8–10)",
+      "text": "An angle of **137°** is…",
+      "choices": [
+        "right (droit)",
+        "acute (aigu)",
+        "obtuse (obtus)"
+      ],
+      "answer": 2,
+      "hints": [
+        "Compare it with 90°.",
+        "Less than 90° = acute · exactly 90° = right · more than 90° = obtuse.",
+        "137° > 90°"
+      ],
+      "traps": {
+        "0": "A right angle is exactly 90°. 137° is not.",
+        "1": "An acute angle is smaller than 90°. 137° is not."
+      },
+      "solution": [
+        "137° > 90° → **obtuse**."
+      ],
+      "idea": "Acute < 90° · right = 90° · obtuse > 90°."
+    },
+    {
+      "id": "s10_v11",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · examples (page 6)",
+      "text": "An angle measures **34°**. What is the measure of an angle **complementary (add up to 90°)** to it?",
+      "choices": [
+        "146°",
+        "34°",
+        "56°"
+      ],
+      "answer": 2,
+      "hints": [
+        "Complementary = 90° in total, supplementary = 180° in total.",
+        "90° − 34°.",
+        "90 − 34"
+      ],
+      "traps": {
+        "0": "146° would pair with 34° to make 180°, the OTHER total. A complement needs 90°.",
+        "1": "Check: 34 + 34 = 68, not 90."
+      },
+      "solution": [
+        "90° − 34° = **56°**.",
+        "Check: 34° + 56° = 90° ✓."
+      ],
+      "idea": "Complement = 90° − x · supplement = 180° − x."
+    },
+    {
+      "id": "s10_v12",
+      "skill": "vocab",
+      "difficulty": "easy",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · examples (page 6)",
+      "text": "An angle measures **50°**. What is the measure of an angle **supplementary (add up to 180°)** to it?",
+      "choices": [
+        "130°",
+        "40°",
+        "50°"
+      ],
+      "answer": 0,
+      "hints": [
+        "Complementary = 90° in total, supplementary = 180° in total.",
+        "180° − 50°.",
+        "180 − 50"
+      ],
+      "traps": {
+        "1": "40° would pair with 50° to make 90°, the OTHER total. A supplement needs 180°.",
+        "2": "Check: 50 + 50 = 100, not 180."
+      },
+      "solution": [
+        "180° − 50° = **130°**.",
+        "Check: 50° + 130° = 180° ✓."
+      ],
+      "idea": "Complement = 90° − x · supplement = 180° − x."
+    },
+    {
+      "id": "s10_v13",
+      "skill": "vocab",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · examples (page 6)",
+      "text": "An angle measures **72°**. What is the measure of an angle **complementary (add up to 90°)** to it?",
+      "choices": [
+        "18°",
+        "108°",
+        "28°"
+      ],
+      "answer": 0,
+      "hints": [
+        "Complementary = 90° in total, supplementary = 180° in total.",
+        "90° − 72°.",
+        "90 − 72"
+      ],
+      "traps": {
+        "1": "108° would pair with 72° to make 180°, the OTHER total. A complement needs 90°.",
+        "2": "Check: 72 + 28 = 100, not 90."
+      },
+      "solution": [
+        "90° − 72° = **18°**.",
+        "Check: 72° + 18° = 90° ✓."
+      ],
+      "idea": "Complement = 90° − x · supplement = 180° − x."
+    },
+    {
+      "id": "s10_v14",
+      "skill": "vocab",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Angles · examples (page 6)",
+      "text": "An angle measures **72°**. What is the measure of an angle **supplementary (add up to 180°)** to it?",
+      "choices": [
+        "118°",
+        "18°",
+        "108°"
+      ],
+      "answer": 2,
+      "hints": [
+        "Complementary = 90° in total, supplementary = 180° in total.",
+        "180° − 72°.",
+        "180 − 72"
+      ],
+      "traps": {
+        "0": "Check: 72 + 118 = 190, not 180.",
+        "1": "18° would pair with 72° to make 90°, the OTHER total. A supplement needs 180°."
+      },
+      "solution": [
+        "180° − 72° = **108°**.",
+        "Check: 72° + 108° = 180° ✓."
+      ],
+      "idea": "Complement = 90° − x · supplement = 180° − x."
+    },
+    {
+      "id": "s10_p01",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · a)",
+      "text": "Which pair is a pair of **alternate-exterior angles** (alternes-externes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "5 et 13",
+        "1 et 14",
+        "1 et 6",
+        "5 et 10"
+      ],
+      "answer": 1,
+      "hints": [
+        "Exterior = outside the two lines. Alternate = on opposite sides of the secant.",
+        "One above d₁, one below d₂, on different sides of the secant.",
+        "Think of a big Z with the angles on the outside."
+      ],
+      "traps": {
+        "0": "∠5 and ∠13: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠1 and ∠6: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex).",
+        "3": "∠5 and ∠10: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠1 and ∠14: outside the two lines, on opposite sides of the secant.",
+        "So they are alternate-exterior (alternes-externes)."
+      ]
+    },
+    {
+      "id": "s10_p02",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · a)",
+      "text": "Which pair is a pair of **alternate-exterior angles** (alternes-externes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "4 et 15",
+        "4 et 12",
+        "3 et 8",
+        "7 et 12"
+      ],
+      "answer": 0,
+      "hints": [
+        "Exterior = outside the two lines. Alternate = on opposite sides of the secant.",
+        "One above d₁, one below d₂, on different sides of the secant.",
+        "Think of a big Z with the angles on the outside."
+      ],
+      "traps": {
+        "1": "∠4 and ∠12: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠3 and ∠8: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex).",
+        "3": "∠7 and ∠12: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠4 and ∠15: outside the two lines, on opposite sides of the secant.",
+        "So they are alternate-exterior (alternes-externes)."
+      ]
+    },
+    {
+      "id": "s10_p03",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · b)",
+      "text": "Which pair is a pair of **alternate-interior angles** (alternes-internes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "6 et 9",
+        "6 et 14",
+        "5 et 6",
+        "2 et 13"
+      ],
+      "answer": 0,
+      "hints": [
+        "Interior = between the two lines. Alternate = on opposite sides of the secant.",
+        "One at the top crossing (below d₁), one at the bottom crossing (above d₂), on different sides.",
+        "Look for a Z shape."
+      ],
+      "traps": {
+        "1": "∠6 and ∠14: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠5 and ∠6: adjacent — they share the vertex and one side, side by side at the same crossing.",
+        "3": "∠2 and ∠13: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠6 and ∠9: between the two lines, on opposite sides of the secant.",
+        "So they are alternate-interior (alternes-internes)."
+      ]
+    },
+    {
+      "id": "s10_p04",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · b)",
+      "text": "Which pair is a pair of **alternate-interior angles** (alternes-internes)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "8 et 16",
+        "3 et 16",
+        "11 et 12",
+        "8 et 11"
+      ],
+      "answer": 3,
+      "hints": [
+        "Interior = between the two lines. Alternate = on opposite sides of the secant.",
+        "One at the top crossing (below d₁), one at the bottom crossing (above d₂), on different sides.",
+        "Look for a Z shape."
+      ],
+      "traps": {
+        "0": "∠8 and ∠16: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "1": "∠3 and ∠16: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant.",
+        "2": "∠11 and ∠12: adjacent — they share the vertex and one side, side by side at the same crossing."
+      },
+      "solution": [
+        "∠8 and ∠11: between the two lines, on opposite sides of the secant.",
+        "So they are alternate-interior (alternes-internes)."
+      ]
+    },
+    {
+      "id": "s10_p05",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · c)",
+      "text": "Which pair is a pair of **corresponding angles** (angles correspondants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "2 et 5",
+        "6 et 9",
+        "1 et 14",
+        "2 et 10"
+      ],
+      "answer": 3,
+      "hints": [
+        "Corresponding = in the SAME position at the two crossings.",
+        "Both up-right, both up-left, both down-left, or both down-right.",
+        "One at the top crossing, one at the bottom, same corner."
+      ],
+      "traps": {
+        "0": "∠2 and ∠5: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex).",
+        "1": "∠6 and ∠9: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant.",
+        "2": "∠1 and ∠14: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠2 and ∠10: same place at the two crossings (both up-right, both down-left, …).",
+        "So they are corresponding (correspondants)."
+      ]
+    },
+    {
+      "id": "s10_p06",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · c)",
+      "text": "Which pair is a pair of **corresponding angles** (angles correspondants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "3 et 16",
+        "7 et 12",
+        "7 et 4",
+        "7 et 15"
+      ],
+      "answer": 3,
+      "hints": [
+        "Corresponding = in the SAME position at the two crossings.",
+        "Both up-right, both up-left, both down-left, or both down-right.",
+        "One at the top crossing, one at the bottom, same corner."
+      ],
+      "traps": {
+        "0": "∠3 and ∠16: alternate-exterior (alternes-externes) — outside the two lines, on opposite sides of the secant.",
+        "1": "∠7 and ∠12: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant.",
+        "2": "∠7 and ∠4: vertically opposite (opposés par le sommet) — they face each other at the same crossing (they share only the vertex)."
+      },
+      "solution": [
+        "∠7 and ∠15: same place at the two crossings (both up-right, both down-left, …).",
+        "So they are corresponding (correspondants)."
+      ]
+    },
+    {
+      "id": "s10_p07",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · d)",
+      "text": "Which pair is a pair of **angles opposés par le sommet** (vertically opposite)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "9 et 13",
+        "9 et 14",
+        "9 et 10",
+        "9 et 1"
+      ],
+      "answer": 1,
+      "hints": [
+        "Opposed at the SAME crossing: they only touch at the vertex.",
+        "Imagine the two crossing lines: the angles facing each other.",
+        "Same crossing, opposite corners."
+      ],
+      "traps": {
+        "0": "∠9 and ∠13: adjacent — they share the vertex and one side, side by side at the same crossing.",
+        "2": "∠9 and ∠10: adjacent — they share the vertex and one side, side by side at the same crossing.",
+        "3": "∠9 and ∠1: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …)."
+      },
+      "solution": [
+        "∠9 and ∠14: they face each other at the same crossing (they share only the vertex).",
+        "So they are vertically opposite (opposés par le sommet)."
+      ]
+    },
+    {
+      "id": "s10_p08",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · d)",
+      "text": "Which pair is a pair of **angles opposés par le sommet** (vertically opposite)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "11 et 12",
+        "11 et 3",
+        "11 et 8",
+        "11 et 16"
+      ],
+      "answer": 3,
+      "hints": [
+        "Opposed at the SAME crossing: they only touch at the vertex.",
+        "Imagine the two crossing lines: the angles facing each other.",
+        "Same crossing, opposite corners."
+      ],
+      "traps": {
+        "0": "∠11 and ∠12: adjacent — they share the vertex and one side, side by side at the same crossing.",
+        "1": "∠11 and ∠3: corresponding (correspondants) — same place at the two crossings (both up-right, both down-left, …).",
+        "2": "∠11 and ∠8: alternate-interior (alternes-internes) — between the two lines, on opposite sides of the secant."
+      },
+      "solution": [
+        "∠11 and ∠16: they face each other at the same crossing (they share only the vertex).",
+        "So they are vertically opposite (opposés par le sommet)."
+      ]
+    },
+    {
+      "id": "s10_p09",
+      "skill": "pairs",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · a)",
+      "text": "How many pairs of **alternate-exterior (alternes-externes)** angles can you find in this figure (two parallel lines, two secants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "4",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "hints": [
+        "Count them secant by secant (or crossing by crossing).",
+        "The left secant gives some pairs, the right secant gives the same number.",
+        "Total = 4."
+      ],
+      "traps": {
+        "1": "That would be 4 pairs per secant. Alternate-exterior pairs: only 2 per secant.",
+        "2": "That counts only one secant. The figure has two secants (2 pairs each)."
+      },
+      "solution": [
+        "Per secant: 2 pairs. Two secants → **4** pairs."
+      ]
+    },
+    {
+      "id": "s10_p10",
+      "skill": "pairs",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · b)",
+      "text": "How many pairs of **alternate-interior (alternes-internes)** angles can you find in this figure (two parallel lines, two secants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "4",
+        "2",
+        "8"
+      ],
+      "answer": 0,
+      "hints": [
+        "Count them secant by secant (or crossing by crossing).",
+        "The left secant gives some pairs, the right secant gives the same number.",
+        "Total = 4."
+      ],
+      "traps": {
+        "1": "That counts only one secant. The figure has two secants (2 pairs each).",
+        "2": "That would be 4 pairs per secant. Alternate-interior pairs: only 2 per secant."
+      },
+      "solution": [
+        "Per secant: 2 pairs. Two secants → **4** pairs."
+      ]
+    },
+    {
+      "id": "s10_p11",
+      "skill": "pairs",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · c)",
+      "text": "How many pairs of **corresponding (correspondants)** angles can you find in this figure (two parallel lines, two secants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "8",
+        "16",
+        "4"
+      ],
+      "answer": 0,
+      "hints": [
+        "Count them secant by secant (or crossing by crossing).",
+        "The left secant gives some pairs, the right secant gives the same number.",
+        "Total = 8."
+      ],
+      "traps": {
+        "1": "That counts every angle once. A pair needs 2 angles, so 16 angles make at most 8 pairs.",
+        "2": "That counts only one secant. Each secant gives 4 pairs of corresponding angles."
+      },
+      "solution": [
+        "Per secant: 4 pairs. Two secants → **8** pairs."
+      ]
+    },
+    {
+      "id": "s10_p12",
+      "skill": "pairs",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · d)",
+      "text": "How many pairs of **vertically opposite (opposés par le sommet)** angles can you find in this figure (two parallel lines, two secants)?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "16",
+        "4",
+        "8"
+      ],
+      "answer": 2,
+      "hints": [
+        "Count them secant by secant (or crossing by crossing).",
+        "The left secant gives some pairs, the right secant gives the same number.",
+        "Total = 8."
+      ],
+      "traps": {
+        "0": "That counts every angle once. A pair needs 2 angles, so 16 angles make 8 pairs.",
+        "1": "That counts only two of the four crossings. Each crossing has 2 vertically opposite pairs."
+      },
+      "solution": [
+        "Each of the 4 crossings has 2 pairs of vertically opposite angles → 4 × 2 = **8**."
+      ]
+    },
+    {
+      "id": "s10_p13",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · e)",
+      "text": "Why can you say that **∠4 and ∠12** are congruent (equal) **without a protractor**?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "They are adjacent",
+        "They are vertically opposite",
+        "They are both obtuse",
+        "They are corresponding angles and the lines are parallel"
+      ],
+      "answer": 3,
+      "hints": [
+        "Which crossing is each one at? Which corner?",
+        "∠4 is up-right at the top crossing; ∠12 is up-right at the bottom crossing.",
+        "Same place at the two crossings = ?"
+      ],
+      "traps": {
+        "0": "Adjacent angles are side by side at one crossing. These are far apart.",
+        "1": "∠4 and ∠12 are at different crossings. Vertically opposite angles share the same vertex.",
+        "2": "Two angles can both be obtuse and still differ (100° and 130°)."
+      },
+      "solution": [
+        "∠4 is up-right on d₁, ∠12 is up-right on d₂ → **corresponding angles**.",
+        "Because d₁ ∥ d₂, corresponding angles are equal."
+      ],
+      "idea": "Parallel lines → corresponding angles are equal."
+    },
+    {
+      "id": "s10_p14",
+      "skill": "pairs",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 1 · f)",
+      "text": "Why can you say that **∠4 and ∠15** are congruent (equal) **without a protractor**?",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"10\" y1=\"92\" x2=\"550\" y2=\"92\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"82\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"10\" y1=\"214\" x2=\"550\" y2=\"214\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"536\" y=\"204\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"137.1\" y1=\"30.2\" x2=\"267.7\" y2=\"275.8\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"426.2\" y1=\"27.1\" x2=\"324.5\" y2=\"278.9\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"148.6\" y=\"84.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"182.9\" y=\"75.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"386\" y=\"76.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<text class=\"al\" data-n=\"4\" x=\"420.7\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text class=\"al\" data-n=\"5\" x=\"157.1\" y=\"118.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"191.4\" y=\"109.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"379.3\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"414\" y=\"117.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"213.4\" y=\"206.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"247.7\" y=\"197.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"336.7\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"371.4\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<text class=\"al\" data-n=\"13\" x=\"222\" y=\"240.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text class=\"al\" data-n=\"14\" x=\"256.3\" y=\"231.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"330\" y=\"233\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"364.7\" y=\"239.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "They are alternate-interior angles",
+        "They are vertically opposite",
+        "They are corresponding angles",
+        "They are alternate-exterior angles and the lines are parallel"
+      ],
+      "answer": 3,
+      "hints": [
+        "∠4 is above d₁, ∠15 is below d₂: inside or outside the lines?",
+        "They are on opposite sides of the right secant.",
+        "Outside + opposite sides = ?"
+      ],
+      "traps": {
+        "0": "Interior angles are between the two lines. ∠4 is above d₁ and ∠15 is below d₂: they are outside.",
+        "1": "They are at different crossings.",
+        "2": "∠4 is up-right at the top; ∠15 is down-left at the bottom. Corresponding angles share the same corner."
+      },
+      "solution": [
+        "∠4 is above d₁ and ∠15 is below d₂: both **outside** the parallels, on opposite sides of the secant → **alternate-exterior angles**.",
+        "Parallel lines → they are equal."
+      ],
+      "idea": "Parallel lines → alternate angles are equal."
+    },
+    {
+      "id": "s10_f01",
+      "skill": "find",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · La m ∠7",
+      "text": "Find **m∠7** and the reason.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "115° — supplementary to ∠4",
+        "65° — vertically opposite to ∠4",
+        "25° — complementary to ∠4",
+        "65° — corresponding to ∠4"
+      ],
+      "answer": 1,
+      "hints": [
+        "Where is ∠7 compared with ∠4? Same crossing?",
+        "∠4 is up-right, ∠7 is down-left at the same crossing.",
+        "Opposite corners."
+      ],
+      "traps": {
+        "0": "∠7 and ∠4 are opposite corners of the same crossing, not neighbours. Opposite angles are equal.",
+        "2": "Nothing says they add up to 90°.",
+        "3": "The value is right, but ∠7 and ∠4 are at the same crossing: they face each other (vertically opposite). Corresponding angles are at different crossings."
+      },
+      "solution": [
+        "∠4 and ∠7 are at the same crossing, in opposite corners → **vertically opposite** → m∠7 = **65°**."
+      ],
+      "idea": "Vertically opposite angles are always equal."
+    },
+    {
+      "id": "s10_f02",
+      "skill": "find",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · La m ∠12",
+      "text": "Find **m∠12** and the reason.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "65° — vertically opposite to ∠4",
+        "115° — supplementary to ∠4",
+        "65° — corresponding to ∠4 (d₁ ∥ d₂)",
+        "25° — complementary to ∠4"
+      ],
+      "answer": 2,
+      "hints": [
+        "Both are up-right, one on each parallel line.",
+        "Same position at the two crossings = ?",
+        "Parallel lines."
+      ],
+      "traps": {
+        "0": "They are at different crossings, so they are not vertically opposite. Both are up-right: corresponding.",
+        "1": "∠12 and ∠4 are not neighbours. Corresponding angles on parallel lines are equal.",
+        "3": "Nothing says they add up to 90°."
+      },
+      "solution": [
+        "∠4 is up-right on d₁ and ∠12 is up-right on d₂ → **corresponding**. d₁ ∥ d₂ → m∠12 = **65°**.",
+        "(Also: ∠12 and ∠7 are alternate-interior, and ∠7 = 65°.)"
+      ],
+      "idea": "Parallel lines → corresponding angles are equal."
+    },
+    {
+      "id": "s10_f03",
+      "skill": "find",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · La m ∠2",
+      "text": "Find **m∠2** and the reason.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "120° — vertically opposite to ∠13",
+        "60° — supplementary to ∠13",
+        "60° — corresponding to ∠13",
+        "120° — alternate-exterior to ∠13 (d₁ ∥ d₂)"
+      ],
+      "answer": 3,
+      "hints": [
+        "∠2 is above d₁ (up-right). ∠13 is below d₂ (down-left).",
+        "Outside the two parallels, on opposite sides of the secant.",
+        "Alternate-exterior angles on parallel lines."
+      ],
+      "traps": {
+        "0": "The value is right, but they are at different crossings. ∠2 is above d₁, ∠13 is below d₂: alternate-exterior.",
+        "1": "∠2 and ∠13 are not neighbours, so there is no 180° sum here. They are alternate-exterior: equal.",
+        "2": "Corresponding angles are equal, so it would be 120°, and ∠2 and ∠13 are not in the same corner."
+      },
+      "solution": [
+        "∠2 (above d₁, right of the secant) and ∠13 (below d₂, left of the secant) → **alternate-exterior**.",
+        "d₁ ∥ d₂ → m∠2 = **120°**."
+      ],
+      "idea": "Parallel lines → alternate angles are equal."
+    },
+    {
+      "id": "s10_f04",
+      "skill": "find",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · La m ∠5",
+      "text": "Find **m∠5** and the reason.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "65° — corresponding to ∠4",
+        "60° — supplementary to ∠2",
+        "120° — vertically opposite to ∠2 (and corresponding to ∠13)",
+        "60° — alternate-interior to ∠13"
+      ],
+      "answer": 2,
+      "hints": [
+        "Which angles on the LEFT secant do you already know? ∠2 = 120° (just found) and ∠13 = 120°.",
+        "∠5 is down-left at the top crossing.",
+        "Opposite to ∠2? Same corner as ∠13?"
+      ],
+      "traps": {
+        "0": "∠4 is on the other secant. ∠5 is on the left secant, with ∠13 = 120°.",
+        "1": "∠5 and ∠2 are opposite corners of one crossing, not neighbours: equal, not supplementary. ∠5 is supplementary to ∠1 and ∠6.",
+        "3": "∠5 and ∠13 are both down-left: corresponding, so equal (120°)."
+      },
+      "solution": [
+        "∠5 and ∠2 are opposite at the same crossing → **vertically opposite** → 120°.",
+        "Also ∠5 and ∠13 are both down-left on parallel lines (corresponding) → 120°."
+      ],
+      "idea": "Two different reasons can give the same answer — check one with the other."
+    },
+    {
+      "id": "s10_f05",
+      "skill": "find",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · extra",
+      "text": "Same figure: find **m∠6**.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "120°",
+        "60°",
+        "65°"
+      ],
+      "answer": 1,
+      "hints": [
+        "Find a pair with an angle you already know.",
+        "Neighbours add up to 180°. Opposite, corresponding and alternate angles are equal.",
+        "adjacent to ∠5 (120°), so 180° − 120°"
+      ],
+      "traps": {
+        "0": "120° is ∠5, and ∠6 is its neighbour on the straight line: neighbours add up to 180°, they are not equal.",
+        "2": "65° belongs to the other secant (∠4, ∠7, ∠12). ∠6 is on the left secant."
+      },
+      "solution": [
+        "∠6 is adjacent to ∠5 (120°), so 180° − 120° → **60°**."
+      ],
+      "idea": "Name the pair first, then decide: equal or 180°."
+    },
+    {
+      "id": "s10_f06",
+      "skill": "find",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · extra",
+      "text": "Same figure: find **m∠8**.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "65°",
+        "60°",
+        "115°"
+      ],
+      "answer": 2,
+      "hints": [
+        "Find a pair with an angle you already know.",
+        "Neighbours add up to 180°. Opposite, corresponding and alternate angles are equal.",
+        "adjacent to ∠4 (65°), so 180° − 65°"
+      ],
+      "traps": {
+        "0": "65° is ∠4, and ∠8 is its neighbour on the straight line: neighbours add up to 180°, they are not equal.",
+        "1": "60° belongs to the left secant (∠6, ∠14). ∠8 is on the right secant."
+      },
+      "solution": [
+        "∠8 is adjacent to ∠4 (65°), so 180° − 65° → **115°**."
+      ],
+      "idea": "Name the pair first, then decide: equal or 180°."
+    },
+    {
+      "id": "s10_f07",
+      "skill": "find",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Exercice 2 · extra",
+      "text": "Same figure: find **m∠16**.<br>d₁ ∥ d₂, ∠4 = 65° and ∠13 = 120°.",
+      "figure": "<svg class=\"angfig\" style=\"width:100%;max-width:560px;display:block;background:#fff;border-radius:12px\" viewBox=\"0 0 560 300\" role=\"img\" aria-label=\"Two parallel lines d1 and d2 cut by two secants; angles numbered 1 to 16\">\n<line x1=\"12.6\" y1=\"129.6\" x2=\"547.4\" y2=\"54.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"44.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">1</tspan></text>\n<line x1=\"12.6\" y1=\"251.6\" x2=\"547.4\" y2=\"176.4\" stroke=\"#1b1f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"533.4\" y=\"166.4\" font-size=\"14\" fill=\"#666d96\">d<tspan dy=\"4\" font-size=\"11\">2</tspan></text>\n<line x1=\"116.9\" y1=\"53.7\" x2=\"289\" y2=\"274\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line x1=\"440.5\" y1=\"5.4\" x2=\"360.6\" y2=\"266.7\" stroke=\"#3a43b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"al\" data-n=\"1\" x=\"136.8\" y=\"104.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">1</text>\n<text class=\"al\" data-n=\"2\" x=\"169.4\" y=\"90.7\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">2</text>\n<text class=\"al\" data-n=\"3\" x=\"403.8\" y=\"58.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">3</text>\n<path d=\"M420 72.3 L453.7 67.6 A34 34 0 0 0 429.9 39.8 Z\" fill=\"#e5484d\" fill-opacity=\".45\" stroke=\"#e5484d\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"4\" x=\"441.3\" y=\"59.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">4</text>\n<text x=\"467.1\" y=\"37.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#e5484d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">65°</text>\n<text class=\"al\" data-n=\"5\" x=\"150.6\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">5</text>\n<text class=\"al\" data-n=\"6\" x=\"183.2\" y=\"123.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">6</text>\n<text class=\"al\" data-n=\"7\" x=\"401\" y=\"93.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">7</text>\n<text class=\"al\" data-n=\"8\" x=\"436.2\" y=\"96.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">8</text>\n<text class=\"al\" data-n=\"9\" x=\"222.7\" y=\"214.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">9</text>\n<text class=\"al\" data-n=\"10\" x=\"255.3\" y=\"200.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">10</text>\n<text class=\"al\" data-n=\"11\" x=\"364.8\" y=\"185.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">11</text>\n<text class=\"al\" data-n=\"12\" x=\"400\" y=\"188.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">12</text>\n<path d=\"M245.9 218.8 L212.2 223.5 A34 34 0 0 0 266.8 245.6 Z\" fill=\"#3b82f6\" fill-opacity=\".45\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text class=\"al\" data-n=\"13\" x=\"235.4\" y=\"249.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">13</text>\n<text x=\"222.7\" y=\"281.3\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3b82f6\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">120°</text>\n<text class=\"al\" data-n=\"14\" x=\"269.1\" y=\"233.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">14</text>\n<text class=\"al\" data-n=\"15\" x=\"362\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">15</text>\n<text class=\"al\" data-n=\"16\" x=\"397.3\" y=\"223.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d2150\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\">16</text>\n</svg>",
+      "choices": [
+        "115°",
+        "65°",
+        "60°"
+      ],
+      "answer": 0,
+      "hints": [
+        "Find a pair with an angle you already know.",
+        "Neighbours add up to 180°. Opposite, corresponding and alternate angles are equal.",
+        "corresponding to ∠8 (115°)"
+      ],
+      "traps": {
+        "1": "Corresponding angles are equal: ∠16 is down-right like ∠8 (115°), not 180° − 115°.",
+        "2": "60° belongs to the left secant (∠6, ∠14). ∠16 is on the right secant, where the obtuse angles measure 115°."
+      },
+      "solution": [
+        "∠16 is corresponding to ∠8 (115°) → **115°**."
+      ],
+      "idea": "Name the pair first, then decide: equal or 180°."
+    },
+    {
+      "id": "g05_gs",
+      "skill": "gram10",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 5)",
+      "text": "**5)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is the **GS**?",
+      "choices": [
+        "Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie",
+        "Marie",
+        "Les quatre étudiantes",
+        "Les quatre étudiantes du cours de grammaire"
+      ],
+      "answer": 0,
+      "hints": [
+        "Find the main verb first: *sont*.",
+        "Who are happy? « Qui est-ce qui sont heureuses ? ».",
+        "Everything before *sont*."
+      ],
+      "traps": {
+        "1": "Marie is the subject of the little clause *qu’a rencontrées Marie* only. The main verb is *sont*: who are happy? The students.",
+        "2": "The subject group goes up to the verb *sont*. *du cours de grammaire* and *qu’a rencontrées Marie* are complements of the noun *étudiantes*.",
+        "3": "One complement is missing: the relative clause *qu’a rencontrées Marie* also belongs to the GS."
+      },
+      "solution": [
+        "Main verb: *sont*. « Qui est-ce qui sont heureuses ? » → the students.",
+        "GS = noyau *étudiantes* + complément du nom *du cours de grammaire* + complément du nom (subordonnée relative) *qu’a rencontrées Marie*."
+      ],
+      "idea": "Find the main verb first, then ask « Qui est-ce qui … ? »."
+    },
+    {
+      "id": "g05_rel",
+      "skill": "gram10",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 5)",
+      "text": "**5)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is **qu’a rencontrées Marie** inside the GS?",
+      "choices": [
+        "a Comp. de P",
+        "the attribut du sujet",
+        "the CD of « sont »",
+        "a complément du nom (subordonnée relative) for « étudiantes »"
+      ],
+      "answer": 3,
+      "hints": [
+        "It starts with *qu’* = *que*, a relative pronoun.",
+        "It replaces *étudiantes* and describes it.",
+        "A group that describes a noun…"
+      ],
+      "traps": {
+        "0": "It cannot move or be erased freely: it says WHICH students. It sits inside the GS.",
+        "1": "The attribut is *heureuses*.",
+        "2": "*Sont* is the verb être: it takes an attribut, not a CD."
+      },
+      "solution": [
+        "*Que* replaces *étudiantes*: the clause describes the noun → **complément du nom** (a subordonnée relative)."
+      ],
+      "idea": "A relative clause that describes a noun is a complément du nom."
+    },
+    {
+      "id": "g05_attr",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 5)",
+      "text": "**5)**  «&nbsp;Les quatre étudiantes du cours de grammaire qu’a rencontrées Marie sont heureuses.&nbsp;»<br>What is **heureuses** in « sont heureuses » ?",
+      "choices": [
+        "a Comp. de P",
+        "a CD",
+        "the attribut du sujet",
+        "a CI"
+      ],
+      "answer": 2,
+      "hints": [
+        "What is the verb? *être* (*sont*).",
+        "*Heureuses* tells how the students are.",
+        "It describes the subject after a verb of state."
+      ],
+      "traps": {
+        "0": "It cannot be erased: « Les quatre étudiantes … sont. » is not finished.",
+        "1": "After *être* the group describes the subject (*étudiantes* = heureuses): an attribut, not a CD.",
+        "3": "No preposition links it to the verb."
+      },
+      "solution": [
+        "*Sont* is a verb of state. *Heureuses* describes the subject → **attribut du sujet** (GAdj)."
+      ],
+      "idea": "Être / sembler / paraître … + adjective = attribut du sujet."
+    },
+    {
+      "id": "g06_cd",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 6)",
+      "text": "**6)**  «&nbsp;Le petit frère de Roland buvait du lait très froid.&nbsp;»<br>What is **du lait très froid**?",
+      "choices": [
+        "the CD",
+        "the CI",
+        "a Comp. de P",
+        "the attribut du sujet"
+      ],
+      "answer": 0,
+      "hints": [
+        "« Il buvait **quoi** ? ».",
+        "Can it be erased?",
+        "du lait très froid"
+      ],
+      "traps": {
+        "1": "*du* is *de + le* here (an article before *lait*), not a preposition linking a CI. « Il buvait **quoi** ? » → du lait.",
+        "2": "It cannot be erased: « Le petit frère de Roland buvait. » misses what he drank.",
+        "3": "*Buvait* is an action verb: no attribut."
+      },
+      "solution": [
+        "« Il buvait quoi ? » → **du lait très froid** → CD. (GN: noyau *lait* + complément du nom *très froid*, a GAdj.)"
+      ],
+      "idea": "CD = quoi ? right after the verb."
+    },
+    {
+      "id": "g06_gs",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 6)",
+      "text": "**6)**  «&nbsp;Le petit frère de Roland buvait du lait très froid.&nbsp;»<br>What is the **GS**, and what is **petit** inside it?",
+      "choices": [
+        "GS = Roland; petit = CD",
+        "GS = Le petit frère de Roland; petit = Comp. de P",
+        "GS = Le petit frère de Roland; petit = complément du nom",
+        "GS = Le petit frère; petit = attribut"
+      ],
+      "answer": 2,
+      "hints": [
+        "« Qui est-ce qui buvait ? ».",
+        "An adjective placed next to a noun, inside a GN…",
+        "complément du nom"
+      ],
+      "traps": {
+        "0": "Roland is only a complement. The one who drank is the brother.",
+        "1": "Inside a GN an adjective next to the noun is a complément du nom. A Comp. de P is a complement of the whole sentence.",
+        "3": "The GS also has *de Roland* (complément du nom). *Petit* is not after a verb of state: it is an adjective next to the noun."
+      },
+      "solution": [
+        "GS = **Le petit frère de Roland**: noyau *frère*, complément du nom *petit* (GAdj), complément du nom *de Roland* (GPrép)."
+      ],
+      "idea": "An adjective next to a noun = complément du nom."
+    },
+    {
+      "id": "g07_gs",
+      "skill": "gram10",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 7)",
+      "text": "**7)**  «&nbsp;Ces arbres devant la maison appartiennent à la ville depuis l’adoption de la nouvelle loi.&nbsp;»<br>What is the **GS**?",
+      "choices": [
+        "Ces arbres devant la maison appartiennent",
+        "la maison",
+        "Ces arbres devant la maison",
+        "Ces arbres"
+      ],
+      "answer": 2,
+      "hints": [
+        "« Qui est-ce qui appartiennent à la ville ? ».",
+        "The trees… which trees?",
+        "Everything before the verb."
+      ],
+      "traps": {
+        "0": "The verb is never part of the GS.",
+        "1": "The house is only inside the complement. The trees belong to the city.",
+        "3": "*devant la maison* tells which trees: it is a complement of the noun, so it belongs to the GS."
+      },
+      "solution": [
+        "**Ces arbres devant la maison**: noyau *arbres* + complément du nom *devant la maison* (GPrép)."
+      ],
+      "idea": "A GPrép right after a noun can be its complement."
+    },
+    {
+      "id": "g07_ci",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 7)",
+      "text": "**7)**  «&nbsp;Ces arbres devant la maison appartiennent à la ville depuis l’adoption de la nouvelle loi.&nbsp;»<br>What is **à la ville**?",
+      "choices": [
+        "a Comp. de P",
+        "a complément du nom",
+        "the CI",
+        "the CD"
+      ],
+      "answer": 2,
+      "hints": [
+        "« Ils appartiennent **à qui** ? ».",
+        "The verb *appartenir* always goes with *à*.",
+        "Can it be erased?"
+      ],
+      "traps": {
+        "0": "*Appartenir à quelqu’un*: the verb needs it. « Ces arbres appartiennent depuis … » is wrong.",
+        "1": "It follows the verb, not a noun.",
+        "3": "A CD has no preposition. Here *à* is required by the verb *appartenir*."
+      },
+      "solution": [
+        "« Ils appartiennent à qui ? » → **à la ville** → **CI**."
+      ],
+      "idea": "Verbs like appartenir, parler, penser take a CI with a preposition."
+    },
+    {
+      "id": "g07_cp",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 7)",
+      "text": "**7)**  «&nbsp;Ces arbres devant la maison appartiennent à la ville depuis l’adoption de la nouvelle loi.&nbsp;»<br>What is **depuis l’adoption de la nouvelle loi**?",
+      "choices": [
+        "the CD",
+        "a complément du nom of « ville »",
+        "a Comp. de P",
+        "the CI"
+      ],
+      "answer": 2,
+      "hints": [
+        "Erase it. Move it to the front.",
+        "« Depuis l’adoption de la nouvelle loi, ces arbres appartiennent à la ville. » ✓",
+        "It tells since when."
+      ],
+      "traps": {
+        "0": "There is a preposition, and it can be erased.",
+        "1": "It tells since WHEN the trees belong to the city: it describes the whole action, not the noun *ville*.",
+        "3": "It is not required by the verb. Erase it: « Ces arbres appartiennent à la ville. » is complete."
+      },
+      "solution": [
+        "Erase ✓, move ✓ → **Comp. de P** (a GPrép, time). Inside: noyau *adoption* + complément du nom *de la nouvelle loi*."
+      ],
+      "idea": "Comp. de P: optional + movable."
+    },
+    {
+      "id": "g08_cp",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 8)",
+      "text": "**8)**  «&nbsp;Après la période d’examens, des étudiants ont rendu leur carte au collège.&nbsp;»<br>Which group is the **Comp. de P**?",
+      "choices": [
+        "leur carte",
+        "des étudiants",
+        "Après la période d’examens",
+        "au collège"
+      ],
+      "answer": 2,
+      "hints": [
+        "Which group can be erased AND moved?",
+        "It is at the front of the sentence, before a comma.",
+        "It tells when."
+      ],
+      "traps": {
+        "0": "It answers « ont rendu quoi ? »: a CD that cannot be erased.",
+        "1": "That is the subject: « Qui est-ce qui ont rendu ? ».",
+        "3": "*Rendre quelque chose à quelqu’un / quelque part*: *au collège* is joined to the verb (a CI), and « …ont rendu leur carte. » loses its receiver."
+      },
+      "solution": [
+        "« Des étudiants ont rendu leur carte au collège. » is complete, so **Après la période d’examens** is the Comp. de P (a GPrép, time). Moved to the end it still works."
+      ],
+      "idea": "A Comp. de P can be first, in the middle, or last."
+    },
+    {
+      "id": "g08_pred",
+      "skill": "gram10",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 8)",
+      "text": "**8)**  «&nbsp;Après la période d’examens, des étudiants ont rendu leur carte au collège.&nbsp;»<br>Name the parts of the **predicate (GV)**.",
+      "choices": [
+        "ont rendu (V) + leur carte (CI) + au collège (CD)",
+        "ont (V) + rendu leur carte (CD) + au collège (CI)",
+        "ont rendu (V) + leur carte au collège (CD)",
+        "ont rendu (V) + leur carte (CD) + au collège (CI)"
+      ],
+      "answer": 3,
+      "hints": [
+        "The verb is in a compound tense.",
+        "« ont rendu **quoi** ? » and « ont rendu … **à qui / où** ? ».",
+        "The CD has no preposition; the CI has one."
+      ],
+      "traps": {
+        "0": "Swapped: *leur carte* answers « quoi ? » (CD, no preposition); *au collège* has *à + le* (CI).",
+        "1": "The verb is the whole compound form *ont rendu* (auxiliary + participle).",
+        "2": "Two separate complements: « quoi ? » → leur carte, « à qui / où ? » → au collège."
+      },
+      "solution": [
+        "V = **ont rendu**.",
+        "« Quoi ? » → **leur carte** (CD).",
+        "« Où / à qui ? » → **au collège** (*à + le*, CI)."
+      ],
+      "idea": "A predicate = verb + the complements it needs."
+    },
+    {
+      "id": "g09_verb",
+      "skill": "gram10",
+      "difficulty": "medium",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 9)",
+      "text": "**9)**  «&nbsp;Martin semble très content du résultat de son équipe de hockey favorite.&nbsp;»<br>What kind of verb is **semble**, and what follows it?",
+      "choices": [
+        "an action verb; a CD follows",
+        "a verb of state; a Comp. de P follows",
+        "an action verb; a CI follows",
+        "a verb of state (verbe attributif); the attribut du sujet follows"
+      ],
+      "answer": 3,
+      "hints": [
+        "Compare with *être*: Martin **est** content.",
+        "Can you erase « très content … » ?",
+        "attribut du sujet"
+      ],
+      "traps": {
+        "0": "*Sembler* does not act. It works like *être*: what follows describes the subject.",
+        "1": "The group after *semble* cannot be erased (« Martin semble. » is incomplete): it is the attribut.",
+        "2": "There is no preposition after *semble* before the adjective, and the verb is not an action."
+      },
+      "solution": [
+        "*Sembler* (like *être*, *paraître*, *devenir*) is a verb of state.",
+        "After it comes the **attribut du sujet**: *très content du résultat de son équipe de hockey favorite*."
+      ],
+      "idea": "Être, sembler, paraître, devenir… → attribut du sujet."
+    },
+    {
+      "id": "g09_attr",
+      "skill": "gram10",
+      "difficulty": "hard",
+      "source": "Hu Education 190-Grace · Sem-10 · Analyse grammaticale · 9)",
+      "text": "**9)**  «&nbsp;Martin semble très content du résultat de son équipe de hockey favorite.&nbsp;»<br>What is **du résultat de son équipe de hockey favorite** inside the attribut?",
+      "choices": [
+        "part of the GS",
+        "a Comp. de P",
+        "a complement of the adjective « content »",
+        "a CI of « semble »"
+      ],
+      "answer": 2,
+      "hints": [
+        "« Content **de quoi** ? ».",
+        "It completes the adjective, not the verb.",
+        "complément de l’adjectif"
+      ],
+      "traps": {
+        "0": "It comes after the verb. The GS is *Martin*.",
+        "1": "It cannot be moved away from *content*: it says what Martin is happy about.",
+        "3": "It is linked to the adjective *content* (« content **de** quoi ? »), not to the verb."
+      },
+      "solution": [
+        "The attribut is a GAdj: noyau *content* + *très* (adverb) + complement *du résultat de son équipe de hockey favorite* (**complément de l’adjectif**)."
+      ],
+      "idea": "An adjective can have its own complement."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "number": 14.9,
+  "label": "Gauss 2025",
+  "title": "Gauss 2025 · Grade 7 Past Exam",
+  "tagline": "The real May 2025 Gauss Contest: 25 questions, 60 minutes. Take it like the real thing, then learn from every question.",
+  "level": "Grade 7 · Past Exam",
+  "emoji": "🍁",
+  "skills": [
+    "Part A",
+    "Part B",
+    "Part C",
+    "Timed"
+  ],
+  "credit": "Gauss Contest (Grade 7), May 2025 — © University of Waterloo, CEMC. Retyped here for personal study; diagrams redrawn.",
+  "pages": [
+    {
+      "slug": "exam",
+      "type": "exam",
+      "file": "exercises.json",
+      "scripts": [
+        "figures.js"
+      ],
+      "title": "Mock Exam",
+      "emoji": "⏱️",
+      "desc": "The full paper with a 60-minute timer, an answer sheet and the official scoring (5 / 6 / 8 points, blank = 2 for up to 10 questions)."
+    },
+    {
+      "slug": "practice",
+      "type": "quiz",
+      "file": "exercises.json",
+      "scripts": [
+        "figures.js"
+      ],
+      "title": "Question Bank",
+      "emoji": "🏋️",
+      "desc": "The same 25 questions, one at a time: 3-step hints, trap explanations and full solutions."
+    }
+  ]
+}

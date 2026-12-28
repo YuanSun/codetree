@@ -1,0 +1,817 @@
+{
+  "eyebrow": "Week 13 · Homework",
+  "title": "Week 13 Homework — Hanoi, Powers of 2, Halving & Zeno",
+  "intro": "**Do problems 1 to 8** (a calculator is allowed for problem 6; problem 9 is an optional challenge). Do each on paper first, then type or pick your answers here. The lesson for this week is the same as <a href=\"../week12/lesson\">Week 12</a> (second part: Zeno’s dichotomy paradox).",
+  "goal": 8,
+  "groups": [
+    {
+      "id": "doubling",
+      "label": "Doubling",
+      "emoji": "🗼",
+      "color": "#10b981"
+    },
+    {
+      "id": "halving",
+      "label": "Halving & Zeno",
+      "emoji": "🏹",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "contest",
+      "label": "Contest questions",
+      "emoji": "🏆",
+      "color": "#3b82f6"
+    }
+  ],
+  "questions": [
+    {
+      "id": "hw1",
+      "skill": "doubling",
+      "difficulty": "medium",
+      "source": "Homework 13 · Problem 1",
+      "skillLabel": "Powers of 2",
+      "title": "The King’s Reward",
+      "text": "Long ago, a clever man invented chess. The king said: “Ask for any reward!” The inventor asked for a little wheat: **1 grain on the first square** of the chessboard, **2 on the second, 4 on the third**, and keep doubling on every square until the last one. The king laughed… but when the royal counters began to count, he stopped laughing.",
+      "parts": [
+        {
+          "id": "a",
+          "text": "How many grains are on square 5? And on square 10?",
+          "inputs": [
+            {
+              "id": "a1",
+              "kind": "num",
+              "answer": [
+                16
+              ],
+              "before": "Square 5:",
+              "after": "grains",
+              "trap": "Square 1 has 1 grain, square 2 has 2, square 3 has 4… count the doublings: square 5 has 2⁴, not 2⁵."
+            },
+            {
+              "id": "a2",
+              "kind": "num",
+              "answer": [
+                512
+              ],
+              "before": "Square 10:",
+              "after": "grains",
+              "trap": "Square n has 2<sup>n − 1</sup> grains (square 1 has 2⁰ = 1). So square 10 has 2⁹."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "How many grains are on squares 1 to 8 altogether?",
+          "inputs": [
+            {
+              "id": "b1",
+              "kind": "num",
+              "answer": [
+                255
+              ],
+              "after": "grains",
+              "trap": "Add 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128, or use 2<sup>8</sup> − 1."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "How many grains are on squares 1 to 10 altogether? Use 2<sup>n</sup> − 1.",
+          "inputs": [
+            {
+              "id": "c1",
+              "kind": "num",
+              "answer": [
+                1023
+              ],
+              "after": "grains",
+              "trap": "Squares 1 to n together have 2<sup>n</sup> − 1 grains. Here n = 10 and 2¹⁰ = 1024."
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "On square 64 there are 2⁶³ grains; on squares 1 to 63 altogether there are 2⁶³ − 1. Which is bigger, and by how much?",
+          "inputs": [
+            {
+              "id": "d1",
+              "kind": "choice",
+              "options": [
+                "Square 64 alone",
+                "The first 63 squares together"
+              ],
+              "answer": [
+                "Square 64 alone"
+              ],
+              "label": "Which is bigger?"
+            },
+            {
+              "id": "d2",
+              "kind": "num",
+              "answer": [
+                1
+              ],
+              "after": "grain(s)",
+              "label": "By how much?",
+              "trap": "Compare 2⁶³ with 2⁶³ − 1: how far apart are two numbers that differ by one?"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "text": "The whole board needs 2⁶⁴ − 1 grains: the same number as the moves of the 64-disc Hanoi tower. **Why is it the same number?** Explain in one or two sentences.",
+          "inputs": [
+            {
+              "id": "e1",
+              "kind": "write",
+              "placeholder": "write your idea here…"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "text": "Pretend one big sack holds **1,000,000** grains. Which is the first square that needs more than a whole sack? (Hint: 2¹⁰ = 1024 ≈ 1000)",
+          "inputs": [
+            {
+              "id": "f1",
+              "kind": "num",
+              "answer": [
+                21
+              ],
+              "before": "Square number",
+              "trap": "Square n has 2<sup>n − 1</sup> grains. 2¹⁰ ≈ 1000, so 2²⁰ ≈ 1000 × 1000 = 1,000,000. Which square holds 2²⁰?"
+            }
+          ]
+        }
+      ],
+      "hints": [
+        "Square 1 has 1 grain = 2⁰. Square 2 has 2¹, square 3 has 2²… so square n has 2<sup>n − 1</sup>.",
+        "Squares 1 to n together: each square is one more than everything before it plus 1, so the total is 2<sup>n</sup> − 1.",
+        "For the sack: 2¹⁰ ≈ 1,000, so 2²⁰ ≈ 1,000,000. Be careful: that is the grains on square **21**, not 20."
+      ],
+      "solution": [
+        "**a)** Square n has 2<sup>n − 1</sup> grains: square 5 has 2⁴ = **16**, square 10 has 2⁹ = **512**.",
+        "**b)** 1 + 2 + 4 + … + 128 = 2⁸ − 1 = **255**.",
+        "**c)** 2¹⁰ − 1 = 1024 − 1 = **1023**.",
+        "**d)** Square 64 has 2⁶³; all the squares before it together have 2⁶³ − 1. So **square 64 alone is bigger, by exactly 1 grain**: it has more than all the others put together!",
+        "**e)** Moving a tower of n discs takes M(n) = 2·M(n − 1) + 1 moves (move the top n − 1 discs, move the big one, move the n − 1 again). The grains follow the same rule: all the squares up to n hold twice the squares up to n − 1, plus 1. Both start at 1 and double-and-add-one, so both equal 2<sup>n</sup> − 1.",
+        "**f)** Square n has 2<sup>n − 1</sup> grains. Square 20 has 2¹⁹ = 524,288 (less than a sack). Square 21 has 2²⁰ = 1,048,576 > 1,000,000. So the first square that needs more than a sack is **21**."
+      ],
+      "idea": "Doubling: square n has 2<sup>n−1</sup>, and everything up to square n adds to 2<sup>n</sup> − 1."
+    },
+    {
+      "id": "hw2",
+      "skill": "doubling",
+      "difficulty": "easy",
+      "source": "Homework 13 · Problem 2",
+      "skillLabel": "Tower of Hanoi",
+      "title": "Counting moves in the Tower of Hanoi",
+      "text": "In the Tower of Hanoi you move a stack of discs from one peg to another, one disc at a time. A bigger disc may never sit on top of a smaller disc. In these questions the tower is always solved in the **fewest moves possible**.",
+      "parts": [
+        {
+          "id": "a",
+          "text": "How many moves does a Tower of Hanoi with **9 discs** need?",
+          "inputs": [
+            {
+              "id": "a1",
+              "kind": "num",
+              "answer": [
+                511
+              ],
+              "after": "moves",
+              "trap": "n discs need 2<sup>n</sup> − 1 moves. Here n = 9: 2⁹ = 512."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "How many moves does a Tower of Hanoi with **12 discs** need? (Use 2¹² = 4096.)",
+          "inputs": [
+            {
+              "id": "b1",
+              "kind": "num",
+              "answer": [
+                4095
+              ],
+              "after": "moves",
+              "trap": "It is 2<sup>12</sup> − 1: one less than 4096."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "You move one disc every second. How long does a Tower of Hanoi with **10 discs** take? Give minutes and seconds.",
+          "inputs": [
+            {
+              "id": "c1",
+              "kind": "num",
+              "answer": [
+                17
+              ],
+              "after": "minutes",
+              "trap": "10 discs need 2¹⁰ − 1 = 1023 moves = 1023 seconds. How many whole minutes are in 1023 seconds?"
+            },
+            {
+              "id": "c2",
+              "kind": "num",
+              "answer": [
+                3
+              ],
+              "after": "seconds",
+              "trap": "1023 seconds = 17 × 60 + ? seconds."
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "In the fewest-move solution with **6 discs**, how many times does the smallest disc move? And the biggest disc?",
+          "inputs": [
+            {
+              "id": "d1",
+              "kind": "num",
+              "answer": [
+                32
+              ],
+              "before": "Smallest disc:",
+              "after": "times",
+              "trap": "The smallest disc moves every other move: about half of 63. Or: disc k from the top moves 2<sup>(6 − k)</sup> times."
+            },
+            {
+              "id": "d2",
+              "kind": "num",
+              "answer": [
+                1
+              ],
+              "before": "Biggest disc:",
+              "after": "time(s)",
+              "trap": "The biggest disc moves only once, in the middle of the solution."
+            }
+          ]
+        }
+      ],
+      "hints": [
+        "Try 1, 2, 3 and 4 discs: 1, 3, 7, 15. Each time it is one less than a power of 2.",
+        "n discs need 2<sup>n</sup> − 1 moves. For the time, one move = one second.",
+        "The smallest disc moves on every odd move (1st, 3rd, 5th…). The biggest disc moves just once."
+      ],
+      "solution": [
+        "**a)** 2⁹ − 1 = 512 − 1 = **511** moves.",
+        "**b)** 2¹² − 1 = 4096 − 1 = **4095** moves.",
+        "**c)** 2¹⁰ − 1 = 1023 moves = 1023 seconds. 1023 ÷ 60 = 17 remainder 3, so **17 minutes 3 seconds**.",
+        "**d)** With 6 discs there are 63 moves. The smallest disc moves every other move: 32 times (the 1st, 3rd, …, 63rd move). The next disc moves 16 times, then 8, 4, 2, and the biggest disc **once**: 32 + 16 + 8 + 4 + 2 + 1 = 63 ✓."
+      ],
+      "idea": "n discs need 2<sup>n</sup> − 1 moves; disc k (from the smallest) moves 2<sup>n − k</sup> times."
+    },
+    {
+      "id": "hw3",
+      "skill": "contest",
+      "difficulty": "medium",
+      "source": "Canadian Math Kangaroo 2015 · Grades 7–8 · Q25",
+      "skillLabel": "Doubling & totals",
+      "title": "Three cats and their mice",
+      "text": "Three cats, Tom, Bob and Rob, kept a record of the number of mice each caught for **three consecutive days**. Each day, Tom caught **twice as many** mice as the previous day; Bob caught **two more** mice than the previous day, while Rob caught the **same number** each day. In the end, each cat had caught the **same number of mice in total**. At least how many mice did Tom, Rob and Bob catch **together on the first day**?",
+      "choices": [
+        "9",
+        "15",
+        "10",
+        "18",
+        "12"
+      ],
+      "answer": 1,
+      "hints": [
+        "Add up each cat’s three days. Tom’s total is 7 times his first day.",
+        "If Tom catches a on day 1, he catches a, 2a, 4a: total 7a. Rob catches r each day: total 3r. Bob catches b, b + 2, b + 4: total 3b + 6.",
+        "All three totals are equal: 7a = 3r = 3b + 6. So 7a must be a multiple of 3. What is the smallest a that works?"
+      ],
+      "traps": {
+        "0": "Check it: the first-day total is (17a − 6) ÷ 3 where Tom’s first day a must be a whole number. For 9 you would need a = 33 ÷ 17.",
+        "2": "Check it: for a first-day total of 10 you would need Tom’s first day a = 36 ÷ 17 — not a whole number.",
+        "3": "Check it: 18 needs a = 60 ÷ 17 — not a whole number. And you are asked for the **smallest** possible.",
+        "4": "Check it: 12 needs a = 42 ÷ 17 — not a whole number."
+      },
+      "solution": [
+        "Tom catches a, 2a, 4a: **7a** in all. Rob catches r a day: **3r**. Bob catches b, b + 2, b + 4: **3b + 6**.",
+        "The totals are equal: 7a = 3r = 3b + 6. Since 3 divides 7a, 3 divides a. The smallest positive choice is a = 3.",
+        "Then the total is 21, so r = 7 and 3b + 6 = 21 gives b = 5.",
+        "First day: Tom 3 + Rob 7 + Bob 5 = **15** → **(B)**. A bigger a (6, 9, …) only makes the first day bigger."
+      ],
+      "idea": "Write each total with letters, then make them equal."
+    },
+    {
+      "id": "hw4",
+      "skill": "contest",
+      "difficulty": "easy",
+      "source": "Canadian Math Kangaroo 2017 · Grades 5–6 · Q18",
+      "skillLabel": "Order of operations",
+      "title": "Boris and his three magic wands",
+      "text": "Boris has an amount of money and three magic wands that he can use **only once each**. Wand **A** adds $1. Wand **S** subtracts $1. Wand **D** doubles the amount. In which order must he use these wands to obtain the **largest** amount of money?",
+      "choices": [
+        "DAS",
+        "ASD",
+        "DSA",
+        "ADS",
+        "SAD"
+      ],
+      "answer": 3,
+      "hints": [
+        "Pick a starting amount, like $10, and try the orders of the wands one by one.",
+        "Doubling makes whatever you already have bigger. Do you want the +$1 to be doubled too, or the −$1?",
+        "Add before you double (so the $1 gets doubled), and subtract after you double (so you lose only $1)."
+      ],
+      "traps": {
+        "0": "With $10: D makes 20, A makes 21, S makes 20. The $1 you added was not doubled.",
+        "1": "With $10: A makes 11, S makes 10, D makes 20. Subtracting before doubling loses $2.",
+        "2": "With $10: D makes 20, S makes 19, A makes 20. Better than some, but not the largest.",
+        "4": "With $10: S makes 9, A makes 10, D makes 20. You lose and gain before doubling, so nothing is gained."
+      },
+      "solution": [
+        "Start with $10 and try the orders: DAS → 20 → 21 → 20; ASD → 11 → 10 → 20; DSA → 20 → 19 → 20; **ADS → 11 → 22 → 21**; SAD → 9 → 10 → 20.",
+        "The largest is 21, with **ADS**: add first so the extra dollar is doubled, double, then subtract (only $1 lost).",
+        "In letters: ADS gives 2(x + 1) − 1 = 2x + 1, while every other order gives 2x or less. Answer **(D) ADS**."
+      ],
+      "idea": "Do the + before the doubling and the − after it."
+    },
+    {
+      "id": "hw5",
+      "skill": "halving",
+      "difficulty": "easy",
+      "source": "Homework 13 · Problem 5",
+      "skillLabel": "Halving",
+      "title": "Halving a stick",
+      "text": "A stick is **1 foot** long. Every day you cut off **half of what is left**.",
+      "parts": [
+        {
+          "id": "a",
+          "text": "How much of the stick is left after **7 days**? (Give a fraction or a decimal.)",
+          "inputs": [
+            {
+              "id": "a1",
+              "kind": "num",
+              "answer": [
+                "1/128",
+                "0.0078125"
+              ],
+              "after": "foot",
+              "trap": "Each day halves it: [[1/2]], [[1/4]], [[1/8]]… after 7 days it is 1 ÷ 2⁷."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "What is the **total length you have cut off** after 7 days?",
+          "inputs": [
+            {
+              "id": "b1",
+              "kind": "num",
+              "answer": [
+                "127/128",
+                "0.9921875"
+              ],
+              "after": "foot",
+              "trap": "What you cut off + what is left = the whole 1 foot. So cut off = 1 − what is left."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "After **how many days** is the stick shorter than [[1/1000]] of its original length? (Hint: 2¹⁰ = 1024)",
+          "inputs": [
+            {
+              "id": "c1",
+              "kind": "num",
+              "answer": [
+                10
+              ],
+              "after": "days",
+              "trap": "After n days the stick is 1 ÷ 2<sup>n</sup>. You need 2<sup>n</sup> to be more than 1000. 2⁹ = 512 is not enough."
+            }
+          ]
+        }
+      ],
+      "hints": [
+        "After 1 day [[1/2]] is left, after 2 days [[1/4]], after 3 days [[1/8]]… Look for the pattern.",
+        "Left after n days: 1 ÷ 2<sup>n</sup>. Cut off after n days: 1 − 1 ÷ 2<sup>n</sup>.",
+        "For c), find the first n with 2<sup>n</sup> > 1000. Use 2¹⁰ = 1024."
+      ],
+      "solution": [
+        "**a)** After 7 halvings the stick is 1 ÷ 2⁷ = **[[1/128]]** of a foot.",
+        "**b)** Cut off = 1 − [[1/128]] = **[[127/128]]** of a foot (= [[1/2]] + [[1/4]] + … + [[1/128]]).",
+        "**c)** The stick is 1 ÷ 2<sup>n</sup> long after n days, which is below [[1/1000]] when 2<sup>n</sup> > 1000. 2⁹ = 512 is too small, 2¹⁰ = 1024 is enough: **10 days**."
+      ],
+      "idea": "Half, half, half: after n days 1 ÷ 2<sup>n</sup> is left and 1 − 1 ÷ 2<sup>n</sup> has been cut off."
+    },
+    {
+      "id": "hw6",
+      "skill": "halving",
+      "difficulty": "medium",
+      "source": "Homework 13 · Problem 6 (calculator allowed)",
+      "skillLabel": "Zeno’s archer",
+      "title": "How long does the arrow fly?",
+      "text": "The target is **100 m** away. The arrow flies at a steady **100 m per second**. Zeno cuts the flight into steps: first half of the distance, then half of the rest, and so on. In step 1 the arrow flies 50 m (0.5 s, total 0.5 s); in step 2 it flies 25 m (0.25 s, total 0.75 s).",
+      "parts": [
+        {
+          "id": "T",
+          "text": "**The table.** Fill in steps 3 to 6. Look: the total time so far keeps growing. Which number is it getting closer to?",
+          "cols": 3,
+          "inputs": [
+            {
+              "id": "t3d",
+              "kind": "num",
+              "answer": [
+                "12.5"
+              ],
+              "label": "Step 3 · distance (m)"
+            },
+            {
+              "id": "t3t",
+              "kind": "num",
+              "answer": [
+                "0.125"
+              ],
+              "label": "Step 3 · time (s)"
+            },
+            {
+              "id": "t3s",
+              "kind": "num",
+              "answer": [
+                "0.875"
+              ],
+              "label": "Step 3 · total so far (s)"
+            },
+            {
+              "id": "t4d",
+              "kind": "num",
+              "answer": [
+                "6.25"
+              ],
+              "label": "Step 4 · distance (m)"
+            },
+            {
+              "id": "t4t",
+              "kind": "num",
+              "answer": [
+                "0.0625"
+              ],
+              "label": "Step 4 · time (s)"
+            },
+            {
+              "id": "t4s",
+              "kind": "num",
+              "answer": [
+                "0.9375"
+              ],
+              "label": "Step 4 · total so far (s)"
+            },
+            {
+              "id": "t5d",
+              "kind": "num",
+              "answer": [
+                "3.125"
+              ],
+              "label": "Step 5 · distance (m)"
+            },
+            {
+              "id": "t5t",
+              "kind": "num",
+              "answer": [
+                "0.03125"
+              ],
+              "label": "Step 5 · time (s)"
+            },
+            {
+              "id": "t5s",
+              "kind": "num",
+              "answer": [
+                "0.96875"
+              ],
+              "label": "Step 5 · total so far (s)"
+            },
+            {
+              "id": "t6d",
+              "kind": "num",
+              "answer": [
+                "1.5625"
+              ],
+              "label": "Step 6 · distance (m)"
+            },
+            {
+              "id": "t6t",
+              "kind": "num",
+              "answer": [
+                "0.015625"
+              ],
+              "label": "Step 6 · time (s)"
+            },
+            {
+              "id": "t6s",
+              "kind": "num",
+              "answer": [
+                "0.984375"
+              ],
+              "label": "Step 6 · total so far (s)"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "text": "**Use your calculator.** After n steps the total time is 1 − 1/2ⁿ seconds. Fill in the table (long decimals: type the first few digits).",
+          "cols": 2,
+          "inputs": [
+            {
+              "id": "c5a",
+              "kind": "num",
+              "answer": [
+                "0.03125"
+              ],
+              "label": "n = 5 · 1/2ⁿ",
+              "rel": 0.02
+            },
+            {
+              "id": "c5b",
+              "kind": "num",
+              "answer": [
+                "0.96875"
+              ],
+              "label": "n = 5 · 1 − 1/2ⁿ",
+              "rel": 0.0001
+            },
+            {
+              "id": "c10a",
+              "kind": "num",
+              "answer": [
+                "0.0009765625"
+              ],
+              "label": "n = 10 · 1/2ⁿ",
+              "rel": 0.02
+            },
+            {
+              "id": "c10b",
+              "kind": "num",
+              "answer": [
+                "0.9990234375"
+              ],
+              "label": "n = 10 · 1 − 1/2ⁿ",
+              "rel": 1e-05
+            },
+            {
+              "id": "c20a",
+              "kind": "num",
+              "answer": [
+                "9.5367431640625e-7"
+              ],
+              "label": "n = 20 · 1/2ⁿ",
+              "rel": 0.02
+            },
+            {
+              "id": "c20b",
+              "kind": "num",
+              "answer": [
+                "0.99999904632568359"
+              ],
+              "label": "n = 20 · 1 − 1/2ⁿ",
+              "rel": 1e-05
+            },
+            {
+              "id": "c30a",
+              "kind": "num",
+              "answer": [
+                "9.313225746154785e-10"
+              ],
+              "label": "n = 30 · 1/2ⁿ",
+              "rel": 0.02
+            },
+            {
+              "id": "c30b",
+              "kind": "num",
+              "answer": [
+                "0.9999999990686774"
+              ],
+              "label": "n = 30 · 1 − 1/2ⁿ",
+              "rel": 1e-05
+            },
+            {
+              "id": "c40a",
+              "kind": "num",
+              "answer": [
+                "9.094947017729282e-13"
+              ],
+              "label": "n = 40 · 1/2ⁿ",
+              "rel": 0.02
+            },
+            {
+              "id": "c40b",
+              "kind": "num",
+              "answer": [
+                "0.9999999999990905"
+              ],
+              "label": "n = 40 · 1 − 1/2ⁿ",
+              "rel": 1e-05
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "text": "When n gets very large, what does 1/2ⁿ become on your calculator?",
+          "inputs": [
+            {
+              "id": "a1",
+              "kind": "choice",
+              "options": [
+                "0 (or almost 0)",
+                "1",
+                "[[1/2]]",
+                "A huge number"
+              ],
+              "answer": [
+                "0 (or almost 0)"
+              ],
+              "trap": "Look at your table: 1/2ⁿ gets smaller and smaller as n grows."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "So 1 − 1/2ⁿ becomes … The total time for infinitely many steps is …",
+          "inputs": [
+            {
+              "id": "b1",
+              "kind": "num",
+              "answer": [
+                1
+              ],
+              "before": "1 − 1/2ⁿ becomes",
+              "trap": "If 1/2ⁿ is almost 0, then 1 − 1/2ⁿ is almost…"
+            },
+            {
+              "id": "b2",
+              "kind": "num",
+              "answer": [
+                1
+              ],
+              "before": "Total time:",
+              "after": "second(s)",
+              "trap": "It is the number the “total time so far” column is approaching."
+            }
+          ]
+        },
+        {
+          "id": "k",
+          "text": "**Check:** distance ÷ speed = 100 ÷ 100 = … seconds. Do the two answers agree?",
+          "inputs": [
+            {
+              "id": "k1",
+              "kind": "num",
+              "answer": [
+                1
+              ],
+              "before": "100 ÷ 100 =",
+              "after": "s"
+            },
+            {
+              "id": "k2",
+              "kind": "choice",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "answer": [
+                "Yes"
+              ],
+              "label": "Do the two answers agree?"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "**Think and write.** Each step really is half as long as the one before — Zeno was right. But each step also takes half as much time. In your own words: why can infinitely many steps take only a finite time? Write 2 or 3 sentences. (There is no single right answer: try your best idea.)",
+          "inputs": [
+            {
+              "id": "d1",
+              "kind": "write",
+              "placeholder": "write your idea here…"
+            }
+          ]
+        }
+      ],
+      "hints": [
+        "Each step is half the distance of the one before, and the arrow always flies at the same speed, so each step also takes half as much time.",
+        "Total time after n steps = 1 − 1/2ⁿ. For n = 5: 1 ÷ 32 = 0.03125, so the total is 0.96875.",
+        "The total gets closer and closer to 1 second but the steps get so tiny that they add up to just 1 — exactly 100 m ÷ 100 m/s."
+      ],
+      "solution": [
+        "**Table:** step 3: 12.5 m, 0.125 s, total 0.875 s. Step 4: 6.25 m, 0.0625 s, 0.9375 s. Step 5: 3.125 m, 0.03125 s, 0.96875 s. Step 6: 1.5625 m, 0.015625 s, 0.984375 s. The total is creeping up towards **1**.",
+        "**Calculator:** n = 5: 0.03125 and 0.96875; n = 10: about 0.00098 and 0.99902; n = 20: about 0.00000095 and 0.999999; n = 30 and n = 40: 1/2ⁿ is a tiny number (about 9.3 × 10⁻¹⁰ and 9.1 × 10⁻¹³) and 1 − 1/2ⁿ shows as 0.999999999… or even 1.",
+        "**a)** 1/2ⁿ becomes **0** (or almost 0). **b)** So 1 − 1/2ⁿ becomes **1**, and the total time for infinitely many steps is **1 second**.",
+        "**Check:** 100 ÷ 100 = **1** s. The two answers **agree**: the arrow reaches the target after exactly 1 second.",
+        "**d) A sample answer:** Zeno cut the flight into infinitely many steps, but each step is half as long as the one before and also takes half as much time. The times 0.5 + 0.25 + 0.125 + … get tiny very fast, so they never go past 1 second. Infinitely many pieces can add up to a finite amount, as long as the pieces shrink fast enough."
+      ],
+      "idea": "Infinitely many steps can add up to a finite time: 1/2 + 1/4 + 1/8 + … → 1."
+    },
+    {
+      "id": "hw7",
+      "skill": "contest",
+      "difficulty": "medium",
+      "source": "CJMC 2022 · Part C · Problem 14",
+      "skillLabel": "Fractions of a tank",
+      "title": "James and his motorcycle",
+      "text": "James works for a courier company. He had to deliver 5 parcels. His motorcycle uses **3 litres of fuel to drive 45 km**. The tank holds **12 litres** and was full when he started out.\n\nThe motorcycle used **one quarter of the fuel** for the first parcel. For the second and third parcels together, the motorcycle used **half of the remaining fuel**.\n\nJames recognized that the fuel left in the tank after delivering the third parcel was only **three fifths** of what he needed to deliver the last two parcels. He filled up the tank and then finished the deliveries.\n\nHow far did James travel to deliver the 5 parcels?",
+      "choices": [
+        "180 km",
+        "210 km",
+        "225 km",
+        "240 km",
+        "270 km"
+      ],
+      "answer": 2,
+      "hints": [
+        "Work in litres first. At the end, change litres into kilometres.",
+        "Start with 12 L. First parcel: [[1/4]] of 12 = 3 L, so 9 L are left. Parcels 2 and 3 use half of that.",
+        "After parcel 3, 4.5 L are left, and that is [[3/5]] of what the last two parcels need. So they need 4.5 ÷ [[3/5]] L. Add up all the litres, then use 15 km per litre."
+      ],
+      "traps": {
+        "0": "180 km is only 12 L — one full tank. But James refilled, so he used more than one tank.",
+        "1": "210 km would be 14 L. Add up the three stages: 3 L + 4.5 L + the fuel for the last two parcels.",
+        "3": "240 km would be 16 L. The last two parcels need 4.5 ÷ [[3/5]] = 7.5 L, not 8 L.",
+        "4": "270 km would be 18 L. Check the last stage: 4.5 L is [[3/5]] of the amount needed, so the amount is 7.5 L."
+      },
+      "solution": [
+        "3 L for 45 km means **15 km per litre**. The tank holds 12 L.",
+        "Parcel 1: [[1/4]] of 12 L = **3 L**, leaving 9 L. Parcels 2 and 3 together: half of 9 L = **4.5 L**, leaving 4.5 L.",
+        "The 4.5 L left is [[3/5]] of what the last two parcels need. [[1/5]] is 1.5 L, so the whole need is 5 × 1.5 = **7.5 L**.",
+        "Total fuel used: 3 + 4.5 + 7.5 = **15 L**. Distance = 15 × 15 km = **225 km** → **(C)**."
+      ],
+      "idea": "Work with litres, one stage at a time; “[[3/5]] of the need” means need = left ÷ [[3/5]]."
+    },
+    {
+      "id": "hw8",
+      "skill": "contest",
+      "difficulty": "easy",
+      "source": "Canadian Math Kangaroo 2017 · Grades 5–6 · Q7",
+      "skillLabel": "Fractions of a group",
+      "title": "Pencils for Mrs. Vicky’s class",
+      "text": "There are **32 students** in Mrs. Vicky’s class. Part of the students took **one pencil each** from the box with pencils on the teacher’s desk. Then **a third of the remaining students** took **3 pencils each**, and there were no more pencils left in the box. How many pencils were there in the box at first?",
+      "choices": [
+        "16",
+        "24",
+        "32",
+        "43",
+        "64"
+      ],
+      "answer": 2,
+      "hints": [
+        "Call the first group of students a. How many students are left, and how many pencils do they take?",
+        "The remaining students number 32 − a. A third of them is (32 − a) ÷ 3 students, each taking 3 pencils.",
+        "Pencils for the second group = 3 × (32 − a) ÷ 3 = 32 − a. Add the first group’s a pencils."
+      ],
+      "traps": {
+        "0": "16 would be half the class. Count the pencils taken by both groups: a + (32 − a).",
+        "1": "24 does not come from the story. Add the pencils of the first group (a) and of the second group (32 − a).",
+        "3": "43 is too many: the pencils taken are a + 3 × ((32 − a) ÷ 3), and the a cancels.",
+        "4": "64 is double. Each student of the second group takes 3 pencils, but only a third of the remaining students do."
+      },
+      "solution": [
+        "Let a students take 1 pencil each: **a** pencils.",
+        "The remaining students: 32 − a. A third of them take 3 pencils each: (32 − a) ÷ 3 students × 3 pencils = **32 − a** pencils.",
+        "Total pencils = a + (32 − a) = **32** → **(C)**. (It does not matter what a is!)"
+      ],
+      "idea": "A letter can cancel out: a + (32 − a) = 32."
+    },
+    {
+      "id": "hw9",
+      "skill": "contest",
+      "difficulty": "hard",
+      "optional": true,
+      "source": "Canadian Math Kangaroo 2020 · Grades 5–6 · Q27 (optional challenge)",
+      "skillLabel": "Working backwards",
+      "title": "The rafter on the Avaro River",
+      "text": "A rafter takes people across the Avaro River, **doubling everyone’s money** in their pockets during the trip. One trip costs **24 coins** and you pay **at the end** of the trip. Alfonso went across the river **three times**. Unfortunately, after paying for the last trip, he had **no coins** left in his pocket. How many coins did Alfonso have before the first trip?",
+      "choices": [
+        "9",
+        "12",
+        "18",
+        "21",
+        "24"
+      ],
+      "answer": 3,
+      "hints": [
+        "Work backwards. After the last trip he has 0 coins. How many did he have just before paying?",
+        "Before paying the last 24 he had 24. That was after doubling, so before doubling he had half of 24.",
+        "Keep going backwards through the second and first trips: undo the payment (+24), then undo the doubling (÷ 2)."
+      ],
+      "traps": {
+        "0": "9 does not fit: start with 9, trip 1 gives 18 − 24 = a negative number, so he could not pay.",
+        "1": "Start with 12: trip 1 doubles to 24 and pays 24 → 0 coins, so he could not make a second trip.",
+        "2": "Start with 18: trip 1 gives 36 − 24 = 12; trip 2 gives 24 − 24 = 0. He has no coins for a third trip.",
+        "4": "Start with 24: trip 1 gives 48 − 24 = 24, trip 2 gives 24, trip 3 gives 24 — he still has 24, not 0."
+      },
+      "solution": [
+        "Work **backwards** (undo each trip: add the 24 back, then halve).",
+        "After trip 3: 0. Before paying: 24. Before doubling: 12 (this is what he had at the start of trip 3, so after trip 2).",
+        "After trip 2: 12. Before paying: 36. Before doubling: 18 (after trip 1).",
+        "After trip 1: 18. Before paying: 42. Before doubling: **21** → **(D)**.",
+        "Check forwards: 21 → 42 → 18 → 36 → 12 → 24 → 0 ✓."
+      ],
+      "idea": "When a story ends with a known number, undo the steps in reverse order."
+    }
+  ]
+}

@@ -224,7 +224,9 @@ hosting/sites/
 hosting/.quartz/
 # exam-prep-site: private exported notes
 exam-prep-site/content/
-# cfa-academy: curriculum extracted from the user's own Schweser PDFs
-cfa-academy/content/
+# writing-tracker: Grace's corrected writing (reports + scorecards)
+writing-tracker/content/
+# cfa-knowledge: curriculum extracted from the user's own Schweser PDFs
+cfa-knowledge/content/
 # private-fund-qa: text extracted from the user's own copy of the handbook, and the original file
 private-fund-qa/content/

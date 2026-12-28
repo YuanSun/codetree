@@ -1,0 +1,37 @@
+{
+  "number": 14,
+  "title": "Arithmetic Sequences",
+  "released": "2026-12-15",
+  "tagline": "Add the same number every time — then jump to the 100th term, count the terms and add a whole long list in seconds. Includes this week's homework: its answers open on Sunday 20 December.",
+  "level": "G6–G7 · Contest Prep",
+  "emoji": "🪜",
+  "skills": [
+    "Arithmetic sequences",
+    "nth term",
+    "Counting terms",
+    "Adding a list"
+  ],
+  "credit": "Based on The Learning Lab · Weeks 13–15 Patterns and Sequences and Homework Week 14 (G6/G7 contest prep, Instructor: Sam Cai, MSc). Contest questions from Gauss 2016–2021, AMC 8 (1988, 1991, 1994, 2005, 2016) and Math Kangaroo 2016 — used here for personal study.",
+  "pages": [
+    {
+      "slug": "lesson",
+      "type": "html",
+      "file": "lesson.html",
+      "title": "The Quest",
+      "emoji": "🪜",
+      "desc": "Find the rule, jump to any term, pair up a long sum and solve the push-up, banana and kangaroo problems — every idea is a lab you can touch, then solve step by step.",
+      "tasks": 12,
+      "scripts": [
+        "figures.js"
+      ]
+    },
+    {
+      "slug": "homework",
+      "type": "quiz",
+      "file": "homework.json",
+      "title": "Homework",
+      "emoji": "🏠",
+      "desc": "Ten problems (do 1 to 8): jump to a term, count terms, is it in the list, add it up, contest questions and angle review. Your answers are saved and marked when you submit; the right answers open on Sunday 20 December."
+    }
+  ]
+}

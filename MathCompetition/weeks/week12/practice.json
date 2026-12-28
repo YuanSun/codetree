@@ -1,0 +1,312 @@
+{
+  "eyebrow": "Week 12 · Practice",
+  "title": "Hanoi, Doubling & Halving — Practice",
+  "intro": "Every contest question from the slides — doubling with Hanoi, halving with Zeno — each with a lab after you solve it. Do them on paper first, then check here. The two **optional challenges** are marked with a star.",
+  "groups": [
+    {
+      "id": "powers",
+      "label": "Hanoi & doubling",
+      "emoji": "🗼",
+      "color": "#10b981"
+    },
+    {
+      "id": "halving",
+      "label": "Halving & Zeno",
+      "emoji": "🏹",
+      "color": "#f59e0b"
+    }
+  ],
+  "questions": [
+    {
+      "id": "p0a",
+      "skill": "powers",
+      "difficulty": "easy",
+      "source": "Class slides — Kangaroo 2014, Grades 7–8 — Q4 (Together)",
+      "skillLabel": "Powers of 2",
+      "title": "100 from Powers of 2",
+      "text": "The number **100** can be written as a sum of powers of 2. What is the **least** number of powers of two, the sum of which equals 100?",
+      "explorer": {
+        "type": "powerbits",
+        "target": 100
+      },
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "this is not possible"
+      ],
+      "answer": 1,
+      "hints": [
+        "Powers of 2: 1, 2, 4, 8, 16, 32, 64, 128 … Start with the **biggest** one that is not more than 100.",
+        "64 fits. What is left: 100 − 64 = 36. Now the biggest power of 2 that fits in 36?",
+        "36 − 32 = 4 — and 4 is itself a power of 2. How many powers did you use?"
+      ],
+      "traps": {
+        "0": "Check: two powers of 2 that add up to 100? 64 + 32 = 96 and 64 + 64 = 128 — nothing works, so 2 is too few.",
+        "2": "4 works (for example 64 + 32 + 2 + 2) but 2 + 2 = 4 can be **merged** into one power, so it is not the fewest.",
+        "4": "Every whole number is a sum of powers of 2 (even 1 + 1 + … + 1), so it is possible."
+      },
+      "solution": [
+        "The biggest power of 2 not above 100 is **64**. 100 − 64 = 36.",
+        "The biggest not above 36 is **32**. 36 − 32 = 4.",
+        "4 = 2² is a power of 2. So 100 = 64 + 32 + 4 — **3** powers → (B).",
+        "Check in binary: 100 = 1100100₂, and it has three 1’s. You can’t do better because two powers never make 100."
+      ],
+      "idea": "Take the biggest power of 2 that fits, again and again."
+    },
+    {
+      "id": "p0b",
+      "skill": "powers",
+      "difficulty": "medium",
+      "source": "Class slides — Kangaroo 2015, Grades 5–6 — Q24 (Together)",
+      "skillLabel": "Doubling pattern",
+      "title": "Tom and Bob’s Mice",
+      "text": "Two cats, Tom and Bob, caught together **42** mice in three days. Each day, Tom caught **twice** as many mice as in the previous day, while Bob caught **two more** mice than in the previous day. Nonetheless, both cats caught the **same number** of mice for the three days. How many mice did Tom and Bob catch together during the **first** day?",
+      "explorer": {
+        "type": "cats"
+      },
+      "choices": [
+        "5",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "hints": [
+        "Both cats caught the same total, and together 42. So each cat caught …?",
+        "Tom: *a*, 2*a*, 4*a* → total 7*a*. Bob: *b*, *b* + 2, *b* + 4 → total 3*b* + 6.",
+        "7*a* = 21 and 3*b* + 6 = 21. Find *a* and *b*, then add them."
+      ],
+      "traps": {},
+      "solution": [
+        "Both cats caught the same, so each caught 42 ÷ 2 = **21**.",
+        "Tom: *a* + 2*a* + 4*a* = 7*a* = 21 → *a* = **3** (3, 6, 12).",
+        "Bob: *b* + (*b* + 2) + (*b* + 4) = 3*b* + 6 = 21 → *b* = **5** (5, 7, 9).",
+        "First day together: 3 + 5 = **8** → (C)."
+      ],
+      "idea": "Doubling adds up to 7 times the start (1 + 2 + 4); adding 2 each day is just 3b + 6."
+    },
+    {
+      "id": "p0c",
+      "skill": "powers",
+      "difficulty": "medium",
+      "source": "Class slides — AMC 8 1996 — Problem 7 (Your turn)",
+      "skillLabel": "Doubling",
+      "title": "Brent’s and Gretel’s Goldfish",
+      "text": "Brent has goldfish that **quadruple** (become four times as many) every month, and Gretel has goldfish that **double** every month. If Brent has **4** goldfish at the same time that Gretel has **128** goldfish, then in how many months from that time will they have the same number of goldfish?",
+      "explorer": {
+        "type": "growth"
+      },
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "hints": [
+        "Make a table: month 0, 1, 2, … Brent × 4 each month, Gretel × 2 each month.",
+        "Brent: 4, 16, 64, 256, 1024, … Gretel: 128, 256, 512, 1024, … Look for the same number.",
+        "Or use powers of 2: 4 = 2², 128 = 2⁷, ×4 = ×2², ×2 = ×2¹."
+      ],
+      "traps": {
+        "0": "Check month 4: Brent has 4 × 4⁴ = 1024, Gretel has 128 × 2⁴ = 2048 — not equal yet.",
+        "2": "Check month 6: Brent has 4 × 4⁶ = 16 384, Gretel has 128 × 2⁶ = 8 192 — Brent has already passed her.",
+        "3": "Check month 7: Brent has 65 536, Gretel has 16 384 — not equal.",
+        "4": "Check month 8: Brent has 262 144, Gretel has 32 768 — not equal."
+      },
+      "solution": [
+        "Brent (×4): 4 → 16 → 64 → 256 → 1024 → **4096** (month 5).",
+        "Gretel (×2): 128 → 256 → 512 → 1024 → 2048 → **4096** (month 5).",
+        "Using powers of 2: Brent after *m* months = 2² × 2^(2*m*) = 2^(2*m* + 2). Gretel = 2⁷ × 2^*m* = 2^(7 + *m*).",
+        "Equal when 2*m* + 2 = 7 + *m*, so *m* = **5** → (B). Both have 2¹² = 4096 goldfish."
+      ],
+      "idea": "Write both as powers of 2 and compare the exponents."
+    },
+    {
+      "id": "p1",
+      "skill": "powers",
+      "difficulty": "medium",
+      "source": "AMC 8 2010 — Problem 25 (Optional challenge)",
+      "skillLabel": "Recursion",
+      "title": "Jo’s Stairs",
+      "optional": true,
+      "text": "Every day at school, Jo climbs a flight of **6** stairs. Jo can take the stairs **1, 2, or 3** at a time. For example, Jo could climb 3, then 1, then 2. In how many ways can Jo climb the stairs?",
+      "explorer": {
+        "type": "stairs",
+        "n": 4
+      },
+      "choices": [
+        "13",
+        "18",
+        "20",
+        "22",
+        "24"
+      ],
+      "answer": 4,
+      "hints": [
+        "Start small: how many ways for 1 stair? For 2 stairs? For 3?",
+        "Think about the **last** step: it is 1, 2 or 3 stairs. If it is 1, what is left to climb?",
+        "ways(*n*) = ways(*n* − 1) + ways(*n* − 2) + ways(*n* − 3). Build the list: 1, 2, 4, 7, 13, …"
+      ],
+      "traps": {
+        "0": "13 is the number of ways for **5** stairs. The flight has 6."
+      },
+      "solution": [
+        "1 stair: 1 way. 2 stairs: 2 ways (1+1, 2). 3 stairs: 4 ways (1+1+1, 1+2, 2+1, 3).",
+        "The last step is 1, 2 or 3, so ways(*n*) = ways(*n* − 1) + ways(*n* − 2) + ways(*n* − 3).",
+        "4 stairs: 4 + 2 + 1 = 7. 5 stairs: 7 + 4 + 2 = 13. 6 stairs: 13 + 7 + 4 = **24** → (E)."
+      ],
+      "idea": "Count by the last step: add the three smaller cases."
+    },
+    {
+      "id": "p2",
+      "skill": "halving",
+      "difficulty": "easy",
+      "source": "Canadian Math Kangaroo 2013, Grades 5–6 — Q3",
+      "skillLabel": "Scale diagram",
+      "title": "The Road Between the Houses",
+      "text": "The diagram is a scale representation of the distance between Mara’s house and the house of her friend Bunica. One half, one quarter and one eighth of the distance are marked on the diagram.<br><br>What is the real distance between the two houses?",
+      "figure": {
+        "type": "scalebar"
+      },
+      "explorer": {
+        "type": "scalebar",
+        "explore": true
+      },
+      "choices": [
+        "300 m",
+        "400 m",
+        "800 m",
+        "1 km",
+        "700 m"
+      ],
+      "answer": 2,
+      "hints": [
+        "Which fraction of the whole road is the piece marked **100 m**?",
+        "The first mark is **⅛**. So 100 m is one eighth of the road.",
+        "How many eighths make the whole road? Multiply."
+      ],
+      "traps": {
+        "1": "400 m reads the 100 m as **¼** of the road. The piece marked 100 m ends at the **⅛** mark."
+      },
+      "solution": [
+        "The 100 m piece goes from Mara to the ⅛ mark, so 100 m = ⅛ of the distance.",
+        "The whole road is 8 such pieces: 8 × 100 = **800 m** → (C)."
+      ],
+      "idea": "If a fraction is known, divide to find the whole."
+    },
+    {
+      "id": "p3",
+      "skill": "halving",
+      "difficulty": "medium",
+      "source": "Canadian Math Kangaroo 2016, Grades 7–8 — Q9",
+      "skillLabel": "Work backwards",
+      "title": "After the Party",
+      "text": "After a party, Jane washed **half** of the glasses, Alex washed **half of the rest** and then Sasha washed **half of the remaining** glasses. There were only **three** glasses left for David to wash. Half of the guests used one glass each and the other half of the guests used two glasses each. How many people were there at the party?",
+      "explorer": {
+        "type": "glasses"
+      },
+      "choices": [
+        "8",
+        "16",
+        "18",
+        "24",
+        "36"
+      ],
+      "answer": 1,
+      "hints": [
+        "Work **backwards** from David’s 3 glasses: each washer took half, so before each wash there were **twice** as many.",
+        "3 → 6 → 12 → ? glasses at the start.",
+        "On average a guest uses 1.5 glasses (half use 1, half use 2). How many guests use all the glasses?"
+      ],
+      "traps": {
+        "3": "24 is the number of **glasses** at the start, not the number of people. Each guest used 1 or 2 glasses."
+      },
+      "solution": [
+        "Before Sasha: 3 × 2 = 6. Before Alex: 6 × 2 = 12. Before Jane: 12 × 2 = **24** glasses.",
+        "Half the guests use 1, half use 2: with *g* guests that is *g*/2 × 1 + *g*/2 × 2 = 1.5*g* glasses.",
+        "1.5*g* = 24 → *g* = **16** → (B)."
+      ],
+      "idea": "“Half of what is left” undone: multiply by 2."
+    },
+    {
+      "id": "p4",
+      "skill": "halving",
+      "difficulty": "medium",
+      "source": "AMC 8 2008 — Problem 12",
+      "skillLabel": "Geometric decay",
+      "title": "The Bouncing Ball",
+      "text": "A ball is dropped from a height of **3** meters. On its first bounce it rises to a height of **2** meters. It keeps falling and bouncing to [[2/3]] of the height it reached in the previous bounce. On which bounce will it **not** rise to a height of **0.5** meters?",
+      "explorer": {
+        "type": "bounce"
+      },
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "hints": [
+        "Bounce 1 = 2 m. Bounce 2 = [[2/3]] × 2. Keep multiplying by [[2/3]].",
+        "Heights: 2, [[4/3]] ≈ 1.33, [[8/9]] ≈ 0.89, … Which is the first below 0.5?",
+        "Bounce 4 is [[16/27]] ≈ 0.59 — still above 0.5. Bounce 5?"
+      ],
+      "traps": {
+        "0": "Bounce 3 reaches [[8/9]] ≈ 0.89 m — still above 0.5 m.",
+        "1": "Bounce 4 reaches [[16/27]] ≈ 0.59 m — still above 0.5 m.",
+        "3": "Bounce 6 is also below 0.5 m — but bounce 5 (≈ 0.40 m) is already below, so 6 is not the **first**."
+      },
+      "solution": [
+        "Bounce 1: 2 m. Bounce 2: [[4/3]] ≈ 1.33 m. Bounce 3: [[8/9]] ≈ 0.89 m.",
+        "Bounce 4: [[16/27]] ≈ 0.59 m. Bounce 5: [[32/81]] ≈ **0.40** m — below 0.5 m.",
+        "The first bounce that does not reach 0.5 m is **bounce 5** → (C)."
+      ],
+      "idea": "Multiply by the same fraction each time until it drops below the target."
+    },
+    {
+      "id": "p5",
+      "skill": "halving",
+      "difficulty": "hard",
+      "source": "Canadian Math Kangaroo 2016, Grades 7–8 — Q27 (Optional challenge)",
+      "skillLabel": "Work backwards",
+      "title": "Mr. Cook’s Candies",
+      "optional": true,
+      "text": "Mr. Cook bought a big box of his favourite Halloween candies to hand out to trick-or-treaters. However, he ate **half** of all the candies himself before the first child came and took her share. He ate **half of what was left** before the second child came, and **half of what was left again** before the third child came and took **all of the remaining** candies. If it is known that **each child received the same number** of candies, which of the following statements is **certainly true** about how many candies Mr. Cook originally bought?",
+      "explorer": {
+        "type": "candies"
+      },
+      "choices": [
+        "It is a multiple of 3",
+        "It is a multiple of 4",
+        "It is a multiple of 6",
+        "It is a multiple of 7",
+        "It is a multiple of 11"
+      ],
+      "answer": 3,
+      "hints": [
+        "Let each child get *c* candies. Work **backwards** from the third child, who takes *c* — the last half-eating left her exactly *c*.",
+        "Before Mr. Cook ate half the last time there were 2*c*. Add the second child’s *c*: 3*c*. …",
+        "Keep going: the box started with 14*c* candies. So the number is **always a multiple of …**?"
+      ],
+      "traps": {
+        "0": "Check: *c* = 1 works (14 candies) and 14 is not a multiple of 3.",
+        "1": "Check: with *c* = 1 the box had 14 candies, not a multiple of 4.",
+        "2": "Check: 14 candies (*c* = 1) is not a multiple of 6.",
+        "4": "Check: 14 candies (*c* = 1) is not a multiple of 11."
+      },
+      "solution": [
+        "Each child gets *c*. Third child takes the rest: *c*. So before Mr. Cook’s last snack there were 2*c*.",
+        "Before child 2 took *c*: 2*c* + *c* = 3*c*. Before his second snack: 6*c*.",
+        "Before child 1 took *c*: 6*c* + *c* = 7*c*. Before his first snack: 14*c*.",
+        "So the number is **14 × *c*** — always a multiple of **7** → (D). (With *c* = 1 it is 14, so none of the other statements is certain.)"
+      ],
+      "idea": "Undo each step: add what was taken, then double what was eaten."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 15 · The Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/lesson-common.css">
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body data-page="lesson" data-week="week15" data-page-slug="lesson" data-week-title="Week 15">
+<div id="mc-nav"></div>
+<main class="wrap">
+
+  <section class="hero-quest">
+    <div class="floaters" aria-hidden="true">
+      <span style="left:5%;top:14%;font-size:54px">7</span><span style="left:90%;top:18%;font-size:46px;animation-delay:-2s">↻</span>
+      <span style="left:18%;top:70%;font-size:60px;animation-delay:-4s">9</span><span style="left:78%;top:62%;font-size:52px;animation-delay:-1s">÷</span>
+      <span style="left:50%;top:6%;font-size:40px;animation-delay:-3s">1</span><span style="left:93%;top:80%;font-size:44px;animation-delay:-5s">3</span>
+    </div>
+    <div class="eyebrow">Week 15 · The Quest</div>
+    <h1>Cycles: only the <span class="one">REMAINDER</span> matters</h1>
+    <p>When something repeats, a giant number is just a small number in disguise. Learn the trick here with warm-up missions. The homework questions are kept for you.</p>
+    <div class="four">
+      <a class="skill sk-rates"   href="#week"><i>📅</i><b>Week wheel</b><span>Throw away <u>full weeks</u>.</span></a>
+      <a class="skill sk-ratio"   href="#pattern"><i>✂️</i><b>Patterns</b><span>Find the <u>block</u> that repeats.</span></a>
+      <a class="skill sk-percent" href="#units"><i>⚙️</i><b>Units digits</b><span>The last digit goes <u>round and round</u>.</span></a>
+      <a class="skill sk-mean"    href="#counting"><i>🏅</i><b>Counting</b><span>Fill the places. <u>Glue</u> the friends.</span></a>
+    </div>
+    <a class="btn warm start" href="#week">▶ Start</a>
+  </section>
+
+  <section class="level sk-rates" id="week">
+    <div class="world-banner" data-bg="📅"><div class="big">📅</div><div><div class="eyebrow">World 1</div><h2>The week wheel</h2><p>Seven days, round and round. After 7, 14, 21… days it is the same day again.</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>Divide by 7. Keep only the remainder.<small>Full weeks change nothing.</small></div></div>
+
+    <div class="lab">
+      <div class="lab-title">🎡 Explore · Spin the week</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Today is <b>Monday</b> (yellow). Slide to jump into the future. Watch when you land on Monday again!</div></div>
+      <div id="wheel-lab"></div>
+      <div id="wheel-steps"></div>
+    </div>
+
+    <div class="mission" style="--c:var(--rates)">
+      <div class="mission-top"><span class="src">🧭 Warm-up mission</span><span class="tag easy">Easy</span></div>
+      <p class="ask">⏪ The <b>20th</b> of the month is a <b>Thursday</b>. What day was the <b>1st</b>?</p>
+      <div id="back-steps"></div>
+    </div>
+
+    <div class="mission" style="--c:var(--rates)">
+      <div class="mission-top"><span class="src">🧭 Warm-up mission</span><span class="tag medium">Medium</span></div>
+      <p class="ask">🐶 A box has <b>45 cups</b> of dog food. Rex eats exactly <b>2 cups</b> a day, starting on a <b>Monday</b>. On what day does the box become <b>empty</b>?</p>
+      <div id="dayn-steps"></div>
+    </div>
+  </section>
+
+  <section class="level sk-ratio" id="pattern">
+    <div class="world-banner" data-bg="✂️"><div class="big">✂️</div><div><div class="eyebrow">World 2</div><h2>Cut the pattern</h2><p>Every repeating pattern is one block, stamped again and again. Find the block and you can see the future.</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>How long is ONE block?<small>Then: position ÷ block length, and look at the remainder.</small></div></div>
+
+    <div class="lab">
+      <div class="lab-title">✂️ Explore · The pattern cutter</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">This pattern climbs up and down like a hill. Choose a block length. If the cut is right, <b>every block looks the same</b>. Red squares mean “doesn’t match”.</div></div>
+      <div id="cut-lab"></div>
+      <div id="cut-steps"></div>
+    </div>
+
+    <div class="mission" style="--c:var(--ratio)">
+      <div class="mission-top"><span class="src">🧭 Warm-up mission</span><span class="tag medium">Medium</span></div>
+      <p class="ask">🐜 An ant walks this path forever. Which way does it walk from point <b>98</b> to point <b>99</b>?</p>
+      <div id="ant-lab"></div>
+      <div id="ant-steps"></div>
+    </div>
+  </section>
+
+  <section class="level sk-percent" id="units">
+    <div class="world-banner" data-bg="⚙️"><div class="big">⚙️</div><div><div class="eyebrow">World 3</div><h2>The units-digit engine</h2><p>7 × 7 × 7 × … fifty times is a monster. But its last digit is easy!</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>Only the last digit makes the next last digit.<small>So the last digits must go around in a cycle.</small></div></div>
+
+    <div class="lab">
+      <div class="lab-title">⚙️ Explore · Run the engine</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Pick a base, then press <b>× again</b>. The full number explodes, but look at its <b>last digit</b>. When does it come back?</div></div>
+      <div id="engine-lab"></div>
+      <div id="engine-steps"></div>
+    </div>
+
+    <div class="mission" style="--c:var(--percent)">
+      <div class="mission-top"><span class="src">🧭 Warm-up mission</span><span class="tag medium">Medium</span></div>
+      <p class="ask">🔢 What is the units digit of <b>17<sup>50</sup> + 4<sup>31</sup></b>?</p>
+      <div id="power-steps"></div>
+    </div>
+  </section>
+
+  <section class="level sk-mean" id="counting">
+    <div class="world-banner" data-bg="🏅"><div class="big">🏅</div><div><div class="eyebrow">World 4 · review</div><h2>Counting line-ups</h2><p>Two tricks you have met before: fill the places one by one, and glue friends together.</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>Multiply the choices. One used = one fewer.<small>“Not together” = all − together.</small></div></div>
+
+    <div class="lab">
+      <div class="lab-title">🏅 Explore · Gold and silver</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Four animals race. Tap one for <b>gold</b>, then one for <b>silver</b>. How many choices are left each time?</div></div>
+      <div id="podium-lab"></div>
+      <div id="podium-steps"></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-title">🧴 Explore · The glue trick</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">Cat, dog and frog stand in a row. Tap every line-up where the <b>cat and dog are side by side</b>.</div></div>
+      <div id="glue-lab"></div>
+      <div id="glue-steps"></div>
+    </div>
+  </section>
+
+  <section class="level sk-rates" id="two">
+    <div class="world-banner" data-bg="🎡"><div class="big">🎡</div><div><div class="eyebrow">World 5 · for the optional challenge</div><h2>Two wheels at once</h2><p>Two things repeat, at different speeds. Don’t panic: one wheel at a time.</p></div></div>
+    <div class="big-idea"><span>⚡</span><div>Each wheel gets its own remainder.</div></div>
+    <div class="lab">
+      <div class="lab-title">🐸🐌 Explore · Frog and snail</div>
+      <div class="nova"><div class="face">🦊</div><div class="say">The frog goes around <b>3</b> stones, the snail around <b>5</b>. At move 1 they are both on stone 1.</div></div>
+      <div id="two-lab"></div>
+      <div id="two-steps"></div>
+    </div>
+  </section>
+
+  <section class="level" id="finale">
+    <div class="finale">
+      <div class="eyebrow" style="color:var(--gold)">The point to land</div>
+      <h2>Find the cycle. Divide. Keep the <u>remainder</u>.</h2>
+      <ul class="finale-list">
+        <li style="--c:#8fbaff"><b>Days</b> → divide by 7</li>
+        <li style="--c:#7ee8c0"><b>Pattern</b> → divide by the block length</li>
+        <li style="--c:#ffd08a"><b>Powers</b> → find the last-digit cycle</li>
+        <li style="--c:#c9b5ff"><b>Remainder 0</b> → the LAST one of the block</li>
+      </ul>
+      <div class="row"><a class="btn warm" href="homework">📝 Go to Homework Week 15</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/core.js"></script>
+<script src="figures.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

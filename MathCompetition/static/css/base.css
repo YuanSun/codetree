@@ -215,6 +215,10 @@ input[type=range] { width: 100%; accent-color: var(--orange); height: 28px; }
 .qpill.on { background: var(--navy); color: #fff; }
 .qpill.solved { background: #d8f2e4; border-color: #8fd8b2; color: #0c7a47; }
 .qpill.solved.on { background: var(--green); color: #fff; }
+.qpill.answered { background: #e3edff; border-color: #9db8f2; }
+.qpill.answered.on { background: var(--navy); border-color: var(--navy); }
+.qpill.missed { background: #fde3e3; border-color: #f0a3a3; color: #b3261e; }
+.qpill.missed.on { background: #e5484d; border-color: #e5484d; color: #fff; }
 .qpill.peeked { background: #fff0c9; border-color: #f2cf73; }
 .qpill::after { content: ""; position: absolute; right: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--d, #bbb); }
 .qpill.d-easy { --d: #17b26a; } .qpill.d-medium { --d: #f5b82e; } .qpill.d-hard { --d: #e5484d; }
@@ -310,3 +314,58 @@ body[data-track="study"] .meter { background: #d9f4ec; }
 .ex-table th { color: var(--muted); font-size: 14px; }
 .ex-table tr.ex-right td { background: #f3fcf7; } .ex-table tr.ex-wrong td { background: #fff3f3; } .ex-table tr.ex-blank td { background: #f7f7fb; color: var(--muted); }
 @media (max-width: 560px) { .ex-table.wide th:nth-child(2), .ex-table.wide td:nth-child(2) { display: none; } }
+
+/* homework goal bar ("work out at least N questions") */
+.goalbar { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; align-items: center; background: #fff7e0; border: 3px solid #f2b84b; border-radius: 16px; padding: 10px 16px; margin: 10px 0 14px; }
+.goalbar .meter { height: 12px; background: #fdeab2; border-radius: 8px; overflow: hidden; }
+.goalbar .meter i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3d, #f5b82e); transition: width .5s; }
+.goalbar.reached { background: #e3f7ec; border-color: #2e9b66; }
+.goalbar.reached .meter { background: #bfe9d1; } .goalbar.reached .meter i { background: linear-gradient(90deg, #17b26a, #5fd39a); }
+@media (max-width: 640px) { .goalbar { grid-template-columns: 1fr; } }
+
+/* typed answers (a question with "parts") */
+.fillform { display: grid; gap: 14px; margin: 14px 0; }
+.fillpart { background: #fffaf2; border: 3px solid #f1e3cc; border-radius: 18px; padding: 12px 16px; }
+.fillhead { display: flex; gap: 10px; align-items: flex-start; font-weight: 800; margin-bottom: 8px; }
+.fillletter { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--head); font-weight: 600; }
+.fillgrid { display: grid; gap: 8px; }
+.fillgrid.cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.fillrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fillrow.wide { align-items: stretch; flex-direction: column; }
+.fillrow .ans { width: 150px; max-width: 100%; }
+.fillrow .ans.write { width: 100%; font-weight: 600; resize: vertical; }
+.fillrow.ok .ans { border-color: var(--green); background: #effaf3; }
+.fillrow.bad .ans { border-color: var(--red); background: #fff1f1; }
+/* after Submit a wrong entry is crossed out (the right answer is not shown) */
+.fillrow.bad .ans:disabled { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: #8c1d14; opacity: 1; -webkit-text-fill-color: #8c1d14; }
+.filllab { font-weight: 800; color: var(--muted); font-size: 14px; flex-basis: 100%; }
+.fillkey { color: #0c7a47; font-weight: 800; }
+@media (max-width: 600px) { .fillgrid.cols { grid-template-columns: 1fr; } }
+.fillrow select.ans { width: auto; min-width: 230px; }
+
+/* held-back homework: a bar that says how many are answered, then the mark after Submit */
+.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; background: #eef3ff; border: 3px solid #9db8f2; border-radius: 16px; padding: 10px 16px; margin: 10px 0 14px; }
+.subbar.done { background: #e3f6ec; border-color: #8fd8b2; justify-content: flex-start; }
+.tip.saved { margin-top: 10px; }
+
+/* the final report after Submitting a held-back homework */
+.report { margin: 8px 0 24px; }
+.report h2 { margin: 6px 0; }
+.rp-score { font-family: var(--head); font-size: 22px; color: var(--navy); margin: 4px 0 8px; }
+.rp-score b { font-size: 34px; }
+.rp-group { margin: 18px 0 8px; font-family: var(--head); color: var(--navy); border-left: 6px solid var(--c); padding-left: 10px; }
+.rp-list { display: grid; gap: 8px; }
+.rp-row { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; background: #fff; border: 3px solid var(--line); border-radius: 16px; padding: 10px 14px; cursor: pointer; color: var(--ink); }
+.rp-row.ok { border-color: #8fd8b2; background: #f1fbf5; }
+.rp-row.bad { border-color: #f0a3a3; background: #fff6f6; }
+.rp-row:hover { filter: brightness(.98); }
+.rp-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; background: var(--green); }
+.rp-row.bad .rp-n { background: var(--red); }
+.rp-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rp-given { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-box { border-radius: 10px; padding: 3px 9px; font-weight: 700; background: #fff; border: 2px solid var(--line); }
+.rp-box small { color: var(--muted); font-weight: 800; }
+.rp-box.ok { border-color: #8fd8b2; }
+.rp-box.bad { border-color: #f0a3a3; }
+.rp-box.bad b { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: #8c1d14; }
+.rp-box em { color: var(--muted); font-weight: 700; }

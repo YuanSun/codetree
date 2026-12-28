@@ -1,0 +1,498 @@
+{
+ "eyebrow": "CJMC 2026 · Canada Jay",
+ "title": "Question Bank — CJMC 2026",
+ "intro": "All 15 questions of the 2026 Canada Jay Mathematical Competition Official Problem Set. The pictures are the original ones from the paper. Try each question on paper first; use the hints only when you are stuck.",
+ "exam": {
+  "title": "CJMC 2026 · Canada Jay — Mock Exam",
+  "intro": "Sit the real 2026 paper the way you would on contest day: no hints, no calculator, the clock running. Afterwards every question has a full solution.",
+  "minutes": 90,
+  "blank": 1,
+  "review": "practice",
+  "rules": [
+   "📵 No phones or calculators. Diagrams are not drawn to scale — they are aids only.",
+   "🧠 Scrap paper is fine. Only your answers on the sheet count.",
+   "📝 The real exam is **15 questions in 1 hour 30 minutes**. Right = 5 points (6 in Part C), wrong = 0, blank = 1."
+  ]
+ },
+ "groups": [
+  {
+   "id": "A",
+   "label": "Part A",
+   "emoji": "🅰️",
+   "color": "#3b82f6",
+   "points": 5
+  },
+  {
+   "id": "B",
+   "label": "Part B",
+   "emoji": "🅱️",
+   "color": "#10b981",
+   "points": 5
+  },
+  {
+   "id": "C",
+   "label": "Part C",
+   "emoji": "🏆",
+   "color": "#f59e0b",
+   "points": 6
+  }
+ ],
+ "questions": [
+  {
+   "id": "a01",
+   "skill": "A",
+   "difficulty": "easy",
+   "source": "CJMC (Canada Jay) 2026 — A1",
+   "text": "Anna and Bob have 25 chocolates in total. After Anna gives Bob 3 chocolates, the ratio of the number of chocolates of Anna and Bob is 2:3.<br>**How many chocolates did Anna have at the beginning?**",
+   "choices": [
+    "10",
+    "11",
+    "13",
+    "16"
+   ],
+   "answer": 2,
+   "hints": [
+    "What does *not* change when Anna hands chocolates to Bob?",
+    "A ratio of 2:3 cuts the total into 2 + 3 = 5 equal parts. How big is one part?",
+    "After the gift Anna has 2 parts. The question asks about *before* the gift."
+   ],
+   "traps": {
+    "0": "10 is what Anna has **after** giving 3 away. The question asks how many she had at the beginning — put the 3 back."
+   },
+   "solution": [
+    "**The total stays 25** — chocolates only move from Anna to Bob.",
+    "2 : 3 means 5 equal parts, so one part is 25 ÷ 5 = 5. After the gift Anna has 2 × 5 = **10** and Bob has 3 × 5 = 15.",
+    "Anna gave away 3, so at the beginning she had 10 + 3 = **13** → **(C)**.",
+    "Check: Bob started with 15 − 3 = 12, and 13 + 12 = 25 ✓."
+   ],
+   "idea": "A ratio is about the situation *after* the change — undo the change to get back to the start.",
+   "figure": "<img src=\"img/a1-hands.png\" alt=\"Two hands holding chocolates\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:200px;\">"
+  },
+  {
+   "id": "a02",
+   "skill": "A",
+   "difficulty": "easy",
+   "source": "CJMC (Canada Jay) 2026 — A2",
+   "text": "The number<div style=\"font-size:22px;margin:8px 0;text-align:center\">2<sup>2025</sup> + 2<sup>2026</sup> + 2<sup>2027</sup></div>is divisible by:<br>**Which one?**",
+   "choices": [
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "answer": 2,
+   "hints": [
+    "Don’t try to calculate 2<sup>2025</sup>! Is there something all three terms share?",
+    "2<sup>2026</sup> = 2 × 2<sup>2025</sup> and 2<sup>2027</sup> = 4 × 2<sup>2025</sup>. Pull 2<sup>2025</sup> out (factor).",
+    "You get 2<sup>2025</sup> × (1 + 2 + 4). Which prime numbers are in that product?"
+   ],
+   "traps": {
+    "0": "12 = 4 × **3**, so it needs a factor 3. The number is 7 × 2<sup>2025</sup> — its only prime factors are 7 and 2.",
+    "3": "15 = 3 × 5 needs a factor 3 and a factor 5. The number is 7 × 2<sup>2025</sup>, which has neither."
+   },
+   "solution": [
+    "Take out the common factor: 2<sup>2025</sup> + 2 × 2<sup>2025</sup> + 4 × 2<sup>2025</sup> = 2<sup>2025</sup> × (1 + 2 + 4) = **7 × 2<sup>2025</sup>**.",
+    "So the number has the prime factors 7 and 2 (lots of 2s). Check the choices: 12 needs a 3 ✗, 13 ✗, **14 = 2 × 7 ✓**, 15 needs 3 and 5 ✗.",
+    "Answer **(C)**."
+   ],
+   "idea": "Factor out the smallest power instead of calculating huge numbers."
+  },
+  {
+   "id": "a03",
+   "skill": "A",
+   "difficulty": "easy",
+   "source": "CJMC (Canada Jay) 2026 — A3",
+   "text": "Calculate<div style=\"font-size:22px;margin:8px 0;text-align:center\">( [[1/3]] + [[1/4]] + [[1/5]] + [[1/6]] + [[2/3]] + [[3/4]] + [[4/5]] + [[5/6]] )<sup>2</sup></div>",
+   "choices": [
+    "1",
+    "4",
+    "9",
+    "16"
+   ],
+   "answer": 3,
+   "hints": [
+    "Don’t find a common denominator for all eight! Look for fractions that fit together.",
+    "[[1/3]] + [[2/3]] = 1. Which other fractions in the list pair up the same way?",
+    "You get four pairs, each worth 1. Then remember the little 2 outside the bracket."
+   ],
+   "traps": {
+    "1": "The bracket is 4 — but the whole bracket is **squared**, so you still have to do 4 × 4."
+   },
+   "solution": [
+    "Pair them: [[1/3]] + [[2/3]] = 1, [[1/4]] + [[3/4]] = 1, [[1/5]] + [[4/5]] = 1, [[1/6]] + [[5/6]] = 1.",
+    "The bracket is 1 + 1 + 1 + 1 = 4.",
+    "Now square it: 4<sup>2</sup> = **16** → **(D)**."
+   ],
+   "idea": "Look for pairs that make 1 before you reach for a common denominator."
+  },
+  {
+   "id": "a04",
+   "skill": "A",
+   "difficulty": "easy",
+   "source": "CJMC (Canada Jay) 2026 — A4",
+   "text": "A train travels 180 km from Ottawa to Montreal. For the first third of the distance it travels at 60 km/h. For the next third, it travels at 90 km/h. For the final third, it travels at 45 km/h.<br>**What is the train’s average speed for the whole trip?**",
+   "choices": [
+    "45 km/h",
+    "60 km/h",
+    "65 km/h",
+    "75 km/h"
+   ],
+   "answer": 1,
+   "hints": [
+    "Average speed = total distance ÷ total time. You know the distance; find the time.",
+    "Each third is 60 km. How long does each third take?",
+    "60 km at 60 km/h = 1 h. Now do the other two thirds, add the times, and divide 180 by the total."
+   ],
+   "traps": {
+    "2": "65 = (60 + 90 + 45) ÷ 3 is the plain average of the three speeds. But the train spends **more time** at the slow speed, so the real average is lower. Always use total distance ÷ total time."
+   },
+   "solution": [
+    "One third of 180 km is 60 km.",
+    "Times: 60 ÷ 60 = 1 h, 60 ÷ 90 = [[2/3]] h, 60 ÷ 45 = [[4/3]] h. Total: 1 + [[2/3]] + [[4/3]] = **3 hours**.",
+    "Average speed = 180 ÷ 3 = **60 km/h** → **(B)**."
+   ],
+   "idea": "Average speed = total distance ÷ total time — never the average of the speeds.",
+   "figure": "<img src=\"img/a4-train.png\" alt=\"A train in the mountains\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:230px;\">"
+  },
+  {
+   "id": "a05",
+   "skill": "A",
+   "difficulty": "medium",
+   "source": "CJMC (Canada Jay) 2026 — A5",
+   "text": "Kathy picks a positive three-digit number *N* that does not contain the digit 0. She lists all the different three-digit numbers she can make by changing the order of the digits of *N*, and adds them up, including *N*. She calls this the **scramble-sum** of *N*.<br>When she picks 231: 123 + 132 + 213 + 231 + 312 + 321 = 1332. When she picks 446: 446 + 464 + 644 = 1554.<br>**What is the difference between the largest and the smallest possible scramble-sum?**",
+   "choices": [
+    "888",
+    "3996",
+    "5217",
+    "5883"
+   ],
+   "answer": 2,
+   "hints": [
+    "Look at 231: 1332 = 222 × 6, and 2 + 3 + 1 = 6. Does 446 do something similar?",
+    "If all three digits are different, each digit appears in the hundreds, tens and ones places exactly twice: scramble-sum = 222 × (a + b + c). What changes when two digits are the same?",
+    "Compare the three cases: all different (like 987), two the same (like 998), all the same (like 999 or 111). Which gives the biggest sum, and which the smallest?"
+   ],
+   "traps": {
+    "0": "888 = 999 − 111 treats 999 as the biggest. But 999 can be arranged only **one** way, so its scramble-sum is just 999 — much smaller than 987’s.",
+    "1": "3996 = 5328 − 1332 compares 987 with 123. But 111 has only one arrangement, so its scramble-sum is 111 — smaller than 1332."
+   },
+   "solution": [
+    "**All digits different (a, b, c):** each digit is in every place twice, so the scramble-sum is 222 × (a + b + c). **Two the same (a, a, b):** each place sums to 2a + b, so it is 111 × (2a + b). **All the same:** just 111 × a.",
+    "**Largest:** 9, 8, 7 gives 222 × 24 = **5328**. (998 gives only 111 × 26 = 2886.)",
+    "**Smallest:** 111 has one arrangement, sum **111**. (Anything else is at least 112 → 111 × 4 = 444.)",
+    "Difference: 5328 − 111 = **5217** → **(C)**."
+   ],
+   "idea": "When you rearrange digits, count how often each digit lands in each place."
+  },
+  {
+   "id": "b01",
+   "skill": "B",
+   "difficulty": "medium",
+   "source": "CJMC (Canada Jay) 2026 — B1",
+   "text": "The average (or mean) of five numbers is 23. The average of the three smallest of those numbers is 18, and the average of the three largest is 30. **What is the median of the five numbers?** (The median is the number exactly in the middle when they are ordered from smallest to biggest.)",
+   "choices": [
+    "20",
+    "23",
+    "24",
+    "25",
+    "29"
+   ],
+   "answer": 4,
+   "hints": [
+    "Turn each average into a total: how much do the five numbers add up to? The three smallest? The three largest?",
+    "Order the numbers a ≤ b ≤ c ≤ d ≤ e. Which number is in **both** the “three smallest” and the “three largest”?",
+    "Add the two group totals: you have counted the middle number twice."
+   ],
+   "traps": {
+    "1": "23 is the **mean**, not the median. The median is the middle number once they are in order — it can be different from the mean."
+   },
+   "solution": [
+    "Total of all five: 5 × 23 = 115. Three smallest: 3 × 18 = 54. Three largest: 3 × 30 = 90.",
+    "Put them in order a ≤ b ≤ c ≤ d ≤ e. The median is **c**, and c is in both groups.",
+    "54 + 90 = (a + b + c) + (c + d + e) = 115 + c. So c = 144 − 115 = **29** → **(E)**.",
+    "It works: for example 12, 13, 29, 29, 32 (average 23)."
+   ],
+   "idea": "If two groups overlap in one item, add the groups and subtract the whole — what is left over is the overlap."
+  },
+  {
+   "id": "b02",
+   "skill": "B",
+   "difficulty": "medium",
+   "source": "CJMC (Canada Jay) 2026 — B2",
+   "text": "In the first half of the basketball season, Sam takes 4 free throws and makes 50% of them, Simon takes 40 and makes 70%, and Sunny takes 28 and makes 50%.<br>In the second half, Sam makes 75% of his 40 free throws, Simon makes 80% of his 5, and Sunny makes 100% of his 18.<br>**Who made the greatest percentage of their free throws for the whole season?**",
+   "choices": [
+    "Sam",
+    "Simon",
+    "Sunny",
+    "Sam and Simon",
+    "Simon and Sunny"
+   ],
+   "answer": 0,
+   "hints": [
+    "Percentages of different-sized groups can’t just be averaged. Turn each percentage into the number of baskets made.",
+    "For each player: baskets made in half 1 + half 2, and throws taken in half 1 + half 2.",
+    "Compare (total made) ÷ (total taken) for the three players."
+   ],
+   "traps": {
+    "1": "Simon had the best first half (70%), but only 5 throws in the second half. The whole-season percentage must add up **all** made and **all** taken throws.",
+    "2": "Sunny was perfect (100%) in the second half, but on only 18 throws, and had 50% on 28 throws before that. Add up the baskets — don’t compare halves."
+   },
+   "solution": [
+    "**Sam:** first half 50% of 4 = 2; second half 75% of 40 = 30. Total 32 out of 44 ≈ **72.7%**.",
+    "**Simon:** 70% of 40 = 28; 80% of 5 = 4. Total 32 out of 45 ≈ **71.1%**.",
+    "**Sunny:** 50% of 28 = 14; 100% of 18 = 18. Total 32 out of 46 ≈ **69.6%**.",
+    "All three made 32 baskets, but Sam took the fewest throws → Sam has the best percentage → **(A)**."
+   ],
+   "idea": "Never average percentages: change them back to counts, add, then divide.",
+   "figure": "<img src=\"img/b2-hoop.png\" alt=\"A basketball hoop\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:110px;\">"
+  },
+  {
+   "id": "b03",
+   "skill": "B",
+   "difficulty": "medium",
+   "source": "CJMC (Canada Jay) 2026 — B3",
+   "text": "The volume of a cylindrical container is 462 cm³, and the container is partially filled with 200 cm³ of water.<br>A metal cube of side length 5 cm is placed into the container so that the base of the cube is completely on the base of the container, and the cube is fully covered by water.<br>**Find the amount of additional water needed to completely fill the container.**",
+   "choices": [
+    "125 cm³",
+    "137 cm³",
+    "262 cm³",
+    "325 cm³",
+    "It is not uniquely determined"
+   ],
+   "answer": 1,
+   "hints": [
+    "Think of the container’s 462 cm³ as three things: water, metal cube, and empty space.",
+    "What is the volume of the cube?",
+    "Empty space = 462 − (water) − (cube). The empty space is exactly the extra water that fits."
+   ],
+   "traps": {
+    "0": "125 cm³ is just the volume of the cube (5 × 5 × 5). The question asks for the empty space that is **left** in the container.",
+    "2": "462 − 200 = 262 forgets that the cube now takes up room inside the container.",
+    "3": "325 = 200 + 125 is the volume that is **already used** (water + cube). You need what is left: 462 − 325.",
+    "4": "You don’t need the shape of the container: only its total volume (462) and what already takes up room. The cube is fully covered, so the water just fills around it."
+   },
+   "solution": [
+    "The cube’s volume is 5 × 5 × 5 = **125 cm³**.",
+    "The cube is covered by water, so water and cube just share the container: used space = 200 + 125 = 325 cm³.",
+    "Empty space = 462 − 325 = **137 cm³**. That is the additional water → **(B)**."
+   ],
+   "idea": "Total volume = water + object + empty space. Subtract what is already there.",
+   "figure": "<img src=\"img/b3-cylinder.png\" alt=\"A cylinder with a cube in water\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:70px;\">"
+  },
+  {
+   "id": "b04",
+   "skill": "B",
+   "difficulty": "medium-hard",
+   "source": "CJMC (Canada Jay) 2026 — B4",
+   "text": "The prime factorisation of 2026 is 2026 = 2 · 1013.<br>**How many positive divisors of 2026<sup>26</sup> are perfect squares?**",
+   "choices": [
+    "13",
+    "12²",
+    "13²",
+    "14²",
+    "27²"
+   ],
+   "answer": 3,
+   "hints": [
+    "First write 2026<sup>26</sup> as powers of its two primes.",
+    "A divisor looks like 2<sup>a</sup> · 1013<sup>b</sup>. When is that a perfect square? What must be true about a and b?",
+    "Count the allowed values of a (from 0 to 26) and of b. Multiply the two counts."
+   ],
+   "traps": {
+    "2": "13 is the number of even exponents **2, 4, …, 26**. But the exponent **0** also works (2<sup>0</sup> = 1 is a square), so there are 14 choices, not 13.",
+    "4": "27² = 27 × 27 counts **all** divisors (exponents 0 to 26 for each prime). The question asks only for the ones that are perfect squares."
+   },
+   "solution": [
+    "2026<sup>26</sup> = 2<sup>26</sup> · 1013<sup>26</sup>. Every divisor is 2<sup>a</sup> · 1013<sup>b</sup> with 0 ≤ a ≤ 26 and 0 ≤ b ≤ 26.",
+    "It is a perfect square exactly when **both exponents are even**.",
+    "Even values from 0 to 26: 0, 2, 4, …, 26 → that is **14** values. Same for b.",
+    "Number of square divisors = 14 × 14 = **14²** → **(D)**."
+   ],
+   "idea": "A number is a perfect square when every prime in it has an even exponent."
+  },
+  {
+   "id": "b05",
+   "skill": "B",
+   "difficulty": "hard",
+   "source": "CJMC (Canada Jay) 2026 — B5",
+   "text": "A robot has a camera eye, a CPU brain, and a robot arm. All three must be turned on for it to pick up the ball. Once all three are on, it takes 1 second to pick up the ball.<br>The **camera eye** only turns on during even hours and turns off during odd hours: once the robot starts, it is off for the first hour, on for the second, and so on.<br>The **CPU brain** turns on during hours that are multiples of 3. After the robot starts, it is off for the first hour, off for the second, and on for the third, and so on.<br>The **robot arm** turns on when the robot turns on, and is on for 5 minutes, then off for 5 minutes, then on for 10 minutes and off for 10 minutes, on for 20 minutes and off for 20 minutes, and so on, with its on/off cycle doubling in length each time.<br>At midnight, the robot is turned on. **At what time will it pick up the ball for the first time?** (HH:MM:SS)",
+   "choices": [
+    "03:00:01",
+    "05:10:01",
+    "06:00:01",
+    "06:05:01",
+    "06:10:01"
+   ],
+   "answer": 1,
+   "hints": [
+    "Write the hours as time slots: hour 1 = 0:00–1:00, hour 2 = 1:00–2:00, … When is the camera on? When is the CPU on?",
+    "The camera is on during slots 2, 4, 6 (…1:00–2:00, 3:00–4:00, 5:00–6:00) and the CPU in slots 3, 6, 9 (2:00–3:00, 5:00–6:00, …). When are **both** on for the first time?",
+    "Then list the arm’s on/off minutes: on 0–5, off 5–10, on 10–20, off 20–30, on 30–50, … Keep going until you pass the minute where the camera and CPU are both on."
+   ],
+   "traps": {
+    "0": "At 3:00 the camera has just turned on, but the CPU is off then. The CPU is on 2:00–3:00, when the camera is off. They do not overlap until the 6th hour.",
+    "2": "The camera and the CPU are both on from 5:00 to 6:00, but 6:00 is when that window **ends**. The arm is the third thing to check: it turns on at 5:10."
+   },
+   "solution": [
+    "**Camera on:** 1:00–2:00, 3:00–4:00, 5:00–6:00, … **CPU on:** 2:00–3:00, 5:00–6:00, 8:00–9:00, … The first time both are on is **5:00–6:00**.",
+    "**Arm** (minutes after midnight): on 0–5, off 5–10, on 10–20, off 20–30, on 30–50, off 50–70, on 70–110, off 110–150, on 150–230, off 230–310, **on 310–470**, …",
+    "5:00 is minute 300 — the arm is still off (230–310). It turns on at minute 310 = **5:10:00**, while camera and CPU are still on.",
+    "All three are on at 5:10:00, and one second later the ball is picked up: **05:10:01** → **(B)**."
+   ],
+   "idea": "Make a timeline: list when each part is on, and find the first moment all of them overlap.",
+   "figure": "<img src=\"img/b5-robot.png\" alt=\"A robot arm with a camera\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:260px;\">"
+  },
+  {
+   "id": "c01",
+   "skill": "C",
+   "difficulty": "medium",
+   "source": "CJMC (Canada Jay) 2026 — C1",
+   "text": "Ashleigh draws the graphs of the four lines: l₁: y = x − 3, l₂: y = −x − 3, l₃: y = 9 − 2x, l₄: y = 9 + 2x.<br>The space between all these lines forms a quadrilateral, as seen in the picture.<br>**What is its area?**",
+   "choices": [
+    "48",
+    "60",
+    "64",
+    "72",
+    "98"
+   ],
+   "answer": 0,
+   "hints": [
+    "The corners of the quadrilateral are where two of the lines cross. Which pairs of lines meet at a corner of the shape?",
+    "Set the two equations equal to find each corner: l₁ and l₂ meet where x − 3 = −x − 3. Then do l₃ with l₄, l₁ with l₃, and l₂ with l₄.",
+    "The four corners are (0, −3), (0, 9), (4, 1) and (−4, 1). A shape with two perpendicular diagonals has area = (diagonal × diagonal) ÷ 2."
+   ],
+   "traps": {},
+   "solution": [
+    "**Corners.** l₁ ∩ l₂: x − 3 = −x − 3 → x = 0, y = −3 → **(0, −3)**. l₃ ∩ l₄: 9 − 2x = 9 + 2x → x = 0, y = 9 → **(0, 9)**. l₁ ∩ l₃: x − 3 = 9 − 2x → x = 4, y = 1 → **(4, 1)**. l₂ ∩ l₄: −x − 3 = 9 + 2x → x = −4, y = 1 → **(−4, 1)**.",
+    "**Diagonals.** The vertical one from (0, −3) to (0, 9) has length 12. The horizontal one from (−4, 1) to (4, 1) has length 8. They cross at right angles.",
+    "Area = ½ × 12 × 8 = **48** → **(A)**. (Check with two triangles on the horizontal diagonal: ½ × 8 × 8 above + ½ × 8 × 4 below = 32 + 16 = 48 ✓.)"
+   ],
+   "idea": "Find corners by setting two line equations equal; then use the diagonals to get the area.",
+   "figure": "<img src=\"img/c1-graph.png\" alt=\"The four lines l1, l2, l3 and l4 drawn on axes\" style=\"max-width:100%;height:auto;border-radius:10px;background:#fff;width:340px;\">"
+  },
+  {
+   "id": "c02",
+   "skill": "C",
+   "difficulty": "hard",
+   "source": "CJMC (Canada Jay) 2026 — C2",
+   "text": "Annie is helping her father hang Christmas decorations on a wall. When her father places the ladder at a lower position, the ladder forms an obtuse angle *x* with the wall and another obtuse angle *y* with the floor. When her father moves the ladder to a higher position, these two obtuse angles switch positions.<br>If x : y = 2 : 3, **find the measure of the obtuse angle z between the two positions of the ladder.**",
+   "choices": [
+    "54°",
+    "126°",
+    "136°",
+    "150°",
+    "Cannot be determined"
+   ],
+   "answer": 1,
+   "hints": [
+    "The wall, the floor and the ladder make a right triangle. What do its two non-right angles add up to? How does that connect to the obtuse angles x and y (which are outside the triangle)?",
+    "Each obtuse angle is 180° minus a triangle angle. Show that x + y = 270°, then use x : y = 2 : 3.",
+    "Find the two angles the ladder makes with the floor in each position. The angle between the two ladders is the difference of those two."
+   ],
+   "traps": {
+    "0": "54° is the acute angle between the two ladders. The question asks for the **obtuse** angle z — the other angle on a straight line.",
+    "4": "It can be determined: the two angles of the right triangle add up to 90°, which gives x + y = 270° — together with x : y = 2 : 3 that fixes both."
+   },
+   "solution": [
+    "In the right triangle, the angle at the wall (call it α) and at the floor (β) add up to 90°. The obtuse angles are x = 180° − α and y = 180° − β, so **x + y = 360° − 90° = 270°**.",
+    "With x : y = 2 : 3: x = 270° × [[2/5]] = **108°**, y = 270° × [[3/5]] = **162°**.",
+    "**Lower ladder:** α = 180° − 108° = 72° at the wall, β = 180° − 162° = 18° at the floor. **Higher ladder:** the obtuse angles switch, so α = 18° and β = 72°.",
+    "So one ladder leans at 18° to the floor and the other at 72°. The angle between them is 72° − 18° = 54°, and the obtuse angle is **180° − 54° = 126°** → **(B)**."
+   ],
+   "idea": "Angles outside a triangle are 180° minus the inside angles; use the right-triangle total of 90°.",
+   "figure": "<img src=\"img/c2-ladder.png\" alt=\"The two ladder positions between the wall and the floor, with angles x, y and z\" style=\"max-width:100%;height:auto;border-radius:10px;background:#fff;width:420px;\">"
+  },
+  {
+   "id": "c03",
+   "skill": "C",
+   "difficulty": "hard",
+   "source": "CJMC (Canada Jay) 2026 — C3",
+   "text": "Suman drew the head and body of a Canada Jay as shown (see the picture). He kept the background region white, and coloured the remaining shapes in different colours, including white.<br>He would like to recolour it so that any two shapes that touch (on a side or in a corner) are different colours, including the background.<br>**If he keeps the background white, at most how many other shapes can he colour in white?**",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "hints": [
+    "Any shape that touches the white background (even at just one corner) cannot be white. Which shapes are completely surrounded by other shapes, so that they never touch the background?",
+    "Find those “inside” shapes. Now, two of them that touch (even at one corner) cannot both be white. Which of them touch?",
+    "Several of the inside shapes meet at the same corner. How many of those can be white?"
+   ],
+   "traps": {
+    "4": "There are 8 inside shapes that don’t touch the background — but many of them touch **each other** (some at one common corner), so they cannot all be white together."
+   },
+   "solution": [
+    "**Step 1 – the inside shapes.** A white shape can’t touch the white background, not even at a corner. Only 8 shapes don’t: A, B, C, D, E, F, G, H in the picture below.",
+    "**Step 2 – who touches whom.** A, B, C, D and E all meet at the **same corner point**, so at most **one** of them can be white. G touches F and H, so G is no help: from F, G, H at most **two** can be white (F and H, which do not touch).",
+    "**Step 3 – at most 3.** At most 1 + 2 = 3 shapes can be white.",
+    "**Step 4 – 3 is possible.** Colour A, F and H white (yellow in the picture): they touch none of each other and none of them touches the background. So the answer is **3** → **(C)**.",
+    "<div style=\"text-align:center\"><img src=\"img/c3-inner.png\" alt=\"The eight inside shapes labelled A to H; A, F and H are highlighted\" style=\"max-width:100%;width:420px;height:auto;border-radius:10px\"></div>"
+   ],
+   "idea": "To colour a map with the fewest conflicts, find the shapes that are “surrounded”, then look for the biggest group that never touch.",
+   "figure": "<img src=\"img/c3-bird.png\" alt=\"The Canada Jay made of triangles and shapes\" style=\"max-width:100%;height:auto;border-radius:10px;background:#fff;width:460px;\">"
+  },
+  {
+   "id": "c04",
+   "skill": "C",
+   "difficulty": "hard",
+   "source": "CJMC (Canada Jay) 2026 — C4",
+   "text": "Aarush takes six cards of 3 different values and 2 suits: ace, 2, and 3 of hearts and of spades, 1♡, 1♠, 2♡, 2♠, 3♡, 3♠. He tries to arrange them in a row so that no cards of the same value are next to each other. He calls such an arrangement **friendless**. Two examples are 1♡, 2♡, 1♠, 3♠, 2♠, 3♡ and 1♠, 2♡, 1♡, 3♠, 2♠, 3♡.<br>**How many friendless arrangements are there for Aarush’s cards of 2 different suits?**",
+   "choices": [
+    "30",
+    "60",
+    "120",
+    "240",
+    "480"
+   ],
+   "answer": 3,
+   "hints": [
+    "First forget the suits. How many ways can you line up 1, 1, 2, 2, 3, 3 with no two equal numbers next to each other?",
+    "Count the “bad” lines with the “pairs stuck together” method (inclusion–exclusion), or list the lines that start with 1 and multiply by 3.",
+    "Then bring the suits back: each value’s two cards can swap places (♡/♠). How many extra ways does that add?"
+   ],
+   "traps": {
+    "0": "30 only counts the **patterns of values** (like 1 2 1 3 2 3). The two cards of one value are different (♡ and ♠), so each pattern can be dressed in 2 × 2 × 2 = 8 ways."
+   },
+   "solution": [
+    "**Values only (1 1 2 2 3 3):** all arrangements: 6! ÷ (2! × 2! × 2!) = 90. Arrangements with the two 1s together: 5! ÷ (2! × 2!) = 30; same for 2s and 3s → 3 × 30 = 90. With two pairs stuck together: 4! ÷ 2! = 12 each, 3 ways to choose the pairs = 36. All three pairs stuck: 3! = 6.",
+    "Friendless patterns = 90 − 90 + 36 − 6 = **30**.",
+    "**Suits:** in each pattern, the two cards of a value can be ♡♠ or ♠♡: 2 × 2 × 2 = 8 ways.",
+    "Total: 30 × 8 = **240** → **(D)**."
+   ],
+   "idea": "Count the pattern first, then multiply by the ways to swap identical-looking items.",
+   "figure": "<img src=\"img/c4-cards.png\" alt=\"Two playing cards, the 2 and 3 of spades\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:170px;\">"
+  },
+  {
+   "id": "c05",
+   "skill": "C",
+   "difficulty": "hard",
+   "source": "CJMC (Canada Jay) 2026 — C5",
+   "text": "Anna picks two different numbers *a*, *b*. Bob calculates their arithmetic mean [[a+b/2]] and their geometric mean √(a · b), and gets two different, two-digit whole numbers. Upon inspection, Bob observes that the two numbers he gets have the same digits, but in different order.<br>**Which of the following is a digit in one of Anna’s numbers?** (Anna’s numbers are whole numbers.)",
+   "choices": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 0,
+   "hints": [
+    "Call the means m = (a + b) ÷ 2 and g = √(ab). Show that ((a − b) ÷ 2)² = m² − g². So m² − g² must be a perfect square.",
+    "Write m = 10t + u and g = 10u + t (digits swapped). What is m² − g²? Hint: it factors with 99 in it.",
+    "m² − g² = 99(t² − u²) = 9 · 11 · (t − u)(t + u). For this to be a perfect square, 11 must divide (t + u). Which digits t, u make that work?"
+   ],
+   "traps": {},
+   "solution": [
+    "Since a + b = 2m and ab = g², we get (a − b)² = (a + b)² − 4ab = 4m² − 4g², so ((a − b) ÷ 2)² = **m² − g²** must be a perfect square.",
+    "Let m = 10t + u and g = 10u + t. Then m² − g² = (m − g)(m + g) = 9(t − u) · 11(t + u) = 9 · 11 · (t − u)(t + u). For a perfect square, 11 must divide (t + u), so **t + u = 11** (digits are at most 9 + 9 = 18). Then m² − g² = 9 · 121 · (t − u), which is a square only if t − u is a square: t − u = 1 (t − u = 9 is impossible since t + u = 11). So **t = 6, u = 5**.",
+    "So m = 65 and g = 56, and m² − g² = 4225 − 3136 = 1089 = 33². Then a, b = 65 ± 33 = **98 and 32**. Check: (98 + 32) ÷ 2 = 65 and √(98 × 32) = √3136 = 56 ✓.",
+    "Anna’s numbers are 98 and 32, with the digits 9, 8, 3 and 2. Only **3** is in the list → **(A)**."
+   ],
+   "idea": "Turn a strange condition into an equation, then use factoring and perfect-square facts to cut the search down.",
+   "figure": "<img src=\"img/c5-jay.png\" alt=\"A Canada Jay sitting on a branch\" style=\"max-width:100%;height:auto;mix-blend-mode:multiply;width:150px;\">"
+  }
+ ]
+}

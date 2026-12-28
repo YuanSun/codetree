@@ -1,0 +1,559 @@
+{
+ "eyebrow": "Week 14 · Homework",
+ "title": "Week 14 Homework — Arithmetic Sequences",
+ "intro": "**Do problems 1 to 8.** Problems 7 and 8 are review (angle chasing); problems 9 and 10 are optional challenges. Do each on paper first, then type or pick your answers. **Your answers are saved as you go and marked when you press Submit** — and the right answers and solutions open on Sunday. Use the hints when you are stuck.",
+ "goal": 8,
+ "groups": [
+  {
+   "id": "arith",
+   "label": "Arithmetic sequences",
+   "emoji": "🪜",
+   "color": "#3b82f6"
+  },
+  {
+   "id": "contest",
+   "label": "Contest questions",
+   "emoji": "🏆",
+   "color": "#10b981"
+  },
+  {
+   "id": "angles",
+   "label": "Review: angles",
+   "emoji": "📐",
+   "color": "#f59e0b"
+  },
+  {
+   "id": "challenge",
+   "label": "Optional challenges",
+   "emoji": "🚀",
+   "color": "#8b5cf6"
+  }
+ ],
+ "questions": [
+  {
+   "id": "hw1",
+   "skill": "arith",
+   "difficulty": "easy",
+   "source": "Homework 14 · Problem 1",
+   "skillLabel": "Jump to a term",
+   "title": "Jump to a term",
+   "text": "In an arithmetic sequence you add the same number *d* every time. **The nth term = first term + (n − 1) × d.**",
+   "parts": [
+    {
+     "id": "a",
+     "text": "6, 11, 16, 21, … What is the **15th** term?",
+     "inputs": [
+      {
+       "id": "a1",
+       "kind": "num",
+       "answer": [
+        76
+       ],
+       "trap": "d = 5. The 15th term is the first term plus **14** jumps: 6 + 14 × 5."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "text": "100, 93, 86, 79, … What is the **12th** term?",
+     "inputs": [
+      {
+       "id": "b1",
+       "kind": "num",
+       "answer": [
+        23
+       ],
+       "trap": "This sequence goes **down** by 7 each time. The 12th term is 100 minus **11** jumps of 7."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "text": "The 2nd term of an arithmetic sequence is 11 and the 5th term is 26. What is the **30th** term?",
+     "inputs": [
+      {
+       "id": "c1",
+       "kind": "num",
+       "answer": [
+        151
+       ],
+       "trap": "From the 2nd to the 5th term there are 3 jumps, so 3d = 26 − 11. Then the 30th term is the 5th term plus 25 more jumps (or the 1st term plus 29)."
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "text": "Mia saves $15 in week 1. Each week she saves $4 more than the week before ($19 in week 2, $23 in week 3, …). How much does she save in **week 20**?",
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "num",
+       "answer": [
+        91
+       ],
+       "before": "$",
+       "trap": "Week 20 is 19 weeks after week 1: 15 + 19 × 4."
+      }
+     ]
+    }
+   ],
+   "hints": [
+    "Every term is the first term plus some number of jumps of *d*. Week 20 is **19** jumps after week 1 — always one fewer jump than the position.",
+    "First find *d*: subtract two neighbouring terms (for c: how many jumps are there from the 2nd term to the 5th?).",
+    "Then use: nth term = first term + (n − 1) × d. Check your rule on a small term you can count by hand."
+   ],
+   "solution": [
+    "**a)** d = 5, so the 15th term is 6 + 14 × 5 = **76**.",
+    "**b)** d = −7, so the 12th term is 100 − 11 × 7 = **23**.",
+    "**c)** From the 2nd to the 5th term there are 3 jumps, 26 − 11 = 15, so d = 5. The 1st term is 11 − 5 = 6, and the 30th term is 6 + 29 × 5 = **151**.",
+    "**d)** The savings go 15, 19, 23, … so d = 4 and week 20 is 15 + 19 × 4 = **$91**."
+   ],
+   "idea": "nth term = first + (n − 1) × d: one fewer jump than the position."
+  },
+  {
+   "id": "hw2",
+   "skill": "arith",
+   "difficulty": "easy",
+   "source": "Homework 14 · Problem 2",
+   "skillLabel": "Counting terms",
+   "title": "How many terms?",
+   "text": "**To count the terms: (last term − first term) ÷ d, then add 1.**",
+   "parts": [
+    {
+     "id": "a",
+     "text": "5, 9, 13, …, 97. How many terms are in the list?",
+     "inputs": [
+      {
+       "id": "a1",
+       "kind": "num",
+       "answer": [
+        24
+       ],
+       "after": "terms",
+       "trap": "(97 − 5) ÷ 4 counts the jumps (23). There is **one more term than jumps** — add 1."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "text": "100, 95, 90, …, 15. How many terms are in the list?",
+     "inputs": [
+      {
+       "id": "b1",
+       "kind": "num",
+       "answer": [
+        18
+       ],
+       "after": "terms",
+       "trap": "The list goes down by 5: (100 − 15) ÷ 5 = 17 jumps, so 17 + 1 terms."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "text": "How many multiples of 7 are there from 1 to 200?",
+     "inputs": [
+      {
+       "id": "c1",
+       "kind": "num",
+       "answer": [
+        28
+       ],
+       "after": "multiples",
+       "trap": "The multiples are 7, 14, 21, …: the first is 7 and the last one **not above 200** is 196."
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "text": "How many whole numbers between 50 and 150 end in the digit 3?",
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "num",
+       "answer": [
+        10
+       ],
+       "after": "numbers",
+       "trap": "List a few: 53, 63, 73, … They go up by 10. Where does the list stop below 150?"
+      }
+     ]
+    }
+   ],
+   "hints": [
+    "(last − first) ÷ d tells you the number of **jumps**. A fence with n gaps has n + 1 posts, so terms = jumps + 1.",
+    "For c and d, first write the first two or three terms of the list so you can see the step *d*, and find the last term that fits.",
+    "Check your count on a tiny list (like 5, 9, 13, 17) before you trust the rule."
+   ],
+   "solution": [
+    "**a)** (97 − 5) ÷ 4 = 23 jumps, so 23 + 1 = **24** terms.",
+    "**b)** (100 − 15) ÷ 5 = 17 jumps, so 17 + 1 = **18** terms.",
+    "**c)** 7, 14, …, 196 (since 7 × 28 = 196 and 7 × 29 = 203 is too big): (196 − 7) ÷ 7 + 1 = **28**.",
+    "**d)** 53, 63, …, 143: (143 − 53) ÷ 10 + 1 = **10**."
+   ],
+   "idea": "Terms = (last − first) ÷ d + 1 — the “+ 1” is the first term itself."
+  },
+  {
+   "id": "hw3",
+   "skill": "arith",
+   "difficulty": "medium",
+   "source": "Homework 14 · Problem 3",
+   "skillLabel": "Is it in the list?",
+   "title": "Is it in the list?",
+   "text": "**A number is in the list if you can reach it from the first term by adding *d* a whole number of times.**",
+   "parts": [
+    {
+     "id": "a",
+     "text": "Is 150 in the list 6, 13, 20, 27, …?",
+     "inputs": [
+      {
+       "id": "a1",
+       "kind": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": [
+        "No"
+       ],
+       "trap": "Check (150 − 6) ÷ 7: is it a whole number?"
+      },
+      {
+       "id": "a2",
+       "kind": "write",
+       "label": "Explain:",
+       "placeholder": "write your reason here…"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "text": "Is 2026 in the list 4, 10, 16, 22, …? If yes, which term is it?",
+     "inputs": [
+      {
+       "id": "b1",
+       "kind": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": [
+        "Yes"
+       ],
+       "trap": "Check (2026 − 4) ÷ 6."
+      },
+      {
+       "id": "b2",
+       "kind": "num",
+       "answer": [
+        338
+       ],
+       "before": "Term number:",
+       "trap": "If (2026 − 4) ÷ 6 is a whole number of jumps, the term number is that number **plus 1**."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "text": "Which of 100, 101, 102, 103 is in the list 3, 8, 13, 18, …?",
+     "inputs": [
+      {
+       "id": "c1",
+       "kind": "num",
+       "answer": [
+        103
+       ],
+       "label": "The one in the list:",
+       "trap": "Every term is 3 more than a multiple of 5. Test each number: is (number − 3) divisible by 5?"
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "text": "What is the first term bigger than 500 in the list 7, 12, 17, 22, …?",
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "num",
+       "answer": [
+        502
+       ],
+       "trap": "All terms leave the same remainder when divided by 5. Which numbers just above 500 have that remainder?"
+      }
+     ]
+    }
+   ],
+   "hints": [
+    "Subtract the first term, then divide by *d*. If you get a **whole number**, the number is in the list; that number **plus 1** is its term number.",
+    "For c and d, it helps to ask: what remainder do all the terms leave when you divide by *d*?",
+    "Work with the numbers just above 500 for d: find the first one that fits the rule."
+   ],
+   "solution": [
+    "**a)** 150 − 6 = 144 and 144 ÷ 7 is not a whole number (7 × 20 = 140, 7 × 21 = 147), so **No** — every term is 6 more than a multiple of 7, but 150 is not.",
+    "**b)** 2026 − 4 = 2022 and 2022 ÷ 6 = 337 exactly, so **Yes** — it is term 337 + 1 = **338**.",
+    "**c)** The terms are 3 more than multiples of 5, so they end in 3 or 8. Only **103** does ((103 − 3) ÷ 5 = 20, the 21st term).",
+    "**d)** The terms end in 2 or 7, so the first one over 500 is **502** ((502 − 7) ÷ 5 = 99, the 100th term)."
+   ],
+   "idea": "In an arithmetic list every term has the same remainder when you divide by d."
+  },
+  {
+   "id": "hw4",
+   "skill": "arith",
+   "difficulty": "medium",
+   "source": "Homework 14 · Problem 4",
+   "skillLabel": "Adding it up",
+   "title": "Adding it up",
+   "text": "**Sum = (number of terms) × (first term + last term) ÷ 2. Count the terms first.**",
+   "parts": [
+    {
+     "id": "a",
+     "text": "1 + 2 + 3 + … + 60 = ?",
+     "inputs": [
+      {
+       "id": "a1",
+       "kind": "num",
+       "answer": [
+        1830
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "text": "5 + 8 + 11 + … + 50 = ?",
+     "inputs": [
+      {
+       "id": "b1",
+       "kind": "num",
+       "answer": [
+        440
+       ],
+       "trap": "First count the terms: (50 − 5) ÷ 3 + 1. Then (first + last) × count ÷ 2."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "text": "1 + 3 + 5 + … + 59 = ?",
+     "inputs": [
+      {
+       "id": "c1",
+       "kind": "num",
+       "answer": [
+        900
+       ],
+       "trap": "The terms go up by 2, so there are (59 − 1) ÷ 2 + 1 terms — not 59."
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "text": "A stack of logs has 30 logs in the bottom row, 28 in the next row, 26 in the next, and so on, up to 2 logs in the top row. How many logs are in the stack?",
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "num",
+       "answer": [
+        240
+       ],
+       "after": "logs",
+       "trap": "The row counts form an arithmetic list: 30, 28, …, 2. Count the rows, then pair the biggest row with the smallest."
+      }
+     ]
+    }
+   ],
+   "hints": [
+    "Write the list twice, once forwards and once backwards: every pair (first + last, second + second-last, …) has the **same total**.",
+    "Count the terms first with (last − first) ÷ d + 1.",
+    "Then: sum = (first + last) × (number of terms) ÷ 2. For d, the rows are an arithmetic list too."
+   ],
+   "solution": [
+    "**a)** 60 terms: (1 + 60) × 60 ÷ 2 = **1830**.",
+    "**b)** (50 − 5) ÷ 3 + 1 = 16 terms: (5 + 50) × 16 ÷ 2 = **440**.",
+    "**c)** (59 − 1) ÷ 2 + 1 = 30 terms: (1 + 59) × 30 ÷ 2 = **900**.",
+    "**d)** Rows 30, 28, …, 2: (30 − 2) ÷ 2 + 1 = 15 rows: (30 + 2) × 15 ÷ 2 = **240** logs."
+   ],
+   "idea": "Pair the first with the last: sum = (first + last) × (number of terms) ÷ 2."
+  },
+  {
+   "id": "hw5",
+   "skill": "contest",
+   "difficulty": "easy",
+   "source": "Gauss 2017 · Grade 8 · Q13",
+   "skillLabel": "Sums",
+   "title": "The sum of the first 100 multiples of 10",
+   "text": "The sum of the first 100 positive integers (that is, 1 + 2 + 3 + ⋯ + 99 + 100) equals 5050. The sum of the first 100 positive multiples of 10 (that is, 10 + 20 + 30 + ⋯ + 990 + 1000) equals…",
+   "choices": [
+    "10 100",
+    "5950",
+    "50 500",
+    "6050",
+    "45 450"
+   ],
+   "answer": 2,
+   "hints": [
+    "Every multiple of 10 is **10 times** a whole number. Use the sum you are given.",
+    "10 + 20 + 30 + ⋯ + 1000 = 10 × 1 + 10 × 2 + ⋯ + 10 × 100.",
+    "You can take the 10 out of every term. What is left to add?"
+   ],
+   "traps": {
+    "0": "10 100 is 2 × 5050. The multiples of 10 are 10 times bigger, not 2 times."
+   },
+   "solution": [
+    "Take the 10 out: 10 + 20 + ⋯ + 1000 = 10 × (1 + 2 + ⋯ + 100) = 10 × 5050 = **50 500** → **(C)**."
+   ],
+   "idea": "Take a common factor out of every term of a sum."
+  },
+  {
+   "id": "hw6",
+   "skill": "contest",
+   "difficulty": "medium",
+   "source": "AMC 8 2016 · Q19",
+   "skillLabel": "Consecutive numbers",
+   "title": "25 consecutive even numbers",
+   "text": "The sum of 25 consecutive even integers is 10,000. What is the largest of these 25 consecutive even integers?",
+   "choices": [
+    "360",
+    "388",
+    "412",
+    "416",
+    "424"
+   ],
+   "answer": 4,
+   "hints": [
+    "The numbers go up by 2. The middle number of the list is the average. How many steps is the largest from the middle?",
+    "What is the average of the 25 numbers? Which position is the middle one?",
+    "From the middle (13th) number to the last (25th) there are 12 steps — each step is 2."
+   ],
+   "traps": {
+    "2": "412 = 400 + 12 forgets that each step is **2**, not 1."
+   },
+   "solution": [
+    "The average is 10 000 ÷ 25 = 400, and the average of an arithmetic list is its **middle** number (the 13th).",
+    "The 25th number is 12 steps of 2 above the 13th: 400 + 12 × 2 = **424** → **(E)**."
+   ],
+   "idea": "The average of an arithmetic list is its middle term."
+  },
+  {
+   "id": "hw7",
+   "skill": "angles",
+   "difficulty": "easy",
+   "source": "AMC 8 1994 · Q7 (review: angle chasing)",
+   "skillLabel": "Angle chasing",
+   "title": "Angles in a triangle",
+   "text": "If ∠A = 60°, ∠E = 40° and ∠C = 30°, then ∠BDC = ?",
+   "choices": [
+    "40°",
+    "50°",
+    "60°",
+    "70°",
+    "80°"
+   ],
+   "answer": 1,
+   "hints": [
+    "Start with the triangle that has angles A and E. What is the third angle, ∠ABE?",
+    "A, B, C are on a straight line (180°). What is ∠DBC?",
+    "Now use the triangle D, B, C."
+   ],
+   "traps": {},
+   "solution": [
+    "In triangle AEB: ∠ABE = 180° − 60° − 40° = 80°.",
+    "A, B, C lie on a straight line, so ∠DBC = 180° − 80° = 100° (E, D, B are on one line, so ∠ABD = ∠ABE).",
+    "In triangle DBC: ∠BDC = 180° − 100° − 30° = **50°** → **(B)**."
+   ],
+   "idea": "Angles in a triangle add to 180°; angles on a straight line add to 180°.",
+   "figure": "<div style=\"text-align:center;margin:8px 0\"><img src=\"img/hw7-triangle.png\" alt=\"Triangle with points A, B, C on a line, D on EB\" style=\"max-width:100%;width:300px;height:auto;background:#fff;border-radius:10px\"></div>"
+  },
+  {
+   "id": "hw8",
+   "skill": "angles",
+   "difficulty": "medium",
+   "source": "Gauss 2018 · Grade 7 · Q20 (review: angle chasing)",
+   "skillLabel": "Angle chasing",
+   "title": "Isosceles triangle PQR",
+   "text": "In the diagram, △PQR is isosceles with PQ = PR. What is the value of *x*?",
+   "choices": [
+    "110",
+    "90",
+    "95",
+    "100",
+    "105"
+   ],
+   "answer": 0,
+   "hints": [
+    "Find the angle at R first, using the small triangle at the bottom right.",
+    "The 95° and the 120° are outside that small triangle. What are its angles at the bottom and at the crossing point?",
+    "Then use PQ = PR: the two base angles of an isosceles triangle are equal."
+   ],
+   "traps": {},
+   "solution": [
+    "The small triangle at the bottom right has the angle 180° − 95° = 85° next to the 95°, and 180° − 120° = 60° at the crossing point.",
+    "So ∠R = 180° − 85° − 60° = 35°.",
+    "PQ = PR, so ∠Q = ∠R = 35°, and *x* = 180° − 35° − 35° = **110°** → **(A)**."
+   ],
+   "idea": "Chase the angles: find one you can get, then use equal base angles.",
+   "figure": "<div style=\"text-align:center;margin:8px 0\"><img src=\"img/hw8-triangle.png\" alt=\"Isosceles triangle PQR with a line across\" style=\"max-width:100%;width:420px;height:auto;background:#fff;border-radius:10px\"></div>"
+  },
+  {
+   "id": "hw9",
+   "skill": "challenge",
+   "difficulty": "hard",
+   "source": "AMC 8 1991 · Q17 (optional challenge)",
+   "skillLabel": "Rows of seats",
+   "title": "The auditorium",
+   "text": "An auditorium with 20 rows of seats has 10 seats in the first row. Each successive row has one more seat than the previous row. If students taking an exam are permitted to sit in any row, but not next to another student in that row, then the maximum number of students that can be seated for an exam is…",
+   "choices": [
+    "150",
+    "180",
+    "200",
+    "400",
+    "460"
+   ],
+   "answer": 2,
+   "hints": [
+    "How many students fit in one row if no two sit side by side? Try a row of 10 seats, then 11 seats.",
+    "The rows have 10, 11, 12, …, 29 seats. How many students fit in each?",
+    "The numbers of students form a pattern: add them up by pairing rows."
+   ],
+   "traps": {},
+   "solution": [
+    "A row of *n* seats holds at most ⌈n ÷ 2⌉ students (sit in seats 1, 3, 5, …).",
+    "Rows 10, 11, 12, 13, … hold 5, 6, 6, 7, 7, 8, 8, …, 15 students. Pair them up: 5 + 6 = 11, 6 + 7 = 13, …, 14 + 15 = 29: ten pairs forming an arithmetic list.",
+    "Total = 10 × (11 + 29) ÷ 2 = **200** → **(C)**."
+   ],
+   "idea": "Break a big count into rows; use pairing for the sum.",
+   "optional": true
+  },
+  {
+   "id": "hw10",
+   "skill": "challenge",
+   "difficulty": "hard",
+   "source": "Gauss 2016 · Grade 8 · Q25 (optional challenge)",
+   "skillLabel": "Arithmetic table",
+   "title": "The table",
+   "text": "In the table, the numbers in each row form an arithmetic sequence when read from left to right. Similarly, the numbers in each column form an arithmetic sequence when read from top to bottom. What is the sum of the digits of the value of *x*? (The bottom-left cell is *x*.)",
+   "choices": [
+    "5",
+    "2",
+    "10",
+    "7",
+    "13"
+   ],
+   "answer": 1,
+   "hints": [
+    "Pick one unknown step, for example how much column 3 changes from one row to the next. Fill in the table using only that one unknown, until two different routes give the same cell.",
+    "Think of the top-left cell as *p*, the step down as *q*, along as *r*. How would you write the cell in row 2, column 2 with *p*, *q* and *r*?",
+    "Each given number gives you an equation. You may not need every cell."
+   ],
+   "traps": {},
+   "solution": [
+    "Call the top-left cell *p*. Counting rows and columns from 0, every cell is **p + q × row + r × column + s × row × column**: along a row the step changes by the same amount from row to row, because the columns are arithmetic too.",
+    "The four given numbers give four equations: p + 4r = 18, p + q + r + s = 43, p + 2q + 2r + 4s = 40, p + 4q + 3r + 12s = 26. Solving: p = 34, q = 19, r = −4, s = −6.",
+    "*x* is the bottom-left cell: p + 4q = 34 + 76 = 110, and the digits add to 1 + 1 + 0 = **2** → **(B)**."
+   ],
+   "idea": "When both rows and columns are arithmetic, every cell is built from a few steps — name the unknowns and solve.",
+   "figure": "<div style=\"text-align:center;margin:8px 0\"><img src=\"img/hw10-table.png\" alt=\"5 by 5 table with 18, 43, 40, x and 26\" style=\"max-width:100%;width:300px;height:auto;background:#fff;border-radius:10px\"></div>",
+   "optional": true
+  }
+ ]
+}

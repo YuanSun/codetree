@@ -1,0 +1,33 @@
+{
+  "number": 13.5,
+  "label": "Exam 4",
+  "title": "CJMC 2026 · Canada Jay Problem Set",
+  "tagline": "The 2026 Canada Jay Mathematical Competition Official Problem Set: 15 questions, 90 minutes, with the original pictures. Take it like the real thing, then learn from every question.",
+  "level": "G6–G7 · Problem Set",
+  "emoji": "🐦",
+  "skills": [
+    "Part A",
+    "Part B",
+    "Part C",
+    "Timed"
+  ],
+  "credit": "Canada Jay Mathematical Competition (CJMC), 2026 Official Problem Set. Retyped here for personal study; the pictures are the original ones from the booklet.",
+  "pages": [
+    {
+      "slug": "exam",
+      "type": "exam",
+      "file": "exercises.json",
+      "title": "Mock Exam",
+      "emoji": "⏱️",
+      "desc": "The full paper with a 90-minute timer, an answer sheet and the official scoring (5 / 5 / 6 points, blank = 1 point)."
+    },
+    {
+      "slug": "practice",
+      "type": "quiz",
+      "file": "exercises.json",
+      "title": "Question Bank",
+      "emoji": "🏋️",
+      "desc": "The same 15 questions, one at a time, with the original pictures, 3-step hints, trap explanations and full solutions."
+    }
+  ]
+}

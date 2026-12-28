@@ -7,8 +7,10 @@ address and one port. Reach it by whatever name the machine has (`mac-studio.loc
 |---|---|---|
 | `http://<machine>:12999/` | Portal page linking to everything | static (`portal/`) |
 | `/fund/` | [Fund Accounting Academy](../fund-accounting-academy) | static files |
+| `/kb/` | [CFA knowledge base](../cfa-knowledge): searchable concept explanations | static files from `cfa-knowledge/build.py`; **same login as the notes** |
 | `/math/` | [MathCompetition](../MathCompetition) — the **Math Contest Lab** (CJMC / Gauss prep) | reverse proxy to its Python server on `127.0.0.1:12998`, started with `--base-path /math` |
 | `/math/study/` | the same project's **School Study** track (normal class sheets, not contest prep) | same server and proxy rule as `/math/`; it has its own portal card, colours and navigation |
+| `/writing/` | [Writing](../writing-tracker): Grace's French writing corrections to study (optional progress tracking) | static files from `writing-tracker/build.py`, rebuilt on every start; **same login as the notes** |
 | `/notes/` | Family Obsidian vault | static site built by [Quartz](https://quartz.jzhao.xyz); **password-protected** |
 | `/simu/` | [私募基金会计 70 问](../private-fund-qa) (search, quizzes, original Word file) | static site built by its `build.py` into `sites/simu`; **same login as the notes** |
 | `/budget/` | [Family budget dashboard](../budget-advisor/budget-dashboard) | reverse proxy to its Streamlit app on `127.0.0.1:12997` (`--server.baseUrlPath budget`); **same login as the notes** |
@@ -62,8 +64,12 @@ That is acceptable for the academy and math lab on your home Wi-Fi, but not for 
 | **Small VPS** | Machine that never sleeps | Same files; use Caddy's automatic HTTPS (remove `auto_https off` and the `http://` prefix). |
 
 - The host machine must stay awake and online (`caffeinate -s ./run.sh` helps on macOS; a Mac mini or Raspberry Pi is ideal).
-- MathCompetition and the academy store progress in each browser's `localStorage`, which is per device and per address, so
-  changing the address you use starts progress afresh.
+- The academy stores progress in each browser's `localStorage`, which is per device and per address, so changing the address
+  you use starts progress afresh. MathCompetition does too **until you set up its child/parent profiles**
+  ([MathCompetition/README.md](../MathCompetition/README.md#profiles-child-and-parent-accounts-optional-postgres)): then progress
+  is saved in Postgres under each profile and follows the child to every device and address. The profiles are the same
+  ones Lecture Magique uses (one set of names and passwords for both sites). Its `.env` is read by the app itself, and
+  `pip install -r MathCompetition/requirements.txt` must have been run for the `python3` that `run.sh` starts.
 
 ## 4. Start on login (macOS)
 

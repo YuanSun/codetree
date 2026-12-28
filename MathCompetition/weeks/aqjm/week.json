@@ -1,0 +1,27 @@
+{
+  "number": 99,
+  "label": "AQJM",
+  "title": "AQJM Prep — Quebec Math Games",
+  "tagline": "Real sample papers from the Championnat international des jeux mathématiques et logiques (quart de finale du Québec). Practise at your own pace, or switch the clock on for an exam. Answers appear only after you submit.",
+  "level": "Contest Prep · P1 – P3",
+  "emoji": "🏆",
+  "released": "2026-12-07",
+  "skills": [
+    "Logic",
+    "Number puzzles",
+    "Geometry",
+    "Counting"
+  ],
+  "credit": "Sample papers from the AQJM / FFJM Championnat international des jeux mathématiques et logiques, quart de finale du Québec 2018–2022 — shared by Grace’s tutor, used here for personal study.",
+  "pages": [
+    {
+      "slug": "samples",
+      "type": "aqjm",
+      "file": "samples.json",
+      "key": "answers.json",
+      "title": "Sample papers",
+      "emoji": "📄",
+      "desc": "Five real papers (2018–2022). Pick your category, then practise with no clock or start the exam timer — your answers and time are saved so you can stop and resume."
+    }
+  ]
+}
