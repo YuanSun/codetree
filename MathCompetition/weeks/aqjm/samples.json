@@ -12,6 +12,7 @@
  "samples": [
   {
    "id": "y2018",
+   "explain": "explain-y2018.html",
    "year": "2018-2019",
    "edition": "33e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
    "problems": [
@@ -685,6 +686,7 @@
   },
   {
    "id": "y2019",
+   "explain": "explain-y2019.html",
    "year": "2019-2020",
    "edition": "34e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
    "problems": [
@@ -2198,6 +2200,7 @@
   },
   {
    "id": "y2021",
+   "explain": "explain-y2021.html",
    "year": "2021-2022",
    "edition": "36e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
    "problems": [
@@ -2975,6 +2978,7 @@
   },
   {
    "id": "y2022",
+   "explain": "explain-y2022.html",
    "year": "2022-2023",
    "edition": "37e Championnat International des Jeux Mathématiques et Logiques · quart de finale du Québec",
    "problems": [

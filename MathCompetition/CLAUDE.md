@@ -56,7 +56,7 @@ mathématiques et logiques (quart de finale du Québec). Free-response papers, n
   Problems 9+ whose answer sheet says "___ solution(s)" are `multi` (fields `n`, `s1`, `s2`).
 - `answers.json` (private, page key `"key"`): per problem `key`, `show` and a worked `solution`. The server never serves it (404) and never puts it in the page; `POST /api/aqjm/grade` returns it only for a submitted sample.
   Key types: `exact` (every field matches one accepted value; text ignores case/accents/spaces), `solutions` (the count, then one or two *different* valid values), `any` (value groups such as two ways to pay).
-- `samples[].explain` (optional) names an interactive explanation page in the unit folder (`explain-y2020.html`; problem 7 is `#p7`, `?lang=fr|en`).
+- `samples[].explain` (optional) names an interactive explanation page in the unit folder (`explain-y2018.html` … `explain-y2022.html`, all five papers; problem 7 is `#p7`, `?lang=fr|en`).
   It contains the answers, so `aqjm.js` links to it only from a submitted paper; a signed-in parent always sees the link. The file itself is a plain
   URL, not blocked by the server. Check its answers against `answers.json` before linking it.
 - One attempt = one sample × one category, saved as progress item `<sample>.<category>`: `{mode, answers, secs}` while open, plus `done, score, total` once submitted. Exam mode saves the seconds used every 5 s (only while the page is visible) and resumes; time up locks the inputs.

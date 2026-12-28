@@ -1075,16 +1075,17 @@
   "9": {
    "key": {
     "t": "solutions",
-    "n": 1,
+    "n": 2,
     "valid": [
+     "RESUMA",
      "AMUSER"
     ]
    },
-   "show": "1 solution : AMUSER",
+   "show": "2 solutions : RESUMA et AMUSER",
    "solution": [
     "Find which keys touch. U touches R, E, A; R touches U, M, A, S; M touches R, S; E touches A, U; A touches E, S, U, R; S touches A, R, M.",
     "Keys that do **not** touch: U–M, U–S, R–E, M–E, M–A, E–S. R is only linked to E, and A only to M, so R and A are the two ends of the word, with E next to R and M next to A.",
-    "Chain: R–E–S–U–M–A or A–M–U–S–E–R. Only one reads as a real word: **AMUSER**."
+    "Chain: R–E–S–U–M–A. Read backwards it still works: A–M–U–S–E–R. So there are 2 solutions: **RESUMA** and **AMUSER**."
    ]
   },
   "10": {
