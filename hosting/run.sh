@@ -57,5 +57,5 @@ else
   echo "Skipping /lecture/: need uv, $LECTURE_DIR/.env and a built front end (see lecture-magique/SETUP.md)." >&2
 fi
 
-echo "Gateway on port $GATEWAY_PORT: http://<this-machine>:$GATEWAY_PORT/  (/fund/  /math/  /math/study/  /notes/  /budget/  /lecture/)"
+echo "Gateway on port $GATEWAY_PORT: http://<this-machine>:$GATEWAY_PORT/  (/fund/  /math/  /math/study/  /notes/  /budget/  /lecture/  /simu/)"
 caddy run --config "$HERE/Caddyfile" --adapter caddyfile
