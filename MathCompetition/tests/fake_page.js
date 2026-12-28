@@ -28,7 +28,7 @@ exports.fakePage = function (script, week, pageSlug) {
   });
   const all = (n) => (typeof n === 'object' ? [n, ...n.kids.flatMap(all)] : []);
   const text = (n) => (typeof n === 'object' ? n.textContent + (n.html || '') + n.kids.map(text).join('') : String(n));
-  const root = node('main'), disk = {};
+  const root = node('main'), disk = {}, asked = [], answer = { yes: true };
   const document = { body: { dataset: { week, pageSlug } }, visibilityState: 'visible', addEventListener: (t, f) => { listeners[t] = f; } };
   const key = (w, p, id) => `${w}|${p}|${id}`, copy = (v) => JSON.parse(JSON.stringify(v));
   const MC = {
@@ -40,13 +40,13 @@ exports.fakePage = function (script, week, pageSlug) {
   const sandbox = {
     MC, document, location, console, history: { replaceState: (a, b, url) => { location.hash = url.startsWith('#') ? url : ''; } },
     localStorage: { getItem: (k) => (k in disk ? disk[k] : null), setItem: (k, v) => { disk[k] = String(v); } },
-    addEventListener() {}, scrollTo() {}, scrollY: 0, confirm: () => true,
+    addEventListener() {}, scrollTo() {}, scrollY: 0, confirm: (msg) => { asked.push(msg); return answer.yes; },
     Date: { now: () => now }, setInterval: (f, ms) => add(f, ms, true), setTimeout: (f, ms) => add(f, ms), clearInterval: (id) => jobs.delete(id), clearTimeout: (id) => jobs.delete(id),
   };
   sandbox.window = sandbox;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../static/js', script), 'utf8'), sandbox);
   const find = (test, what) => { const n = all(root).find(test); assert(n, `not on the page: ${what}`); return n; };
-  return { MC, root, document, run, all, find, timers: () => jobs.size,
+  return { MC, root, document, asked, answer, run, all, find, timers: () => jobs.size,
     skip: (secs) => { now += secs * 1000; jobs.clear(); },                             // the page is closed for that long
     click: (label) => find((n) => n.onclick && text(n).includes(label), label).onclick(),
     shows: (t) => text(root).includes(t),
