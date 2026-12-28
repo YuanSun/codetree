@@ -123,8 +123,8 @@
         timerEl.classList.toggle('low', r <= 600);
         if (r <= 0) finish(true);
       }
-      paint(); clock();
       clearInterval(tick); tick = setInterval(clock, 500);
+      paint(); clock();                                                                // last: it may finish the exam, which stops the interval
     }
 
     /* ----------------------------------------------------------------- result */
@@ -138,7 +138,9 @@
     }
     function finish(timeUp) {
       if (st.phase !== 'run') return;
-      st.phase = 'done'; st.end = Date.now(); st.timeUp = !!timeUp; save();
+      st.phase = 'done'; st.timeUp = !!timeUp;
+      st.end = timeUp ? st.start + cfg.minutes * 60000 : Date.now();                     // back after the deadline: only the allowed time counts
+      save();
       const rows = mark(), score = rows.reduce((s, r) => s + r.points, 0);
       const prev = MC.store.get(week, page, 'result') || {};
       MC.store.set(week, page, 'result', { done: 1, best: Math.max(prev.best || 0, score), last: score, attempts: (prev.attempts || 0) + 1 });
