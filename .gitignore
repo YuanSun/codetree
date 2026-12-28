@@ -228,3 +228,5 @@ exam-prep-site/content/
 writing-tracker/content/
 # cfa-knowledge: curriculum extracted from the user's own Schweser PDFs
 cfa-knowledge/content/
+# private-fund-qa: text extracted from the user's own copy of the handbook, and the original file
+private-fund-qa/content/
