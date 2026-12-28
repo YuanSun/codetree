@@ -133,6 +133,8 @@ http://:{$GATEWAY_PORT:12999} {
 
 	# Portal at the root
 	handle {
+		# Without this, browsers may keep showing an old portal page after a new card is added.
+		header Cache-Control no-cache
 		root * {$HOSTING_DIR}/portal
 		file_server
 	}
