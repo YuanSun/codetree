@@ -62,7 +62,7 @@ def build_data():
     for q in qs:
         for b in q["basis"]:
             b["law"] = law_id[b.pop("key")]
-    return {"chapters": data["chapters"], "laws": laws, "terms": terms, "quiz": quiz, "notes": notes, "source": None,
+    return {"chapters": data["chapters"], "laws": laws, "terms": terms, "quiz": quiz, "notes": notes, "source": None, "sync": False,
             "pinyin": load("pinyin.json"), "synonyms": load("synonyms.json")}
 
 
@@ -71,6 +71,7 @@ def main():
     data = build_data()
     assets = HERE / "assets"
     original = HERE / "content" / "source.docx"
+    data["sync"] = not single      # only the hosted site has server.py behind it
     if not single and original.is_file():
         data["source"] = "source.docx"
     js = "const DATA = " + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";\n"
@@ -78,7 +79,7 @@ def main():
         out = pathlib.Path(sys.argv[2])
         html = (assets / "index.html").read_text(encoding="utf-8")
         html = html.replace('<link rel="stylesheet" href="style.css">', "<style>\n" + (assets / "style.css").read_text(encoding="utf-8") + "</style>")
-        parts = {"data.js": js, **{n: (assets / n).read_text(encoding="utf-8") for n in ("core.js", "app.js")}}
+        parts = {"data.js": js, **{n: (assets / n).read_text(encoding="utf-8") for n in ("core.js", "sync.js", "app.js")}}
         html = re.sub(r'<script src="([\w.]+)"></script>', lambda m: "<script>\n" + parts[m.group(1)] + "</script>", html)
         out.write_text(html, encoding="utf-8")
     else:

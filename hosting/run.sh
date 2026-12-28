@@ -12,6 +12,7 @@ export FUND_DIR="$REPO/fund-accounting-academy"
 export GATEWAY_PORT="${GATEWAY_PORT:-12999}"
 export MATH_PORT="${MATH_PORT:-12998}"
 export BUDGET_PORT="${BUDGET_PORT:-12997}"
+export SIMU_PORT="${SIMU_PORT:-12996}"
 export LECTURE_PORT="${LECTURE_PORT:-8090}"
 export PATH="$HOME/.local/bin:$PATH"   # uv's standalone install location, for the Lecture Magique backend
 
@@ -47,6 +48,10 @@ trap cleanup EXIT INT TERM
 MATH_DIR="$REPO/MathCompetition"
 if [ -x "$MATH_DIR/.venv/bin/python" ]; then MATH_PY="$MATH_DIR/.venv/bin/python"; else MATH_PY="python3"; fi
 ( cd "$MATH_DIR" && exec "$MATH_PY" server.py --host 127.0.0.1 --port "$MATH_PORT" --base-path /math ) &
+pids+=($!)
+
+# 私募基金会计: sign-in and synced progress for /simu/. Uses MathCompetition's venv and .env (see private-fund-qa/README.md).
+"$MATH_PY" "$REPO/private-fund-qa/server.py" --port "$SIMU_PORT" &
 pids+=($!)
 
 # Family budget dashboard: needs its Python deps (prefers its own .venv) and the Postgres in its .env.

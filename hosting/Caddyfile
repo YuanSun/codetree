@@ -60,8 +60,17 @@ http://:{$GATEWAY_PORT:12999} {
 		basic_auth {
 			{$NOTES_USER} {$NOTES_HASH}
 		}
-		root * {$HOSTING_DIR}/sites/simu
-		file_server
+		# Sign-in and synced progress (private-fund-qa/server.py, started by run.sh)
+		handle /api/* {
+			reverse_proxy 127.0.0.1:{$SIMU_PORT:12996} {
+				header_up -Authorization
+			}
+		}
+		handle {
+			header Cache-Control no-cache
+			root * {$HOSTING_DIR}/sites/simu
+			file_server
+		}
 	}
 
 	# Old CFA study tracker (retired): send bookmarks to the knowledge base
