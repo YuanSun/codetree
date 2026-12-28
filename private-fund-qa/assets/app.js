@@ -13,14 +13,17 @@
   questions.forEach((q) => { q.note = q.notes.map((n) => n.text).join("\n"); });
   const qById = Object.fromEntries(questions.map((q) => [q.id, q]));
   const quizById = Object.fromEntries(quiz.map((x) => [x.id, x]));
-  const index = Core.makeIndex(questions);
+  const index = Core.makeIndex(questions), lexicon = Core.makeLexicon(terms, DATA.synonyms, DATA.pinyin);
+  let asked = "";      /* the search on the results page */
+  try { asked = sessionStorage.getItem(KEY + "-asked") || ""; } catch (e) { /* ignore */ }
 
-  /* ---------- saved progress: k = question state, a = quiz answers, run = test in progress, hist = finished tests ---------- */
-  const blank = () => ({ k: {}, a: {}, run: null, hist: [] });
+  /* ---------- saved progress: k = question state, a = quiz answers, run = test in progress, hist = finished tests, seen = recently opened ---------- */
+  const blank = () => ({ k: {}, a: {}, run: null, hist: [], seen: [] });
   const clean = (p) => {
     const b = Object.assign(blank(), p && typeof p === "object" ? p : {});
     if (b.run && !(Array.isArray(b.run.items) && b.run.items.length && b.run.items.every((x) => quizById[x.id]))) b.run = null;
     if (!Array.isArray(b.hist)) b.hist = [];
+    b.seen = Array.isArray(b.seen) ? b.seen.filter((id) => qById[id]) : [];
     return b;
   };
   let P = blank();
@@ -84,7 +87,10 @@ ${show ? `<div class="why"><b class="${s.a === 0 ? "good" : "badc"}">${s.a === 0
     const done = questions.filter((q) => st(q) === 2).length, tried = quiz.filter((x) => P.a[x.id]);
     const right = tried.filter((x) => P.a[x.id].last).length, next = questions.find((q) => st(q) !== 2);
     return `<section class="hero"><h1>私募基金会计实务 70 问</h1>
-<p>先看结论，再看理由和条文。直接在上方搜索，或做一组题检验自己。</p>
+<p>用平时说话的方式搜就行：打错同音字、只打拼音或说大白话都可以。也可以做一组题检验自己。</p>
+<div class="sbox"><input id="bigq" type="search" placeholder="例如：基金亏了，提成要不要退" aria-label="搜索知识库" role="combobox" aria-expanded="false" aria-controls="drop2" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><div class="drop" id="drop2" role="listbox" aria-label="搜索建议" hidden></div></div>
+<div class="tries">试试：${["上一轮融资价格能不能用", "提成", "高水位", "yjbc", "明股实债", "合伙基金没分钱也要交税吗"].map((t) => `<button type="button" data-ask="${t}">${t}</button>`).join("")}</div>
+${P.seen.length ? `<div class="rec">最近看过：${P.seen.slice(0, 5).map((id) => `<a href="#q-${id}">${id} ${esc(qById[id].title)}</a>`).join("")}</div>` : ""}
 <div class="row"><a class="btn inv" href="#test">${P.run && !P.run.done ? "继续上次测试" : "开始测试"}</a>${next ? `<a class="btn" href="#q-${next.id}">接着读 ${next.id}</a>` : ""}</div>
 <div class="figs"><div><b>${done}/${questions.length}</b><span>问已掌握</span></div><div><b>${tried.length}/${quiz.length}</b><span>题已做过</span></div>
 <div><b>${tried.length ? Math.round((100 * right) / tried.length) + "%" : "–"}</b><span>最近一次作答正确率</span></div><div><b>${wrongCount()}</b><span>题在错题本</span></div></div></section>
@@ -215,32 +221,78 @@ ${P.hist.length ? `<h2>最近成绩</h2><table>${P.hist.slice(-8).reverse().map(
   }
 
   /* ---------- search ---------- */
-  function search(text) {
-    const r = Core.search(index, text, terms), w = Core.norm(text.trim());
-    const ts = terms.filter((t) => [t.term, ...t.alias].some((x) => Core.norm(x).includes(w))).slice(0, 12);
+  const find = (text) => Core.search(index, text, lexicon);
+  const fixNote = (r) => r.fixes.length ? `没有“${esc(r.fixes.map((f) => f.from).join("、"))}”，已按“<b>${esc(r.fixes.map((f) => f.to).join("、"))}</b>”搜索` : "";
+  function search() {
+    if (!asked) return `<h1>搜索</h1><p>在上方输入要找的内容。</p>`;
+    const r = find(asked), w = Core.norm(asked);
     const ls = laws.filter((l) => Core.norm(l.name).includes(w)).slice(0, 6);
-    return `<h1>“${esc(text.trim())}”的搜索结果</h1>
-${ts.length ? `<h2>概念</h2><div class="chips">${ts.map(termChip).join("")}</div>` : ""}
+    return `<h1>“${esc(asked)}”的搜索结果</h1>${r.fixes.length ? `<p class="note">${fixNote(r)}。</p>` : ""}
+${r.terms.length ? `<h2>概念</h2><div class="chips">${r.terms.slice(0, 12).map((i) => termChip(terms[i])).join("")}</div>` : ""}
 ${ls.length ? `<h2>法规</h2><div class="chips">${ls.map((l) => `<a class="chip" href="#law-${l.id}">${esc(l.name)}</a>`).join("")}</div>` : ""}
 <h2>问答（${r.hits.length}）</h2>${r.loose && r.hits.length ? '<p class="mute">没有完全匹配，以下是最接近的。</p>' : ""}
 ${r.hits.length ? `<ul class="list">${r.hits.map((h) => { const q = qById[h.id]; return `<li><span class="no">${q.id}</span><div class="grow"><a href="#q-${q.id}">${hl(q.title, r.words)}</a><div>${snippet(q, r.words)}</div><div class="mute">${cite(q)}</div></div>${badge(q)}</li>`; }).join("")}</ul>` : "<p>没有找到。换个更短的词试试，例如“估值”“赎回费”。</p>"}`;
   }
+  function ask(text) {
+    asked = text.trim();
+    if (!asked) return;
+    try { sessionStorage.setItem(KEY + "-asked", asked); } catch (e) { /* ignore */ }
+    go("search");
+  }
+
+  /* Suggestions under a search box: concepts, then questions (the other way round for a whole sentence). Arrow keys move, Enter opens, Esc closes. */
+  const box = (input) => $(".drop", input.closest(".sbox"));
+  function closeDrop(input) { const d = box(input); d.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+  function suggest(input) {
+    const text = input.value.trim(), d = box(input);
+    if (!text) return closeDrop(input);
+    const r = find(text), row = (href, main, sub, i) => `<a role="option" aria-selected="false" tabindex="-1" id="${d.id}-${i}" href="${href}"><b>${main}</b>${sub ? `<span class="ds">${sub}</span>` : ""}</a>`;
+    const ts = r.terms.slice(0, 3), qs = r.hits.slice(0, 6).map((h) => qById[h.id]);
+    const rowsT = ts.map((t) => [`#term-${t}`, hl(terms[t].term, r.words), `概念 · ${terms[t].hits.length} 问讲到`]);
+    const rowsQ = qs.map((q) => [`#q-${q.id}`, `${q.id} ${hl(q.title, r.words)}`, hl(q.paras[0], r.words)]);
+    d.innerHTML = (r.fixes.length ? `<div class="fix">${fixNote(r)}</div>` : "")
+      + (r.loose ? [rowsQ, rowsT] : [rowsT, rowsQ]).flat().map(([href, main, sub], i) => row(href, main, sub, i)).join("")
+      + `<a role="option" aria-selected="false" tabindex="-1" id="${d.id}-all" class="all" href="#search">${qs.length ? `查看全部 ${r.hits.length} 条结果` : "没有找到，换个词试试"}</a>`;
+    d.hidden = false; d.scrollTop = 0; input.setAttribute("aria-expanded", "true"); input.removeAttribute("aria-activedescendant");
+  }
+  document.addEventListener("input", (e) => { if (e.target.closest(".sbox")) suggest(e.target); });
+  document.addEventListener("focusin", (e) => { if (e.target.matches(".sbox input") && e.target.value.trim() && route()[0] !== "search") suggest(e.target); });
+  document.addEventListener("keydown", (e) => {
+    if (!e.target.matches(".sbox input") || e.isComposing || e.keyCode === 229) return;      /* Enter while an input method is composing only picks characters */
+    const input = e.target, d = box(input), items = [...d.querySelectorAll("a")], at = items.findIndex((a) => a.classList.contains("on"));
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !d.hidden && items.length) {
+      e.preventDefault();
+      const n = e.key === "ArrowDown" ? (at + 1) % items.length : (at <= 0 ? items.length : at) - 1;
+      items.forEach((a, i) => { a.classList.toggle("on", i === n); a.setAttribute("aria-selected", i === n); });
+      input.setAttribute("aria-activedescendant", items[n].id);
+      items[n].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!d.hidden && at >= 0 && !items[at].classList.contains("all")) go(items[at].getAttribute("href").slice(1));
+      else ask(input.value);
+    } else if (e.key === "Escape") closeDrop(input);
+  });
 
   /* ---------- routing ---------- */
   const missing = () => '<h1>没有这一页</h1><p><a href="#home">回到首页</a></p>';
   const route = () => { const m = location.hash.slice(1).match(/^([a-z]+)(?:-(.+))?$/); return m ? [m[1], m[2]] : ["home"]; };
   function render() {
-    const text = $("#q").value, [kind, arg] = route();
-    const views = { home, ch: () => chapter(arg), q: () => question(arg), terms: termList, term: () => term(arg), laws: lawList, law: () => law(arg), test, cards };
-    $("#app").innerHTML = text.trim() ? search(text) : (views[kind] || missing)();
+    const [kind, arg] = route();
+    const views = { home, ch: () => chapter(arg), q: () => question(arg), terms: termList, term: () => term(arg), laws: lawList, law: () => law(arg), test, cards, search };
+    $("#app").innerHTML = (views[kind] || missing)();
     const tab = { term: "terms", law: "laws", ch: "home", q: "home" }[kind] || kind;
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
-    document.title = (text.trim() ? "搜索" : ($("#app h1") || {}).textContent || "") + " · 私募基金会计 70 问";
+    document.title = (($("#app h1") || {}).textContent || "") + " · 私募基金会计 70 问";
   }
-  const leave = () => { $("#q").value = ""; render(); window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); };
+  const leave = () => {
+    const [kind, arg] = route();
+    if (kind === "q" && qById[arg]) { P.seen = [arg, ...P.seen.filter((x) => x !== arg)].slice(0, 20); save(); }
+    $("#q").value = kind === "search" ? asked : "";
+    closeDrop($("#q"));
+    render(); window.scrollTo(0, 0); $("#app").focus({ preventScroll: true });
+  };
   const go = (r) => { if (location.hash === "#" + r) leave(); else location.hash = r; };
   window.addEventListener("hashchange", leave);
-  $("#q").addEventListener("input", render);
 
   /* ---------- floating contents panel ---------- */
   const panel = $("#navw-panel"), navBtn = $("#navw-btn");
@@ -260,7 +312,7 @@ ${chapters.map((c) => `<details${c.id === ch ? " open" : ""}><summary>第${CN[c.
   window.addEventListener("scroll", () => $("#navw-top").classList.toggle("show", window.scrollY > 400), { passive: true });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) { openNav(false); navBtn.focus(); }
-    if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); $("#q").focus(); }
+    if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); ($("#bigq") || $("#q")).focus(); }
   });
 
   /* ---------- clicks ---------- */
@@ -268,16 +320,19 @@ ${chapters.map((c) => `<details${c.id === ch ? " open" : ""}><summary>第${CN[c.
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button,a");
     if (!panel.hidden && !panel.contains(e.target) && b !== navBtn) openNav(false);
+    document.querySelectorAll(".sbox input").forEach((i) => { if (!i.closest(".sbox").contains(e.target)) closeDrop(i); });
     if (!b) return;
+    if (b.classList.contains("all") && b.closest(".drop")) { e.preventDefault(); return ask($("input", b.closest(".sbox")).value); }
     const d = b.dataset, R = P.run;
     if (b === navBtn) return openNav(panel.hidden);
     if (b.id === "nav-x") { openNav(false); return navBtn.focus(); }
     if (d.sec) { e.preventDefault(); openNav(false); return $("#" + d.sec).scrollIntoView(); }
     if (b.tagName === "A") {
       if (panel.contains(b)) openNav(false);
-      if (b.getAttribute("href") === location.hash) leave();      /* same page, e.g. from search results */
+      if (b.getAttribute("href") === location.hash) leave();      /* same page: from the suggestions, say */
       return;
     }
+    if (d.ask) return ask(d.ask);
     if (d.st !== undefined) { P.k[route()[1]] = +d.st; save(); render(); }
     else if (d.o !== undefined) {
       const id = b.closest(".quiz").dataset.quiz, inTest = route()[0] === "test", s = inTest ? R.items[R.i] : inline[id];
@@ -317,5 +372,5 @@ ${chapters.map((c) => `<details${c.id === ch ? " open" : ""}><summary>第${CN[c.
       armed = false; P = blank(); save(); render(); $("#bk-msg").textContent = "已清空。";
     }
   });
-  render();
+  leave();
 }

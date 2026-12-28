@@ -62,7 +62,8 @@ def build_data():
     for q in qs:
         for b in q["basis"]:
             b["law"] = law_id[b.pop("key")]
-    return {"chapters": data["chapters"], "laws": laws, "terms": terms, "quiz": quiz, "notes": notes, "source": None}
+    return {"chapters": data["chapters"], "laws": laws, "terms": terms, "quiz": quiz, "notes": notes, "source": None,
+            "pinyin": load("pinyin.json"), "synonyms": load("synonyms.json")}
 
 
 def main():
