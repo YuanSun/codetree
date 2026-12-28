@@ -145,6 +145,8 @@ def check_aqjm(folder: Path, slug: str, page: dict) -> list[str]:
         if not {"id", "upto", "minutes"} <= set(c):
             errs.append(f"{tag}: category {c!r} needs id, upto and minutes")
     for s in data.get("samples", []):
+        if s.get("explain") and not (folder / s["explain"]).is_file():
+            errs.append(f"{tag} {s['id']}: explanation page {s['explain']} not found")
         for p in s.get("problems", []):
             where = f"{tag} {s['id']} #{p.get('n')}"
             ids = {f["id"] for f in p.get("fields", [])}

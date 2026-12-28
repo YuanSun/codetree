@@ -136,6 +136,8 @@
         return { q, a, status, points: status === 'right' ? pts(q) : status === 'blank' && ++blanks <= blankMax ? cfg.blank : 0 };
       });
     }
+    /** The finished attempt, small enough for the progress store: the parent report shows it question by question. */
+    const lastRun = () => ({ answers: Object.assign({}, st.answers), secs: st.untimed ? 0 : Math.round(elapsed()), untimed: st.untimed ? 1 : 0, max: maxScore });
     function finish(timeUp) {
       if (st.phase !== 'run') return;
       st.phase = 'done'; st.timeUp = !!timeUp;
@@ -143,7 +145,8 @@
       save();
       const rows = mark(), score = rows.reduce((s, r) => s + r.points, 0);
       const prev = MC.store.get(week, page, 'result') || {};
-      MC.store.set(week, page, 'result', { done: 1, best: Math.max(prev.best || 0, score), last: score, attempts: (prev.attempts || 0) + 1 });
+      MC.store.set(week, page, 'result', { done: 1, best: Math.max(prev.best || 0, score), last: score, attempts: (prev.attempts || 0) + 1, run: lastRun(),
+        runs: [...(prev.runs || []), { score, at: Date.now(), secs: lastRun().secs }].slice(-10) });
       if (!prev.done) { const xp = Math.max(10, Math.round((40 * score) / maxScore)); MC.store.addXP(xp); MC.toast(`+${xp} XP ⭐`); }
       if (score >= maxScore * 0.75) MC.confetti(120);
       result();
@@ -151,7 +154,8 @@
     function result() {
       clearInterval(tick);
       const rows = mark(), score = rows.reduce((s, r) => s + r.points, 0), n = (s) => rows.filter((r) => r.status === s).length;
-      const best = (MC.store.get(week, page, 'result') || {}).best || score;
+      const saved = MC.store.get(week, page, 'result') || {}, best = saved.best || score;
+      if (saved.done && !saved.run && saved.last === score) MC.store.set(week, page, 'result', { ...saved, run: lastRun() });   // marked before attempts were kept
       const partRows = groups.map((g) => {
         const rs = rows.filter((r) => r.q.skill === g.id);
         return h('tr', {}, h('td', {}, g.label), h('td', {}, `${rs.filter((r) => r.status === 'right').length} / ${rs.length}`), h('td', {}, `${rs.reduce((s, r) => s + r.points, 0)} / ${rs.length * g.points}`));

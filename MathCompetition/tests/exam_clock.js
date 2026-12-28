@@ -45,6 +45,7 @@ for (const { u, slug, data } of units) {
   add('finishing early stops the clock', () => {
     const p = exam(); p.run(600); p.click('Finish'); p.click('Yes, mark it'); p.run(300);
     assert(p.shows(`time used 10:00 of ${MINUTES[u]}:00`)); assert.equal(p.timers(), 0);
+    const r = p.MC.store.get(u, slug, 'result'); near(r.run.secs, 600); assert.equal(r.runs.length, 1);            // what the parent report reads
   });
   add('taking it again starts one fresh clock', () => {
     const p = exam(); p.run(600); p.click('Finish'); p.click('Yes, mark it'); p.click('Take it again'); p.click('Start the exam');

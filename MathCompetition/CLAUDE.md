@@ -56,6 +56,9 @@ mathématiques et logiques (quart de finale du Québec). Free-response papers, n
   Problems 9+ whose answer sheet says "___ solution(s)" are `multi` (fields `n`, `s1`, `s2`).
 - `answers.json` (private, page key `"key"`): per problem `key`, `show` and a worked `solution`. The server never serves it (404) and never puts it in the page; `POST /api/aqjm/grade` returns it only for a submitted sample.
   Key types: `exact` (every field matches one accepted value; text ignores case/accents/spaces), `solutions` (the count, then one or two *different* valid values), `any` (value groups such as two ways to pay).
+- `samples[].explain` (optional) names an interactive explanation page in the unit folder (`explain-y2020.html`; problem 7 is `#p7`, `?lang=fr|en`).
+  It contains the answers, so `aqjm.js` links to it only from a submitted paper; a signed-in parent always sees the link. The file itself is a plain
+  URL, not blocked by the server. Check its answers against `answers.json` before linking it.
 - One attempt = one sample × one category, saved as progress item `<sample>.<category>`: `{mode, answers, secs}` while open, plus `done, score, total` once submitted. Exam mode saves the seconds used every 5 s (only while the page is visible) and resumes; time up locks the inputs.
 - Figures are crops of the tutor's PDFs (`weeks/aqjm/img/`, made with `pdftoppm -r 220`, trimmed): the diagrams are too varied to redraw. All 18 problems of the five papers are in; the keys of 12–18 come from brute-force searches (e.g. 2018 #17 = 10 squares via a C skyline search) and a few from figures (2019 #14 radius = 25 reads the dotted 25 cm as the slanted chord; 2022 #17 takes the whole big square as the total area).
 - Add a paper: crop the figures, add the problems to `samples.json` and the key to `answers.json`, compute every answer independently (brute force), and run `python3 weekctl.py check aqjm` (it checks every key names real fields and every figure exists).
@@ -76,6 +79,12 @@ For a full past paper (CJMC / Gauss / AMC 8) use a unit like `weeks/cjmc2021-exa
   (see how Q15's hexagon grid has a unique solution) — and zoom the PDF page (`pdftoppm -r 220`) before trusting a fold/diagram question.
 - An in-progress attempt is saved in `localStorage` (`mc.exam.<unit>.<slug>`), the result in the normal progress store.
 - When the class **re-teaches a paper you already have as an exam unit** (e.g. Week 10 on the 2024 paper), don't duplicate the question bank: build the *lesson* around what is new (scoring/guessing strategy, pacing, the instructor's annotated moves) and make the homework page reuse the exam unit's questions and `figures.js` widgets (slice them out of the exam unit's file by script, don't hand-copy).
+
+## The parent report (`static/js/parent.js`)
+
+Built in the browser from the saved progress items plus each page's own JSON, so new weeks appear by themselves. It relies on these fields: quiz items keep
+`wrong` (choices tried), `attempts`, `hints`, `time`, also before the question is solved; exam `result` keeps `run` (last attempt's `answers`, `secs`) and
+`runs` (every mark); AQJM keeps `past.<sample>.<category>` when a submitted paper is started again. Items named `meta.*` / `past.*` are never counted as work.
 
 ## Question schema (`exercises.json` / `homework.json`)
 

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quart de finale 2020-2021 expliqué</title>
+<meta name="claude:search" content="Page interactive en français, avec un bouton pour tout lire en anglais, qui explique pas à pas les 18 problèmes du quart de finale du Québec 2020-2021 (Jeux mathématiques et logiques, AQJM). On manipule chaque figure, on essaie une réponse, puis on suit les étapes animées, avec voix. Thème nuit, cube qui se remplit, progrès enregistrés. French/English toggle. Math contest study playground, worked solutions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14122b;--bg2:#1d1a3d;--card:#262250;--line:#4b4685;--ink:#f3f0ff;--dim:#bdb6e3;--gold:#ffcf4a;--pink:#ff7fae;--teal:#4fe0c0;--blue:#7fb2ff;--cell:#322d66;--on:#17132f;--nav-bg:#262250;--nav-fg:#f3f0ff;--nav-line:#4b4685;--nav-acc:#ffcf4a;--nav-shadow:0 2px 10px #0008}
+:root[data-mode=jour]{color-scheme:light;--bg:#fff;--bg2:#ece9ff;--card:#fff;--line:#b9b1e6;--ink:#1f1a45;--dim:#5a5388;--gold:#b87900;--pink:#d02668;--teal:#007f69;--blue:#2c62c9;--cell:#e4e0fb;--on:#fff;--nav-bg:#fff;--nav-fg:#1f1a45;--nav-line:#b9b1e6;--nav-acc:#d02668;--nav-shadow:0 2px 10px #0003}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}@media(max-width:820px){html{scroll-padding-top:34px}}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.lab{font-family:Fredoka,ui-rounded,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}
+.lab{font-size:20px;margin-bottom:10px}
+p{margin:0 0 10px}
+.band{padding:clamp(30px,4vw,56px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.band:nth-of-type(odd){background:var(--bg2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{max-width:46ch}.hero svg{width:100%;max-width:520px;display:block;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:700 16px/1.2 Nunito,ui-rounded,sans-serif;min-height:44px;padding:9px 15px;border-radius:12px;border:2px solid var(--line);background:var(--cell);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.go{background:var(--gold);color:var(--on);border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],textarea{font:700 18px Nunito,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:210px;max-width:100%}
+textarea{width:100%;font-size:16px;min-height:80px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold)}
+.sl{display:grid;grid-template-columns:minmax(0,auto) minmax(90px,1fr);gap:12px;align-items:center;font-weight:700}
+.st{padding-right:max(0px,calc(100% - 74ch));margin-top:12px!important;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:20px!important;align-items:start}
+.stage{position:sticky;top:12px;background:var(--card);border-radius:20px;padding:16px}
+.stage>.fig svg{display:block;width:100%;max-height:62vh;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stage svg text{font-family:Nunito,ui-rounded,sans-serif;font-weight:800;pointer-events:none}
+[data-act]{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{background:var(--cell);border-radius:10px;padding:5px 11px;font-weight:700}
+.chips .ok{background:var(--teal);color:var(--on)}.chips .no{background:var(--pink);color:var(--on)}
+.tip{color:var(--dim);font-size:15px;margin:8px 0 0}
+.play{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}
+.panel{margin-bottom:24px}
+.fb{min-height:1.6em;font-weight:700;margin:10px 0 0}
+.fb.y{color:var(--teal)}.fb.n{color:var(--gold)}
+ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+ol li{background:var(--cell);border-radius:14px;padding:11px 15px;border:2px solid transparent;cursor:pointer}
+ol li.cur{border-color:var(--gold)}ol li[hidden]{display:none}
+ol b{color:var(--gold)}
+.idea{background:var(--gold);color:var(--on);border-radius:16px;padding:14px 18px;font-weight:700}
+.idea .lab{margin-bottom:4px}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:800}
+.level{color:var(--dim);font-weight:700;margin-bottom:6px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:20px!important}
+.tools b{display:block;font:600 20px Fredoka,ui-rounded,sans-serif;color:var(--gold)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wb{background:var(--teal);color:var(--on);border-radius:14px;padding:10px 16px;font-weight:800;margin-bottom:14px}
+.wb button{margin-left:8px}
+.bar{display:flex;justify-content:flex-end;gap:8px;padding:12px max(5vw,68px) 0;background:var(--bg2)}
+.conf{position:fixed;top:-20px;width:11px;height:16px;z-index:50;pointer-events:none;animation:f 1.8s ease-in forwards}
+@keyframes f{to{transform:translateY(108vh) rotate(700deg)}}
+#lang2{position:fixed;top:12px;right:12px;z-index:9990;width:44px;height:44px;padding:0;border-radius:50%;background:var(--nav-bg);border:1px solid var(--nav-line);box-shadow:var(--nav-shadow)}
+@media(max-width:820px){.bar{padding-right:64px;padding-left:64px;flex-wrap:wrap}.two,.hero{grid-template-columns:minmax(0,1fr)}.stage{position:static}.stage>.fig svg{max-height:none}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button id="lang2" type="button">EN</button>
+<div class="bar"><button id="lang" type="button" class="go">Translate to English</button><button id="mode" type="button">Mode jour</button></div>
+<section class="band" style="padding-top:8px"><div class="hero">
+<div><div id="wb"></div>
+<h1>Quart de finale <span style="white-space:nowrap">2020-2021</span> expliqué</h1>
+<p style="margin-top:16px;font-size:19px">18 problèmes, 18 cases sur le cube. Touche une case pour choisir un problème. Quand tu le résous, la case se colore.</p>
+<p id="score" style="font-weight:800"></p>
+<div class="row"><button class="go" id="start" type="button">Commencer</button><button id="all" type="button">Regarder toutes les explications</button></div>
+<p class="tip">Les problèmes deviennent de plus en plus difficiles. Le 17 et le 18 sont faits pour les adultes : c’est normal de regarder les étapes!</p></div>
+<div id="cube"></div></div></section>
+<section class="band"><h2>Boîte à outils</h2><div class="tools">
+<div><b>Commence par le plus serré</b>Cherche l’endroit où il ne reste qu’un ou deux choix.</div>
+<div><b>Range par familles</b>Pour tout compter sans rien oublier, fais des groupes, puis additionne.</div>
+<div><b>Attention aux doublons</b>Une chose qui est dans deux groupes ne compte qu’une fois.</div>
+<div><b>Essaie en petit</b>Remplace 2021 par 15 pour comprendre l’idée, puis reviens au vrai nombre.</div>
+<div><b>Vérifie à la fin</b>Remets ta réponse dans l’histoire. Est-ce que tout marche?</div>
+</div></section>
+<main id="main"></main>
+<section class="band"><h2>Toutes les réponses</h2>
+<details><summary>Montrer les réponses (essaie d’abord!)</summary><table><thead><tr><th>Problème</th><th>Réponse</th></tr></thead><tbody id="ans"></tbody></table></details></section>
+<section class="band"><h2>Mes progrès</h2>
+<p style="margin-top:12px">Tes progrès sont gardés dans ce navigateur. Pour changer d’appareil, copie ton code et colle-le sur l’autre appareil.</p>
+<div class="row"><button id="cp" type="button">Copier mon code</button><button id="rs" type="button">Utiliser ce code</button><button id="rz" type="button">Tout effacer</button></div>
+<label for="code" style="display:block;margin:12px auto 4px;font-weight:700">Mon code</label><textarea id="code"></textarea><p class="fb" id="cmsg" role="status"></p></section>
+<script>
+{
+// ---------- petits outils de dessin ----------
+const V = n => `var(--${n})`;
+const T = (x,y,t,s=16,f='ink',a='middle') => `<text x="${x}" y="${y}" font-size="${s}" fill="${V(f)}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const L = (a,b,c,d,f='line',w=3,x='') => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${V(f)}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const R = (x,y,w,h,f='cell',r=6,x2='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${V(f)}" ${x2}/>`;
+const C = (x,y,r,f='cell',x2='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${V(f)}" ${x2}/>`;
+const P = (pts,f='blue',o=1,x='') => `<polygon points="${pts.map(p=>p.join()).join(' ')}" fill="${V(f)}" fill-opacity="${o}" ${x}/>`;
+const act = (a,l) => `data-act="${a}" tabindex="0" role="button" aria-label="${l}"`;
+const svg = (w,h,b) => `<svg viewBox="0 0 ${w} ${h}" role="group">${b}</svg>`;
+const chip = (t,c='') => `<span class="${c}">${t}</span>`;
+const slider = (k,l,min,max,v,step=1) => `<label class="sl"><span>${l}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${l}"></label>`;
+const btn = (a,t,p) => `<button type="button" data-act="${a}" ${p===undefined?'':`aria-pressed="${!!p}"`}>${t}</button>`;
+const fr = (x,d=1) => (Math.round(x*10**d)/10**d).toLocaleString(DB.lang==='en'?'en-CA':'fr-CA');
+const gcd = (a,b) => b?gcd(b,a%b):a;
+const range = (a,b) => Array.from({length:b-a+1},(_,i)=>a+i);
+const put = (g,o) => {g=[...g];for(const k in o)g[k]=o[k];return g.join('')};
+
+const G0='1...5.3.1.4.....1.4.3.2.1';
+const EDGES='AB AC BD BE CG DG DH EH GH GI HI HJ HL FI IK KL JL'.split(' ');
+const WEB={A:[130,40],B:[250,40],C:[70,145],D:[190,145],E:[310,145],F:[20,250],G:[130,250],H:[250,250],I:[70,355],J:[310,355],K:[130,460],L:[250,460]};
+const dist=s=>{const d={[s]:0};let q=[s];while(q.length){const v=q.shift();for(const e of EDGES)if(e.includes(v)){const w=e.replace(v,'');if(!(w in d)){d[w]=d[v]+1;q.push(w)}}}return d};
+const LZ={6:[125,60],4:[310,60],3:[55,125],5:[240,125],2:[125,250],A:[310,250],D:[55,315],1:[240,315]};
+const LE='64 63 45 35 62 4A 3D 51 2A 2D A1 D1'.split(' ');
+const adj=(a,b)=>LE.includes(a+b)||LE.includes(b+a);
+const YEARS=[1012,1021,1102,1120,1201,1210,1002,1020,1200,1022,1202,1220,2001,2010,2011,2012,2021];
+
+const ITEMS=[
+{t:'Le carré latin',lv:'Échauffement',
+ st:'Marianne doit remplir ce carré. Chaque ligne et chaque colonne doit contenir tous les nombres de 1 à 5. <b>Complète ce carré.</b>',
+ def:{g:G0,sel:-1,hl:''},
+ draw(s){let b='';const bad=i=>{const v=s.g[i];if(v==='.')return 0;const r=i/5|0,c=i%5;for(let j=0;j<5;j++){const a=r*5+j,d=j*5+c;if((a!==i&&s.g[a]===v)||(d!==i&&s.g[d]===v))return 1}return 0};
+  for(let i=0;i<25;i++){const r=i/5|0,c=i%5,x=20+c*64,y=20+r*64,h=s.hl==='r'+r||s.hl==='c'+c;
+   b+=R(x,y,60,60,h?'line':'cell',10,(s.sel===i?`stroke="${V('gold')}" stroke-width="4" `:'')+act('c'+i,`Case ligne ${r+1} colonne ${c+1} ${s.g[i]==='.'?'vide':s.g[i]}`));
+   if(s.g[i]!=='.')b+=T(x+30,y+31,s.g[i],30,bad(i)?'pink':G0[i]!=='.'?'ink':'teal')}
+  return svg(356,356,b)},
+ chips:s=>[chip(`${[...s.g].filter(c=>c!=='.').length} cases sur 25`)],
+ ctl:s=>`<div class="row">${range(1,5).map(n=>btn('n'+n,n)).join('')}${btn('n0','Effacer')}</div>`,tip:'Touche une case vide, puis un nombre. Un nombre rose est en double.',
+ act(s,a){if(a[0]==='c')return{sel:+a.slice(1)};if(s.sel>=0&&G0[s.sel]==='.')return{g:put(s.g,{[s.sel]:a[1]==='0'?'.':a[1]})}},
+ self:s=>s.g==='1243523514451235134234251',ans:'12435 / 23514 / 45123 / 51342 / 34251 (ligne par ligne)',
+ hint:'Commence par la dernière ligne. Il y manque seulement deux nombres.',
+ steps:[
+ ['On cherche la ligne la plus remplie. C’est la dernière : 3, _, 2, _, 1. Il manque <b>4 et 5</b>.',{hl:'r4'}],
+ ['La 4<sup>e</sup> colonne a déjà un 4. Donc on y met 5, et le 4 va dans la 2<sup>e</sup> colonne.',{g:put(G0,{21:4,23:5}),hl:'r4'}],
+ ['Première ligne : il manque 2, 3 et 4. La 2<sup>e</sup> colonne a déjà 3 et 4, donc on y met <b>2</b>. La 4<sup>e</sup> colonne a déjà 4, donc on y met <b>3</b>. Il reste <b>4</b>.',{g:put(G0,{21:4,23:5,1:2,2:4,3:3}),hl:'r0'}],
+ ['Il manque un seul nombre dans la 2<sup>e</sup> colonne : <b>5</b>. Et un seul dans la 4<sup>e</sup> : <b>2</b>.',{g:put(G0,{21:4,23:5,1:2,2:4,3:3,11:5,13:2}),hl:'c1'}],
+ ['Troisième ligne : il manque 1 et 3. La dernière colonne a déjà un 1. Donc le 3 va à la fin et le 1 au milieu.',{g:put(G0,{21:4,23:5,1:2,2:4,3:3,11:5,13:2,12:1,14:3}),hl:'r2'}],
+ ['Colonne du milieu : il manque 3 et 5. La 2<sup>e</sup> ligne a déjà un 3, donc 5 en haut et 3 en bas. On termine de la même façon.',{g:'1243523514451235134234251',hl:'c2'}],
+ ['On vérifie : chaque ligne et chaque colonne contient 1, 2, 3, 4 et 5. <b>Bravo!</b>',{hl:''}]],
+ idea:'Cherche toujours la ligne ou la colonne où il manque le moins de nombres.',
+ en:'Like a small Sudoku. Start with the bottom row (only 4 and 5 missing), then each new number forces the next one. There is only one solution.'},
+
+{t:'L’araignée',lv:'Échauffement',
+ st:'L’araignée Basile a tissé une toile de 17 fils et 12 sommets. La nuit dernière, Basile s’est endormi sur un sommet. De là, il peut rejoindre chaque sommet en utilisant au maximum deux fils. <b>Sur quel sommet Basile s’est-il endormi?</b>',
+ def:{v:'A',hi:''},
+ draw(s){const d=dist(s.v);let b=EDGES.map(e=>L(...WEB[e[0]],...WEB[e[1]],Math.min(d[e[0]],d[e[1]])<2&&d[e[0]]!==d[e[1]]?'dim':'line',3)).join('');
+  for(const k in WEB){const[x,y]=WEB[k],c=d[k]===0?'gold':d[k]===1?'teal':d[k]===2?'blue':'pink';b+=C(x,y,18,c,act('v'+k,`Placer Basile sur ${k}`)+(s.hi.includes(k)?` stroke="${V('ink')}" stroke-width="5"`:''))+T(x,y+1,k,17,'on')}
+  const[x,y]=WEB[s.v];b+=[-1,1].map(q=>[0,1,2,3].map(i=>`<path d="M${x+q*16} ${y-7+i*5}q${q*9} ${-8+i*5} ${q*14} ${-1+i*5}" fill="none" stroke="${V('gold')}" stroke-width="2.5"/>`).join('')).join('');
+  return svg(340,490,`<g transform="translate(6 0)">${b}</g>`)},
+ chips(s){const n=Object.values(dist(s.v)).filter(x=>x<3).length;return[chip(`Basile est en ${s.v}`),chip(`${n} sommets sur 12 à 2 fils ou moins`,n===12?'ok':'')]},
+ ctl:()=>'',tip:'Touche un sommet pour y placer Basile. Vert : 1 fil. Bleu : 2 fils. Rose : trop loin.',
+ act:(s,a)=>({v:a[1],hi:''}),pick:[...'ABCDEFGHIJKL'],ok:['G'],ans:'G',
+ hint:'Regarde F. Il n’est attaché que par un seul fil. Où peut être Basile pour arriver à F en deux fils?',
+ steps:[
+ ['On cherche le sommet le plus difficile à atteindre. C’est <b>F</b> : il a un seul fil, qui va vers I.',{v:'F',hi:'F'}],
+ ['Pour arriver à F en 2 fils ou moins, Basile doit être en F, en I, ou chez un voisin de I : <b>G, H ou K</b>.',{v:'I',hi:'FIGHK'}],
+ ['On regarde <b>A</b>, tout en haut. Depuis I, il faut 3 fils pour y aller. Depuis H aussi. Depuis F et K, c’est encore plus loin.',{v:'H',hi:'A'}],
+ ['Il reste <b>G</b>. En 1 fil : C, D, H, I.',{v:'G',hi:'CDHI'}],
+ ['En 2 fils : A par C, B par D, E, J et L par H, F et K par I. Les 12 sommets sont atteints. <b>La réponse est G.</b>',{v:'G',hi:''}]],
+ idea:'Commence par le point le plus isolé. Il élimine presque tous les choix d’un coup.',
+ en:'F hangs by a single thread, so Basile must be at F, I, G, H or K. Only G can also reach A in two threads.'},
+
+{t:'Les cubes',lv:'Échauffement',
+ st:'Mathias a collé 27 petits cubes identiques pour former un plus grand cube posé sur une table. Il choisit une position pour le regarder. <b>Sans se déplacer, combien de petits cubes différents peut-il voir, au maximum?</b>',
+ def:{a:1,b:0,c:0,num:0,core:0},
+ draw(s){const u=54,p=(x,y,z)=>[195+(x-y)*u*.866,208+(x+y)*u*.5-z*u];let b='';const seen={};let n=0;
+  const F=(on,k,N,cell,nm)=>{let o='';for(let i=0;i<N;i++)for(let j=0;j<N;j++){const[q,id]=cell(i,j);let col='cell';if(on){if(!seen[id])seen[id]={n:++n,f:0};seen[id].f++;col=k}
+    o+=P(q,col,1,`stroke="${V('bg')}" stroke-width="3" stroke-linejoin="round"`);if(on&&s.num&&!s.core){const m=[0,1].map(t=>(q[0][t]+q[2][t])/2);o+=T(m[0],m[1],seen[id].n,17,'on')}}
+    return s.core?o:`<g ${act(nm,'Face '+nm)}>${o}</g>`};
+  const N=s.core?2:3;
+  b+=F(s.core||s.a,s.core?'dim':'gold',N,(i,j)=>[[p(i,j,N),p(i+1,j,N),p(i+1,j+1,N),p(i,j+1,N)],[i,j,N-1].join()],'a');
+  b+=F(s.core||s.b,s.core?'dim':'teal',N,(j,i)=>{const k=N-1-j;return[[p(i,N,k),p(i+1,N,k),p(i+1,N,k+1),p(i,N,k+1)],[i,N-1,k].join()]},'b');
+  b+=F(s.core||s.c,s.core?'dim':'pink',N,(j,i)=>{const k=N-1-j,y=N-1-i;return[[p(N,y,k),p(N,y+1,k),p(N,y+1,k+1),p(N,y,k+1)],[N-1,y,k].join()]},'c');
+  return svg(390,382,b)},
+ chips(s){const f=s.a+s.b+s.c,n=[0,9,15,19][f];return s.core?[chip('8 cubes cachés')]:[chip(`${f} face${f>1?'s':''} visible${f>1?'s':''}`),chip(`${f*9} carrés`),chip(`${n} cubes différents`,f===3?'ok':'')]},
+ ctl:s=>`<div class="row">${btn('num','Numéroter les cubes',s.num)}${btn('core','Voir les cubes cachés',s.core)}</div>`,tip:'Touche une face pour l’allumer ou l’éteindre. Avec les numéros, un même cube garde le même numéro.',
+ act(s,a){return{[a]:s[a]?0:1}},nums:[19],unit:'petits cubes',ans:'19 petits cubes',
+ hint:'On peut voir au plus 3 faces à la fois. Mais un cube du coin apparaît sur plusieurs faces!',
+ steps:[
+ ['Si on regarde une seule face, on voit 3 × 3 = <b>9 cubes</b>.',{a:1,num:1}],
+ ['En se plaçant devant une arête, on voit 2 faces. Mais 3 cubes sont sur les deux faces. On ajoute seulement 6 cubes : 9 + 6 = <b>15</b>.',{b:1}],
+ ['En se plaçant devant un coin, on voit 3 faces. C’est le maximum : on ne voit jamais deux faces opposées en même temps.',{c:1}],
+ ['Sur cette 3<sup>e</sup> face, 5 cubes ont déjà un numéro. On ajoute 4 cubes : 15 + 4 = <b>19</b>.',{c:1}],
+ ['Autre méthode : si on enlève tout ce qu’on voit, il reste un cube caché de 2 × 2 × 2 = 8. Et 27 − 8 = <b>19</b>. Même réponse!',{core:1}]],
+ idea:'Parfois, il est plus facile de compter ce qu’on ne voit pas, puis de soustraire.',
+ en:'From a corner you see three faces, but edge cubes appear on two faces and the corner cube on three. Quick way: the hidden part is a 2×2×2 block, so 27 − 8 = 19.'},
+
+{t:'Le lézard',lv:'Échauffement',
+ st:'Un lézard se déplace sur les arêtes d’un cube en fil de fer. Il commence en A et termine en D. Les nombres indiquent les insectes piégés à chaque sommet. <b>S’il ne repasse jamais par un même sommet, combien d’insectes peut-il manger, au maximum?</b>',
+ def:{p:'A',par:0},
+ draw(s){let b=LE.map(e=>L(...LZ[e[0]],...LZ[e[1]],'line',4)).join('');for(let i=1;i<s.p.length;i++)b+=L(...LZ[s.p[i-1]],...LZ[s.p[i]],'gold',9);
+  for(const k in LZ){const i=s.p.indexOf(k);b+=C(...LZ[k],25,s.par?('AD65'.includes(k)?'blue':'pink'):i>=0?'gold':'cell',act('v'+k,'Sommet '+k)+` stroke="${V(i>=0?'gold':'dim')}" stroke-width="4"`)+T(LZ[k][0],LZ[k][1]+1,k,22,s.par||i>=0?'on':'ink')}
+  return svg(366,370,b)},
+ chips(s){const n=[...s.p].reduce((t,c)=>t+(+c||0),0),e=s.p.endsWith('D');return[chip([...s.p].join(' – ')),chip(`${n} insectes`,e&&n===20?'ok':''),e?chip(n===20?'Arrivé, c’est le maximum!':'Arrivé! Peux-tu faire mieux?'):'']},
+ ctl:s=>`<div class="row">${btn('back','Reculer')}${btn('par','Deux couleurs',s.par)}</div>`,tip:'Touche les sommets voisins pour avancer.',
+ act(s,a){if(a==='par')return{par:s.par?0:1};if(a==='back')return{p:s.p.length>1?s.p.slice(0,-1):s.p};const k=a[1],l=s.p.at(-1);if(k===l&&s.p.length>1)return{p:s.p.slice(0,-1)};if(l!=='D'&&!s.p.includes(k)&&adj(k,l))return{p:s.p+k}},
+ nums:[20],unit:'insectes',ans:'20 insectes',
+ hint:'Il y a 21 insectes en tout. Peut-il vraiment passer par tous les sommets?',
+ steps:[
+ ['Au total, il y a 6 + 4 + 3 + 5 + 2 + 1 = <b>21 insectes</b>. Est-ce que le lézard peut tout manger?',{p:'A'}],
+ ['On colorie les sommets en deux couleurs. Chaque arête relie un bleu et un rose. Donc, à chaque pas, le lézard <b>change de couleur</b>.',{par:1}],
+ ['Il part d’un bleu (A) et finit sur un bleu (D). Son chemin est : bleu, rose, bleu, rose… bleu. Il y a donc toujours <b>un rose de moins</b> que de bleus.',{par:1}],
+ ['Il y a 4 bleus et 4 roses. Il doit donc sauter au moins un rose : 4, 3, 2 ou 1. On saute le plus petit : <b>1</b>.',{par:1}],
+ ['21 − 1 = 20. Il faut vérifier qu’un tel chemin existe : A, 2, 6, 4, 5, 3, D. <b>Ça marche : 20 insectes.</b>',{par:0,p:'A26453D'}]],
+ idea:'Colorier en deux couleurs permet de prouver que quelque chose est impossible.',
+ en:'Total is 21, but colouring corners in two colours shows a path from A to D must skip at least one pink corner. Skip the smallest (1): 20. The path A-2-6-4-5-3-D proves it works.'},
+
+{t:'Le partage équitable',lv:'Échauffement',
+ st:'Mathieu veut partager son champ rectangulaire en deux parties de même surface. Une clôture est déjà posée entre M et N. Il pose une seconde clôture entre N et un des points A à G. <b>À quel point doit-il relier N?</b>',
+ def:{p:3,ov:0},
+ draw(s){const u=54,X=x=>25+x*u,Y=y=>250-y*u,q=(x,y)=>[X(x),Y(y)];let b=P([q(0,0),q(0,4),q(1,4),q(5,3),q(s.p,0)],'blue',.75)+P([q(1,4),q(6,4),q(6,0),q(s.p,0),q(5,3)],'pink',.75);
+  if(s.ov>=1)b+=P([q(0,0),q(0,4),q(1,4),q(1,0)],'teal',.9);if(s.ov>=2)b+=P([q(1,0),q(1,4),q(5,3),q(5,0)],'gold',.9);if(s.ov>=3)b+=P([q(s.p,0),q(5,3),q(5,0)],'pink',1);
+  for(let i=0;i<=6;i++)b+=L(X(i),Y(0),X(i),Y(4),'ink',1.2);for(let i=0;i<=4;i++)b+=L(X(0),Y(i),X(6),Y(i),'ink',1.2);
+  b+=L(...q(1,4),...q(5,3),'ink',6)+L(...q(5,3),...q(s.p,0),'ink',6)+T(X(1),17,'M',20)+T(X(5)+16,Y(3)-14,'N',20,'on');
+  if(s.ov===1||s.ov===2)b+=T(X(.5),Y(1.5),'4',28,'on');if(s.ov===2)b+=T(X(3),Y(1.5),'14',28,'on');if(s.ov===3)b+=T(X((s.p+10)/3),Y(.8),'6',26,'on');
+  [...'ABCDEFG'].forEach((l,i)=>b+=C(X(i),Y(0),9,i===Math.round(s.p)?'gold':'ink')+`<rect x="${X(i)-26}" y="${Y(0)-12}" width="52" height="56" fill="transparent" ${act('p'+i,'Relier N à '+l)}/>`+T(X(i),Y(0)+26,l,20,i===Math.round(s.p)?'gold':'ink'));
+  return svg(376,300,b)},
+ chips(s){const a=12+1.5*(s.p-1);return[chip(`Partie bleue : ${fr(a)} carreaux`,a===12?'ok':''),chip(`Partie rose : ${fr(24-a)} carreaux`,a===12?'ok':'')]},
+ ctl:()=>'',tip:'Touche un point de A à G pour déplacer la clôture.',
+ act:(s,a)=>({p:+a[1],ov:0}),flt:['p'],pick:[...'ABCDEFG'],ok:['B'],ans:'B',
+ hint:'Compte les carreaux du champ. Combien doit-il y en avoir dans chaque partie?',
+ steps:[
+ ['Le champ a 6 × 4 = <b>24 carreaux</b>. Chaque partie doit en avoir <b>12</b>.',{p:3}],
+ ['On essaie d’abord F, juste sous N. À gauche, il y a un rectangle de 1 × 4 = <b>4 carreaux</b>…',{p:5,ov:1}],
+ ['…et une forme de largeur 4. Elle a 4 de haut à gauche et 3 de haut à droite, donc 3,5 en moyenne. Aire : 4 × 3,5 = <b>14</b>. Total : 4 + 14 = 18.',{p:5,ov:2}],
+ ['18, c’est 6 de trop. Il faut enlever un triangle de <b>6 carreaux</b>, de hauteur 3. Aire d’un triangle : base × hauteur ÷ 2.',{p:5,ov:0}],
+ ['base × 3 ÷ 2 = 6, donc la base mesure <b>4</b>. Depuis F, on recule de 4 : E, D, C, <b>B</b>.',{p:1,ov:3}],
+ ['On vérifie : 18 − 6 = 12 carreaux à gauche, et 24 − 12 = 12 à droite. <b>La réponse est B.</b>',{p:1,ov:0}]],
+ idea:'Essaie un point facile, regarde l’erreur, puis corrige exactement cette erreur.',
+ en:'Field = 24 squares, so each half is 12. Joining N to F gives 18 on the left. Remove a triangle of 6 (height 3, so base 4): move 4 points left, to B.'},
+
+{t:'Le multiple de l’année',lv:'Moyen',
+ st:'On a cinq cartes : 7, 7, 7, 7 et 4. <b>En déplaçant ces cinq cartes, forme un multiple de 2021.</b>',
+ def:{o:'77774',k:24,sel:-1},
+ draw(s){let b='';[...s.o].forEach((c,i)=>b+=R(12+i*74,s.sel===i?6:20,66,92,c==='4'?'gold':'blue',10,act('c'+i,'Carte '+c))+T(45+i*74,s.sel===i?54:68,c,46,'on'));
+  const m=String(2021*s.k);b+=T(190,152,`2021 × ${s.k} =`,24,'dim');[...m].forEach((c,i)=>b+=R(12+i*74,176,66,66,'cell',10)+T(45+i*74,210,c,36,c===s.o[i]?'teal':'ink'));
+  return svg(390,254,b)},
+ chips(s){const q=+s.o/2021;return[chip(`${s.o} ÷ 2021 = ${fr(q,2)}`,Number.isInteger(q)?'ok':''),chip(Number.isInteger(q)?'C’est un multiple!':'Pas un multiple')]},
+ ctl:s=>slider('k','Je multiplie par '+s.k,24,40,s.k),tip:'Touche deux cartes pour les échanger. Glisse pour voir les multiples de 2021.',
+ act(s,a){const i=+a[1];if(s.sel<0)return{sel:i};return{o:put(s.o,{[i]:s.o[s.sel],[s.sel]:s.o[i]}),sel:-1}},
+ nums:[74777],ans:'74 777',hint:'Le dernier chiffre est 7 ou 4. Par quel chiffre doit finir le nombre qui multiplie 2021?',
+ steps:[
+ ['Il y a seulement <b>5 nombres possibles</b> : le 4 peut être à cinq places. 47 777, 74 777, 77 477, 77 747 et 77 774.',{o:'47777'}],
+ ['On pourrait tout diviser par 2021. Mais il y a plus rapide! 2021 finit par 1. Donc 2021 × k finit par <b>le même chiffre que k</b>.',{k:27,o:'77774'}],
+ ['Notre nombre finit par 7 ou 4. Donc k finit aussi par <b>7 ou 4</b>.',{k:27}],
+ ['Notre nombre est entre 47 777 et 77 774. Donc k est entre 24 et 38. Il reste à essayer <b>24, 27, 34 et 37</b>.',{k:24}],
+ ['2021 × 24 = 48 504. Non. 2021 × 27 = 54 567. Non. 2021 × 34 = 68 714. Non.',{k:34}],
+ ['2021 × 37 = <b>74 777</b>. Oui! Quatre 7 et un 4.',{k:37,o:'74777'}]],
+ idea:'Le dernier chiffre d’une multiplication donne souvent un gros indice.',
+ en:'2021 ends in 1, so 2021 × k ends in the same digit as k. Only k = 24, 27, 34, 37 are worth trying, and 2021 × 37 = 74,777.'},
+
+{t:'Le remonte-pente',lv:'Moyen',
+ st:'Les sièges de ce remonte-pente sont régulièrement espacés sur une boucle fermée. Ils sont numérotés dans l’ordre, de 1 au dernier, qui est suivi du n° 1. Quand le siège 28 est en bas, le siège 8, qui monte, croise le siège 17, qui descend. <b>Combien y a-t-il de sièges?</b>',
+ def:{N:40,ct:0},
+ draw(s){const N=s.N,pos=d=>{const a=d*2*Math.PI/N;return[195+125*Math.sin(a),190+155*Math.cos(a)]};let b=`<ellipse cx="195" cy="190" rx="125" ry="155" fill="none" stroke="${V('line')}" stroke-width="4"/>`;
+  const p8=pos(20),p17=pos(11);b+=L(p8[0],p8[1],p17[0],p17[1],Math.abs(p8[1]-p17[1])<1?'teal':'pink',4,'stroke-dasharray="8 9"');
+  const r=Math.min(14,400/N);for(let n=1;n<=N;n++){const d=(28-n+N)%N,[x,y]=pos(d),k=n===8||n===17||n===28;const cnt=(s.ct>0&&d>0&&d<=11)||(s.ct>1&&N-d<=N-20&&d>0);if(!k)b+=C(x,y,r,cnt?(d<=11?'pink':'teal'):'cell')+T(x,y+.5,n,Math.max(9,r*.95),cnt?'on':'ink')}
+  for(const[n,d,c]of[[28,0,'gold'],[17,11,'pink'],[8,20,'teal']]){const[x,y]=pos(d);b+=C(x,y,20,c)+T(x,y+1,n,19,'on')}
+  b+=T(195,176,'monte à gauche',15,'dim')+T(195,200,'descend à droite',15,'dim');return svg(390,382,b)},
+ chips:s=>[chip(`${s.N} sièges`),chip('De 17 à 28 : 11 pas'),chip(`De 28 à 8 : ${s.N-20} pas`,s.N===31?'ok':''),s.N===31?chip('8 et 17 à la même hauteur!','ok'):''],
+ ctl:s=>slider('N','Nombre de sièges : '+s.N,28,45,s.N),tip:'Glisse jusqu’à ce que 8 et 17 soient à la même hauteur.',
+ nums:[31],unit:'sièges',ans:'31 sièges',hint:'Quand deux sièges se croisent, ils sont à la même hauteur. Combien de pas y a-t-il entre 17 et le bas?',
+ steps:[
+ ['Le siège 28 est tout en bas. Les sièges 8 et 17 se croisent : ils sont donc à la <b>même hauteur</b>.',{N:31}],
+ ['La boucle est symétrique. Il y a donc <b>autant de pas</b> du bas jusqu’à 17 que du bas jusqu’à 8.',{N:31}],
+ ['Du côté droit, de 17 à 28 : 28 − 17 = <b>11 pas</b>.',{ct:1}],
+ ['Du côté gauche, on part de 28 et on fait aussi 11 pas pour arriver à 8. Les 8 derniers pas sont les sièges 1, 2, 3… 8. Il reste 11 − 8 = <b>3 pas</b> avant : 29, 30, 31.',{ct:2}],
+ ['Le dernier siège est donc le <b>31</b>. Il y a <b>31 sièges</b>.',{ct:2}]],
+ idea:'Quand deux choses se croisent sur une boucle, cherche la symétrie.',
+ en:'Seats 8 and 17 are level, so both are 11 seats from the bottom seat (28 − 17 = 11). Eleven seats after 28 must be seat 8: 29, 30, 31, 1, …, 8. So the last seat is 31.'},
+
+{t:'Les chiffres de l’année',lv:'Moyen',
+ st:'L’année 2021 s’écrit avec seulement les chiffres 0, 1 et 2, dont l’un est répété. <b>Combien d’années, de l’an 1000 à l’an 2021 inclus, utilisent seulement ces trois chiffres, l’un d’eux étant répété?</b>',
+ def:{d:'1000',f:[],show:0},
+ draw(s){let b='';[...s.d].forEach((c,i)=>b+=R(28+i*86,8,76,84,'blue',12,act('d'+i,'Changer le chiffre '+c))+T(66+i*86,52,c,46,'on'));
+  const vis=y=>{const i=YEARS.indexOf(y);return s.f.includes(y)||i<[0,6,9,12,17][s.show]};
+  YEARS.forEach((y,i)=>{const r=i/6|0,c=i%6,v=vis(y);b+=R(8+c*63,112+r*46,57,38,v?(i<6?'gold':i<9?'teal':i<12?'pink':'blue'):'cell',8)+T(36.5+c*63,132+r*46,v?y:'?',17,v?'on':'dim')});return svg(390,250,b)},
+ chips(s){const y=+s.d,g=YEARS.includes(y);return[chip(s.d+(g?' convient':y>2021?' est après 2021':' ne convient pas'),g?'ok':''),chip(`${s.f.length} trouvées par toi`)]},
+ ctl:()=>`<div class="row">${btn('add','Ajouter cette année')}</div>`,tip:'Touche les chiffres pour les changer. Trouve toutes les années cachées.',
+ act(s,a){if(a==='add'){const y=+s.d;return YEARS.includes(y)&&!s.f.includes(y)?{f:[...s.f,y]}:{}}const i=+a[1],c=+s.d[i];return{d:put(s.d,{[i]:i?(c+1)%3:c===1?2:1})}},
+ nums:[17],unit:'années',ans:'17 années',hint:'Sépare en deux familles : les années qui commencent par 1 et celles qui commencent par 2.',
+ steps:[
+ ['Il faut un 0, un 1 et un 2, plus un 4<sup>e</sup> chiffre qui répète l’un des trois. On range les années en <b>familles</b>.',{d:'2021'}],
+ ['Ça commence par 1, et <b>1 est répété</b>. Il reste à placer 0, 1, 2 dans l’ordre qu’on veut : 3 × 2 × 1 = <b>6 années</b>.',{d:'1012',show:1}],
+ ['Ça commence par 1, et <b>0 est répété</b>. Il reste 0, 0, 2. Le 2 a 3 places possibles : <b>3 années</b>.',{d:'1002',show:2}],
+ ['Ça commence par 1, et <b>2 est répété</b>. Il reste 2, 2, 0. Le 0 a 3 places : <b>3 années</b>.',{d:'1022',show:3}],
+ ['Ça commence par 2. On s’arrête à 2021, donc c’est 20_ _ et il faut encore un 1 : 2001, 2010, 2011, 2012, 2021. <b>5 années</b>.',{d:'2021',show:4}],
+ ['On additionne : 6 + 3 + 3 + 5 = <b>17 années</b>.',{show:4}]],
+ idea:'Fais des familles qui ne se mélangent pas, compte chacune, puis additionne.',
+ en:'Sort by first digit and by which digit repeats: 1 repeated (6), 0 repeated (3), 2 repeated (3), then the 20__ years up to 2021 (5). Total 17.'},
+
+{t:'Les chevaux de Valérie',lv:'Moyen',
+ st:'Valérie construit des enclos rectangulaires de 30 mètres de périmètre. Les dimensions sont des nombres entiers. La largeur est d’au moins 2 mètres et elle est plus petite ou égale à la longueur. Elle construit tous les enclos possibles, un pour chaque cheval. <b>Combien a-t-elle de chevaux?</b>',
+ def:{w:1,all:0},
+ draw(s){const u=24,l=15-s.w,h=s.w;let b='';
+  if(s.all){let y=8;for(let w=2;w<=7;w++){const v=w<=s.w;b+=R(60,y,(15-w)*20,w*9.2,v?['gold','teal','pink','blue','gold','teal'][w-2]:'cell',4)+T(28,y+w*4.6,v?`${w} × ${15-w}`:'?',15,'ink');y+=w*9.2+11}return svg(390,330,b)}
+  const x=(390-l*u)/2,y=(330-h*u)/2;b=R(x,y,l*u,h*u,'cell',2,`stroke="${V(h>=2&&h<=l?'teal':'pink')}" stroke-width="5"`);
+  for(let i=0;i<=l;i++)b+=C(x+i*u,y,4,'gold')+C(x+i*u,y+h*u,4,'gold');for(let i=1;i<h;i++)b+=C(x,y+i*u,4,'gold')+C(x+l*u,y+i*u,4,'gold');
+  b+=T(195,y+h*u/2,`${h} m sur ${l} m`,17);return svg(390,330,b)},
+ chips(s){const l=15-s.w,o=s.w>=2&&s.w<=l;return s.all?[chip(`${Math.max(0,Math.min(6,s.w-1))} enclos`)]:[chip(`Périmètre : ${s.w} + ${l} + ${s.w} + ${l} = 30`),chip(o?'Cet enclos convient':s.w<2?'Trop étroit':'Largeur plus grande que la longueur',o?'ok':'no')]},
+ ctl:s=>slider('w','Largeur : '+s.w+' m',1,13,s.w)+`<div class="row">${btn('all','Voir la liste',s.all)}</div>`,tip:'Glisse pour changer la largeur. Le périmètre reste 30 m.',
+ act:s=>({all:s.all?0:1}),nums:[6],unit:'chevaux',ans:'6 chevaux (1 solution)',hint:'Le périmètre contient 2 largeurs et 2 longueurs. Combien font une largeur plus une longueur?',
+ steps:[
+ ['Le périmètre fait 2 largeurs et 2 longueurs. La moitié du tour, c’est une largeur + une longueur = 30 ÷ 2 = <b>15</b>.',{w:4}],
+ ['La largeur commence à <b>2</b>. Alors la longueur est 15 − 2 = 13.',{w:2}],
+ ['On augmente la largeur jusqu’à <b>7</b> : 7 sur 8. La largeur est encore plus petite que la longueur.',{w:7}],
+ ['Avec 8, on aurait 8 sur 7. C’est <b>le même enclos</b> que 7 sur 8, juste tourné. On s’arrête donc à 7.',{w:8}],
+ ['Largeurs possibles : 2, 3, 4, 5, 6, 7. Cela fait <b>6 enclos, donc 6 chevaux</b>.',{w:7,all:1}]],
+ idea:'Coupe le périmètre en deux : largeur + longueur = la moitié du tour.',
+ en:'Width + length = 15. Widths 2 to 7 work; width 8 is just 7 × 8 turned around. Six pens, six horses.'},
+];
+const VAL=['2','3','4','5','6','7','8','9','10','V','D','R','A'];
+const runs=o=>{let m=0,c=0,e=-1;[...o].forEach((x,i)=>{c=x==='1'?c+1:0;if(c>m){m=c;e=i}});return[m,e]};
+// tous les rectangles sur la grille 5 × 4, rangés par famille
+const FAM=(()=>{const f=[[],[],[],[]],seen={};const pts=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)pts.push([x,y]);const on=p=>p[0]>=0&&p[0]<5&&p[1]>=0&&p[1]<4;
+ for(const a of pts)for(const b of pts)for(const c of pts){const u=[b[0]-a[0],b[1]-a[1]],w=[c[0]-b[0],c[1]-b[1]];if(!(u[0]||u[1])||!(w[0]||w[1])||u[0]*w[0]+u[1]*w[1])continue;const d=[a[0]+w[0],a[1]+w[1]];if(!on(d))continue;
+  const k=[a,b,c,d].map(p=>p[0]+p[1]*5).sort((p,q)=>p-q).join();if(seen[k])continue;seen[k]=1;
+  const A=u.map(Math.abs).sort().join(''),B=w.map(Math.abs).sort().join('');f[u[0]===0||u[1]===0?0:A==='12'?3:A===B?1:2].push([a,b,c,d])}
+ return f})();
+const SQ={18:'gold',15:'teal',14:'pink',10:'blue',9:'teal',8:'pink',7:'gold',4:'teal',1:'pink'};
+const HOME={18:[0,34],15:[9.6,34],14:[17.7,34],10:[25.3,34],9:[0,44],8:[5.1,44],7:[9.7,44],4:[13.8,44],1:[19.5,44]};
+const TS=k=>k<5?1:.5;
+const SOL={18:[0,0],15:[18,0],14:[0,18],7:[18,15],8:[25,15],4:[14,18],10:[14,22],1:[24,22],9:[24,23]};
+const some=(...k)=>Object.fromEntries(k.map(x=>[x,SOL[x]]));
+const touch10=p=>{if(!p[10])return[];const[X,Y]=p[10];return Object.keys(p).filter(k=>{if(k==='10')return 0;const[x,y]=p[k],s=+k,ox=Math.min(X+10,x+s)-Math.max(X,x),oy=Math.min(Y+10,y+s)-Math.max(Y,y);return(ox===0&&oy>0)||(oy===0&&ox>0)})};
+const overlap=p=>{const k=Object.keys(p);return k.filter(a=>{const[x,y]=p[a];if(x<0||y<0||x+ +a>33||y+ +a>32)return 1;return k.some(b=>a!==b&&Math.min(x+ +a,p[b][0]+ +b)>Math.max(x,p[b][0])&&Math.min(y+ +a,p[b][1]+ +b)>Math.max(y,p[b][1]))})};
+const PT={A:[-1,-.9,-.8],B:[1.1,-.7,-.6],C:[.1,-.8,1.1],D:[-.2,1.2,.1],E:[.35,.15,-.1]};
+const vs=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const inter=(p,q)=>{const n=t=>{const[a,b,c]=[...t].map(k=>PT[k]);return cross(vs(b,a),vs(c,a))};const d=cross(n(p),n(q)),l=Math.hypot(...d);return d.map(x=>x/l)};
+const CED=[[68,0],[16,-12],[780/17,416/17]];
+
+ITEMS.push(
+{t:'La suite incertaine',lv:'Moyen',
+ st:'Un jeu de 52 cartes a quatre sortes et 13 valeurs, dans l’ordre : 2, 3, 4, 5, 6, 7, 8, 9, 10, valet, dame, roi, as. <b>Combien de cartes peut-on tirer au maximum sans obtenir 5 cartes dont les valeurs se suivent (peu importe la sorte)?</b> L’as suit le roi, mais il n’est pas suivi par le 2.',
+ def:{o:'1111111111111',bl:0},
+ draw(s){let b='';const[m,e]=runs(s.o);if(s.bl)[[0,5],[5,5]].forEach(([i,n],j)=>b+=`<rect x="${5+i*30}" y="4" width="${n*30-4}" height="222" rx="10" fill="none" stroke="${V(j?'teal':'gold')}" stroke-width="3"/>`);
+  VAL.forEach((v,i)=>{const on=s.o[i]==='1',x=9+i*30,r=m>=5&&i<=e&&i>e-m;b+=`<g ${act('v'+i,(on?'Enlever ':'Remettre ')+v)}>`+R(x-2,8,28,214,'bg',4,'fill-opacity="0"');for(let k=0;k<4;k++)b+=R(x,12+k*52,24,46,on?(r?'pink':'blue'):'cell',5)+T(x+12,35+k*52,v,v==='10'?14:17,on?'on':'line');b+='</g>'});return svg(400,232,b)},
+ chips(s){const n=[...s.o].filter(c=>c==='1').length*4,m=runs(s.o)[0];return[chip(`${n} cartes tirées`,n===44&&m<5?'ok':''),chip(`Plus longue suite : ${m}`,m>=5?'no':'ok')]},
+ ctl:()=>`<div class="row">${btn('all','Tout remettre')}</div>`,tip:'V = valet, D = dame, R = roi, A = as. Touche une valeur pour l’enlever. Rose : une suite de 5 ou plus.',
+ act(s,a){if(a==='all')return{o:'1111111111111'};const i=+a.slice(1);return{o:put(s.o,{[i]:s.o[i]==='1'?'0':'1'}),bl:0}},
+ nums:[44],unit:'cartes',ans:'44 cartes (1 solution)',hint:'Si on garde une valeur, autant prendre ses 4 cartes. Combien de valeurs faut-il enlever?',
+ steps:[
+ ['La sorte ne compte pas. Si on prend une valeur, on peut prendre <b>ses 4 cartes</b> sans allonger la suite.',{o:'1111111111111'}],
+ ['Il faut donc enlever des valeurs pour couper les suites. On veut en enlever <b>le moins possible</b>.',{o:'1111111111111'}],
+ ['Regarde le groupe 2-3-4-5-6 et le groupe 7-8-9-10-V. Dans chacun, il faut enlever au moins une valeur. Donc <b>au moins 2 valeurs</b> en tout.',{bl:1}],
+ ['Est-ce que 2 suffisent? On enlève <b>le 6 et le valet</b>. Il reste 2-3-4-5, puis 7-8-9-10, puis D-R-A.',{o:'1111011110111',bl:0}],
+ ['Aucune suite de 5! Il reste 13 − 2 = 11 valeurs, et 11 × 4 = <b>44 cartes</b>.',{bl:0}]],
+ idea:'Pour prouver un maximum, montre deux choses : on ne peut pas faire mieux, et cet exemple marche.',
+ en:'Suits do not matter, so take all 4 cards of each value you keep. The blocks 2–6 and 7–J each need a gap, so remove at least 2 values. Removing 6 and J works: 11 × 4 = 44.'},
+
+{t:'Les rectangles',lv:'Moyen',
+ st:'Voici une grille de 4 rangées de 5 points. <b>Combien de rectangles de toutes tailles et de toutes orientations peut-on dessiner en reliant ces points?</b> Les carrés comptent. Deux rectangles de mêmes dimensions à des endroits différents comptent pour deux.',
+ def:{f:0,i:0,pk:0,s:[]},
+ draw(s){const X=x=>45+x*75,Y=y=>38+y*75,col=['blue','gold','teal','pink'][s.f];let b='';if(!s.pk){const r=FAM[s.f][Math.min(s.i,FAM[s.f].length-1)];b+=P(r.map(p=>[X(p[0]),Y(p[1])]),col,.55,`stroke="${V(col)}" stroke-width="5" stroke-linejoin="round"`)}
+  else if(s.s.length>1){const o=ordre(s.s);b+=P(o.map(p=>[X(p%5),Y(p/5|0)]),estRect(s.s)?'teal':'line',.5,`stroke="${V(estRect(s.s)?'teal':'dim')}" stroke-width="4"`)}
+  for(let i=0;i<20;i++)b+=C(X(i%5),Y(i/5|0),9,s.pk&&s.s.includes(i)?'gold':'ink')+`<circle cx="${X(i%5)}" cy="${Y(i/5|0)}" r="26" fill="transparent" ${act('d'+i,'Point '+(i+1))}/>`;return svg(390,300,b)},
+ chips:s=>s.pk?[chip(s.s.length<4?`${s.s.length} points sur 4`:estRect(s.s)?'C’est un rectangle!':'Pas un rectangle',s.s.length<4?'':estRect(s.s)?'ok':'no')]:[chip(`Rectangle ${s.i+1} sur ${FAM[s.f].length} dans cette famille`)],
+ ctl:s=>`<div class="row">${['Droits','Penchés, petits carrés','Penchés, 1 sur 2','Grands carrés penchés'].map((t,i)=>btn('f'+i,t,!s.pk&&s.f===i)).join('')}</div>`+slider('i','Faire défiler',0,FAM[s.f].length-1,s.i),tip:'Touche 4 points pour tester ton propre rectangle, ou fais défiler une famille.',
+ act(s,a){const n=+a.slice(1);if(a[0]==='f')return{f:n,i:0,pk:0};let q=s.pk&&s.s.length<4?s.s:[];q=q.includes(n)?q.filter(x=>x!==n):[...q,n];return{pk:1,s:q}},
+ nums:[74],unit:'rectangles',ans:'74 rectangles (1 solution)',hint:'N’oublie pas les rectangles penchés! Compte d’abord les rectangles droits.',
+ steps:[
+ ['Un rectangle <b>droit</b> est fait de 2 colonnes et de 2 rangées. Avec 5 colonnes, on peut choisir 2 colonnes de 4 + 3 + 2 + 1 = <b>10 façons</b>.',{f:0,i:9,pk:0}],
+ ['Avec 4 rangées, on peut choisir 2 rangées de 3 + 2 + 1 = <b>6 façons</b>. Donc 10 × 6 = <b>60 rectangles droits</b>. Regarde-les défiler!',{f:0,i:59}],
+ ['Maintenant, les penchés. Les petits carrés sur la pointe tiennent dans un carré de 3 × 3 points. Il y a 3 × 2 = <b>6 places</b>.',{f:1,i:5}],
+ ['Les rectangles penchés deux fois plus longs que larges tiennent dans 4 × 4 points. Il y a 2 places, et 2 sens : <b>4 rectangles</b>.',{f:2,i:3}],
+ ['Les grands carrés penchés (côté : 2 pas et 1 pas) tiennent aussi dans 4 × 4 points. 2 places et 2 sens : <b>4 carrés</b>.',{f:3,i:3}],
+ ['On additionne : 60 + 6 + 4 + 4 = <b>74 rectangles</b>.',{f:3,i:3}]],
+ idea:'Pour compter les rectangles droits, compte les façons de choisir 2 colonnes et 2 rangées.',
+ en:'Upright: choose 2 of 5 columns (10 ways) × 2 of 4 rows (6 ways) = 60. Tilted: 6 small diamonds, 4 tilted 1-by-2 rectangles, 4 larger tilted squares. Total 74.'},
+
+{t:'Les fractions',lv:'Corsé',
+ st:'On écrit les 2020 fractions 1/2021, 2/2021, 3/2021, … jusqu’à 2020/2021. <b>Combien d’entre elles peuvent être réduites?</b>',
+ def:{q:5,p:3,n:6,sh:0},
+ draw(s){const W=370/s.q,H=Math.min(W,300/s.p),w=Math.min(W,H);let b='',ox=(390-w*s.q)/2;const big=s.p>9;for(let i=1;i<=s.p*s.q;i++){const c=(i-1)%s.q,r=(i-1)/s.q|0,mp=i%s.p===0,mq=i%s.q===0,l=i===s.p*s.q;let k=l?'line':s.sh>0&&mp?'gold':s.sh>1&&mq?'pink':'cell';if(i===s.n)k='teal';
+   b+=`<rect x="${(ox+c*w).toFixed(1)}" y="${(4+r*w).toFixed(1)}" width="${(w*(big?.82:.94)).toFixed(1)}" height="${(w*(big?.82:.94)).toFixed(1)}" rx="${big?1:8}" fill="${V(k)}"/>`;if(!big)b+=T(ox+c*w+w*.47,4+r*w+w*.5,i,24,k==='cell'||k==='line'?'ink':'on')}
+  return svg(390,Math.ceil(w*s.p+8),b)},
+ chips(s){const N=s.p*s.q,g=gcd(s.n,N);return[chip(`${s.n}/${N}`+(g>1?` = ${s.n/g}/${N/g}`:''),g>1?'ok':''),chip(g>1?`On divise haut et bas par ${g}`:'On ne peut pas la réduire')]},
+ ctl:s=>slider('n','Numérateur : '+s.n,1,s.p*s.q-1,s.n)+`<div class="row">${btn('m','Mini : 15',s.p===3)}${btn('g','Vrai : 2021',s.p===43)}</div>`,tip:'Chaque case est un numérateur. Turquoise : le numérateur choisi.',
+ act:(s,a)=>a==='m'?{p:3,q:5,n:6}:{p:43,q:47,n:86},nums:[88],unit:'fractions',ans:'88 fractions (1 solution)',hint:'Une fraction se réduit si le haut et le bas ont un diviseur commun. Quels nombres divisent 2021?',
+ steps:[
+ ['On peut réduire une fraction quand le haut et le bas se divisent par le <b>même nombre</b> (plus grand que 1). Exemple en petit : 6/15 = 2/5.',{p:3,q:5,n:6,sh:0}],
+ ['15 = 3 × 5. On peut donc réduire si le numérateur est un multiple de 3 (3, 6, 9, 12) ou de 5 (5, 10). Cela fait 4 + 2 = <b>6 fractions</b>.',{sh:2,n:10}],
+ ['Et 2021? C’est 4 de moins que 2025 = 45 × 45. On essaie autour de 45 : <b>43 × 47 = 2021</b>. Ces deux nombres sont premiers.',{p:43,q:47,n:43,sh:0}],
+ ['Multiples de 43 avant 2021 : 43 × 1 jusqu’à 43 × 46. Il y en a <b>46</b> (en doré).',{sh:1,n:1978}],
+ ['Multiples de 47 avant 2021 : 47 × 1 jusqu’à 47 × 42. Il y en a <b>42</b> (en rose).',{sh:2,n:1974}],
+ ['Y a-t-il des doublons? Le premier multiple des deux est 2021 lui-même, qui n’est pas dans la liste. Donc 46 + 42 = <b>88</b>.',{sh:2,n:86}]],
+ idea:'Décompose le nombre en facteurs premiers : 2021 = 43 × 47. Tu vas t’en resservir au numéro 13!',
+ en:'2021 = 43 × 47 (both prime). A fraction reduces when the top is a multiple of 43 (46 of them) or of 47 (42 of them). No overlap before 2021, so 88. The page shows the idea first with 15 = 3 × 5.'},
+
+{t:'Les pièces de Picsou',lv:'Corsé',
+ st:'Picsou a 2021 pièces d’or. Il les répartit en piles contenant des nombres de pièces consécutifs. <b>S’il a plus de deux piles, combien de pièces contient la pile la plus haute?</b> (Attention : il peut y avoir plusieurs solutions.)',
+ def:{k:5,f:2,cp:0},
+ draw(s){const l=s.f+s.k-1,m=s.cp?l+s.f:l,w=370/s.k,h=250/m;let b='';for(let i=0;i<s.k;i++){const v=s.f+i,x=10+i*w,H=v*h;b+=`<rect x="${x}" y="${264-H}" width="${w*.88}" height="${H}" fill="${V('gold')}" rx="${Math.min(3,w/5)}"/>`;if(s.cp)b+=`<rect x="${x}" y="${264-m*h}" width="${w*.88}" height="${(m-v)*h}" fill="${V('blue')}" rx="${Math.min(3,w/5)}"/>`;if(s.k<=14)b+=T(x+w*.44,280,v,Math.min(18,w*.6))}
+  if(s.k>14)b+=T(12,281,s.f,17,'ink','start')+T(376,281,l,17,'ink','end');return svg(390,294,b)},
+ chips(s){const l=s.f+s.k-1,t=s.k*(s.f+l)/2;return[chip(`De ${s.f} à ${l}`),chip(`Total : ${fr(t)} pièces`,t===2021?'ok':''),t===2021?chip(`Pile la plus haute : ${l}`,'ok'):'',s.cp?chip(`Rectangle : ${s.k} × ${s.f+l}`):'']},
+ ctl:s=>slider('k','Nombre de piles : '+s.k,2,60,s.k)+slider('f','Plus petite pile : '+s.f,1,60,s.f)+`<div class="row">${btn('cp','Ajouter la copie à l’envers',s.cp)}</div>`,tip:'Essaie d’obtenir exactement 2021 pièces.',
+ act:s=>({cp:s.cp?0:1}),nums:[66,68],ph:'Exemple : 10 et 20',ans:'66 ou 68 (2 solutions)',hint:'Imagine une copie de l’escalier, à l’envers, posée sur le premier. On obtient un rectangle.',
+ steps:[
+ ['Les piles forment un <b>escalier</b>. Exemple : 2 + 3 + 4 + 5 + 6 = 20.',{k:5,f:2,cp:0}],
+ ['On pose une copie à l’envers. On obtient un <b>rectangle</b> : 5 piles de 8. (8 = la plus petite + la plus grande.) 5 × 8 = 40, le double de 20.',{cp:1}],
+ ['Pour 2021 pièces, le rectangle a 2 × 2021 = <b>4042</b> pièces. Donc : nombre de piles × (petite + grande) = 4042.',{k:43,f:26,cp:1}],
+ ['4042 = 2 × 43 × 47. On peut l’écrire : 1 × 4042, 2 × 2021, <b>43 × 94</b> ou <b>47 × 86</b>. Le nombre de piles est toujours le plus petit des deux. On veut plus de 2 piles : c’est 43 ou 47.',{k:43,f:26,cp:1}],
+ ['Avec <b>43 piles</b> : petite + grande = 94, et grande − petite = 42. Donc grande = (94 + 42) ÷ 2 = <b>68</b>. Les piles vont de 26 à 68.',{k:43,f:26,cp:0}],
+ ['Avec <b>47 piles</b> : petite + grande = 86, et grande − petite = 46. Donc grande = (86 + 46) ÷ 2 = <b>66</b>. Les piles vont de 20 à 66.',{k:47,f:20,cp:0}],
+ ['Il y a donc <b>2 solutions : 66 et 68</b>.',{}]],
+ idea:'Un escalier + sa copie à l’envers = un rectangle. C’est l’astuce pour additionner des nombres qui se suivent.',
+ en:'Two copies of the staircase make a rectangle: piles × (smallest + largest) = 4042 = 2 × 43 × 47. With more than 2 piles it is 43 × 94 (tallest 68) or 47 × 86 (tallest 66). Two solutions; the contest wants both.'},
+
+{t:'Le champ de Bruno',lv:'Corsé',
+ st:'Le champ de Bruno est un triangle rectangle. La hauteur h, qui part de l’angle droit, partage le grand côté en deux segments de longueurs a et c. On sait que a = b + c. <b>Si c = 10 m, quelle est la longueur a?</b> (On arrondit au mètre.)',
+ def:{a:18,sm:0},
+ draw(s){const a=s.a,h=Math.sqrt(10*a),b2=Math.sqrt(10*(a+10));if(s.sm){const k=6.2,x=20;let b='';
+   // petit triangle et grand triangle dans la même position : côté court debout
+   const sh=(sx,c,l,H,f,t1,t2)=>{b+=P([[sx,310],[sx,310-c*u],[sx+Math.sqrt(H*H-c*c)*u,310]],f,.8)+T(sx-8,310-c*u/2,t1,18,'ink','end')+T(sx+Math.sqrt(H*H-c*c)*u/2+14,310-c*u/2-16,t2,18,'ink','start')};const u=Math.min(5.6,215/(a+10));sh(48,10,0,b2,'gold','10',`b = ${fr(b2)}`);b+=T(48,165,'Petit triangle (doré) et grand triangle (bleu)',15,'dim','start');sh(210-Math.max(0,(a-30)*.6),b2,0,a+10,'blue','b',`a + 10 = ${fr(a+10)}`);return svg(420,184,`<g transform="translate(0 -142)">${b}</g>`)}
+  const u=Math.min(6.6,340/(a+10)),x0=(400-(a+10)*u)/2,y=250,X=x0+a*u,E=x0+(a+10)*u,Y=y-h*u;let b=P([[x0,y],[X,Y],[X,y]],'blue',.8)+P([[X,y],[X,Y],[E,y]],'gold',.85)+L(X,y,X,Y,'ink',2)+`<path d="M${X-12} ${y}v-12h12" fill="none" stroke="${V('ink')}" stroke-width="2"/>`;
+  b+=T((x0+X)/2,y+22,`a = ${fr(a)}`,19)+T((X+E)/2+2,y+22,'c = 10',17)+T((X+E)/2+14,(y+Y)/2-6,`b = ${fr(b2)}`,17,'ink','start')+T(X-10,(y+Y)/2+8,'h',18,'on','end');return svg(430,290,b)},
+ chips(s){const b=Math.sqrt(10*(s.a+10)),o=Math.abs(b+10-s.a)<.05;return[chip(`a = ${fr(s.a)}`,o?'ok':''),chip(`b + c = ${fr(b+10)}`,o?'ok':''),chip(o?'Égal!':s.a<b+10?'a est trop petit':'a est trop grand',o?'ok':'no')]},
+ ctl:s=>slider('a','Longueur a : '+fr(s.a)+' m',11,50,s.a,.5)+`<div class="row">${btn('sm','Comparer les deux triangles',s.sm)}</div>`,tip:'Glisse jusqu’à ce que a soit égal à b + c. La figure garde toujours son angle droit.',
+ act:s=>({sm:s.sm?0:1}),flt:['a'],nums:[30],unit:'mètres',ans:'30 m (1 solution)',hint:'Le petit triangle doré et le grand triangle entier ont la même forme. L’un est un agrandissement de l’autre.',
+ steps:[
+ ['Le petit triangle doré et le grand triangle ont tous les deux un angle droit, et ils partagent l’angle en bas à droite. Ils ont donc <b>la même forme</b>.',{a:18,sm:0}],
+ ['Petit triangle : son côté court est 10 et son grand côté est b. Grand triangle : son côté court est <b>b</b> et son grand côté est <b>a + 10</b>.',{a:18,sm:1}],
+ ['Même forme veut dire : on multiplie par <b>le même nombre</b> pour passer du côté court au grand côté. Appelons-le k. Alors b = 10 × k, et a + 10 = b × k.',{sm:1}],
+ ['On sait aussi que a = b + 10, donc a + 10 = <b>b + 20</b>. Il faut que b × k soit égal à b + 20.',{sm:1}],
+ ['Essai k = 1,5 : b = 15. b × k = 22,5, mais b + 20 = 35. Trop petit. Essai k = 2 : b = 20. b × k = 40 et b + 20 = 40. <b>Égal!</b>',{a:30,sm:1}],
+ ['Si k est plus grand que 2, b × k devient trop grand. Il y a donc une seule solution : b = 20 et a = 20 + 10 = <b>30 m</b>.',{a:30,sm:0}]],
+ idea:'Deux triangles de même forme : l’un est l’agrandissement de l’autre. On dit qu’ils sont semblables.',
+ en:'The small gold triangle and the whole triangle are similar (a Secondary-level idea). So b ÷ 10 = (a + 10) ÷ b. With a = b + 10, the scale factor must be 2: b = 20, a = 30, exactly.'},
+
+{t:'Le rectangle à reconstituer',lv:'Corsé',
+ st:'Un casse-tête est constitué de neuf carrés de côtés 18, 15, 14, 10, 9, 8, 7, 4 et 1. Ensemble, ils forment un rectangle. Cinq carrés touchent le carré de côté 10. <b>Quelles sont les longueurs des côtés de ces cinq carrés?</b> (Dans l’ordre croissant.)',
+ def:{p:{},nb:0},
+ draw(s){const u=11,bad=overlap(s.p),nb=s.nb?touch10(s.p):[];let b=`<rect x="10" y="10" width="${33*u}" height="${32*u}" fill="${V('bg')}" stroke="${V('dim')}" stroke-width="2"/>`;
+  for(const k of[18,15,14,10,9,8,7,4,1]){const on=s.p[k],[x,y]=on||HOME[k],z=(on?k:k*TS(k))*u,X=10+x*u,Y=10+y*u,f=s.nb&&on?(k===10?'blue':nb.includes(''+k)?'gold':'cell'):SQ[k];
+   b+=`<g data-drag="${k}" style="cursor:grab;touch-action:none">`+(k<5?`<rect x="${X-8}" y="${Y-8}" width="${z+16}" height="${z+16}" fill="transparent"/>`:'')+`<rect x="${X}" y="${Y}" width="${z}" height="${z}" fill="${V(f)}" stroke="${V(bad.includes(''+k)?'ink':'bg')}" stroke-width="${bad.includes(''+k)?4:1.5}" ${bad.includes(''+k)?'stroke-dasharray="6 5"':''}/>`+T(X+z/2,Y+z/2,k,Math.max(10,Math.min(26,z*.55)),f==='cell'?'ink':'on')+'</g>'}
+  return svg(384,556,b)},
+ chips(s){const n=Object.keys(s.p).length,bad=overlap(s.p).length,ok=n===9&&!bad;return[chip(`Carrés placés : ${n} sur 9`,ok?'ok':''),bad?chip('Il y a un chevauchement','no'):'',ok?chip('Rectangle réussi!','ok'):'',s.nb?chip('Touchent le 10 : '+(touch10(s.p).join(', ')||'aucun')):'']},
+ ctl:s=>`<div class="row">${btn('nb','Qui touche le 10?',s.nb)}${btn('rz','Vider le cadre')}</div>`,tip:'Glisse les carrés dans le cadre. Le cadre mesure 33 sur 32 : c’est un indice! Ramène un carré en bas pour l’enlever.',
+ act:(s,a)=>a==='nb'?{nb:s.nb?0:1}:{p:{},nb:0},nums:[1,4,7,9,14],ph:'5 nombres',ans:'1, 4, 7, 9, 14 (1 solution)',hint:'18 + 15 = 33 et 18 + 14 = 32. Mets le carré de 18 dans un coin.',
+ steps:[
+ ['On calcule l’aire totale : 324 + 225 + 196 + 100 + 81 + 64 + 49 + 16 + 1 = <b>1056</b>. C’est l’aire du rectangle.',{p:{},nb:0}],
+ ['Le carré de 18 doit entrer, donc chaque côté mesure au moins 18. Il reste 22 × 48, 24 × 44 ou <b>32 × 33</b>. Et justement, 18 + 15 = 33 et 18 + 14 = 32!',{p:{}}],
+ ['On place <b>18</b> dans un coin, <b>15</b> à côté et <b>14</b> en dessous.',{p:some(18,15,14)}],
+ ['Sous le 15, il faut remplir une largeur de 15 : 7 + 8 = 15. On place <b>7 et 8</b>.',{p:some(18,15,14,7,8)}],
+ ['Entre le 14 et le 7, sous le 18, il reste une largeur de 18 − 14 = <b>4</b>. On y met le carré de 4.',{p:some(18,15,14,7,8,4)}],
+ ['En bas, il reste une largeur de 33 − 14 = 19 : 10 + 9 = 19. Le <b>10</b> va sous le 4 et le 7. Le <b>9</b> va sous le 8. Le <b>1</b> bouche le dernier trou.',{p:SOL}],
+ ['On regarde qui touche le 10 : le 14 à gauche, le 4 et le 7 en haut, le 1 et le 9 à droite. <b>Réponse : 1, 4, 7, 9, 14.</b>',{p:SOL,nb:1}]],
+ idea:'L’aire donne les dimensions possibles. Ensuite, cherche des sommes qui tombent juste.',
+ en:'Total area is 1056 = 32 × 33. Note 18 + 15 = 33 and 18 + 14 = 32, so those three set the frame; the rest fit by matching sums. I checked by computer that 32 × 33 is the only rectangle that works (apart from flips).'},
+
+{t:'La somme de l’année',lv:'Corsé',
+ st:'On calcule la partie entière de chacun des produits n × 47/43, pour n de 1 à 43, puis on additionne toutes ces parties entières. <b>Quel résultat obtient-on?</b> La partie entière est le plus grand nombre entier inférieur ou égal au nombre. Exemple : la partie entière de 5,46 est 5.',
+ def:{n:5},
+ draw(s){let b='';const w=8.5,h=5.4;for(let i=1;i<=43;i++){const x=14+(i-1)*w,e=4*i/43|0,on=i<=s.n;b+=`<rect x="${x}" y="${264-i*h}" width="${w-1.5}" height="${i*h}" fill="${V(on?'blue':'cell')}"/>`;for(let j=0;j<e;j++)b+=`<rect x="${x}" y="${264-(i+j+1)*h+.6}" width="${w-1.5}" height="${h-1}" fill="${V(on?'gold':'line')}"/>`}
+  const x=14+(s.n-1)*w+3;b+=T(Math.min(360,Math.max(24,x)),281,'n = '+s.n,16)+T(16,24,'Bleu : n',16,'blue','start')+T(16,48,'Doré : le bonus',16,'gold','start');return svg(394,294,b)},
+ chips(s){const n=s.n,e=4*n/43|0;let t=0;for(let i=1;i<=n;i++)t+=Math.floor(47*i/43);return[chip(`${n} × 47/43 ≈ ${fr(47*n/43,2)}`),chip(`Partie entière : ${n+e} = ${n} + ${e}`),chip(`Somme de 1 à ${n} : ${t}`,n===43?'ok':'')]},
+ ctl:s=>slider('n','n = '+s.n,1,43,s.n),tip:'Glisse n et regarde à quel moment le bonus augmente.',
+ nums:[1013],ans:'1013',hint:'47/43 = 1 + 4/43. Donc n × 47/43, c’est n plus un petit bonus.',
+ steps:[
+ ['47/43, c’est 43/43 + 4/43 = <b>1 + 4/43</b>. Donc n × 47/43 = n + 4n/43. On garde n, plus un petit <b>bonus</b> : la partie entière de 4n/43.',{n:5}],
+ ['Tant que 4n est plus petit que 43, le bonus est 0. C’est le cas de n = 1 à 10 (4 × 10 = 40).',{n:10}],
+ ['De 11 à 21 : 4n va de 44 à 84, donc bonus <b>1</b>. Il y a 11 nombres : 11 × 1 = <b>11</b>.',{n:21}],
+ ['De 22 à 32 : 4n va de 88 à 128, donc bonus <b>2</b>. 11 nombres : 11 × 2 = <b>22</b>.',{n:32}],
+ ['De 33 à 42 : bonus <b>3</b>. 10 nombres : 10 × 3 = <b>30</b>. Et pour n = 43, bonus <b>4</b>. Total des bonus : 11 + 22 + 30 + 4 = <b>67</b>.',{n:43}],
+ ['Partie bleue : 1 + 2 + … + 43 = 43 × 44 ÷ 2 = <b>946</b>. (C’est l’astuce de l’escalier!) Total : 946 + 67 = <b>1013</b>.',{n:43}]],
+ idea:'Sépare un calcul compliqué en une partie facile et un petit bonus.',
+ en:'47/43 = 1 + 4/43, so each term is n plus a small bonus. The n’s add to 946; the bonuses are 0, 1, 2, 3, 4 in blocks and add to 67. Total 1013.'},
+
+{t:'Les cinq points et les plans',lv:'Expert',
+ st:'On choisit cinq points dans l’espace. Trois points ne sont jamais alignés et quatre points ne sont jamais dans un même plan. On prend tous les plans qui passent par trois de ces points, puis toutes les droites où deux de ces plans se coupent. <b>Combien de droites obtient-on, au maximum?</b>',
+ def:{p:'ABC',q:'ABD',rot:20,sh:0},
+ draw(s){const a=s.rot*Math.PI/180,pr=v=>{const x=v[0]*Math.cos(a)+v[2]*Math.sin(a),z=-v[0]*Math.sin(a)+v[2]*Math.cos(a),k=1+z*.12;return[195+x*105*k,175-v[1]*100*k+z*22]};let b='';const g=k=>pr(PT[k]);
+  if(s.sh<2){b+=P([...s.p].map(g),'blue',.6)+P([...s.q].map(g),'pink',.6)}
+  const line=(o,d,c,w)=>{const e=m=>pr(PT[o].map((x,i)=>x+d[i]*m)),[p,q]=[e(-2.6),e(2.6)];b+=L(...p,...q,c,w)};
+  if(s.sh<2){if(s.p!==s.q)line([...s.p].find(k=>s.q.includes(k)),inter(s.p,s.q),'gold',5)}
+  else if(s.sh===2){for(const x of'ABCDE')for(const y of'ABCDE')if(x<y){const d=vs(PT[y],PT[x]);line(x,d.map(v=>v/Math.hypot(...d)),'teal',2.5)}}
+  else{const r='BCDE';[['BC','DE'],['BD','CE'],['BE','CD']].forEach(([m,n],i)=>line('A',inter('A'+m,'A'+n),['gold','pink','teal'][i],5))}
+  for(const k in PT){const[x,y]=g(k);b+=C(x,y,15,'ink')+T(x,y+1,k,17,'bg')}return svg(390,350,`<svg x="0" y="0" width="390" height="350">${b}</svg>`)},
+ chips(s){if(s.sh===2)return[chip('10 droites qui passent par 2 points','ok')];if(s.sh===3)return[chip('3 droites pour le point A','ok'),chip('5 points × 3 = 15')];if(s.p===s.q)return[chip('Choisis deux plans différents','no')];const c=[...s.p].filter(k=>s.q.includes(k));return[chip(`Plans ${s.p} et ${s.q}`),chip(c.length===2?`2 points en commun : droite ${c.join('')}`:`1 point en commun : droite spéciale par ${c}`)]},
+ ctl:s=>`<div class="row"><b>Plan bleu</b>${[...'ABCDE'].map(k=>btn('p'+k,k,s.p.includes(k))).join('')}</div><div class="row" style="margin-top:8px"><b>Plan rose</b>${[...'ABCDE'].map(k=>btn('q'+k,k,s.q.includes(k))).join('')}</div>`+slider('rot','Tourner',-90,90,s.rot),tip:'Choisis deux plans. La droite dorée est leur intersection. Un triangle montre seulement un morceau du plan : le vrai plan continue sans fin.',
+ act(s,a){const w=a[0],k=a[1],v=s[w];if(v.includes(k))return{sh:0};return{sh:0,[w]:[...(v.slice(1)+k)].sort().join('')}},
+ nums:[25],unit:'droites',ans:'25 droites (1 solution)',hint:'Deux plans différents ont toujours 1 ou 2 points en commun parmi A, B, C, D, E. Compte ces deux cas séparément.',
+ steps:[
+ ['Imagine deux feuilles de papier qui se croisent : elles se coupent le long d’une <b>droite</b>. Ici, chaque feuille passe par 3 des 5 points.',{p:'ABC',q:'ABD',sh:0,rot:20}],
+ ['<b>Cas 1 : les deux plans ont 2 points en commun.</b> Leur droite passe par ces deux points, comme ABC et ABD, qui se coupent sur la droite AB.',{p:'ABC',q:'ABD',sh:0,rot:-20}],
+ ['Combien de droites relient 2 des 5 points? 4 + 3 + 2 + 1 = <b>10 droites</b>.',{sh:2,rot:30}],
+ ['<b>Cas 2 : les deux plans ont 1 seul point en commun</b>, comme ABC et ADE. Ils se coupent sur une nouvelle droite qui passe par A.',{p:'ABC',q:'ADE',sh:0,rot:0}],
+ ['Pour le point A, on partage les 4 autres points en deux paires : BC et DE, BD et CE, BE et CD. Cela fait <b>3 droites</b>. Avec 5 points : 5 × 3 = <b>15 droites</b>.',{sh:3,rot:40}],
+ ['Total : 10 + 15 = <b>25 droites</b>.',{p:'ABC',q:'ADE',sh:0,rot:20}]],
+ idea:'Sépare en cas : combien de points en commun? Puis compte chaque cas.',
+ en:'Two planes share either 2 of the points (the line joins them: 10 lines) or exactly 1 point (a new line: 3 per point, 15 in all). Total 25. This is an adult-category problem.'},
+
+{t:'Les cèdres de l’arboretum',lv:'Expert',
+ st:'Trois cèdres sont aux sommets d’un triangle rectangle dont les deux côtés de l’angle droit mesurent 51 mètres. Frédéric est à moins de 30 mètres du cèdre le plus proche (mais pas dessus). Ses trois distances aux cèdres sont des nombres entiers de mètres. <b>Quelle est la somme de ces trois distances?</b> (Attention : il peut y avoir plusieurs solutions.)',
+ def:{x:20,y:15,tr:0},
+ draw(s){const u=3.9,X=x=>65+x*u,Y=y=>270-y*u,c=[[0,0],[51,0],[0,51]],F=[X(s.x),Y(s.y)];let b=P(c.map(p=>[X(p[0]),Y(p[1])]),'cell',1);
+  if(s.tr){const g=(a,d)=>P([[X(a[0]),Y(a[1])],[X(s.x),Y(a[1])],F],d,.45);b+=g(c[0],'gold')+g(c[1],'teal')+g(c[2],'pink')}
+  c.forEach((p,i)=>{const d=Math.hypot(s.x-p[0],s.y-p[1]),k=Math.abs(d-Math.round(d))<.005&&d>.5;b+=L(X(p[0]),Y(p[1]),...F,k?'teal':'dim',k?5:3)});
+  c.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);b+=`<path d="M${x} ${y-22}l13 20h-26z M${x} ${y-12}l16 22h-32z" fill="${V('teal')}"/>`+T(x+(i===1?28:-26),i===1?y+10:y,'ABC'[i],19)});
+  b+=`<g data-drag="F" style="cursor:grab;touch-action:none">${C(...F,28,'gold','fill-opacity="0.15"')}${C(...F,13,'gold')}${T(F[0],F[1]+1,'F',15,'on')}</g>`;return svg(394,360,b)},
+ chips(s){const d=[[0,0],[51,0],[0,51]].map(p=>Math.hypot(s.x-p[0],s.y-p[1])),i=d.map(v=>Math.abs(v-Math.round(v))<.005&&v>.5),all=i.every(Boolean)&&Math.min(...d)<30;return[...d.map((v,j)=>chip(`F à ${'ABC'[j]} : ${i[j]?Math.round(v):fr(v,2)} m`,i[j]?'ok':'')),all?chip(`Somme : ${Math.round(d[0]+d[1]+d[2])} m`,'ok'):'']},
+ ctl:s=>slider('x','Vers la droite : '+fr(s.x),-20,75,s.x,.5)+slider('y','Vers le haut : '+fr(s.y),-20,60,s.y,.5)+`<div class="row">${btn('tr','Voir les triangles rectangles',s.tr)}</div>`,tip:'Glisse Frédéric (F). Il est attiré par les bonnes places quand tu passes tout près. Turquoise : distance entière.',
+ act:s=>({tr:s.tr?0:1}),flt:['x','y'],nums:[122,130,170],ph:'Exemple : 10, 20 et 30',ans:'122, 130 ou 170 (3 solutions)',hint:'Pense aux triangles rectangles à côtés entiers : 3-4-5, 5-12-13, 8-15-17, et leurs agrandissements.',
+ steps:[
+ ['Outil : dans un triangle rectangle, <b>côté² + côté² = grand côté²</b>. C’est le théorème de Pythagore. Exemple : 3² + 4² = 9 + 16 = 25 = 5².',{x:20,y:15,tr:0}],
+ ['Les distances entières viennent souvent de triangles connus : <b>3-4-5</b>, <b>5-12-13</b>, <b>8-15-17</b>, qu’on peut agrandir.',{x:20,y:15,tr:1}],
+ ['<b>Solution 1.</b> 51 = 3 × 17. On agrandit 3-4-5 par 17 : 51-68-85. Frédéric est sur la ligne A-B, 17 m après B. Distances : 68, 17, 85. Somme : <b>170</b>.',{x:68,y:0,tr:1}],
+ ['<b>Solution 2.</b> Frédéric est 16 m à droite de A et 12 m plus bas. 12-16-<b>20</b>, puis 12-35-<b>37</b>, puis 16-63-<b>65</b>. Trois triangles à côtés entiers! Somme : 20 + 37 + 65 = <b>122</b>.',{x:16,y:-12,tr:1}],
+ ['<b>Solution 3.</b> Frédéric est un peu à l’extérieur du triangle, environ 45,9 m à droite et 24,5 m plus haut. Distances : 52, 25, 53. Somme : <b>130</b>.',{x:780/17,y:416/17,tr:0}],
+ ['Comment être sûr qu’il n’y en a pas d’autres? Un <b>ordinateur</b> a essayé toutes les distances entières possibles. Il trouve ces 3 solutions et leurs reflets dans le miroir, qui ont les mêmes sommes.',{x:780/17,y:416/17,tr:0}]],
+ idea:'Garde en mémoire les triangles 3-4-5, 5-12-13 et 8-15-17. Ils reviennent partout!',
+ en:'Uses Pythagoras. Three positions work, with distances 68-17-85, 20-37-65 and 52-25-53, so sums 170, 122 and 130. The contest asks for the number of solutions (3) and any two of them. Finding these by hand is adult level.'}
+);
+function estRect(p){if(p.length<4)return false;const q=p.map(i=>[i%5,i/5|0]),cx=q.reduce((t,v)=>t+v[0],0)/4,cy=q.reduce((t,v)=>t+v[1],0)/4,d=q.map(v=>(v[0]-cx)**2+(v[1]-cy)**2);
+ return d.every(v=>Math.abs(v-d[0])<1e-9)&&q.every(v=>q.some(w=>Math.abs(v[0]+w[0]-2*cx)<1e-9&&Math.abs(v[1]+w[1]-2*cy)<1e-9))}
+function ordre(p){const q=p.map(i=>[i%5,i/5|0]),cx=q.reduce((t,v)=>t+v[0],0)/q.length,cy=q.reduce((t,v)=>t+v[1],0)/q.length;return[...p].sort((a,b)=>Math.atan2((a/5|0)-cy,a%5-cx)-Math.atan2((b/5|0)-cy,b%5-cx))}
+// ---------- version anglaise ----------
+// EN[i] = [titre, énoncé, astuce de la figure, indice, idée, [étapes], unité, exemple]
+const EN=[
+['The Latin square','Marianne must fill in this square. Each row and each column must contain all the numbers from 1 to 5. <b>Complete the square.</b>','Tap an empty square, then a number. A pink number is a duplicate.','Start with the last row. Only two numbers are missing.','Always look for the row or column with the fewest missing numbers.',[
+'Look for the fullest row. It is the last one: 3, _, 2, _, 1. The missing numbers are <b>4 and 5</b>.',
+'The 4th column already has a 4. So 5 goes there, and 4 goes in the 2nd column.',
+'First row: 2, 3 and 4 are missing. The 2nd column already has 3 and 4, so <b>2</b> goes there. The 4th column already has 4, so <b>3</b> goes there. That leaves <b>4</b>.',
+'Only one number is missing in the 2nd column: <b>5</b>. Only one is missing in the 4th: <b>2</b>.',
+'Third row: 1 and 3 are missing. The last column already has a 1. So 3 goes at the end and 1 goes in the middle.',
+'Middle column: 3 and 5 are missing. The 2nd row already has a 3, so 5 goes on top and 3 below. Finish the rest the same way.',
+'Check: every row and every column contains 1, 2, 3, 4 and 5. <b>Well done!</b>']],
+['The spider','Basile the spider wove a web with 17 threads and 12 points. Last night, Basile fell asleep on one point. From there, he can reach every point using at most two threads. <b>On which point did Basile fall asleep?</b>','Tap a point to put Basile there. Green: 1 thread. Blue: 2 threads. Pink: too far.','Look at F. Only one thread holds it. Where can Basile be, to reach F in two threads?','Start with the loneliest point. It rules out almost every choice at once.',[
+'Find the hardest point to reach. It is <b>F</b>: it has only one thread, which goes to I.',
+'To reach F in 2 threads or fewer, Basile must be at F, at I, or at a neighbour of I: <b>G, H or K</b>.',
+'Look at <b>A</b>, at the very top. From I, it takes 3 threads to get there. From H too. From F and K, it is even farther.',
+'That leaves <b>G</b>. With 1 thread: C, D, H, I.',
+'With 2 threads: A through C, B through D, E, J and L through H, F and K through I. All 12 points are reached. <b>The answer is G.</b>']],
+['The cubes','Mathias glued 27 identical small cubes together to make a bigger cube, sitting on a table. He picks one spot to look at it from. <b>Without moving, how many different small cubes can he see, at most?</b>','Tap a face to turn it on or off. With numbers on, the same cube keeps the same number.','You can see at most 3 faces at once. But a corner cube shows up on several faces!','Sometimes it is easier to count what you cannot see, then subtract.',[
+'Looking at just one face, you see 3 × 3 = <b>9 cubes</b>.',
+'Standing in front of an edge, you see 2 faces. But 3 cubes are on both faces. You add only 6 cubes: 9 + 6 = <b>15</b>.',
+'Standing in front of a corner, you see 3 faces. That is the most possible: you can never see two opposite faces at once.',
+'On this 3rd face, 5 cubes already have a number. You add 4 cubes: 15 + 4 = <b>19</b>.',
+'Another way: if you remove everything you see, a hidden cube of 2 × 2 × 2 = 8 is left. And 27 − 8 = <b>19</b>. Same answer!'],'small cubes'],
+['The lizard','A lizard walks along the edges of a wire cube. It starts at A and ends at D. The numbers show how many insects are trapped at each corner. <b>If it never visits the same corner twice, how many insects can it eat, at most?</b>','Tap neighbouring corners to move.','There are 21 insects in all. Can it really visit every corner?','Colouring with two colours can prove that something is impossible.',[
+'In total there are 6 + 4 + 3 + 5 + 2 + 1 = <b>21 insects</b>. Can the lizard eat them all?',
+'Colour the corners with two colours. Each edge joins a blue and a pink. So at every step, the lizard <b>changes colour</b>.',
+'It starts on blue (A) and ends on blue (D). Its path is blue, pink, blue, pink… blue. So there is always <b>one fewer pink</b> than blue.',
+'There are 4 blue and 4 pink corners. So it must skip at least one pink: 4, 3, 2 or 1. Skip the smallest: <b>1</b>.',
+'21 − 1 = 20. We must check that such a path exists: A, 2, 6, 4, 5, 3, D. <b>It works: 20 insects.</b>'],'insects'],
+['Fair shares','Mathieu wants to split his rectangular field into two parts with the same area. A fence already runs from M to N. He will put a second fence from N to one of the points A to G. <b>Which point should he join to N?</b>','Tap a point from A to G to move the fence.','Count the squares in the field. How many should each part have?','Try an easy point, look at the error, then fix exactly that error.',[
+'The field has 6 × 4 = <b>24 squares</b>. Each part must have <b>12</b>.',
+'First try F, right below N. On the left there is a 1 × 4 rectangle = <b>4 squares</b>…',
+'…and a shape that is 4 wide. It is 4 tall on the left and 3 tall on the right, so 3.5 on average. Area: 4 × 3.5 = <b>14</b>. Total: 4 + 14 = 18.',
+'18 is 6 too many. We must remove a triangle of <b>6 squares</b>, with height 3. Area of a triangle: base × height ÷ 2.',
+'base × 3 ÷ 2 = 6, so the base is <b>4</b>. From F, go back 4: E, D, C, <b>B</b>.',
+'Check: 18 − 6 = 12 squares on the left, and 24 − 12 = 12 on the right. <b>The answer is B.</b>']],
+['The multiple of the year','There are five cards: 7, 7, 7, 7 and 4. <b>Move these five cards to make a multiple of 2021.</b>','Tap two cards to swap them. Slide to see the multiples of 2021.','The last digit is 7 or 4. What must be the last digit of the number that multiplies 2021?','The last digit of a multiplication is often a big clue.',[
+'There are only <b>5 possible numbers</b>: the 4 can go in five places. 47,777, 74,777, 77,477, 77,747 and 77,774.',
+'We could divide them all by 2021. But there is a faster way! 2021 ends in 1. So 2021 × k ends in <b>the same digit as k</b>.',
+'Our number ends in 7 or 4. So k also ends in <b>7 or 4</b>.',
+'Our number is between 47,777 and 77,774. So k is between 24 and 38. That leaves <b>24, 27, 34 and 37</b> to try.',
+'2021 × 24 = 48,504. No. 2021 × 27 = 54,567. No. 2021 × 34 = 68,714. No.',
+'2021 × 37 = <b>74,777</b>. Yes! Four 7s and one 4.']],
+['The ski lift','The chairs of this ski lift are evenly spaced on a closed loop. They are numbered in order, from 1 to the last one, which is followed by number 1. When chair 28 is at the bottom, chair 8, going up, passes chair 17, going down. <b>How many chairs are there?</b>','Slide until 8 and 17 are at the same height.','When two chairs pass each other, they are at the same height. How many steps are there from 17 to the bottom?','When two things pass each other on a loop, look for symmetry.',[
+'Chair 28 is at the very bottom. Chairs 8 and 17 pass each other, so they are at the <b>same height</b>.',
+'The loop is symmetrical. So there are <b>as many steps</b> from the bottom to 17 as from the bottom to 8.',
+'On the right side, from 17 to 28: 28 − 17 = <b>11 steps</b>.',
+'On the left side, start at 28 and also take 11 steps to reach 8. The last 8 steps are chairs 1, 2, 3… 8. That leaves 11 − 8 = <b>3 steps</b> before them: 29, 30, 31.',
+'So the last chair is <b>31</b>. There are <b>31 chairs</b>.'],'chairs'],
+['The digits of the year','The year 2021 is written using only the digits 0, 1 and 2, and one of them is repeated. <b>How many years, from 1000 to 2021 inclusive, use only these three digits, with one of them repeated?</b>','Tap the digits to change them. Find all the hidden years.','Split them into two families: years that start with 1 and years that start with 2.','Make families that do not overlap, count each one, then add.',[
+'We need a 0, a 1 and a 2, plus a 4th digit that repeats one of the three. Sort the years into <b>families</b>.',
+'It starts with 1, and <b>1 is repeated</b>. We place 0, 1, 2 in any order: 3 × 2 × 1 = <b>6 years</b>.',
+'It starts with 1, and <b>0 is repeated</b>. We have 0, 0, 2 left. The 2 has 3 possible places: <b>3 years</b>.',
+'It starts with 1, and <b>2 is repeated</b>. We have 2, 2, 0 left. The 0 has 3 places: <b>3 years</b>.',
+'It starts with 2. We stop at 2021, so it is 20_ _ and we still need a 1: 2001, 2010, 2011, 2012, 2021. <b>5 years</b>.',
+'Add them up: 6 + 3 + 3 + 5 = <b>17 years</b>.'],'years'],
+['Valérie’s horses','Valérie builds rectangular pens with a perimeter of 30 metres. The dimensions are whole numbers. The width is at least 2 metres, and it is less than or equal to the length. She builds every possible pen, one for each horse. <b>How many horses does she have?</b>','Slide to change the width. The perimeter stays 30 m.','The perimeter has 2 widths and 2 lengths. What do one width and one length add up to?','Cut the perimeter in half: width + length = half of the way around.',[
+'The perimeter is 2 widths and 2 lengths. Half of the way around is one width + one length = 30 ÷ 2 = <b>15</b>.',
+'The width starts at <b>2</b>. Then the length is 15 − 2 = 13.',
+'Increase the width up to <b>7</b>: 7 by 8. The width is still smaller than the length.',
+'With 8, we would get 8 by 7. That is <b>the same pen</b> as 7 by 8, just turned. So we stop at 7.',
+'Possible widths: 2, 3, 4, 5, 6, 7. That makes <b>6 pens, so 6 horses</b>.'],'horses'],
+['The uncertain run','A deck of 52 cards has four suits and 13 values, in this order: 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king, ace. <b>What is the largest number of cards you can draw without getting 5 cards with values in a row (suits do not matter)?</b> The ace comes after the king, but the 2 does not come after the ace.','J = jack, Q = queen, K = king, A = ace. Tap a value to remove it. Pink: a run of 5 or more.','If you keep a value, you may as well take all 4 of its cards. How many values must you remove?','To prove a maximum, show two things: you cannot do better, and this example works.',[
+'Suits do not matter. If we take a value, we can take <b>all 4 of its cards</b> without making the run longer.',
+'So we must remove values to break up the runs. We want to remove <b>as few as possible</b>.',
+'Look at the group 2-3-4-5-6 and the group 7-8-9-10-J. In each one, we must remove at least one value. So <b>at least 2 values</b> in all.',
+'Are 2 enough? Remove <b>the 6 and the jack</b>. That leaves 2-3-4-5, then 7-8-9-10, then Q-K-A.',
+'No run of 5! We have 13 − 2 = 11 values left, and 11 × 4 = <b>44 cards</b>.'],'cards'],
+['The rectangles','Here is a grid with 4 rows of 5 dots. <b>How many rectangles of every size and every direction can you draw by joining these dots?</b> Squares count. Two rectangles of the same size in different places count as two.','Tap 4 dots to test your own rectangle, or slide through a family.','Do not forget the tilted rectangles! Count the upright ones first.','To count upright rectangles, count the ways to choose 2 columns and 2 rows.',[
+'An <b>upright</b> rectangle is made from 2 columns and 2 rows. With 5 columns, we can choose 2 columns in 4 + 3 + 2 + 1 = <b>10 ways</b>.',
+'With 4 rows, we can choose 2 rows in 3 + 2 + 1 = <b>6 ways</b>. So 10 × 6 = <b>60 upright rectangles</b>. Watch them go by!',
+'Now the tilted ones. The small squares standing on a corner fit inside 3 × 3 dots. There are 3 × 2 = <b>6 places</b>.',
+'The tilted rectangles that are twice as long as they are wide fit inside 4 × 4 dots. There are 2 places and 2 directions: <b>4 rectangles</b>.',
+'The large tilted squares (side: 2 steps and 1 step) also fit inside 4 × 4 dots. 2 places and 2 directions: <b>4 squares</b>.',
+'Add them up: 60 + 6 + 4 + 4 = <b>74 rectangles</b>.'],'rectangles'],
+['The fractions','We write the 2020 fractions 1/2021, 2/2021, 3/2021, … up to 2020/2021. <b>How many of them can be reduced?</b>','Each square is a numerator. Turquoise: the numerator you chose.','A fraction can be reduced if the top and bottom have a common divisor. Which numbers divide 2021?','Break the number into prime factors: 2021 = 43 × 47. You will use this again in number 13!',[
+'A fraction can be reduced when the top and bottom can be divided by the <b>same number</b> (bigger than 1). A small example: 6/15 = 2/5.',
+'15 = 3 × 5. So we can reduce if the numerator is a multiple of 3 (3, 6, 9, 12) or of 5 (5, 10). That makes 4 + 2 = <b>6 fractions</b>.',
+'What about 2021? It is 4 less than 2025 = 45 × 45. Try numbers around 45: <b>43 × 47 = 2021</b>. Both of these are prime.',
+'Multiples of 43 before 2021: 43 × 1 up to 43 × 46. There are <b>46</b> (in gold).',
+'Multiples of 47 before 2021: 47 × 1 up to 47 × 42. There are <b>42</b> (in pink).',
+'Are any counted twice? The first multiple of both is 2021 itself, which is not in the list. So 46 + 42 = <b>88</b>.'],'fractions'],
+['Scrooge’s coins','Scrooge McDuck has 2021 gold coins. He puts them in piles whose numbers of coins are consecutive. <b>If he has more than two piles, how many coins are in the tallest pile?</b> (Careful: there may be more than one solution.)','Try to get exactly 2021 coins.','Imagine an upside-down copy of the staircase placed on top of the first one. You get a rectangle.','A staircase + its upside-down copy = a rectangle. That is the trick for adding consecutive numbers.',[
+'The piles make a <b>staircase</b>. Example: 2 + 3 + 4 + 5 + 6 = 20.',
+'Place an upside-down copy on top. We get a <b>rectangle</b>: 5 piles of 8. (8 = the smallest + the largest.) 5 × 8 = 40, which is double 20.',
+'For 2021 coins, the rectangle has 2 × 2021 = <b>4042</b> coins. So: number of piles × (smallest + largest) = 4042.',
+'4042 = 2 × 43 × 47. We can write it as 1 × 4042, 2 × 2021, <b>43 × 94</b> or <b>47 × 86</b>. The number of piles is always the smaller of the two. We want more than 2 piles: so 43 or 47.',
+'With <b>43 piles</b>: smallest + largest = 94, and largest − smallest = 42. So largest = (94 + 42) ÷ 2 = <b>68</b>. The piles go from 26 to 68.',
+'With <b>47 piles</b>: smallest + largest = 86, and largest − smallest = 46. So largest = (86 + 46) ÷ 2 = <b>66</b>. The piles go from 20 to 66.',
+'So there are <b>2 solutions: 66 and 68</b>.'],'','Example: 10 and 20'],
+['Bruno’s field','Bruno’s field is a right triangle. The height h, drawn from the right angle, splits the longest side into two segments of lengths a and c. We know that a = b + c. <b>If c = 10 m, what is the length a?</b> (Round to the nearest metre.)','Slide until a equals b + c. The figure always keeps its right angle.','The small gold triangle and the whole big triangle have the same shape. One is an enlargement of the other.','Two triangles with the same shape: one is an enlargement of the other. They are called similar triangles.',[
+'The small gold triangle and the big triangle both have a right angle, and they share the angle at the bottom right. So they have <b>the same shape</b>.',
+'Small triangle: its short side is 10 and its longest side is b. Big triangle: its short side is <b>b</b> and its longest side is <b>a + 10</b>.',
+'Same shape means: we multiply by <b>the same number</b> to go from the short side to the longest side. Call it k. Then b = 10 × k, and a + 10 = b × k.',
+'We also know that a = b + 10, so a + 10 = <b>b + 20</b>. So b × k must equal b + 20.',
+'Try k = 1.5: b = 15. b × k = 22.5, but b + 20 = 35. Too small. Try k = 2: b = 20. b × k = 40 and b + 20 = 40. <b>Equal!</b>',
+'If k is bigger than 2, b × k becomes too big. So there is only one solution: b = 20 and a = 20 + 10 = <b>30 m</b>.'],'metres'],
+['Rebuild the rectangle','A puzzle is made of nine squares with sides 18, 15, 14, 10, 9, 8, 7, 4 and 1. Together they form a rectangle. Five squares touch the square of side 10. <b>What are the side lengths of these five squares?</b> (From smallest to largest.)','Drag the squares into the frame. The frame is 33 by 32: that is a clue! Drag a square back down to remove it.','18 + 15 = 33 and 18 + 14 = 32. Put the square of side 18 in a corner.','The area gives the possible dimensions. Then look for sums that fit exactly.',[
+'Find the total area: 324 + 225 + 196 + 100 + 81 + 64 + 49 + 16 + 1 = <b>1056</b>. That is the area of the rectangle.',
+'The square of side 18 must fit, so each side is at least 18. That leaves 22 × 48, 24 × 44 or <b>32 × 33</b>. And look: 18 + 15 = 33 and 18 + 14 = 32!',
+'Place <b>18</b> in a corner, <b>15</b> beside it and <b>14</b> below it.',
+'Under the 15, we must fill a width of 15: 7 + 8 = 15. Place <b>7 and 8</b>.',
+'Between the 14 and the 7, under the 18, there is a width of 18 − 14 = <b>4</b> left. The square of side 4 goes there.',
+'At the bottom, there is a width of 33 − 14 = 19 left: 10 + 9 = 19. The <b>10</b> goes under the 4 and the 7. The <b>9</b> goes under the 8. The <b>1</b> plugs the last hole.',
+'See which squares touch the 10: the 14 on the left, the 4 and the 7 on top, the 1 and the 9 on the right. <b>Answer: 1, 4, 7, 9, 14.</b>'],'','5 numbers'],
+['The sum of the year','We find the integer part of each product n × 47/43, for n from 1 to 43, then add all these integer parts. <b>What is the result?</b> The integer part is the largest whole number less than or equal to the number. Example: the integer part of 5.46 is 5.','Slide n and watch when the bonus goes up.','47/43 = 1 + 4/43. So n × 47/43 is n plus a small bonus.','Split a hard calculation into an easy part and a small bonus.',[
+'47/43 is 43/43 + 4/43 = <b>1 + 4/43</b>. So n × 47/43 = n + 4n/43. We keep n, plus a small <b>bonus</b>: the integer part of 4n/43.',
+'As long as 4n is less than 43, the bonus is 0. That is the case for n = 1 to 10 (4 × 10 = 40).',
+'From 11 to 21: 4n goes from 44 to 84, so the bonus is <b>1</b>. There are 11 numbers: 11 × 1 = <b>11</b>.',
+'From 22 to 32: 4n goes from 88 to 128, so the bonus is <b>2</b>. 11 numbers: 11 × 2 = <b>22</b>.',
+'From 33 to 42: bonus <b>3</b>. 10 numbers: 10 × 3 = <b>30</b>. And for n = 43, bonus <b>4</b>. Total of the bonuses: 11 + 22 + 30 + 4 = <b>67</b>.',
+'Blue part: 1 + 2 + … + 43 = 43 × 44 ÷ 2 = <b>946</b>. (It is the staircase trick!) Total: 946 + 67 = <b>1013</b>.']],
+['Five points and their planes','We choose five points in space. No three points are ever in a line, and no four points are ever in the same plane. We take every plane that passes through three of these points, then every line where two of these planes cross. <b>How many lines do we get, at most?</b>','Choose two planes. The gold line is where they cross. A triangle shows only a piece of the plane: the real plane goes on forever.','Two different planes always share 1 or 2 of the points A, B, C, D, E. Count these two cases separately.','Split into cases: how many points in common? Then count each case.',[
+'Imagine two sheets of paper crossing each other: they meet along a <b>line</b>. Here, each sheet passes through 3 of the 5 points.',
+'<b>Case 1: the two planes share 2 points.</b> Their line passes through those two points, like ABC and ABD, which cross along the line AB.',
+'How many lines join 2 of the 5 points? 4 + 3 + 2 + 1 = <b>10 lines</b>.',
+'<b>Case 2: the two planes share only 1 point</b>, like ABC and ADE. They cross along a new line that passes through A.',
+'For point A, split the 4 other points into two pairs: BC and DE, BD and CE, BE and CD. That makes <b>3 lines</b>. With 5 points: 5 × 3 = <b>15 lines</b>.',
+'Total: 10 + 15 = <b>25 lines</b>.'],'lines'],
+['The cedars of the arboretum','Three cedars stand at the corners of a right triangle. The two sides of the right angle are 51 metres each. Frédéric is less than 30 metres from the nearest cedar (but not on it). His three distances to the cedars are whole numbers of metres. <b>What is the sum of these three distances?</b> (Careful: there may be more than one solution.)','Drag Frédéric (F). He snaps to the right spots when you pass very close. Turquoise: a whole-number distance.','Think of right triangles with whole-number sides: 3-4-5, 5-12-13, 8-15-17, and their enlargements.','Remember the triangles 3-4-5, 5-12-13 and 8-15-17. They come back everywhere!',[
+'A tool: in a right triangle, <b>side² + side² = longest side²</b>. This is the Pythagorean theorem. Example: 3² + 4² = 9 + 16 = 25 = 5².',
+'Whole-number distances often come from well-known triangles: <b>3-4-5</b>, <b>5-12-13</b>, <b>8-15-17</b>, which we can enlarge.',
+'<b>Solution 1.</b> 51 = 3 × 17. Enlarge 3-4-5 by 17: 51-68-85. Frédéric is on the line A-B, 17 m past B. Distances: 68, 17, 85. Sum: <b>170</b>.',
+'<b>Solution 2.</b> Frédéric is 16 m to the right of A and 12 m lower. 12-16-<b>20</b>, then 12-35-<b>37</b>, then 16-63-<b>65</b>. Three triangles with whole-number sides! Sum: 20 + 37 + 65 = <b>122</b>.',
+'<b>Solution 3.</b> Frédéric is a little outside the triangle, about 45.9 m to the right and 24.5 m up. Distances: 52, 25, 53. Sum: <b>130</b>.',
+'How can we be sure there are no others? A <b>computer</b> tried every possible set of whole-number distances. It finds these 3 solutions and their mirror images, which have the same sums.'],'','Example: 10, 20 and 30']];
+const EANS=['12435 / 23514 / 45123 / 51342 / 34251 (row by row)','G','19 small cubes','20 insects','B','74,777','31 chairs','17 years','6 horses (1 solution)','44 cards (1 solution)','74 rectangles (1 solution)','88 fractions (1 solution)','66 or 68 (2 solutions)','30 m (1 solution)','1, 4, 7, 9, 14 (1 solution)','1013','25 lines (1 solution)','122, 130 or 170 (3 solutions)'];
+// textes fixes de la page
+const FIX={
+'18 problèmes, 18 cases sur le cube. Touche une case pour choisir un problème. Quand tu le résous, la case se colore.':'18 problems, 18 squares on the cube. Tap a square to choose a problem. When you solve it, the square lights up.',
+'Quart de finale':'Quarter-final','expliqué':'explained','Regarder toutes les explications':'Watch all the explanations',
+'Les problèmes deviennent de plus en plus difficiles. Le 17 et le 18 sont faits pour les adultes : c’est normal de regarder les étapes!':'The problems get harder and harder. Numbers 17 and 18 were made for adults, so it is normal to look at the steps!',
+'Boîte à outils':'Toolbox','Commence par le plus serré':'Start where it is tightest','Cherche l’endroit où il ne reste qu’un ou deux choix.':'Look for the place with only one or two choices left.',
+'Range par familles':'Sort into families','Pour tout compter sans rien oublier, fais des groupes, puis additionne.':'To count everything without missing any, make groups, then add.',
+'Attention aux doublons':'Watch for doubles','Une chose qui est dans deux groupes ne compte qu’une fois.':'Something that is in two groups counts only once.',
+'Essaie en petit':'Try it small','Remplace 2021 par 15 pour comprendre l’idée, puis reviens au vrai nombre.':'Replace 2021 with 15 to get the idea, then go back to the real number.',
+'Vérifie à la fin':'Check at the end','Remets ta réponse dans l’histoire. Est-ce que tout marche?':'Put your answer back into the story. Does everything work?',
+'Toutes les réponses':'All the answers','Montrer les réponses (essaie d’abord!)':'Show the answers (try first!)','Problème':'Problem','Réponse':'Answer',
+'Mes progrès':'My progress','Tes progrès sont gardés dans ce navigateur. Pour changer d’appareil, copie ton code et colle-le sur l’autre appareil.':'Your progress is saved in this browser. To switch devices, copy your code and paste it on the other device.',
+'Copier mon code':'Copy my code','Utiliser ce code':'Use this code','Tout effacer':'Erase everything','Mon code':'My code',
+'Remettre à zéro':'Reset','Essaie d’abord':'Try it first','Vérifier mon carré':'Check my square','Vérifier':'Check','Un indice':'A hint','Étape par étape':'Step by step','Tout montrer':'Show all','Revenir à mon essai':'Back to my try','L’idée à retenir':'The big idea','Demander de l’aide':'Ask for help','Copier ce message':'Copy this message',
+'Échauffement':'Warm-up','Moyen':'Medium','Corsé':'Tough','Expert':'Expert'};
+// textes qui changent : figures, compteurs, messages (du plus précis au plus général)
+const RX=[
+[/^Je travaille sur le problème (\d+), « (.*?) »\. /,(m,n)=>`I am working on problem ${n}, "${EN[n-1][0]}". `],[/J’ai essayé (\d+) fois\./,'Tries so far: $1.'],[/J’ai regardé (\d+) étapes? sur (\d+)\./,'I looked at $1 of $2 steps.'],[/Sur ma figure, je vois :/,'My figure shows:'],[/Peux-tu m’expliquer la suite sans me donner la réponse\?/,'Can you explain what comes next without giving me the answer?'],
+[/Bravo, c’est la bonne réponse!/,'Well done, that is the right answer!'],[/Tout seul, sans indice!/,'All on your own, no hint!'],[/^Déjà résolu/,'Already solved'],[/^Indice : /,'Hint: '],
+[/Pas encore\. Tu peux demander un indice ou regarder la première étape\./,'Not yet. You can ask for a hint or look at the first step.'],[/Pas encore\. Essaie avec la figure!/,'Not yet. Try it with the figure!'],[/Il reste des cases vides\. Continue!/,'Some squares are still empty. Keep going!'],[/Il y a un nombre en double\. Cherche les nombres roses\./,'A number appears twice. Look for the pink numbers.'],[/Écris ta réponse, puis touche Vérifier\./,'Write your answer, then tap Check.'],[/Oui, (\d) sur 5 pour l’instant\. Il en manque!/,'Yes, $1 out of 5 so far. Some are missing!'],[/Bien vu! (Cette réponse est bonne|Ces réponses sont bonnes), mais il y a encore une autre solution\./,'Good thinking! That is right, but there is another solution too.'],
+[/^Tu gagnes jusqu’à 3 étoiles par problème\./,'You can win up to 3 stars per problem.'],[/^(\d+) problèmes? résolus? sur 18, (\d+) étoiles? sur 54\./,'$1 of 18 problems solved, $2 of 54 stars.'],[/^Bon retour! Tu as déjà résolu (\d+) problèmes? sur 18\./,'Welcome back! You have already solved $1 of 18 problems.'],[/^Bon retour! On continue\?/,'Welcome back! Ready to continue?'],[/^Continuer où j’étais/,'Continue where I was'],[/^Commencer/,'Start'],
+[/^Lire l’explication/,'Play the explanation'],[/^Avant l’explication/,'Before the explanation'],[/^Étape (\d+) sur (\d+)/,'Step $1 of $2'],[/^Montrer la première étape/,'Show the first step'],[/^Étape suivante/,'Next step'],[/^Revoir depuis le début/,'Start over'],[/^Vitesse/,'Speed'],[/^Voix : oui/,'Voice: on'],[/^Voix : non/,'Voice: off'],[/^Mode jour/,'Light mode'],[/^Mode nuit/,'Night mode'],[/^Copié!/,'Copied!'],[/^Sélectionne le texte pour le copier/,'Select the text to copy it'],[/^Ce code ne marche pas\. Vérifie que tu l’as copié en entier\./,'This code does not work. Check that you copied all of it.'],[/^Toucher encore pour tout effacer/,'Tap again to erase everything'],[/^Ta réponse/,'Your answer'],[/^Tout effacer/,'Erase everything'],[/^Étape de l’explication/,'Explanation step'],
+[/Case ligne (\d) colonne (\d) vide/g,'Row $1 column $2 empty'],[/Case ligne (\d) colonne (\d)/g,'Row $1 column $2'],[/(\d+) cases sur 25/,'$1 of 25 squares filled'],[/>Effacer</,'>Erase<'],
+[/Placer Basile sur/g,'Put Basile on'],[/Basile est en (\w)/,'Basile is at $1'],[/(\d+) sommets sur 12 à 2 fils ou moins/,'$1 of 12 points within 2 threads'],
+[/(\d) cubes cachés/,'$1 hidden cubes'],[/(\d) faces? visibles?/,(m,n)=>`${n} visible face${n==='1'?'':'s'}`],[/(\d+) carrés</,'$1 squares<'],[/(\d+) cubes différents/,'$1 different cubes'],[/Numéroter les cubes/,'Number the cubes'],[/Voir les cubes cachés/,'See the hidden cubes'],
+[/Sommet (\w)/g,'Corner $1'],[/(\d+) insectes/,'$1 insects'],[/Arrivé, c’est le maximum!/,'You made it, and that is the maximum!'],[/Arrivé! Peux-tu faire mieux\?/,'You made it! Can you do better?'],[/>Reculer</,'>Go back<'],[/>Deux couleurs</,'>Two colours<'],
+[/Partie bleue : (\S+) carreaux/,'Blue part: $1 squares'],[/Partie rose : (\S+) carreaux/,'Pink part: $1 squares'],[/Relier N à/g,'Join N to'],
+[/C’est un multiple!/,'It is a multiple!'],[/Pas un multiple/,'Not a multiple'],[/Je multiplie par/g,'I multiply by'],[/Carte (\d)/g,'Card $1'],
+[/monte à gauche/,'going up on the left'],[/descend à droite/,'going down on the right'],[/(\d+) sièges</,'$1 chairs<'],[/De 17 à 28 : 11 pas/,'From 17 to 28: 11 steps'],[/De 28 à 8 : (\d+) pas/,'From 28 to 8: $1 steps'],[/8 et 17 à la même hauteur!/,'8 and 17 are at the same height!'],[/Nombre de sièges :/g,'Number of chairs:'],
+[/Changer le chiffre/g,'Change the digit'],[/ ne convient pas/,' does not work'],[/ convient</,' works<'],[/ est après 2021/,' is after 2021'],[/(\d+) trouvées par toi/,'$1 found by you'],[/Ajouter cette année/,'Add this year'],
+[/>(\d+) m sur (\d+) m</,'>$1 m by $2 m<'],[/(\d) enclos</,(m,n)=>`${n} pen${n==='1'?'':'s'}<`],[/Périmètre :/,'Perimeter:'],[/Cet enclos works</,'This pen works<'],[/Trop étroit/,'Too narrow'],[/Largeur plus grande que la longueur/,'Width is greater than the length'],[/Largeur :/g,'Width:'],[/Voir la liste/,'See the list'],
+[/(\d+) cartes tirées/,'$1 cards drawn'],[/Plus longue suite :/,'Longest run:'],[/Tout remettre/,'Put them all back'],[/"Enlever /g,'"Remove '],[/"Remettre /g,'"Put back '],
+[/(\d) points? sur 4/,'$1 of 4 dots'],[/C’est un rectangle!/,'It is a rectangle!'],[/Pas un rectangle/,'Not a rectangle'],[/Rectangle (\d+) sur (\d+) dans cette famille/,'Rectangle $1 of $2 in this family'],[/>Droits</,'>Upright<'],[/Penchés, petits carrés/,'Tilted, small squares'],[/Penchés, 1 sur 2/,'Tilted, 1 by 2'],[/Grands carrés penchés/,'Large tilted squares'],[/Faire défiler/g,'Slide through'],[/"Point (\d+)/g,'"Dot $1'],
+[/On divise haut et bas par (\d+)/,'Divide top and bottom by $1'],[/On ne peut pas la réduire/,'It cannot be reduced'],[/Numérateur :/g,'Numerator:'],[/Mini : 15/,'Small: 15'],[/Vrai : 2021/,'Real: 2021'],
+[/De (\d+) à (\d+)</,'From $1 to $2<'],[/Total : (\S+) pièces/,'Total: $1 coins'],[/Pile la plus haute :/,'Tallest pile:'],[/>Rectangle : /,'>Rectangle: '],[/Nombre de piles :/g,'Number of piles:'],[/Plus petite pile :/g,'Smallest pile:'],[/Ajouter la copie à l’envers/,'Add the upside-down copy'],
+[/Petit triangle \(doré\) et grand triangle \(bleu\)/,'Small triangle (gold) and big triangle (blue)'],[/Égal!/,'Equal!'],[/a est trop petit/,'a is too small'],[/a est trop grand/,'a is too big'],[/Longueur a :/g,'Length a:'],[/Comparer les deux triangles/,'Compare the two triangles'],
+[/Carrés placés : (\d) sur 9/,'Squares placed: $1 of 9'],[/Il y a un chevauchement/,'Some squares overlap'],[/Rectangle réussi!/,'Rectangle complete!'],[/Touchent le 10 : /,'Touching the 10: '],[/aucun</,'none<'],[/Qui touche le 10\?/,'Who touches the 10?'],[/Vider le cadre/,'Empty the frame'],
+[/Bleu : n/,'Blue: n'],[/Doré : le bonus/,'Gold: the bonus'],[/Partie entière :/,'Integer part:'],[/Somme de 1 à (\d+) :/,'Sum from 1 to $1:'],
+[/10 droites qui passent par 2 points/,'10 lines that pass through 2 points'],[/3 droites pour le point A/,'3 lines for point A'],[/Choisis deux plans différents/,'Choose two different planes'],[/Plans (\w+) et (\w+)/,'Planes $1 and $2'],[/2 points en commun : droite (\w+)/,'2 points in common: line $1'],[/1 point en commun : droite spéciale par (\w)/,'1 point in common: special line through $1'],[/Plan bleu/,'Blue plane'],[/Plan rose/,'Pink plane'],[/>Tourner</,'>Turn<'],[/"Tourner"/,'"Turn"'],
+[/F à (\w) :/g,'F to $1:'],[/>Somme :/,'>Sum:'],[/Vers la droite :/g,'To the right:'],[/Vers le haut :/g,'Up:'],[/Voir les triangles rectangles/,'See the right triangles'],[/aria-label="Face ([abc])"/g,'aria-label="Face $1"']];
+const loc=s=>DB.lang!=='en'?s:RX.reduce((t,[a,b])=>t.replace(a,b),s);
+const figLoc=(i,s)=>DB.lang==='en'&&i===9?loc(s).replace(/>V</g,'>J<').replace(/>D</g,'>Q<').replace(/>R</g,'>K<'):loc(s);
+// ---------- moteur ----------
+const $=q=>document.querySelector(q),KEY='study:qf2020-2021',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clone=o=>JSON.parse(JSON.stringify(o));
+let DB={it:{},mode:'nuit',lang:'fr',voice:false,speed:1,last:-1};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.it)DB={...DB,...j}}catch(e){}
+{const w=new URLSearchParams(location.search).get('lang');if(w==='fr'||w==='en')DB.lang=w}   // opened from the paper: same language
+let sT;const save=()=>{clearTimeout(sT);sT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}},150)};
+const rec=i=>DB.it[i]||(DB.it[i]={stars:0,tries:0,seen:0,hint:0});
+const S=[],TW=[],STEP=ITEMS.map(()=>-1),MINE=[];
+const canTalk='speechSynthesis'in window;
+const say=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<sup>e<\/sup>/g,'e');if(DB.lang==='en')return d.textContent.replace(/(\d),(?=\d{3})/g,'$1').replace(/_/g,' ').replace(/ × /g,' times ').replace(/ ÷ /g,' divided by ').replace(/ = /g,' equals ').replace(/ − /g,' minus ').replace(/²/g,' squared').replace(/ \+ /g,' plus ');
+ return d.textContent.replace(/(\d) (?=\d{3})/g,'$1').replace(/_/g,' ').replace(/ × /g,' fois ').replace(/ ÷ /g,' divisé par ').replace(/ = /g,' égale ').replace(/ [−] /g,' moins ').replace(/²/g,' au carré').replace(/ \+ /g,' plus ')};
+const solvedBefore=Object.values(DB.it).filter(r=>r.stars).length;
+
+$('#main').innerHTML=ITEMS.map((q,i)=>`<section class="band" id="p${i+1}"><h2>${i+1}. ${q.t}</h2><p class="st">${q.st}</p><div class="two">
+<div class="stage"><div class="fig"></div><div class="chips"></div><div class="ctl"></div><p class="tip">${q.tip}</p>
+<div class="play"><div class="row"><button class="go pl" type="button">Lire l’explication</button><button class="sp" type="button"></button>${canTalk?'<button class="vo" type="button"></button>':''}<button class="re" type="button">Remettre à zéro</button></div>
+<label class="sl"><span class="cap">Avant l’explication</span><input class="scr" type="range" min="0" max="${q.steps.length}" value="0" aria-label="Étape de l’explication"></label></div></div>
+<div><div class="panel"><p class="level">${q.lv}</p><p class="lab">Essaie d’abord</p>
+<div class="row">${q.pick?q.pick.map(k=>`<button type="button" class="pk" style="min-width:48px">${k}</button>`).join(''):q.self?'<button type="button" class="go ck">Vérifier mon carré</button>':`<input type="text" id="a${i}" class="in" inputmode="${q.nums.length>1?'text':'numeric'}" autocomplete="off" aria-label="Ta réponse" placeholder="${q.ph||'Ta réponse'}">${q.unit?`<b class="un"></b>`:''}<button type="button" class="go ck">Vérifier</button>`}<button type="button" class="hi">Un indice</button></div>
+<p class="fb" role="status"></p></div>
+<div class="panel"><p class="lab">Étape par étape</p><ol>${q.steps.map((s,k)=>`<li data-s="${k}" hidden tabindex="0">${s[0]}</li>`).join('')}</ol>
+<div class="row"><button type="button" class="nx">Montrer la première étape</button><button type="button" class="ea">Tout montrer</button><button type="button" class="mi" hidden>Revenir à mon essai</button></div></div>
+<div class="idea" hidden><p class="lab">L’idée à retenir</p><span class="idt"></span></div>
+<details class="par" lang="en"><summary>For parents, in English</summary><p>${q.en}</p></details>
+<details><summary>Demander de l’aide</summary><p class="help"></p><button type="button" class="hc">Copier ce message</button></details></div></div></section>`).join('');
+$('#ans').innerHTML=ITEMS.map((q,i)=>`<tr><td>${i+1}. ${q.t}</td><td><b>${q.ans}</b></td></tr>`).join('');
+const el=ITEMS.map((_,i)=>$('#p'+(i+1)));
+
+function keepFocus(box,fn){const a=document.activeElement,k=a&&box.contains(a)&&(a.dataset.act?`[data-act="${a.dataset.act}"]`:a.dataset.k?`[data-k="${a.dataset.k}"]`:0);fn();if(k){const n=box.querySelector(k);n&&n.focus({preventScroll:true})}}
+function render(i,skipCtl){const q=ITEMS[i],s=S[i],e=el[i];
+ keepFocus(e.querySelector('.fig'),()=>e.querySelector('.fig').innerHTML=figLoc(i,q.draw(s)));
+ e.querySelector('.chips').innerHTML=loc(q.chips(s).join(''));
+ const c=e.querySelector('.ctl');
+ if(skipCtl){const t=document.createElement('div');t.innerHTML=loc(q.ctl(s));c.querySelectorAll('input[data-k]').forEach(n=>{const m=t.querySelector(`[data-k="${n.dataset.k}"]`);if(m){n.previousElementSibling.textContent=m.previousElementSibling.textContent;if(document.activeElement!==n)n.value=m.value}})}
+ else keepFocus(c,()=>c.innerHTML=loc(q.ctl(s)))}
+function stateAt(i,k){const s=clone(ITEMS[i].def);for(let j=0;j<=k;j++)Object.assign(s,clone(ITEMS[i].steps[j][1]));return s}
+// nombres animés entre deux étapes, par problème
+const ANIM={4:['p'],5:['k'],6:['N'],8:['w'],10:['i'],12:['k','f'],13:['a'],15:['n'],16:['rot'],17:['x','y']};
+function tween(i,to){cancelAnimationFrame(TW[i]);const q=ITEMS[i],a={...S[i]};if(i===10&&a.f!==to.f)a.i=0;
+ const nk=(ANIM[i]||[]).filter(k=>a[k]!==to[k]);if(calm||!nk.length){S[i]=to;return render(i)}
+ const big=Math.max(...nk.map(k=>Math.abs(to[k]-a[k]))),D=i===10||i===15?Math.min(5000,900+big*70):900,t0=performance.now();
+ S[i]={...to,...Object.fromEntries(nk.map(k=>[k,a[k]]))};render(i);
+ const go=t=>{const u=Math.min(1,(t-t0)/D);if(u>=1){S[i]=to;return render(i)}const z=i===10?u:u<.5?2*u*u:1-2*(1-u)**2,s={...to};for(const k of nk){const v=a[k]+(to[k]-a[k])*Math.max(0,z);s[k]=(q.flt||[]).includes(k)?v:Math.round(v)}S[i]=s;render(i,true);TW[i]=requestAnimationFrame(go)};TW[i]=requestAnimationFrame(go)}
+function labels(i){const e=el[i],k=STEP[i],n=ITEMS[i].steps.length;e.querySelector('.cap').textContent=loc(k<0?'Avant l’explication':`Étape ${k+1} sur ${n}`);
+ e.querySelector('.nx').textContent=loc(k<0?'Montrer la première étape':k>=n-1?'Revoir depuis le début':'Étape suivante');e.querySelector('.pl').textContent=PL&&PL.i===i?'Pause':loc('Lire l’explication')}
+function show(i,k,o={}){const q=ITEMS[i],e=el[i],r=rec(i);if(STEP[i]<0&&k>=0)MINE[i]=clone(S[i]);STEP[i]=k;r.seen=Math.max(r.seen,k+1);
+ e.querySelectorAll('ol li').forEach((l,j)=>{l.hidden=j>k&&!(o.all||l.dataset.o);if(o.all)l.dataset.o=1;l.classList.toggle('cur',j===k)});
+ if(k>=0)e.querySelector('.idea').hidden=false;e.querySelector('.scr').value=k+1;labels(i);e.querySelector('.mi').hidden=!MINE[i];
+ tween(i,k<0?clone(q.def):stateAt(i,k));save()}
+// lecture automatique
+let PL=null;
+function stop(){if(!PL)return;const pi=PL.i;clearTimeout(PL.t);if(canTalk)speechSynthesis.cancel();PL=null;labels(pi)}
+function play(i,all,from){stop();const q=ITEMS[i],n=q.steps.length;let k=from??(STEP[i]>=n-1?0:STEP[i]+1);PL={i,all};const me=PL;el[i].querySelector('.pl').textContent='Pause';
+ const next=()=>{if(PL!==me)return;if(k>=n){stop();if(all&&i+1<ITEMS.length){el[i+1].scrollIntoView({behavior:calm?'auto':'smooth'});setTimeout(()=>{if(!PL)play(i+1,true,0)},900)}return}
+  show(i,k);const txt=say(DB.lang==='en'?EN[i][5][k]:q.steps[k][0]);k++;const D=Math.max(3400,txt.length*72+900)/DB.speed;let done=false;const go=d=>{if(done||PL!==me)return;done=true;clearTimeout(me.t);me.t=setTimeout(next,d)};
+  if(canTalk&&DB.voice){const u=new SpeechSynthesisUtterance(txt);u.lang=DB.lang==='en'?'en-CA':'fr-CA';u.rate=DB.speed;const v=speechSynthesis.getVoices();u.voice=v.find(x=>x.lang.replace('_','-').toLowerCase()===u.lang.toLowerCase())||v.find(x=>x.lang.toLowerCase().startsWith(DB.lang))||null;const t0=performance.now();u.onend=()=>go(Math.max(600,3000-(performance.now()-t0)));speechSynthesis.cancel();speechSynthesis.speak(u);me.t=setTimeout(()=>go(0),D*2.2)}else me.t=setTimeout(()=>go(0),D)};next()}
+function prefs(){document.querySelectorAll('.sp').forEach(b=>b.textContent=loc('Vitesse '+fr(DB.speed,2)+'×'));document.querySelectorAll('.vo').forEach(b=>{b.textContent=loc(DB.voice?'Voix : oui':'Voix : non');b.setAttribute('aria-pressed',DB.voice)});document.documentElement.dataset.mode=DB.mode;$('#mode').textContent=loc(DB.mode==='nuit'?'Mode jour':'Mode nuit')}
+// cube des progrès
+function cube(){const u=66,p=(x,y,z)=>[260+(x-y)*u*.866,214+(x+y)*u*.5-z*u],m=(q,c)=>[c[0]+(q[0]-c[0])*.86,c[1]+(q[1]-c[1])*.86];let b='';
+ const cell=(q,f,extra,t,M)=>{const c=[(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2];b+=`<g ${extra}>${P(q.map(v=>m(v,c)),f,1,`stroke="${V(f)}" stroke-width="6" stroke-linejoin="round"`)}${t?`<text transform="matrix(${M} ${c[0]} ${c[1]})" font-family="Fredoka,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="${V(f==='cell'?'ink':'on')}">${t}</text>`:''}</g>`};
+ b+=P([p(0,0,3),p(3,0,3),p(3,0,0),p(3,3,0),p(0,3,0),p(0,3,3)],'line',1,`stroke="${V('line')}" stroke-width="12" stroke-linejoin="round"`);
+ const pat=['gold','pink','teal','blue','gold','pink','teal','blue','gold'];
+ for(let i=0;i<9;i++){const x=i%3,y=i/3|0;cell([p(x,y,3),p(x+1,y,3),p(x+1,y+1,3),p(x,y+1,3)],pat[i],'')}
+ const lk=n=>`data-go="${n}" tabindex="0" role="link" style="cursor:pointer" aria-label="${DB.lang==='en'?`Problem ${n+1}: ${EN[n][0]}${rec(n).stars?', solved':''}`:`Problème ${n+1} : ${ITEMS[n].t}${rec(n).stars?', résolu':''}`}"`;
+ for(let i=0;i<9;i++){const x=i%3,z=2-(i/3|0);cell([p(x,3,z),p(x+1,3,z),p(x+1,3,z+1),p(x,3,z+1)],rec(i).stars?'teal':'cell',lk(i),i+1,'.866 .5 0 1')}
+ for(let i=0;i<9;i++){const y=2-i%3,z=2-(i/3|0),n=i+9;cell([p(3,y,z),p(3,y+1,z),p(3,y+1,z+1),p(3,y,z+1)],rec(n).stars?'pink':'cell',lk(n),n+1,'.866 -.5 0 1')}
+ $('#cube').innerHTML=`<svg viewBox="70 4 380 424" role="group" aria-label="${DB.lang==='en'?'Cube of the 18 problems':'Cube des 18 problèmes'}">${b}</svg>`;
+ const n=ITEMS.filter((_,i)=>rec(i).stars).length,st=ITEMS.reduce((t,_,i)=>t+rec(i).stars,0);$('#score').textContent=loc(n?`${n} problème${n>1?'s':''} résolu${n>1?'s':''} sur 18, ${st} étoile${st>1?'s':''} sur 54.`:'Tu gagnes jusqu’à 3 étoiles par problème.')}
+function party(){if(calm)return;for(let i=0;i<36;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${V(['gold','pink','teal','blue'][i%4])};animation-delay:${Math.random()*.4}s`;document.body.append(c);setTimeout(()=>c.remove(),2600)}}
+const fbText=(i,t)=>DB.lang==='en'&&t.startsWith('Indice : ')?'Hint: '+EN[i][3]:loc(t);
+function fb(i,t,c){const f=el[i].querySelector('.fb');f.dataset.fr=t;f.textContent=fbText(i,t);f.className='fb '+(c||'')}
+function win(i){el[i].querySelector('.idea').hidden=false;const r=rec(i),had=r.stars,n=r.seen?1:r.hint?2:3;r.stars=Math.max(had,n);fb(i,`Bravo, c’est la bonne réponse! ${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}${n===3?' Tout seul, sans indice!':''}`,'y');if(!had)party();cube();save()}
+function miss(i,t){rec(i).tries++;fb(i,t||(rec(i).tries%3===0?'Pas encore. Tu peux demander un indice ou regarder la première étape.':'Pas encore. Essaie avec la figure!'),'n');save()}
+function check(i,v){const q=ITEMS[i];if(q.self)return q.self(S[i])?win(i):miss(i,S[i].g.includes('.')?'Il reste des cases vides. Continue!':'Il y a un nombre en double. Cherche les nombres roses.');
+ if(q.pick)return q.ok.includes(v)?win(i):miss(i);
+ let t=v.trim();if(q.nums.length===1)t=t.replace(/[\s.,](?=\d{3}(\D|$))/g,'');const a=[...new Set((t.match(q.nums.length>1?/\d+/g:/\d+([.,]\d+)?/g)||[]).map(x=>+x.replace(',','.')))].sort((x,y)=>x-y),g=q.nums;
+ if(!a.length)return fb(i,'Écris ta réponse, puis touche Vérifier.','n');
+ if(a.join()===g.join())return win(i);
+ const good=a.filter(x=>g.includes(x)).length;if(g.length>1&&good&&good===a.length)return miss(i,i===14?`Oui, ${good} sur 5 pour l’instant. Il en manque!`:`Bien vu! ${good===1?'Cette réponse est bonne':'Ces réponses sont bonnes'}, mais il y a encore une autre solution.`);miss(i)}
+function help(i){const r=rec(i),c=[...el[i].querySelectorAll('.chips span')].map(x=>x.textContent).filter(Boolean).join('; ');return loc(`Je travaille sur le problème ${i+1}, « ${ITEMS[i].t} ». ${r.tries?`J’ai essayé ${r.tries} fois. `:''}${r.seen?`J’ai regardé ${r.seen} étape${r.seen>1?'s':''} sur ${ITEMS[i].steps.length}. `:''}Sur ma figure, je vois : ${c}. Peux-tu m’expliquer la suite sans me donner la réponse?`)}
+async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=loc('Copié!')}catch(e){b.textContent=loc('Sélectionne le texte pour le copier')}setTimeout(()=>b.textContent=o,1800)}
+
+function setUser(i,p){if(!p)return;if(PL)stop();cancelAnimationFrame(TW[i]);S[i]={...S[i],...p};rec(i).s=S[i];save()}
+ITEMS.forEach((q,i)=>{const e=el[i],r=rec(i);S[i]={...clone(q.def),...(r.s||{})};render(i);
+ if(r.stars||r.seen)e.querySelector('.idea').hidden=false;
+ if(r.stars)fb(i,`Déjà résolu ${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}`,'y');
+ const inp=e.querySelector('.in');if(inp){inp.value=r.v||'';inp.oninput=()=>{r.v=inp.value;save()};inp.onkeydown=v=>{if(v.key==='Enter')check(i,inp.value)}}
+ const ck=e.querySelector('.ck');if(ck)ck.onclick=()=>check(i,inp?inp.value:'');
+ e.querySelectorAll('.pk').forEach(b=>b.onclick=()=>check(i,b.textContent));
+ e.querySelector('.hi').onclick=()=>{rec(i).hint=1;fb(i,'Indice : '+q.hint,'n');save()};
+ const st=e.querySelector('.stage');
+ const doAct=t=>{if(q.act){setUser(i,q.act(S[i],t.dataset.act));render(i)}};
+ st.addEventListener('click',v=>{const t=v.target.closest('[data-act]');if(t)doAct(t)});
+ st.addEventListener('keydown',v=>{const t=v.target.closest('g[data-act],rect[data-act],circle[data-act]');if(t&&(v.key==='Enter'||v.key===' ')){v.preventDefault();doAct(t)}});
+ e.querySelector('.ctl').addEventListener('input',v=>{const k=v.target.dataset.k;if(k){setUser(i,{[k]:+v.target.value});render(i,true)}});
+ e.querySelector('.pl').onclick=()=>PL&&PL.i===i?stop():play(i);
+ e.querySelector('.scr').oninput=v=>{const k=+v.target.value-1;stop();show(i,k)};
+ e.querySelector('.re').onclick=()=>{stop();cancelAnimationFrame(TW[i]);S[i]=clone(q.def);rec(i).s=null;MINE[i]=null;e.querySelectorAll('ol li').forEach(l=>delete l.dataset.o);show(i,-1)};
+ e.querySelector('.nx').onclick=()=>{stop();show(i,STEP[i]>=q.steps.length-1?0:STEP[i]+1)};
+ e.querySelector('.ea').onclick=()=>{stop();show(i,q.steps.length-1,{all:1})};
+ e.querySelector('.mi').onclick=()=>{stop();const m=MINE[i];show(i,-1);cancelAnimationFrame(TW[i]);S[i]=m;MINE[i]=null;e.querySelector('.mi').hidden=true;render(i)};
+ e.querySelectorAll('ol li').forEach(l=>{const g=()=>{stop();show(i,+l.dataset.s)};l.onclick=g;l.onkeydown=v=>{if(v.key==='Enter')g()}});
+ const h=e.querySelector('.help');h.closest('details').ontoggle=()=>h.textContent=help(i);e.querySelector('.hc').onclick=v=>copy(h.textContent,v.target);
+ e.querySelector('.sp').onclick=()=>{DB.speed=DB.speed===1?1.5:DB.speed===1.5?.75:1;prefs();save()};
+ const vo=e.querySelector('.vo');if(vo)vo.onclick=()=>{DB.voice=!DB.voice;if(!DB.voice)speechSynthesis.cancel();prefs();save()};
+ e.addEventListener('pointerdown',()=>{DB.last=i;save()});
+ // glisser
+ let dr=null;const fig=e.querySelector('.fig'),pt=v=>{const g=fig.querySelector('svg'),m=g.getScreenCTM().inverse(),p=new DOMPoint(v.clientX,v.clientY).matrixTransform(m);return[p.x,p.y]};
+ fig.addEventListener('pointerdown',v=>{const g=v.target.closest('[data-drag]');if(!g)return;v.preventDefault();const k=g.dataset.drag,[x,y]=pt(v);if(k==='F')dr={k};else{const on=S[i].p[k],[a,b]=on||HOME[k],f=on?1:1/TS(+k);dr={k,dx:(x-10-a*11)*f,dy:(y-10-b*11)*f}}fig.setPointerCapture(v.pointerId)});
+ fig.addEventListener('pointermove',v=>{if(!dr)return;const[x,y]=pt(v);if(dr.k==='F'){let a=Math.max(-14,Math.min(80,(x-65)/3.9)),b=Math.max(-20,Math.min(66,(270-y)/3.9));for(const c of[...CED,...CED.map(p=>[p[1],p[0]])])if(Math.hypot(a-c[0],b-c[1])<1.3)[a,b]=c;setUser(i,{x:a,y:b});render(i,true)}
+  else{const p={...S[i].p};p[dr.k]=[Math.round((x-dr.dx-10)/11),Math.round((y-dr.dy-10)/11)];setUser(i,{p});render(i)}});
+ const end=()=>{if(dr&&dr.k!=='F'){const p={...S[i].p},q2=p[dr.k];if(q2&&(q2[1]>=31||q2[0]<-9||q2[1]<-9||q2[0]>32)){delete p[dr.k];setUser(i,{p});render(i)}}dr=null};
+ fig.addEventListener('pointerup',end);fig.addEventListener('pointercancel',end)});
+
+const goTo=i=>el[i].scrollIntoView({behavior:calm?'auto':'smooth'});
+$('#cube').onclick=v=>{const g=v.target.closest('[data-go]');if(g)goTo(+g.dataset.go)};$('#cube').onkeydown=v=>{const g=v.target.closest('[data-go]');if(g&&v.key==='Enter')goTo(+g.dataset.go)};
+$('#start').onclick=()=>goTo(DB.last>=0?DB.last:0);
+$('#all').onclick=()=>{goTo(0);play(0,true,0)};
+$('#mode').onclick=()=>{DB.mode=DB.mode==='nuit'?'jour':'nuit';prefs();save()};
+const back=DB.last>=0;const WB=`Bon retour! ${solvedBefore?`Tu as déjà résolu ${solvedBefore} problème${solvedBefore>1?'s':''} sur 18.`:'On continue?'}`;
+$('#cp').onclick=v=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(DB))));$('#code').value=c;copy(c,v.target)};
+$('#rs').onclick=()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim()))));const it={};for(let i=0;i<18;i++){const r=j.it[i];if(r)it[i]={stars:Math.min(3,Math.max(0,+r.stars||0)),tries:+r.tries||0,seen:+r.seen||0,hint:r.hint?1:0}}DB={...DB,it};localStorage.setItem(KEY,JSON.stringify(DB));location.reload()}catch(e){$('#cmsg').textContent=loc('Ce code ne marche pas. Vérifie que tu l’as copié en entier.')}};
+let rz=0;$('#rz').onclick=v=>{if(!rz){rz=1;v.target.textContent=loc('Toucher encore pour tout effacer');setTimeout(()=>{rz=0;v.target.textContent=loc('Tout effacer')},4000);return}clearTimeout(sT);DB={it:{},mode:DB.mode,voice:DB.voice,speed:DB.speed,lang:DB.lang,last:-1};try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}location.reload()};
+// changement de langue, sans perdre la page ni la figure en cours
+const NODES=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.data.trim();if(t in FIX&&!n.parentElement.closest('.fig,.chips,.ctl,script'))NODES.push([n,n.data,t])}}
+function applyLang(){const en=DB.lang==='en',D=document;D.documentElement.lang=DB.lang;NODES.forEach(([n,o,t])=>n.data=en?o.replace(t,FIX[t]):o);
+ ITEMS.forEach((q,i)=>{const e=el[i],x=EN[i],pick=(f,k)=>en&&x[k]?x[k]:f;e.querySelector('h2').textContent=`${i+1}. ${pick(q.t,0)}`;e.querySelector('.st').innerHTML=pick(q.st,1);e.querySelector('.stage .tip').textContent=pick(q.tip,2);e.querySelector('.idt').textContent=pick(q.idea,4);
+  e.querySelectorAll('ol li').forEach((l,k)=>l.innerHTML=en?x[5][k]:q.steps[k][0]);const u=e.querySelector('.un');if(u)u.textContent=pick(q.unit,6);const a=e.querySelector('.in');if(a){a.placeholder=q.ph?pick(q.ph,7):loc('Ta réponse');a.setAttribute('aria-label',loc('Ta réponse'))}e.querySelector('.scr').setAttribute('aria-label',loc('Étape de l’explication'));
+  const f=e.querySelector('.fb');if(f.dataset.fr)f.textContent=fbText(i,f.dataset.fr);e.querySelector('.par').hidden=en;labels(i);render(i);e.querySelector('.help').textContent=help(i)});
+ $('#ans').innerHTML=ITEMS.map((q,i)=>`<tr><td>${i+1}. ${en?EN[i][0]:q.t}</td><td><b>${en?EANS[i]:q.ans}</b></td></tr>`).join('');
+ $('#start').textContent=loc(back?'Continuer où j’étais':'Commencer');if(back)$('#wb').innerHTML=`<div class="wb">${loc(WB)}</div>`;
+ $('#lang').textContent=en?'Lire en français':'Translate to English';$('#lang2').textContent=en?'FR':'EN';$('#lang2').setAttribute('aria-label',en?'Lire en français':'Translate to English');
+ const set=(s,f,e2)=>{const n=$(s);n&&n.setAttribute('aria-label',en?e2:f)};set('#navw-btn','Table des matières','Table of contents');set('#navw-panel','Table des matières','Table of contents');set('#navw-top','Retour en haut','Back to top');
+ D.querySelectorAll('#navw-panel a').forEach(a=>{const h=D.getElementById(a.dataset.t);if(h)a.textContent=h.textContent.trim()});prefs();cube()}
+const flip=()=>{const y=[...document.querySelectorAll('.band')].find(s=>s.getBoundingClientRect().bottom>80),o=y.getBoundingClientRect().top;stop();DB.lang=DB.lang==='en'?'fr':'en';applyLang();save();window.scrollBy({top:y.getBoundingClientRect().top-o,behavior:'instant'})};
+$('#lang').onclick=flip;$('#lang2').onclick=flip;applyLang();addEventListener('load',applyLang);
+
+}
+</script>
+<!-- NAV-WIDGET:START (floating hamburger TOC top-left + back-to-top bottom-right) -->
+<style>
+html{scroll-behavior:smooth}
+#navw-btn,#navw-top{position:fixed;z-index:9999;width:44px;height:44px;border-radius:50%;border:1px solid var(--nav-line);background:var(--nav-bg);color:var(--nav-fg);box-shadow:var(--nav-shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font:inherit}
+#navw-btn{top:12px;left:12px}
+#navw-top{bottom:16px;right:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#navw-top.show{opacity:1;pointer-events:auto}
+#navw-btn svg,#navw-top svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#navw-panel{position:fixed;z-index:9998;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--nav-bg);color:var(--nav-fg);border-right:1px solid var(--nav-line);box-shadow:var(--nav-shadow);padding:68px 8px 24px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s;font:14px/1.5 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+#navw-panel.open{transform:none}
+#navw-panel a{display:block;padding:6px 10px;border-radius:6px;color:inherit;text-decoration:none;word-break:normal}
+#navw-panel a:hover{background:rgba(127,127,127,.15)}
+#navw-panel a.active{color:var(--nav-acc);font-weight:600;background:rgba(127,127,127,.12)}
+#navw-panel a.l1{font-weight:600}
+#navw-panel a.l3{padding-left:26px;font-size:13px;opacity:.9}
+#navw-panel a.l2{padding-left:16px}
+@media print{#navw-btn,#navw-top,#navw-panel{display:none!important}}
+</style>
+<button id="navw-btn" type="button" aria-label="Table des matières" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav id="navw-panel" aria-label="Table des matières" hidden></nav>
+<button id="navw-top" type="button" aria-label="Retour en haut"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('navw-btn'),panel=document.getElementById('navw-panel'),top=document.getElementById('navw-top');
+  var hs=[].slice.call(document.querySelectorAll('h1,h2,h3')).filter(function(h){return !h.closest('#navw-panel')&&h.textContent.trim()});
+  hs.forEach(function(h,i){
+    if(!h.id){h.id='sec-'+(i+1)}
+    var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();
+    a.className='l'+h.tagName.charAt(1);a.dataset.t=h.id;panel.appendChild(a);
+  });
+  function setOpen(o){panel.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o)panel.hidden=false}
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!panel.classList.contains('open'))});
+  panel.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('click',function(e){if(!panel.contains(e.target)&&e.target!==btn)setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var links=[].slice.call(panel.querySelectorAll('a'));
+  function onScroll(){
+    top.classList.toggle('show',window.scrollY>400);
+    var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<=120)cur=hs[i].id;else break}
+    links.forEach(function(a){a.classList.toggle('active',a.dataset.t===cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(hs.length<2){btn.style.display='none'}
+})();
+</script>
+<!-- NAV-WIDGET:END -->
+<style>.mc-back{position:fixed;left:64px;top:12px;z-index:9997;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--nav-line);background:var(--nav-bg);color:var(--nav-fg);box-shadow:var(--nav-shadow);font:700 14px/1 Nunito,system-ui,sans-serif;text-decoration:none}@media(max-width:820px){.mc-back{width:44px;padding:0;justify-content:center;font-size:22px}.mc-back span{display:none}.bar{padding-left:116px}}@media print{.mc-back{display:none}}</style>
+<a class="mc-back" href="samples#y2020.P3" aria-label="AQJM 2020-2021">‹<span>&nbsp;AQJM 2020-2021</span></a>
+</body></html>

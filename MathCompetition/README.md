@@ -51,8 +51,9 @@ Each site keeps its own login (you sign in once to each).
 - **Children** sign in at `/login` (the nav shows "🔑 Sign in"). Every star, XP point and finished task is saved to their
   profile a moment after it happens, and loads on any device. If the database is unreachable the page keeps working, shows
   "⚠", queues the changes in the browser and sends them when it can.
-- **Parents** also see a 👪 link to `/parent/`: each child's points, finished items and which questions needed 2+ hints or
-  3+ tries ("worth a look together"), by week. Parents can do the exercises too (their own progress); children can't open the parent view.
+- **Parents** also see a 👪 link to `/parent/`. Tap a child for the full report: what is worth going over together, every AQJM paper and
+  mock exam question by question (the child's answer next to the right one), topics from weakest to strongest, what was done each day, and
+  each week's pages with tries, hints and time per question. Parents can do the exercises too (their own progress); children can't open the parent view.
 - **First sign-in on a device that already has saved stars** asks whether to move them into the (empty) account. It never does so silently, because on a shared tablet they may belong to someone else.
 - **Without** `DATABASE_URL` + `SESSION_SECRET` + `psycopg` + `argon2-cffi` nothing changes: no sign-in link, progress stays in the browser.
 - The login cookie is signed, HttpOnly, 30 days. Only a display name and learning records are stored for a child.
