@@ -22,7 +22,7 @@
     const rec = (s, c) => MC.store.get(week, page, itemId(s, c));
     const pref = () => (MC.store.get(week, page, 'meta.cat') || {}).v;
     let cat = catOf(pref() || (cats.find((c) => c.id === 'P2') || cats[0]).id);     // most children start at P2; the choice is remembered
-    let timer = null, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
+    let timer = null, last = 0, saveTimer = 0, st = null, cur = null; // st = the open attempt, cur = {sample, cat}
 
     /* French is the contest language; the parent can flip the problem text to English (answers are still typed as in the contest). */
     let lang = (MC.store.get(week, page, 'meta.lang') || {}).v === 'en' ? 'en' : 'fr';
@@ -125,7 +125,15 @@
     const timeLeft = () => limit() - st.secs;
     const timeUp = () => st.mode === 'exam' && timeLeft() <= 0;
 
+    function countTime() {                            // add the time since the last count (a sleeping laptop or hidden page does not eat the clock)
+      const now = Date.now();
+      if (document.visibilityState === 'visible') st.secs += Math.min(5, (now - last) / 1000);
+      last = now;
+    }
+
     function paper() {
+      // paper() runs again on every jump (Next, Previous, answer sheet): count the part-second and stop the running clock, never add a second one
+      if (timer) { countTime(); clearInterval(timer); timer = null; }
       const { sample, cat: c } = cur, probs = probsOf(sample, c);
       const clock = h('span', { class: 'aq-clock', title: 'Time left' });
       const paintClock = () => {
@@ -158,11 +166,10 @@
       render();
 
       if (st.mode === 'exam' && !timeUp()) {
-        let last = Date.now(), n = 0;
+        let n = 0;
+        last = Date.now();
         timer = setInterval(() => {
-          const now = Date.now();
-          if (document.visibilityState === 'visible') st.secs += Math.min(5, (now - last) / 1000);   // a sleeping laptop does not eat the clock
-          last = now; paintClock();
+          countTime(); paintClock();
           if (++n % 5 === 0) persist();
           if (timeUp()) { persist(); stop(); render(); MC.toast('⏰ Time is up!'); }
         }, 1000);
