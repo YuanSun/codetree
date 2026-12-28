@@ -5,6 +5,8 @@
  *     { mode:'practice'|'exam', answers:{ "<n>":{ "<field>":"text" } }, secs:<exam seconds used>, done:1, score, total }
  *   - Practice: no clock.  Exam: a countdown (minutes from the category) that only runs while this page is open and visible,
  *     is saved every few seconds, and resumes where it stopped.
+ *   - A sample may name an "explain" page (interactive explanations, "#p7" = problem 7). It holds the answers, so it is linked only
+ *     from a submitted paper (a signed-in parent always sees the link).
  *   - No answer is ever shown while the paper is open. "Submit" sends the answers to /api/aqjm/grade, which returns the mark,
  *     the key and the worked solutions (see aqjm.py). Once submitted the paper is read-only.
  */
@@ -62,6 +64,8 @@
 
     const answered = (n) => Object.values(st.answers[n] || {}).some((v) => String(v).trim());
     const done = (r) => !!(r && r.done);
+    const isParent = ((MC.session || {}).user || {}).role === 'parent';
+    const explainLink = (s, cls, text, n) => (s.explain ? h('a', { class: cls, href: `${unitUrl}${s.explain}?lang=${lang}${n ? `#p${n}` : ''}` }, text) : null);
 
     /* --------------------------------------------------------------- home */
     function home() {
@@ -92,7 +96,7 @@
         body = [h('div', { class: 'aq-score' }, h('b', {}, `${r.score} / ${r.total}`), h('span', { class: 'muted' }, ` solved${r.secs ? ` · ⏱ ${mmss(r.secs)}` : ''}`)),
           h('div', { class: 'meter' }, h('i', { style: { width: pct + '%' } })),
           h('div', { class: 'aq-actions' }, h('button', { class: 'btn small', onclick: () => open(s, cat) }, '📖 Results & solutions'),
-            h('button', { class: 'btn ghost small', onclick: () => { if (confirm('Start this paper again? Your submitted result is replaced when you submit the new one.')) { MC.store.del(week, page, itemId(s, cat)); home(); } } }, '↺ Again'))];
+            h('button', { class: 'btn ghost small', onclick: () => { if (confirm('Start this paper again? Your submitted result is replaced when you submit the new one.')) { keepPast(s, r); MC.store.del(week, page, itemId(s, cat)); home(); } } }, '↺ Again'), explainLink(s, 'btn ghost small', '💡 Explanations'))];
       } else if (r) {
         const got = Object.keys(r.answers || {}).filter((k) => Object.values(r.answers[k]).some((v) => String(v).trim())).length;
         const left = r.mode === 'exam' ? ` · ⏱ ${mmss(cat.minutes * 60 - (r.secs || 0))} left` : '';
@@ -105,7 +109,14 @@
           h('div', { class: 'aq-actions' }, h('button', { class: 'btn small', onclick: () => start(s, 'practice') }, '📝 Practice'),
             h('button', { class: 'btn warm small', onclick: () => start(s, 'exam') }, `⏱ Exam · ${cat.minutes} min`))];
       }
+      if (s.explain && !done(r)) body.push(h('div', { class: 'muted aq-explain' }, isParent ? explainLink(s, '', '💡 Explanations (parents only until the paper is submitted)') : '💡 Interactive explanations open after you submit.'));
       return h('div', { class: 'aq-sample card' + (done(r) ? ' finished' : '') }, head, body);
+    }
+
+    /** Before a submitted paper is erased for another go, keep its mark (the parent report shows the earlier tries). */
+    function keepPast(s, r) {
+      const id = `past.${itemId(s, cat)}`, old = (MC.store.get(week, page, id) || {}).runs || [];
+      MC.store.set(week, page, id, { runs: [...old, { score: r.score, total: r.total, mode: r.mode, secs: r.secs || 0, at: r.at || 0 }].slice(-10) });
     }
 
     function start(s, mode) { MC.store.set(week, page, itemId(s, cat), { mode, answers: {}, secs: 0 }); open(s, cat); }
@@ -265,7 +276,7 @@
       MC.fill(root, h('div', { class: 'card aq-wait' }, h('h3', {}, '📨 Marking…'), h('p', { class: 'muted' }, 'One moment.')));
       grade().then((res) => {
         const first = !done(rec(cur.sample, cur.cat));
-        MC.store.set(week, page, itemId(cur.sample, cur.cat), { mode: st.mode, answers: st.answers, secs: Math.round(st.secs || 0), done: 1, score: res.score, total: res.total });
+        MC.store.set(week, page, itemId(cur.sample, cur.cat), { mode: st.mode, answers: st.answers, secs: Math.round(st.secs || 0), done: 1, score: res.score, total: res.total, at: st.at || Date.now() });
         if (first) { MC.store.addXP(res.score * 10); if (res.score * 10 >= res.total * 6) MC.confetti(120); }
         st.done = 1; st.score = res.score; st.total = res.total;
         show(res);
@@ -299,14 +310,15 @@
           h('div', { class: 'aq-res-body' }, blocks(p),
             h('div', { class: 'verdict ' + (r.ok ? 'good' : 'bad') }, r.ok ? 'Correct! ' : (r.answered ? 'Not this time. ' : 'Left blank. '), h('span', { class: 'aq-mine' }, mine ? `Your answer: ${mine}` : '')),
             h('div', { class: 'keyidea' }, '✔ ' + r.show),
-            h('div', { class: 'solution' }, h('h3', {}, 'How to crack it'), h('ol', {}, r.solution.map((t) => h('li', { html: MC.fmt(t).replace(/\n/g, '<br>') }))))));
+            h('div', { class: 'solution' }, h('h3', {}, 'How to crack it'), h('ol', {}, r.solution.map((t) => h('li', { html: MC.fmt(t).replace(/\n/g, '<br>') }))),
+              explainLink(sample, 'btn ghost small', '💡 See it explained step by step', p.n))));
       });
       MC.fill(root,
         h('div', { class: 'aq-top' }, h('button', { class: 'btn ghost small', onclick: home }, '← Papers'),
           h('div', { class: 'aq-title' }, h('b', {}, sample.year), ' · ', h('span', { class: 'tag' }, c.id)), langBtn()),
         h('section', { class: 'card aq-total' }, h('div', { class: 'aq-big' }, core() && res.total > core() ? `${coreOk} / ${coreN}` : `${res.score} / ${res.total}`),
           h('div', {}, h('b', {}, pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good work!' : 'Keep going!'), core() && res.total > core() ? h('div', { class: 'muted' }, `Problems 1–${core()} (Grade 6–7). Bonus problems: ${res.score - coreOk} / ${res.total - coreN} right.`) : null, h('div', { class: 'muted' }, `${st.mode === 'exam' && st.secs ? `⏱ ${mmss(st.secs)} of ${c.minutes} min · ` : ''}Open each problem to read the solution — the ones you missed are already open.`)),
-          h('div', { class: 'meter' }, h('i', { style: { width: pct + '%' } }))),
+          h('div', { class: 'meter' }, h('i', { style: { width: pct + '%' } })), explainLink(sample, 'btn small', '💡 Interactive explanations of all the problems')),
         cards);
       window.scrollTo({ top: 0 });
     }

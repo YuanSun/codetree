@@ -461,7 +461,9 @@
     const draftOf = (q) => rec(q).draft || {};
     const answered = (q) => { const d = draftOf(q); return q.parts ? Object.values(d.vals || {}).some((v) => String(v).trim()) : d.pick != null; };
     const saveDraft = (q, d) => { MC.store.set(week, page, q.id, { draft: d }); paintNav(); paintSub(); paintGoal(); };
-    const S = (q) => (sess[q.id] = sess[q.id] || { picked: null, wrong: [], hints: 0, start: Date.now() });
+    // wrong tries are saved too (wrong: [choice,…], attempts, hints): a reload keeps them, and the parent report can show them
+    const S = (q) => (sess[q.id] = sess[q.id] || { picked: null, wrong: (rec(q).wrong || []).slice(), hints: rec(q).hints || 0, start: Date.now() - (rec(q).time || 0) * 1000 });
+    const saveTry = (q) => { const s = S(q); MC.store.set(week, page, q.id, { ...rec(q), attempts: s.wrong.length, hints: s.hints, wrong: s.wrong.slice(-20), time: Math.floor((Date.now() - s.start) / 1000) }); };
 
     function paintTabs() {
       tabs.replaceChildren(...groups.map((g, i) => {
@@ -662,7 +664,7 @@
         tick(); timer = setInterval(tick, 1000);
         const giveUp = h('button', { class: 'btn ghost small' }, '👀 Show me the solution');
         giveUp.onclick = () => {
-          MC.store.set(week, page, q.id, { revealed: 1, attempts: s.wrong.length, hints: s.hints });
+          MC.store.set(week, page, q.id, { revealed: 1, attempts: s.wrong.length, hints: s.hints, wrong: s.wrong.slice(-20) });
           show();
         };
         const reveal = () => { if (!data.locked && s.wrong.length >= 2 && !$('.giveup', row)) { giveUp.classList.add('giveup'); row.append(giveUp); } };
@@ -670,13 +672,13 @@
 
         const right = (pick) => {
           const st = stars(q), first = !rec(q).done;
-          MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000), pick, ...(fillForm ? { vals: s.vals } : {}) });
+          MC.store.set(week, page, q.id, { done: 1, stars: st, attempts: s.wrong.length + 1, hints: s.hints, time: Math.floor((Date.now() - s.start) / 1000), pick, ...(s.wrong.length ? { wrong: s.wrong.slice(-20) } : {}), ...(fillForm ? { vals: s.vals } : {}) });
           if (first) MC.store.addXP(st * 10);
           MC.confetti(40 + st * 30);
           show();
         };
         const wrong = (pick, trap) => {
-          s.wrong.push(pick); s.picked = null;
+          s.wrong.push(pick); s.picked = null; saveTry(q);
           renderCard();
           const v = $('.verdict-slot', card);
           const msg = trap || 'Not quite. Re-read the question: what exactly is it asking for? Try a hint, or work it again on paper.';
@@ -688,7 +690,7 @@
           const after = (res) => {
             s.fb = res.parts;
             if (res.ok) return right(null);
-            s.wrong.push('x'); renderCard();
+            s.wrong.push('x'); saveTry(q); renderCard();
             const bad = Object.keys(res.parts).filter((k) => !res.parts[k].ok), total = Object.keys(res.parts).length;
             const hints = bad.map((k) => res.parts[k].trap).filter(Boolean);
             const v = $('.verdict-slot', card);

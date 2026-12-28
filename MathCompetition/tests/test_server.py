@@ -356,6 +356,18 @@ class ServerTests(unittest.TestCase):
                         if f.get(k):
                             self.assertIn(f[k], lex, (tag, k))
 
+    def test_aqjm_explanation_pages(self):
+        """A paper's explanation page is served, has every problem, and the paper itself links to it only from aqjm.js."""
+        data = json.loads((ROOT / "weeks" / "aqjm" / "samples.json").read_text(encoding="utf8"))
+        linked = [s for s in data["samples"] if s.get("explain")]
+        self.assertIn("y2020", [s["id"] for s in linked])
+        for s in linked:
+            status, body, _ = self.get(f"/week/aqjm/{s['explain']}")
+            self.assertEqual(status, 200)
+            self.assertEqual(body.count("{t:'"), len(s["problems"]))
+            self.assertIn(f'href="samples#{s["id"]}.', body)
+        self.assertNotIn('href="explain', self.get("/week/aqjm/samples")[1])
+
     def test_aqjm_papers_keep_the_answers_until_submitted(self):
         data = json.loads((server.WEEKS_DIR / "aqjm" / "samples.json").read_text(encoding="utf-8"))
         keys = json.loads((server.WEEKS_DIR / "aqjm" / "answers.json").read_text(encoding="utf-8"))
